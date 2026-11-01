@@ -1,0 +1,13 @@
+{
+  "name": "dify-ops",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Dify 工作流运营台原型：用量/成本可视化 + run 级节点下钻",
+  "scripts": {
+    "mock": "node --no-warnings mock/dify-mock.mjs",
+    "start": "node --no-warnings src/server.mjs",
+    "sync": "node --no-warnings -e \"import('./src/sync.mjs').then(m=>m.syncAll({days:30,log:console.log})).then(r=>console.log(r))\""
+  },
+  "engines": { "node": ">=22.5" }
+}

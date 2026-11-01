@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Dify 工作流运营台：按应用查看运行日志、Token 与耗时，点开任一运行可查看每个结点的真实输入输出。" />
+  <title>Dify 工作流运营台</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail">
+      <div class="brand">
+        <div class="logo">D</div>
+        <div>
+          <h1>工作流运营台</h1>
+          <p>Dify 日志分析 · 原型</p>
+        </div>
+      </div>
+      <div class="rail-label">应用</div>
+      <nav id="appList" class="app-list"></nav>
+      <div class="rail-foot">
+        <div>数据源 <span id="sourceName" class="mono">-</span></div>
+        <div>上次同步 <span id="lastSync">-</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h2 id="appName">-</h2>
+          <div class="meta">
+            <span id="appMode" class="badge">-</span>
+            <span id="appDesc" class="muted"></span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="seg" id="rangeSeg">
+            <button data-days="7" class="on">7 天</button>
+            <button data-days="14">14 天</button>
+            <button data-days="30">30 天</button>
+          </div>
+          <button id="syncBtn" class="ghost">同步</button>
+        </div>
+      </header>
+
+      <section class="kpis" id="kpis"></section>
+
+      <section class="card chart-card">
+        <div class="card-head">
+          <h3>用量与成本</h3>
+          <div class="legend">
+            <span><i class="dot bar"></i>运行次数</span>
+            <span><i class="dot line"></i>Token</span>
+          </div>
+        </div>
+        <div id="chart" class="chart"></div>
+      </section>
+
+      <section class="card runs-card">
+        <div class="card-head">
+          <div class="runs-head-left">
+            <h3>最近运行</h3>
+            <span id="runsRange" class="muted small">近 7 天</span>
+          </div>
+          <div class="runs-head-right">
+            <div class="seg small" id="runFilter">
+              <button data-f="all" class="on">全部</button>
+              <button data-f="succeeded">成功</button>
+              <button data-f="failed">失败</button>
+            </div>
+            <span class="muted small">点任意一行，进入画布查看每个结点的真实输入输出</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="runsTable">
+            <thead>
+              <tr><th>时间</th><th>状态</th><th>输入 / 错误</th><th>Token</th><th>耗时</th><th></th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="viewer" class="viewer hidden">
+    <div class="viewer-top">
+      <div class="viewer-title">
+        <button id="closeViewer" class="icon-btn" title="返回">←</button>
+        <div>
+          <h3 id="runTitle">-</h3>
+          <div class="meta small">
+            <span id="runStatus" class="badge">-</span>
+            <span id="runMeta" class="muted"></span>
+          </div>
+        </div>
+      </div>
+      <div class="viewer-actions">
+        <select id="runPicker" class="select"></select>
+      </div>
+    </div>
+    <div class="viewer-body">
+      <div class="canvas-wrap">
+        <svg id="canvas" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"></svg>
+      </div>
+      <div id="drawer" class="drawer">
+        <div class="drawer-empty">
+          <p>点击画布上的任意节点</p>
+          <span class="muted small">查看它这一步收到了什么、输出了什么、花了多少 token，以及它在流程里的作用</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
