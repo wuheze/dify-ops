@@ -8,15 +8,24 @@ const el = (tag, cls, html) => {
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const fmt = (n) => (n == null ? '—' : Number(n).toLocaleString('en-US'));
 const fmtMs = (ms) => (ms == null ? '—' : ms >= 1000 ? `${(ms / 1000).toFixed(2)}s` : `${Math.round(ms)}ms`);
+const shortJson = (v, n = 46) => {
+  if (v == null) return ''; // 无数据 → 返回空串，由调用方兜底显示占位符
+  const s = typeof v === 'string' ? v : JSON.stringify(v);
+  return s.length > n ? `${s.slice(0, n)}…` : s;
+};
 const fmtTime = (iso) => {
   if (!iso) return '—';
   const d = new Date(iso);
   const p = (x) => String(x).padStart(2, '0');
   return `${d.getMonth() + 1}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
 };
-const shortJson = (v, n = 70) => {
-  const s = typeof v === 'string' ? v : JSON.stringify(v ?? {});
-  return s.length > n ? `${s.slice(0, n)}…` : s;
+const TRIGGER_LABEL = { 'app-run': '应用调用', 'service-api': '服务调用', debugging: '调试', 'advanced-chat': '对话调用', workflow: '工作流调用' };
+const statusInfo = (s) => {
+  if (s === 'failed') return { text: '失败', cls: 'bad' };
+  if (s === 'partial-succeeded') return { text: '部分成功', cls: 'warn' };
+  if (s === 'succeeded') return { text: '成功', cls: 'ok' };
+  if (s === 'stopped') return { text: '已停止', cls: '' };
+  return { text: s || '—', cls: '' };
 };
 
 const state = {
@@ -30,10 +39,16 @@ const state = {
   cursorStack: [null],
   nextCursor: null,
   pageSize: 50,
-  graph: null,
   run: null,
   nodes: [],
-  selectedNodeId: null,
+  chatTrace: null,
+  lastSeenSync: null,
+  appSearch: '',
+  hideZero: false,
+  managing: false,
+  watched: [],
+  view: 1,
+  ioStatsCache: null,
 };
 
 async function get(url) {
@@ -43,14 +58,84 @@ async function get(url) {
 }
 
 /* ---------- sidebar ---------- */
+const APPSEL_KEY = 'dify-ops:appsel';
+const loadAppSel = () => {
+  try {
+    const v = JSON.parse(localStorage.getItem(APPSEL_KEY) || '{}');
+    return { watched: Array.isArray(v.watched) ? v.watched : [], hideZero: !!v.hideZero };
+  } catch { return { watched: [], hideZero: false }; }
+};
+const saveAppSel = () => localStorage.setItem(APPSEL_KEY, JSON.stringify({ watched: state.watched, hideZero: state.hideZero }));
+
+/** 管理模式下展示的应用：搜索 + 可选“仅显示有运行”过滤 */
+function visibleApps() {
+  const kw = state.appSearch.toLowerCase();
+  return state.apps.filter((a) => {
+    if (state.hideZero && !a.run_count) return false;
+    return !kw || String(a.name).toLowerCase().includes(kw);
+  });
+}
+
+function toggleWatch(id) {
+  const s = new Set(state.watched);
+  if (s.has(id)) s.delete(id); else s.add(id);
+  state.watched = [...s];
+  saveAppSel();
+  renderApps();
+}
+
 function renderApps() {
   const box = $('#appList');
+  const manageBtn = $('#appManageBtn');
+  const tools = $('#appTools');
+  manageBtn.textContent = state.managing ? '完成' : '管理';
+  tools.classList.toggle('hidden', !state.managing);
+  tools.innerHTML = state.managing
+    ? `<button class="ghost mini" data-act="all">全选</button><button class="ghost mini" data-act="none">清空</button><span class="muted small">已选 ${state.watched.length}/${state.apps.length}</span>`
+    : '';
+  tools.querySelector('[data-act="all"]')?.addEventListener('click', () => {
+    state.watched = state.apps.map((a) => a.id);
+    saveAppSel();
+    renderApps();
+  });
+  tools.querySelector('[data-act="none"]')?.addEventListener('click', () => {
+    state.watched = [];
+    saveAppSel();
+    renderApps();
+  });
+
   box.innerHTML = '';
-  for (const a of state.apps) {
-    const b = el('button', `app-item${a.id === state.appId ? ' on' : ''}`);
-    b.innerHTML = `<span class="n">${esc(a.name)}</span><span class="m"><span>${esc(a.mode || '')}</span><span>·</span><span>${fmt(a.run_count)} runs</span></span>`;
-    b.onclick = () => selectApp(a.id);
-    box.appendChild(b);
+  const kw = state.appSearch.toLowerCase();
+  // 管理模式：全部应用可勾选；查看模式：只看已选中的应用（支持搜索过滤）
+  const list = state.managing
+    ? visibleApps()
+    : state.apps.filter((a) => state.watched.includes(a.id) && (!kw || String(a.name).toLowerCase().includes(kw)));
+  if (!list.length) {
+    box.appendChild(el('div', 'rail-empty', state.managing ? '没有匹配的应用' : '还没有选择要看的应用，点上方「管理」勾选（同步也只会拉这些应用的日志）'));
+    return;
+  }
+  for (const a of list) {
+    if (state.managing) {
+      const b = el('button', `app-item manage${state.watched.includes(a.id) ? ' on' : ''}`);
+      const count = a.run_count || 0;
+      b.title = count === 0 ? '近 30 天没有运行记录' : `近 30 天 ${count} 条运行`;
+      b.innerHTML = `<span class="ck"><input type="checkbox" ${state.watched.includes(a.id) ? 'checked' : ''} /></span><span class="n">${esc(a.name)}</span><span class="m"><span>${fmt(a.run_count)} runs</span></span>`;
+      const ck = b.querySelector('input');
+      ck.addEventListener('click', (e) => e.stopPropagation());
+      ck.addEventListener('change', () => toggleWatch(a.id));
+      b.onclick = () => toggleWatch(a.id);
+      box.appendChild(b);
+    } else {
+      const b = el('button', `app-item${a.id === state.appId ? ' on' : ''}`);
+      const count = a.run_count || 0;
+      const hint = count === 0
+        ? '近 30 天没有运行记录'
+        : a.mode === 'advanced-chat' ? `近 30 天 ${count} 条消息` : `近 30 天 ${count} 条运行`;
+      b.title = hint;
+      b.innerHTML = `<span class="n">${esc(a.name)}</span><span class="m"><span>${esc(a.mode || '')}</span><span>·</span><span>${fmt(a.run_count)} runs</span></span>`;
+      b.onclick = () => selectApp(a.id);
+      box.appendChild(b);
+    }
   }
 }
 
@@ -67,7 +152,7 @@ function renderKpis() {
   const avgTokens = total ? Math.round(tokens / total) : 0;
   const cards = [
     { label: `运行次数（${state.days} 天）`, value: fmt(total), sub: `日均 ${fmt(Math.round(total / state.days))}` },
-    { label: '成功率', value: `${rate.toFixed(1)}%`, sub: `失败 ${fmt(kpi.failed || 0)} 次`, cls: rate >= 97 ? 'ok' : rate < 90 ? 'bad' : '' },
+    { label: '成功率', value: `${rate.toFixed(1)}%`, sub: `失败 ${fmt(kpi.failed || 0)}${kpi.partial ? ` · 部分成功 ${fmt(kpi.partial)}` : ''} 次`, cls: rate >= 97 ? 'ok' : rate < 90 ? 'bad' : '' },
     { label: 'P95 耗时', value: fmtMs(p95), sub: `平均 ${fmtMs(kpi.avg_ms)}` },
     { label: 'Token 总量', value: fmt(tokens), sub: `每次平均 ${fmt(avgTokens)}` },
   ];
@@ -99,12 +184,12 @@ function renderChart() {
   let dots = '';
   daily.forEach((d, i) => {
     const h = ih - (y(d.runs, maxRuns) - padT);
-    bars += `<rect x="${(x(i) - bw / 2).toFixed(1)}" y="${y(d.runs, maxRuns).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1, h).toFixed(1)}" rx="2" fill="rgba(55,214,192,${d.failed ? 0.55 : 0.85})"><title>${d.date} 运行 ${d.runs}${d.failed ? `，失败 ${d.failed}` : ''}</title></rect>`;
+    bars += `<rect class="bar" data-i="${i}" x="${(x(i) - bw / 2).toFixed(1)}" y="${y(d.runs, maxRuns).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1, h).toFixed(1)}" rx="2" fill="rgba(55,214,192,${d.failed ? 0.55 : 0.85})"><title>${d.date} 运行 ${d.runs}${d.failed ? `，失败 ${d.failed}` : ''}</title></rect>`;
   });
   daily.forEach((d, i) => {
     const px = x(i), py = y(d.tokens || 0, maxTok);
     line += `${i === 0 ? 'M' : 'L'}${px.toFixed(1)},${py.toFixed(1)} `;
-    dots += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="2.2" fill="#6ea8fe"><title>${d.date} token ${fmt(d.tokens)}</title></circle>`;
+    dots += `<circle class="dot" data-i="${i}" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="2.2" fill="#6ea8fe"><title>${d.date} token ${fmt(d.tokens)}</title></circle>`;
   });
 
   let grid = '';
@@ -129,6 +214,30 @@ function renderChart() {
     ${dots}
     ${labels}
   </svg>`;
+
+  // 自定义悬浮提示（比原生 SVG title 更醒目）
+  box.querySelectorAll('.ctip').forEach((n) => n.remove());
+  const tip = el('div', 'ctip');
+  tip.style.display = 'none';
+  box.appendChild(tip);
+  const showTip = (e, i, kind) => {
+    const d = daily[i];
+    if (!d) return;
+    const line2 = kind === 'bar'
+      ? `运行 ${fmt(d.runs)} 次${d.failed ? `（失败 ${fmt(d.failed)}）` : ''}`
+      : `Token ${fmt(d.tokens || 0)}`;
+    tip.innerHTML = `<b>${esc(d.date)}</b><span>${line2}</span><span>平均耗时 ${fmtMs(d.avg_ms)}</span>`;
+    tip.style.display = 'block';
+    const r = box.getBoundingClientRect();
+    tip.style.left = `${Math.min(e.clientX - r.left + 14, r.width - 160)}px`;
+    tip.style.top = `${e.clientY - r.top + 10}px`;
+  };
+  box.querySelectorAll('.bar, .dot').forEach((g) => {
+    const kind = g.classList.contains('bar') ? 'bar' : 'dot';
+    g.addEventListener('mouseenter', (e) => showTip(e, Number(g.dataset.i), kind));
+    g.addEventListener('mousemove', (e) => showTip(e, Number(g.dataset.i), kind));
+    g.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+  });
 }
 
 /* ---------- run filters + table ---------- */
@@ -137,6 +246,7 @@ function renderRunFilter() {
   const defs = [
     ['all', '全部', k.runs ?? 0],
     ['succeeded', '成功', k.ok ?? 0],
+    ['partial-succeeded', '部分成功', k.partial ?? 0],
     ['failed', '失败', k.failed ?? 0],
   ];
   $('#runFilter').innerHTML = defs
@@ -165,6 +275,48 @@ async function loadPage(index = 0) {
 
   renderRunFilter();
   renderRuns();
+  // app-logs 接口不带 inputs/outputs（恒为 null），后台批量回填本页缺失的输入/输出
+  backfillIo(index);
+}
+
+/** 本会话已尝试过回填但远端确实无 I/O 的运行（旧运行可能没有节点痕迹），不再重复拉取 */
+const ioAttempted = new Set();
+
+/**
+ * 批量回填当前页缺失的输入/输出（逐条拉 node-executions 的 start/end 节点）。
+ * 完成后原地更新 state.runs 并重渲染，不重新请求列表接口，避免触发再次回填。
+ */
+async function backfillIo(index) {
+  const appId = state.appId;
+  if (!appId) return;
+  const ids = state.runs
+    .filter((r) => (r.inputs == null || r.outputs == null) && !ioAttempted.has(r.id))
+    .map((r) => r.id);
+  if (!ids.length) return;
+  try {
+    const res = await fetch(`/api/apps/${appId}/runs/enrich`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ids }),
+    });
+    if (!res.ok) return;
+    const r = await res.json();
+    // 回填期间用户可能已翻页/切换应用，只更新仍在本页的行
+    if (state.appId !== appId || state.pageIndex !== index) return;
+    let changed = false;
+    for (const it of r.results || []) {
+      const row = state.runs.find((x) => x.id === it.id);
+      if (!row) continue;
+      if (it.inputs != null || it.outputs != null) {
+        if (it.inputs != null) row.inputs = it.inputs;
+        if (it.outputs != null) row.outputs = it.outputs;
+        changed = true;
+      } else {
+        ioAttempted.add(it.id);
+      }
+    }
+    if (changed) renderRuns();
+  } catch { /* 回填失败不影响列表展示 */ }
 }
 
 function goNext() {
@@ -180,6 +332,7 @@ function filteredTotal() {
   const k = state.summary?.kpi || {};
   if (state.runFilter === 'succeeded') return k.ok ?? 0;
   if (state.runFilter === 'failed') return k.failed ?? 0;
+  if (state.runFilter === 'partial-succeeded') return k.partial ?? 0;
   return k.runs ?? 0;
 }
 
@@ -188,22 +341,36 @@ function renderRuns() {
   tb.innerHTML = '';
   if (!state.runs.length) {
     const msg = state.runFilter === 'failed' ? '该时间段内没有失败运行'
-      : state.runFilter === 'succeeded' ? '该时间段内没有成功运行' : '暂无运行记录';
-    tb.appendChild(el('tr', '', `<td colspan="6" class="muted">${msg}</td>`));
+      : state.runFilter === 'succeeded' ? '该时间段内没有成功运行'
+      : state.runFilter === 'partial-succeeded' ? '该时间段内没有部分成功的运行'
+      : '暂无运行记录';
+    tb.appendChild(el('tr', '', `<td colspan="7" class="muted">${msg}</td>`));
     return;
   }
   for (const r of state.runs) {
     const tr = el('tr');
-    const failed = r.status === 'failed';
-    const cell = failed && r.error ? `⚠ ${r.error}` : (r.inputs ? shortJson(r.inputs, 46) : '—');
+    const si = statusInfo(r.status);
+    // 输入/输出：已回填的显示真实摘要，否则占位符（点击该行弹窗时会拉取真实数据）
+    const inCell = shortJson(r.inputs) || '—';
+    let outCell;
+    if (si.cls === 'bad' && r.error) outCell = `⚠ ${r.error}`;
+    else if (r.status === 'partial-succeeded') outCell = `⚠ ${r.exceptions_count || 1} 个节点异常`;
+    else outCell = shortJson(r.outputs) || '—';
+    const tokSteps = r.total_steps != null ? `${fmt(r.total_tokens)} · ${r.total_steps} 步` : fmt(r.total_tokens);
+    const hint = [
+      r.created_by ? `调用方 ${r.created_by}` : null,
+      r.triggered_from ? `触发 ${TRIGGER_LABEL[r.triggered_from] || r.triggered_from}` : null,
+      r.version ? `版本 ${r.version}` : null,
+    ].filter(Boolean).join(' · ');
     tr.innerHTML = `
       <td>${fmtTime(r.created_at)}</td>
-      <td><span class="pill ${failed ? 'bad' : 'ok'}">${failed ? '失败' : '成功'}</span></td>
-      <td class="mini">${esc(cell)}</td>
-      <td>${fmt(r.total_tokens)}</td>
+      <td><span class="pill ${si.cls}">${si.text}</span></td>
+      <td class="mini" title="${esc(hint)}">${esc(inCell)}</td>
+      <td class="mini">${esc(outCell)}</td>
+      <td>${tokSteps}</td>
       <td>${fmtMs(r.elapsed_time)}</td>
       <td class="mini">查看 ›</td>`;
-    tr.onclick = () => openRun(r.id);
+    tr.onclick = () => openRunModal(r.id);
     tb.appendChild(tr);
   }
 
@@ -213,7 +380,7 @@ function renderRuns() {
     const to = from + state.runs.length - 1;
     const tr = el('tr', 'pager-row');
     const td = el('td');
-    td.colSpan = 6;
+    td.colSpan = 7;
     td.innerHTML = `
       <div class="pager">
         <button class="ghost" data-act="prev" ${state.pageIndex === 0 ? 'disabled' : ''}>← 上一页</button>
@@ -225,6 +392,101 @@ function renderRuns() {
     tr.appendChild(td);
     tb.appendChild(tr);
   }
+}
+
+/* ---------- 看板2：输入/输出统计 ---------- */
+const trunc = (v, n = 120) => {
+  if (v == null) return '';
+  const s = typeof v === 'string' ? v : JSON.stringify(v);
+  return s.length > n ? `${s.slice(0, n)}…` : s;
+};
+
+async function renderIoStats() {
+  const appId = state.appId;
+  if (!appId) {
+    $('#ioKpis').innerHTML = '<div class="empty-json">请先在左侧选择一个应用</div>';
+    $('#ioInputs').innerHTML = '';
+    $('#ioOutputs').innerHTML = '';
+    $('#ioNote').textContent = '';
+    return;
+  }
+  const key = `${appId}:${state.days}`;
+  if (state.ioStatsCache?.key === key) { paintIoStats(state.ioStatsCache.stats, state.ioStatsCache.partial); return; }
+  $('#ioKpis').innerHTML = '<div class="kpi"><div class="label">统计中…</div><div class="value small">首次统计需回填运行输入/输出，请稍候</div></div>';
+  $('#ioInputs').innerHTML = '<div class="empty-json">统计中…</div>';
+  $('#ioOutputs').innerHTML = '<div class="empty-json">统计中…</div>';
+  $('#ioNote').textContent = '';
+  try {
+    const r = await get(`/api/apps/${appId}/io-stats?days=${state.days}`);
+    if (state.appId !== appId || state.view !== 2) return; // 等待期间已切换，丢弃结果
+    state.ioStatsCache = { key, stats: r.stats, partial: r.partial };
+    paintIoStats(r.stats, r.partial);
+  } catch {
+    $('#ioKpis').innerHTML = '<div class="empty-json">统计失败，请稍后重试</div>';
+    $('#ioInputs').innerHTML = '';
+    $('#ioOutputs').innerHTML = '';
+  }
+}
+
+function paintIoStats(s, partial) {
+  if (!s) return;
+  const n = s.total || 0;
+  const inRate = n ? Math.round(((s.withInput || 0) / n) * 100) : 0;
+  const outRate = n ? Math.round(((s.withOutput || 0) / n) * 100) : 0;
+  const inKeys = Object.keys(s.inputs || {}).length;
+  const outKeys = Object.keys(s.outputs || {}).length;
+  const cards = [
+    { label: '运行总数', value: fmt(n), sub: `近 ${state.days} 天` },
+    { label: '有输入数据', value: `${inRate}%`, sub: `${fmt(s.withInput || 0)} / ${fmt(n)} 条运行`, cls: inRate >= 90 ? 'ok' : inRate < 50 ? 'bad' : '' },
+    { label: '有输出数据', value: `${outRate}%`, sub: `${fmt(s.withOutput || 0)} / ${fmt(n)} 条运行`, cls: outRate >= 90 ? 'ok' : outRate < 50 ? 'bad' : '' },
+    { label: '统计字段', value: `${inKeys} 入 · ${outKeys} 出`, sub: '输入键 · 输出键' },
+  ];
+  $('#ioKpis').innerHTML = '';
+  for (const c of cards) {
+    $('#ioKpis').appendChild(el('div', 'kpi', `
+      <div class="label">${c.label}</div>
+      <div class="value ${c.cls || ''}">${c.value}</div>
+      <div class="sub">${c.sub}</div>`));
+  }
+  $('#ioInputMeta').textContent = inKeys ? `${fmt(s.withInput)} 条运行 · ${inKeys} 个字段` : '';
+  $('#ioOutputMeta').textContent = outKeys ? `${fmt(s.withOutput)} 条运行 · ${outKeys} 个字段` : '';
+  $('#ioInputs').innerHTML = renderIoKeys(s.inputs, true);
+  $('#ioOutputs').innerHTML = renderIoKeys(s.outputs, false);
+  const note = [];
+  if (partial) note.push('运行较多，本次仅回填了最近 300 条；同步或切换时间范围后可继续回填更多。');
+  if (s.analyzed != null && s.analyzed < Math.max(s.withInput || 0, s.withOutput || 0)) note.push(`字段统计基于最近 ${fmt(s.analyzed)} 条已回填的运行。`);
+  $('#ioNote').textContent = note.join(' ');
+}
+
+/** 输入：展示高频值条形排行；输出：展示最近样本 */
+function renderIoKeys(keys, isInput) {
+  const entries = Object.entries(keys || {});
+  if (!entries.length) {
+    return '<div class="empty-json">暂无数据：该时间范围内还没有回填过输入/输出，打开本看板会自动回填。</div>';
+  }
+  return entries.map(([k, st]) => {
+    const rows = isInput
+      ? (() => {
+          const maxC = Math.max(...(st.top || []).map((x) => x.n), 1);
+          return (st.top || []).map(({ v, n: c }) => `
+            <div class="io-row" title="${esc(trunc(v))}">
+              <span class="io-bar-label">${esc(trunc(v, 60)) || '（空值）'}</span>
+              <span class="io-bar"><i style="width:${Math.round((c / maxC) * 100)}%"></i></span>
+              <span class="io-cnt">×${fmt(c)}</span>
+            </div>`).join('') || '<div class="empty-json">没有可统计的值</div>';
+        })()
+      : (st.samples || []).map(({ v }) => `
+          <div class="io-sample" title="${esc(trunc(v))}">${esc(trunc(v, 140)) || '（空值）'}</div>`).join('')
+        || '<div class="empty-json">没有可统计的值</div>';
+    return `
+      <div class="io-key">
+        <div class="io-key-head">
+          <span class="io-key-name mono">${esc(k)}</span>
+          <span class="io-key-meta">${fmt(st.count)} 次 · 去重 ${fmt(st.unique)} · 平均 ${fmt(st.avgLen)} 字</span>
+        </div>
+        <div class="io-top">${rows}</div>
+      </div>`;
+  }).join('');
 }
 
 /* ---------- data load ---------- */
@@ -241,104 +503,92 @@ async function selectApp(id) {
 async function loadApp() {
   const id = state.appId;
   if (!id) return;
-  const [summary, graph] = await Promise.all([
-    get(`/api/apps/${id}/summary?days=${state.days}`),
-    get(`/api/apps/${id}/graph`).catch(() => null),
-  ]);
-  state.summary = summary;
-  state.graph = graph;
+  state.summary = await get(`/api/apps/${id}/summary?days=${state.days}`);
   renderKpis();
   renderChart();
   resetPaging();
   await loadPage(0);
+  // 看板2 统计依赖刚回填的数据：换应用/换时间范围/同步完成后作废旧缓存
+  state.ioStatsCache = null;
+  if (state.view === 2) renderIoStats();
 }
 
-/* ---------- viewer ---------- */
-async function openRun(runId) {
-  $('#viewer').classList.remove('hidden');
-  $('#runPicker').innerHTML = state.runs
-    .map((r) => `<option value="${r.id}"${r.id === runId ? ' selected' : ''}>${fmtTime(r.created_at)} · ${r.status === 'succeeded' ? '成功' : '失败'} · ${fmt(r.total_tokens)} tok</option>`)
-    .join('');
-  await loadRunNodes(runId);
+/* ---------- log detail modal ---------- */
+async function openRunModal(runId) {
+  $('#detailModal').classList.remove('hidden');
+  await loadModalRun(runId);
 }
 
-async function loadRunNodes(runId) {
+async function loadModalRun(runId) {
   const data = await get(`/api/runs/${runId}/nodes?appId=${state.appId}`);
   state.run = data.run;
   state.nodes = data.nodes;
-  state.selectedNodeId = null;
-
-  $('#runTitle').textContent = `运行 ${data.run.id}`;
-  $('#runStatus').textContent = data.run.status === 'succeeded' ? '成功' : '失败';
-  $('#runStatus').className = `badge ${data.run.status === 'succeeded' ? 'ok' : 'bad'}`;
-  $('#runMeta').textContent = `${fmtTime(data.run.created_at)} · ${fmtMs(data.run.elapsed_time)} · ${fmt(data.run.total_tokens)} tokens`;
-  $('#runPicker').value = runId;
-
-  renderCanvas();
-  resetDrawer();
+  state.chatTrace = data.messages || null;
+  renderModalRun();
 }
 
-function renderCanvas() {
-  const svg = $('#canvas');
-  const graph = state.graph;
-  if (!graph?.nodes?.length) {
-    svg.innerHTML = '<text x="20" y="40" fill="#8b98a8">该应用没有可用的工作流 DSL</text>';
-    return;
-  }
-  const NW = 176, NH = 62;
-  const maxX = Math.max(...graph.nodes.map((n) => n.position?.x ?? 0)) + NW + 60;
-  const maxY = Math.max(...graph.nodes.map((n) => n.position?.y ?? 0)) + NH + 60;
-  const byId = new Map(graph.nodes.map((n) => [n.id, n]));
-  const exec = new Map(state.nodes.map((n) => [n.node_id, n]));
-  const center = (n) => ({ x: (n.position?.x ?? 0) + NW / 2, y: (n.position?.y ?? 0) + NH / 2 });
+const jsonPane = (v, empty = '无数据') =>
+  v == null ? `<div class="empty-json">${empty}</div>` : `<pre class="json">${esc(JSON.stringify(v, null, 2))}</pre>`;
 
-  let edges = '';
-  for (const e of graph.edges || []) {
-    const a = byId.get(e.source), b = byId.get(e.target);
-    if (!a || !b) continue;
-    const ca = center(a), cb = center(b);
-    const x1 = ca.x + NW / 2, y1 = ca.y;
-    const x2 = cb.x - NW / 2, y2 = cb.y;
-    const dx = Math.max(40, (x2 - x1) / 2);
-    const st = exec.get(e.target)?.status;
-    const cls = st === 'succeeded' ? 'edge done' : 'edge';
-    edges += `<path class="${cls}" d="M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}"/>`;
-  }
+function renderModalRun() {
+  const run = state.run;
+  const si = statusInfo(run.status);
+  $('#mStatus').textContent = si.text;
+  $('#mStatus').className = `badge ${si.cls}`;
+  $('#mMeta').textContent = [
+    fmtTime(run.created_at),
+    fmtMs(run.elapsed_time),
+    `${fmt(run.total_tokens)} tok`,
+    run.total_steps != null ? `${run.total_steps} 步` : null,
+    run.triggered_from ? TRIGGER_LABEL[run.triggered_from] || run.triggered_from : null,
+  ].filter(Boolean).join(' · ');
 
-  let nodes = '';
-  for (const n of graph.nodes) {
-    const e = exec.get(n.id);
-    const status = e?.status || 'skipped';
-    const sel = state.selectedNodeId === n.id ? ' sel' : '';
-    const x = n.position?.x ?? 0, y = n.position?.y ?? 0;
-    const title = e?.title || n.data?.title || n.id;
-    const type = e?.node_type || n.data?.type || n.type || '';
-    const dur = e ? (status === 'skipped' ? '跳过' : `${fmtMs(e.elapsed_time)}${e.tokens ? ` · ${e.tokens}tok` : ''}`) : '';
-    nodes += `<g class="node ${status}${sel}" data-id="${n.id}" transform="translate(${x},${y})">
-      <rect class="box" width="${NW}" height="${NH}"/>
-      <text class="t" x="12" y="24">${esc(title.length > 14 ? title.slice(0, 13) + '…' : title)}</text>
-      <text class="s" x="12" y="40">${esc(type)}</text>
-      <text class="dur" x="12" y="54">${dur}</text>
-    </g>`;
-  }
+  $('#modalRunPicker').innerHTML = state.runs
+    .map((r) => `<option value="${r.id}"${r.id === run.id ? ' selected' : ''}>${fmtTime(r.created_at)} · ${statusInfo(r.status).text} · ${fmt(r.total_tokens)} tok</option>`)
+    .join('');
 
-  svg.setAttribute('viewBox', `0 0 ${maxX} ${maxY}`);
-  svg.innerHTML = `${edges}${nodes}`;
-  svg.querySelectorAll('.node').forEach((g) => {
-    g.addEventListener('click', () => {
-      state.selectedNodeId = g.dataset.id;
-      renderCanvas();
-      renderDrawer();
-    });
-  });
+  renderPaneResult();
+  renderPaneDetail();
+  renderPaneTrace();
+  setModalTab('trace');
 }
 
-/* ---------- drawer ---------- */
-function resetDrawer() {
-  $('#drawer').innerHTML = `<div class="drawer-empty">
-    <p>点击画布上的任意节点</p>
-    <span class="muted small">查看它这一步收到了什么、输出了什么、花了多少 token，以及它在流程里的作用</span>
-  </div>`;
+function renderPaneResult() {
+  const run = state.run;
+  const nodes = state.nodes || [];
+  // DB 里该行的 inputs/outputs 可能还没回填，先用节点数据兜底（start 输入 / end 输出）
+  const start = nodes.find((n) => n.node_type === 'start');
+  const end = nodes.find((n) => n.node_type === 'end' && n.status === 'succeeded')
+    || [...nodes].reverse().find((n) => n.status === 'succeeded');
+  const inputs = run.inputs ?? start?.inputs ?? null;
+  const outputs = run.outputs ?? end?.outputs ?? null;
+  $('#paneResult').innerHTML = `
+    <div class="pane-label">输入</div>
+    ${jsonPane(inputs, '该运行没有输入数据')}
+    <div class="pane-label">输出</div>
+    ${jsonPane(outputs, '该运行没有输出数据')}
+    ${run.error ? `<div class="err">${esc(run.error)}</div>` : ''}`;
+}
+
+function renderPaneDetail() {
+  const run = state.run;
+  const rows = [
+    ['状态', statusInfo(run.status).text],
+    ['运行 ID', run.id],
+    ['触发方式', run.triggered_from ? TRIGGER_LABEL[run.triggered_from] || run.triggered_from : '—'],
+    ['调用方', run.created_by || '—'],
+    ['版本', run.version || '—'],
+    ['创建时间', fmtTime(run.created_at)],
+    ['耗时', fmtMs(run.elapsed_time)],
+    ['Token', fmt(run.total_tokens)],
+    ['步数', run.total_steps != null ? `${run.total_steps}` : '—'],
+    ['异常节点', run.exceptions_count != null ? `${run.exceptions_count}` : '—'],
+    ['错误', run.error || '—'],
+  ];
+  if (run.conversation_id) rows.splice(2, 0, ['会话', run.conversation_id]);
+  $('#paneDetail').innerHTML = `<div class="meta-table">${rows
+    .map(([k, v]) => `<div class="meta-row"><span class="meta-k">${k}</span><span class="meta-v mono">${esc(v)}</span></div>`)
+    .join('')}</div>`;
 }
 
 const TYPE_LABEL = {
@@ -359,140 +609,118 @@ const TYPE_LABEL = {
   tool: '工具节点',
 };
 
-function explainNode(exec, graphNode) {
-  const type = exec?.node_type || graphNode?.data?.type || '';
-  const cfg = graphNode?.data || {};
-  const inKeys = exec?.inputs && typeof exec.inputs === 'object' ? Object.keys(exec.inputs) : [];
-  const outKeys = exec?.outputs && typeof exec.outputs === 'object' ? Object.keys(exec.outputs) : [];
-  const facts = [];
-
-  facts.push(`类型：${TYPE_LABEL[type] || type}`);
-  if (inKeys.length) facts.push(`接收字段：${inKeys.join('、')}`);
-  if (outKeys.length) facts.push(`产出字段：${outKeys.join('、')}`);
-  if (exec?.elapsed_time != null) facts.push(`本次耗时 ${fmtMs(exec.elapsed_time)}`);
-  if (exec?.tokens) facts.push(`消耗 ${fmt(exec.tokens)} tokens`);
-  if (exec?.status === 'skipped') facts.push('本次运行未走到该节点（上游分支未命中或已失败）');
-
-  let role = '';
-  let observed = '';
-
-  switch (type) {
-    case 'start':
-      role = '流程入口。声明本次运行需要的外部输入变量，后续节点通过变量引用它们。';
-      observed = inKeys.length ? `这次带进来的参数是 ${inKeys.map((k) => `“${k}”`).join('、')}。` : '';
-      break;
-    case 'knowledge-retrieval': {
-      const hits = Array.isArray(exec?.outputs?.result) ? exec.outputs.result : [];
-      const best = hits.length ? Math.max(...hits.map((h) => h.score ?? 0)) : null;
-      role = `从知识库「${cfg.dataset || '未命名'}」按语义检索相关片段（topK = ${cfg.top_k ?? '默认'}），把片段作为上下文交给下游。`;
-      observed = hits.length
-        ? `本次命中 ${hits.length} 条，最高相关度 ${best?.toFixed?.(2) ?? best}${best != null && best < 0.6 ? '，偏低，可能是答非所问的根因' : ''}。`
-        : '本次没有命中任何片段，下游很可能只能凭空作答。';
-      break;
-    }
-    case 'llm': {
-      const text = exec?.outputs?.text ?? '';
-      role = `调用模型「${cfg.model || '未记录'}」（temperature ${cfg.temperature ?? '默认'}），把上游上下文转成结构化结果或自然语言。`;
-      observed = `本次输出 ${String(text).length} 字符${exec?.tokens ? `，占本次总 token 的 ${Math.round((exec.tokens / Math.max(1, state.run?.total_tokens || 1)) * 100)}%` : ''}。`;
-      break;
-    }
-    case 'if-else':
-      role = '按条件把流程分流，不同分支走向不同下游节点。';
-      observed = exec?.outputs?.result != null ? `本次判定结果：${exec.outputs.result}。` : '';
-      break;
-    case 'code':
-      role = '执行一段自定义代码，用于清洗、切分或计算上游拿不到的结构化结果。';
-      observed = outKeys.length ? `本次产出 ${outKeys.join('、')}。` : '';
-      break;
-    case 'http-request':
-      role = `向外部服务发起 ${cfg.method || 'GET'} 请求（${cfg.url || '地址未记录'}），把返回结果并入流程。`;
-      observed = exec?.outputs?.status_code ? `本次返回 HTTP ${exec.outputs.status_code}。` : '';
-      break;
-    case 'template-transform':
-      role = '用模板把多个变量拼装成一段文本，通常用于最终输出的格式化。';
-      break;
-    case 'variable-aggregator':
-      role = '把不同分支产出的变量合并成统一结构，保证下游拿到的字段一致。';
-      break;
-    case 'document-extractor':
-      role = '解析上传的文档（PDF/Word 等），抽取纯文本供后续节点使用。';
-      observed = exec?.outputs?.pages ? `本次解析 ${exec.outputs.pages} 页。` : '';
-      break;
-    case 'answer':
-      role = '把结果以流式回复返回给用户，是对话型应用的出口。';
-      break;
-    case 'end':
-      role = '流程出口，声明本次运行最终对外返回的字段。';
-      observed = outKeys.length ? `本次返回 ${outKeys.join('、')}。` : '';
-      break;
-    default:
-      role = '该类型节点的作用尚未内置说明。';
+function renderPaneTrace() {
+  const box = $('#paneTrace');
+  if (state.chatTrace?.length) { renderChatTrace(box); return; }
+  const nodes = state.nodes || [];
+  if (!nodes.length) {
+    box.innerHTML = '<div class="empty-json">该运行没有节点执行数据</div>';
+    return;
   }
-
-  return { role, observed, facts };
-}
-
-function renderDrawer() {
-  const exec = state.nodes.find((n) => n.node_id === state.selectedNodeId);
-  const graphNode = state.graph?.nodes?.find((n) => n.id === state.selectedNodeId);
-  if (!exec && !graphNode) return;
-
-  const { role, observed, facts } = explainNode(exec, graphNode);
-  const status = exec?.status || 'skipped';
-  const statusText = status === 'succeeded' ? '成功' : status === 'failed' ? '失败' : '未执行';
-
-  const jsonPane = (v, empty = '该节点没有这一项数据') =>
-    v == null ? `<div class="empty-json">${empty}</div>` : `<pre class="json">${esc(JSON.stringify(v, null, 2))}</pre>`;
-
-  const drawer = $('#drawer');
-  drawer.innerHTML = `
-    <div class="d-head">
-      <div>
-        <div class="d-title">${esc(exec?.title || graphNode?.data?.title || state.selectedNodeId)}</div>
-        <div class="d-sub">
-          <span class="badge ${status === 'succeeded' ? 'ok' : status === 'failed' ? 'bad' : ''}">${statusText}</span>
-          <span>${esc(TYPE_LABEL[exec?.node_type || graphNode?.data?.type] || exec?.node_type || '')}</span>
-          <span>·</span>
-          <span>第 ${exec?.idx ?? '—'} 步</span>
-        </div>
+  box.innerHTML = nodes.map((n) => {
+    const st = n.status || 'skipped';
+    const ico = st === 'succeeded' ? { c: '✓', cls: 'ok' }
+      : st === 'failed' ? { c: '✕', cls: 'bad' }
+      : { c: '−', cls: 'skip' };
+    const dur = st === 'skipped' ? '跳过' : fmtMs(n.elapsed_time);
+    return `<div class="trace-node ${st}" data-id="${esc(n.node_id)}">
+      <span class="trace-ico ${ico.cls}">${ico.c}</span>
+      <div class="trace-info">
+        <div class="trace-title">${esc(n.title || n.node_id)}</div>
+        <div class="trace-sub">${esc(TYPE_LABEL[n.node_type] || n.node_type || '')}${n.idx ? ` · 第 ${n.idx} 步` : ''}</div>
       </div>
-    </div>
-
-    <div class="d-stats">
-      <div class="d-stat"><div class="k">耗时</div><div class="v">${fmtMs(exec?.elapsed_time)}</div></div>
-      <div class="d-stat"><div class="k">Token</div><div class="v">${fmt(exec?.tokens || 0)}</div></div>
-      <div class="d-stat"><div class="k">状态</div><div class="v">${statusText}</div></div>
-    </div>
-
-    ${exec?.error ? `<div class="err">${esc(exec.error)}</div>` : ''}
-
-    <div class="tabs">
-      <button data-p="explain" class="on">作用</button>
-      <button data-p="in">输入</button>
-      <button data-p="out">输出</button>
-      <button data-p="proc">过程数据</button>
-    </div>
-
-    <div class="pane on" data-p="explain">
-      <div class="explain">
-        <p>${esc(role)}</p>
-        ${observed ? `<p class="muted">${esc(observed)}</p>` : ''}
-        <p class="tag">依据（本次运行的实际数据）</p>
-        <ul class="facts">${facts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
+      <div class="trace-metrics">
+        <span class="dur">${dur}</span>
+        <span class="tok">${fmt(n.tokens || 0)} tok</span>
       </div>
-    </div>
-    <div class="pane" data-p="in">${jsonPane(exec?.inputs)}</div>
-    <div class="pane" data-p="out">${jsonPane(exec?.outputs)}</div>
-    <div class="pane" data-p="proc">${jsonPane(exec?.process_data)}</div>
-  `;
+    </div>`;
+  }).join('');
 
-  drawer.querySelectorAll('.tabs button').forEach((b) => {
-    b.onclick = () => {
-      drawer.querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('on', x === b));
-      drawer.querySelectorAll('.pane').forEach((p) => p.classList.toggle('on', p.dataset.p === b.dataset.p));
+  // 点击节点行展开/收起该节点的真实输入输出
+  box.querySelectorAll('.trace-node').forEach((row) => {
+    row.onclick = () => {
+      const n = state.nodes.find((x) => x.node_id === row.dataset.id);
+      if (!n) return;
+      let io = row.querySelector('.trace-io');
+      const show = !io || io.classList.contains('hidden');
+      if (!io) {
+        io = el('div', 'trace-io');
+        io.innerHTML = `
+          <div class="pane-label">输入</div>
+          ${jsonPane(n.inputs, '该节点没有输入数据')}
+          <div class="pane-label">输出</div>
+          ${jsonPane(n.outputs, '该节点没有输出数据')}
+          ${n.error ? `<div class="err">${esc(n.error)}</div>` : ''}`;
+        row.appendChild(io);
+      }
+      io.classList.toggle('hidden', !show);
     };
   });
 }
+
+/** 对话运行追踪：该会话的消息时间线（每条 = 一轮用户提问 → 助手回复） */
+function renderChatTrace(box) {
+  const msgs = state.chatTrace || [];
+  const curId = state.run?.id;
+  box.innerHTML = msgs.map((m) => {
+    const st = m.status === 'failed' ? 'bad' : 'ok';
+    const ico = m.status === 'failed' ? '✕' : '✓';
+    const sub = m.answer != null ? `助手回复：${esc(trunc(m.answer, 80)) || '（空回复）'}` : '（无回复）';
+    return `<div class="trace-node${m.id === curId ? ' on' : ''}" data-id="${esc(m.id)}">
+      <span class="trace-ico ${st}">${ico}</span>
+      <div class="trace-info">
+        <div class="trace-title">用户：${esc(m.query) || '（空提问）'}</div>
+        <div class="trace-sub">${sub}${m.error ? ` · ⚠ ${esc(trunc(m.error, 80))}` : ''}</div>
+      </div>
+      <div class="trace-metrics">
+        <span class="dur">${fmtMs(m.elapsed_time)}</span>
+        <span class="tok">${fmt(m.total_tokens)} tok</span>
+      </div>
+    </div>`;
+  }).join('') || '<div class="empty-json">该会话没有消息</div>';
+  // 点击消息展开完整提问/回复
+  box.querySelectorAll('.trace-node').forEach((row) => {
+    row.onclick = () => {
+      const m = state.chatTrace.find((x) => x.id === row.dataset.id);
+      if (!m) return;
+      let io = row.querySelector('.trace-io');
+      const show = !io || io.classList.contains('hidden');
+      if (!io) {
+        io = el('div', 'trace-io');
+        io.innerHTML = `
+          <div class="pane-label">用户输入</div>
+          ${jsonPane(m.query, '无')}
+          <div class="pane-label">助手输出</div>
+          ${jsonPane(m.answer, '无')}
+          ${m.error ? `<div class="err">${esc(m.error)}</div>` : ''}`;
+        row.appendChild(io);
+      }
+      io.classList.toggle('hidden', !show);
+    };
+  });
+}
+
+function setModalTab(name) {
+  $('#modalTabs').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.tab === name));
+  document.querySelectorAll('#detailModal .pane').forEach((p) => p.classList.toggle('on', p.dataset.tab === name));
+}
+
+function closeModal() {
+  $('#detailModal').classList.add('hidden');
+}
+
+$('#modalTabs').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-tab]');
+  if (b) setModalTab(b.dataset.tab);
+});
+$('#modalClose').onclick = closeModal;
+$('#modalRunPicker').onchange = (e) => loadModalRun(e.target.value);
+$('#detailModal').addEventListener('click', (e) => {
+  if (e.target === $('#detailModal')) closeModal();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeModal();
+});
 
 /* ---------- wiring ---------- */
 $('#runFilter').addEventListener('click', async (e) => {
@@ -503,6 +731,16 @@ $('#runFilter').addEventListener('click', async (e) => {
   await loadPage(0);
 });
 
+$('#viewSeg').addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-view]');
+  if (!btn) return;
+  state.view = Number(btn.dataset.view);
+  $('#viewSeg').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b === btn));
+  $('#view1').classList.toggle('hidden', state.view !== 1);
+  $('#view2').classList.toggle('hidden', state.view !== 2);
+  if (state.view === 2) renderIoStats();
+});
+
 $('#rangeSeg').addEventListener('click', async (e) => {
   const btn = e.target.closest('button');
   if (!btn) return;
@@ -511,32 +749,84 @@ $('#rangeSeg').addEventListener('click', async (e) => {
   await loadApp();
 });
 
+$('#appSearch').addEventListener('input', (e) => {
+  state.appSearch = e.target.value.trim();
+  renderApps();
+});
+$('#appHideZero').addEventListener('change', (e) => {
+  state.hideZero = e.target.checked;
+  saveAppSel();
+  renderApps();
+});
+$('#appManageBtn').addEventListener('click', () => {
+  state.managing = !state.managing;
+  renderApps();
+});
+
 $('#syncBtn').addEventListener('click', async () => {
   const btn = $('#syncBtn');
-  btn.disabled = true;
-  btn.textContent = '同步中…';
+  if (btn.disabled) return;
+  if (!state.watched.length) {
+    alert('请先点侧边栏「管理」勾选要看的工作流，再同步（同步只拉选中的应用日志，更快）');
+    return;
+  }
   try {
-    await fetch(`/api/sync?days=${state.days}`, { method: 'POST' });
-    const b = await get('/api/bootstrap');
+    const r = await fetch(`/api/sync?days=${state.days}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ appIds: state.watched }),
+    });
+    const body = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      if (body.error) alert(body.error); // 同步已在运行中 → 轮询会自动接管
+      else alert(`同步失败 HTTP ${r.status}`);
+      return;
+    }
+    startSyncPolling(3000); // 加速轮询，完成后自动刷新并恢复
+  } catch {
+    alert('同步请求失败，请检查服务是否运行');
+  }
+});
+
+/** 全局轮询：同步中 → 按钮置灰；同步完成且 lastSync 变化 → 刷新应用列表和当前视图 */
+let syncTimer = null;
+async function refreshIfSynced() {
+  const b = await get('/api/bootstrap').catch(() => null);
+  if (!b) return;
+  const btn = $('#syncBtn');
+  if (b.syncing) {
+    btn.disabled = true;
+    btn.textContent = '同步中…';
+    return;
+  }
+  if (b.lastSync !== state.lastSeenSync) {
+    state.lastSeenSync = b.lastSync;
     state.apps = b.apps;
     $('#lastSync').textContent = b.lastSync ? fmtTime(b.lastSync) : '—';
     renderApps();
     await loadApp();
-  } finally {
-    btn.disabled = false;
-    btn.textContent = '同步';
   }
-});
-
-$('#closeViewer').onclick = () => $('#viewer').classList.add('hidden');
-$('#runPicker').onchange = (e) => loadRunNodes(e.target.value);
+  btn.disabled = false;
+  btn.textContent = '同步';
+  startSyncPolling(10000); // 空闲恢复慢轮询
+}
+function startSyncPolling(interval) {
+  if (syncTimer) clearInterval(syncTimer);
+  syncTimer = setInterval(refreshIfSynced, interval);
+}
 
 async function boot() {
   const b = await get('/api/bootstrap');
   state.apps = b.apps;
+  state.lastSeenSync = b.lastSync || null;
+  const sel = loadAppSel();
+  state.watched = sel.watched;
+  state.hideZero = sel.hideZero;
+  $('#appHideZero').checked = state.hideZero;
   $('#sourceName').textContent = b.source.replace(/^https?:\/\//, '');
   $('#lastSync').textContent = b.lastSync ? fmtTime(b.lastSync) : '—';
   renderApps();
+  startSyncPolling(10000);
 
   const q = new URLSearchParams(location.search);
   const wantLimit = Number(q.get('limit'));
@@ -544,20 +834,12 @@ async function boot() {
   const wantFilter = q.get('filter');
   if (wantFilter === 'failed' || wantFilter === 'succeeded') state.runFilter = wantFilter;
 
-  const wantApp = q.get('app') || state.apps[0]?.id;
+  const wantApp = q.get('app') || state.watched[0] || state.apps[0]?.id;
   if (wantApp) await selectApp(wantApp);
 
-  // 深链：?app=<id>&run=<runId>&node=<nodeId> 直接打开某次运行的某个节点
+  // 深链：?app=<id>&run=<runId> 直接打开某次运行的日志详情
   const runId = q.get('run');
-  if (runId) {
-    await openRun(runId);
-    const nodeId = q.get('node');
-    if (nodeId) {
-      state.selectedNodeId = nodeId;
-      renderCanvas();
-      renderDrawer();
-    }
-  }
+  if (runId) await openRunModal(runId);
 }
 
 boot().catch((e) => {

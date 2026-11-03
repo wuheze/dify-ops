@@ -222,6 +222,19 @@ const RUNS = new Map(APPS.map((a) => [a.id, buildRuns(a)]));
 const RUN_BY_ID = new Map();
 for (const list of RUNS.values()) for (const r of list) RUN_BY_ID.set(r.id, r);
 
+/** 对话应用：把运行记录按 3 条一组打包成会话，消息即运行（确定性） */
+const CHAT_GROUPS = new Map();
+function chatGroups(app) {
+  if (CHAT_GROUPS.has(app.id)) return CHAT_GROUPS.get(app.id);
+  const groups = [];
+  (RUNS.get(app.id) || []).forEach((r, i) => {
+    if (i % 3 === 0) groups.push({ id: `${app.id}-conv-${groups.length + 1}`, msgs: [] });
+    groups[groups.length - 1].msgs.push(r);
+  });
+  CHAT_GROUPS.set(app.id, groups);
+  return groups;
+}
+
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
   const p = url.pathname;
@@ -261,6 +274,83 @@ const server = http.createServer(async (req, res) => {
     return send(200, {
       data: list.slice(start, start + limit).map(({ _seed, ...r }) => r),
       total: list.length, page, limit,
+    });
+  }
+  const appLogsMatch = p.match(/^\/console\/api\/apps\/([^/]+)\/workflow-app-logs$/);
+  if (appLogsMatch) {
+    const app = APP_BY_ID.get(appLogsMatch[1]);
+    // 与真实 Dify 一致：对话/聊天流应用没有 workflow-app-logs，日志走 chat-conversations
+    if (!app || app.mode === 'advanced-chat') return send(404, { code: 'not_found' });
+    const list = RUNS.get(appLogsMatch[1]) || [];
+    const start = (page - 1) * limit;
+    const slice = list.slice(start, start + limit);
+    return send(200, {
+      data: slice.map((r) => {
+        // 与真实 Dify 一致：app-logs 的 workflow_run 不带 inputs/outputs（恒为 null），
+        // 需通过 enrich（node-executions 的 start/end）回填
+        const { _seed, inputs, outputs, ...run } = r;
+        return {
+          id: `${r.id}-log`,
+          workflow_run: {
+            ...run,
+            triggered_from: 'service-api',
+            total_steps: 10,
+            exceptions_count: r.status === 'failed' ? 1 : 0,
+            version: '2026-01-01 00:00:00.000000',
+          },
+          details: { trigger_metadata: {} },
+          created_from: 'service-api',
+          created_by_role: 'end_user',
+          created_by_account: null,
+          created_by_end_user: { id: 'mock-end-user', type: 'service-api', is_anonymous: false, session_id: 'mock-session' },
+          created_at: run.created_at,
+        };
+      }),
+      total: list.length, page, limit, has_more: start + limit < list.length,
+    });
+  }
+  // 对话应用日志：会话 + 消息（每条消息 = 一次运行）
+  const convMatch = p.match(/^\/console\/api\/apps\/([^/]+)\/chat-conversations$/);
+  if (convMatch) {
+    const app = APP_BY_ID.get(convMatch[1]);
+    if (!app || app.mode !== 'advanced-chat') return send(404, { code: 'not_found' });
+    const groups = chatGroups(app);
+    const start = new Date(url.searchParams.get('start') || 0).getTime();
+    const end = new Date(url.searchParams.get('end') || Date.now() + 86400000).getTime();
+    const inRange = groups.filter((g) => {
+      const first = new Date(g.msgs[0].created_at).getTime();
+      const last = new Date(g.msgs[g.msgs.length - 1].created_at).getTime();
+      return last >= start && first <= end;
+    });
+    const s = (page - 1) * limit;
+    return send(200, {
+      data: inRange.slice(s, s + limit).map((g) => ({
+        id: g.id, name: g.msgs[0].inputs['sys.query']?.slice(0, 10) || `对话 ${g.id.slice(-3)}`,
+        inputs: g.msgs[0].inputs, status: 'normal',
+        created_at: g.msgs[0].created_at, updated_at: g.msgs[g.msgs.length - 1].created_at,
+        message_count: g.msgs.length,
+      })),
+      total: inRange.length, page, limit,
+    });
+  }
+  const chatMsgMatch = p.match(/^\/console\/api\/apps\/([^/]+)\/chat-messages$/);
+  if (chatMsgMatch) {
+    const app = APP_BY_ID.get(chatMsgMatch[1]);
+    const convId = url.searchParams.get('conversation_id');
+    const g = app && CHAT_GROUPS.get(app.id)?.find((x) => x.id === convId);
+    if (!app || !g) return send(404, { code: 'not_found' });
+    return send(200, {
+      data: g.msgs.map((r) => ({
+        id: `${r.id}-msg`, conversation_id: g.id,
+        // 与真实场景一致：query 是用户输入，inputs 是额外参数
+        inputs: { language: 'zh' },
+        query: r.inputs['sys.query'] ?? '', answer: r.outputs?.answer ?? null,
+        status: r.status === 'failed' ? 'error' : 'normal', error: r.error ?? null,
+        message_tokens: Math.round(r.total_tokens * 0.7), answer_tokens: Math.round(r.total_tokens * 0.3),
+        total_token_count: r.total_tokens, latency: r.elapsed_time / 1000, elapsed_time: r.elapsed_time,
+        created_at: r.created_at, workflow_run_id: `${r.id}-wf`,
+      })),
+      total: g.msgs.length,
     });
   }
   const nodesMatch = p.match(/^\/console\/api\/apps\/([^/]+)\/workflow-runs\/([^/]+)\/node-executions$/);

@@ -55,6 +55,18 @@ db.exec(`
   CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);
 `);
 
+// 增量加列：老库升级无需重建表
+const runCols = db.prepare('PRAGMA table_info(runs)').all().map((c) => c.name);
+const addRunCol = (name, def) => {
+  if (!runCols.includes(name)) db.exec(`ALTER TABLE runs ADD COLUMN ${name} ${def}`);
+};
+addRunCol('triggered_from', 'TEXT');
+addRunCol('total_steps', 'INTEGER');
+addRunCol('exceptions_count', 'INTEGER');
+addRunCol('created_by', 'TEXT');
+addRunCol('created_from', 'TEXT');
+addRunCol('version', 'TEXT');
+
 const upsertAppStmt = db.prepare(`
   INSERT INTO apps (id, name, mode, description, graph, synced_at)
   VALUES (?, ?, ?, ?, ?, ?)
@@ -64,11 +76,16 @@ const upsertAppStmt = db.prepare(`
 `);
 
 const upsertRunStmt = db.prepare(`
-  INSERT INTO runs (id, app_id, status, total_tokens, total_price, elapsed_time, created_at, conversation_id, inputs, outputs, error)
-  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  INSERT INTO runs (id, app_id, status, total_tokens, total_price, elapsed_time, created_at, conversation_id, inputs, outputs, error, triggered_from, total_steps, exceptions_count, created_by, created_from, version)
+  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   ON CONFLICT(id) DO UPDATE SET
     status = excluded.status, total_tokens = excluded.total_tokens, total_price = excluded.total_price,
-    elapsed_time = excluded.elapsed_time, inputs = excluded.inputs, outputs = excluded.outputs, error = excluded.error
+    elapsed_time = excluded.elapsed_time,
+    -- app-logs 不带 inputs/outputs（恒为 null），COALESCE 保留 enrich 写入的真实输入输出
+    inputs = COALESCE(excluded.inputs, runs.inputs), outputs = COALESCE(excluded.outputs, runs.outputs),
+    error = excluded.error,
+    triggered_from = excluded.triggered_from, total_steps = excluded.total_steps, exceptions_count = excluded.exceptions_count,
+    created_by = excluded.created_by, created_from = excluded.created_from, version = excluded.version
 `);
 
 const upsertNodeStmt = db.prepare(`
@@ -94,10 +111,18 @@ export function saveRuns(appId, runs) {
         r.inputs ? JSON.stringify(r.inputs) : null,
         r.outputs ? JSON.stringify(r.outputs) : null,
         r.error ?? null,
+        r.triggered_from ?? null, r.total_steps ?? null, r.exceptions_count ?? null,
+        r.created_by ?? null, r.created_from ?? null, r.version ?? null,
       );
     }
     db.exec('COMMIT');
   } catch (e) { db.exec('ROLLBACK'); throw e; }
+}
+
+/** enrich 后回填真实输入/输出摘要（仅更新这两列，不动其他字段） */
+export function saveRunIo(appId, runId, inputs, outputs) {
+  db.prepare('UPDATE runs SET inputs = ?, outputs = ? WHERE id = ? AND app_id = ?')
+    .run(inputs ? JSON.stringify(inputs) : null, outputs ? JSON.stringify(outputs) : null, runId, appId);
 }
 
 export function saveNodeExecs(appId, runId, nodes) {
@@ -136,6 +161,7 @@ export function summary(appId, days) {
     SELECT COUNT(*) AS runs,
            SUM(CASE WHEN status = 'succeeded' THEN 1 ELSE 0 END) AS ok,
            SUM(CASE WHEN status = 'failed' THEN 1 ELSE 0 END) AS failed,
+           SUM(CASE WHEN status = 'partial-succeeded' THEN 1 ELSE 0 END) AS partial,
            SUM(total_tokens) AS tokens,
            SUM(total_price) AS price,
            AVG(elapsed_time) AS avg_ms
@@ -157,6 +183,71 @@ export function summary(appId, days) {
     GROUP BY date ORDER BY date ASC
   `).all(appId, since);
   return { kpi, p95: p95?.elapsed_time ?? null, daily };
+}
+
+/** 时间范围内尚未回填输入/输出的运行 id（最近优先），供 io-stats 批量回填 */
+export function runsMissingIo(appId, days, limit) {
+  const since = new Date(Date.now() - days * 86400000).toISOString();
+  return db.prepare(
+    'SELECT id FROM runs WHERE app_id = ? AND created_at >= ? AND inputs IS NULL AND outputs IS NULL ORDER BY created_at DESC LIMIT ?'
+  ).all(appId, since, limit).map((r) => r.id);
+}
+
+/** 汇总时间范围内已回填运行的输入/输出字段统计（仅分析最近 cap 条，控制内存） */
+export function ioStats(appId, days, cap = 500) {
+  const since = new Date(Date.now() - days * 86400000).toISOString();
+  const count = (cond) => db.prepare(`SELECT COUNT(*) AS c FROM runs WHERE app_id = ? AND created_at >= ? ${cond}`).get(appId, since).c;
+  const total = count('');
+  const withInput = count('AND inputs IS NOT NULL');
+  const withOutput = count('AND outputs IS NOT NULL');
+  const rows = db.prepare(`
+    SELECT inputs, outputs, created_at FROM runs
+    WHERE app_id = ? AND created_at >= ? AND (inputs IS NOT NULL OR outputs IS NOT NULL)
+    ORDER BY created_at DESC LIMIT ?
+  `).all(appId, since, cap);
+
+  const inputRows = [];
+  const outputRows = [];
+  for (const r of rows) {
+    let inp = null, outp = null;
+    try { inp = r.inputs ? JSON.parse(r.inputs) : null; } catch { /* 跳过坏 JSON */ }
+    try { outp = r.outputs ? JSON.parse(r.outputs) : null; } catch { /* 跳过坏 JSON */ }
+    if (inp && typeof inp === 'object' && !Array.isArray(inp)) inputRows.push({ v: inp, t: r.created_at });
+    if (outp && typeof outp === 'object' && !Array.isArray(outp)) outputRows.push({ v: outp, t: r.created_at });
+  }
+  return { total, withInput, withOutput, analyzed: rows.length, inputs: analyzeIo(inputRows), outputs: analyzeIo(outputRows) };
+}
+
+/** 按字段聚合：出现次数 / 去重数 / 平均长度 / 高频值 / 最近样本 */
+function analyzeIo(rows) {
+  const byKey = new Map();
+  for (const { v, t } of rows) {
+    for (const [k, val] of Object.entries(v)) {
+      if (val == null) continue;
+      let rec = byKey.get(k);
+      if (!rec) { rec = { count: 0, lenSum: 0, values: [] }; byKey.set(k, rec); }
+      rec.count++;
+      const str = typeof val === 'string' ? val : JSON.stringify(val);
+      rec.lenSum += str.length;
+      rec.values.push({ val, t });
+    }
+  }
+  const out = {};
+  for (const [k, rec] of byKey) {
+    const freq = new Map();
+    for (const { val } of rec.values) {
+      const fk = typeof val === 'string' ? val : JSON.stringify(val);
+      freq.set(fk, (freq.get(fk) || 0) + 1);
+    }
+    out[k] = {
+      count: rec.count,
+      unique: freq.size,
+      avgLen: Math.round(rec.lenSum / rec.count),
+      top: [...freq.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([v, n]) => ({ v, n })),
+      samples: rec.values.slice(-5).reverse().map(({ val, t }) => ({ v: val, t })),
+    };
+  }
+  return out;
 }
 
 /**
@@ -185,7 +276,8 @@ export function listRuns(appId, { limit = 50, days = 7, status = null, cursor = 
     params.push(cursor.t, cursor.t, cursor.id);
   }
   const rows = db.prepare(`
-    SELECT id, status, total_tokens, elapsed_time, created_at, inputs, error
+    SELECT id, status, total_tokens, elapsed_time, created_at, conversation_id, inputs, outputs, error,
+           triggered_from, total_steps, exceptions_count, created_by, created_from, version
     FROM runs WHERE ${where.join(' AND ')}
     ORDER BY created_at DESC, id DESC LIMIT ?
   `).all(...params, limit + 1);

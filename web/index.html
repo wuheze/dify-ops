@@ -17,7 +17,13 @@
           <p>Dify 日志分析 · 原型</p>
         </div>
       </div>
-      <div class="rail-label">应用</div>
+      <div class="rail-label-row">
+        <div class="rail-label">应用</div>
+        <button id="appManageBtn" class="rail-link">管理</button>
+      </div>
+      <input id="appSearch" class="rail-search" type="search" placeholder="搜索应用名称…" autocomplete="off" />
+      <label class="rail-opt"><input id="appHideZero" type="checkbox" />仅显示有运行</label>
+      <div id="appTools" class="app-tools hidden"></div>
       <nav id="appList" class="app-list"></nav>
       <div class="rail-foot">
         <div>数据源 <span id="sourceName" class="mono">-</span></div>
@@ -35,6 +41,10 @@
           </div>
         </div>
         <div class="topbar-right">
+          <div class="seg" id="viewSeg" title="切换看板">
+            <button data-view="1" class="on">看板1</button>
+            <button data-view="2">看板2</button>
+          </div>
           <div class="seg" id="rangeSeg">
             <button data-days="7" class="on">7 天</button>
             <button data-days="14">14 天</button>
@@ -44,70 +54,92 @@
         </div>
       </header>
 
-      <section class="kpis" id="kpis"></section>
+      <div id="view1">
+        <section class="kpis" id="kpis"></section>
 
-      <section class="card chart-card">
-        <div class="card-head">
-          <h3>用量与成本</h3>
-          <div class="legend">
-            <span><i class="dot bar"></i>运行次数</span>
-            <span><i class="dot line"></i>Token</span>
-          </div>
-        </div>
-        <div id="chart" class="chart"></div>
-      </section>
-
-      <section class="card runs-card">
-        <div class="card-head">
-          <div class="runs-head-left">
-            <h3>最近运行</h3>
-            <span id="runsRange" class="muted small">近 7 天</span>
-          </div>
-          <div class="runs-head-right">
-            <div class="seg small" id="runFilter">
-              <button data-f="all" class="on">全部</button>
-              <button data-f="succeeded">成功</button>
-              <button data-f="failed">失败</button>
+        <section class="card chart-card">
+          <div class="card-head">
+            <h3>用量与成本</h3>
+            <div class="legend">
+              <span><i class="dot bar"></i>运行次数</span>
+              <span><i class="dot line"></i>Token</span>
             </div>
-            <span class="muted small">点任意一行，进入画布查看每个结点的真实输入输出</span>
           </div>
+          <div id="chart" class="chart"></div>
+        </section>
+
+        <section class="card runs-card">
+          <div class="card-head">
+            <div class="runs-head-left">
+              <h3>最近运行</h3>
+              <span id="runsRange" class="muted small">近 7 天</span>
+            </div>
+            <div class="runs-head-right">
+              <div class="seg small" id="runFilter">
+                <button data-f="all" class="on">全部</button>
+                <button data-f="succeeded">成功</button>
+                <button data-f="failed">失败</button>
+              </div>
+              <span class="muted small">点任意一行，查看该次运行的节点执行详情</span>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table id="runsTable">
+              <thead>
+                <tr><th>时间</th><th>状态</th><th>输入</th><th>输出 / 错误</th><th>Token · 步数</th><th>耗时</th><th></th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <div id="view2" class="hidden">
+        <section class="kpis" id="ioKpis"></section>
+        <div class="io-grid">
+          <section class="card">
+            <div class="card-head">
+              <h3>输入统计</h3>
+              <span id="ioInputMeta" class="muted small"></span>
+            </div>
+            <div id="ioInputs" class="io-keys"></div>
+          </section>
+          <section class="card">
+            <div class="card-head">
+              <h3>输出统计</h3>
+              <span id="ioOutputMeta" class="muted small"></span>
+            </div>
+            <div id="ioOutputs" class="io-keys"></div>
+          </section>
         </div>
-        <div class="table-wrap">
-          <table id="runsTable">
-            <thead>
-              <tr><th>时间</th><th>状态</th><th>输入 / 错误</th><th>Token</th><th>耗时</th><th></th></tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-      </section>
+        <div id="ioNote" class="muted small"></div>
+      </div>
     </main>
   </div>
 
-  <div id="viewer" class="viewer hidden">
-    <div class="viewer-top">
-      <div class="viewer-title">
-        <button id="closeViewer" class="icon-btn" title="返回">←</button>
-        <div>
-          <h3 id="runTitle">-</h3>
-          <div class="meta small">
-            <span id="runStatus" class="badge">-</span>
-            <span id="runMeta" class="muted"></span>
-          </div>
+  <div id="detailModal" class="modal-mask hidden">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div class="modal-title">日志详情</div>
+        <div class="modal-actions">
+          <select id="modalRunPicker" class="select" title="切换同页的其它运行"></select>
+          <button id="modalClose" class="icon-btn" title="关闭">✕</button>
         </div>
       </div>
-      <div class="viewer-actions">
-        <select id="runPicker" class="select"></select>
-      </div>
-    </div>
-    <div class="viewer-body">
-      <div class="canvas-wrap">
-        <svg id="canvas" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"></svg>
-      </div>
-      <div id="drawer" class="drawer">
-        <div class="drawer-empty">
-          <p>点击画布上的任意节点</p>
-          <span class="muted small">查看它这一步收到了什么、输出了什么、花了多少 token，以及它在流程里的作用</span>
+      <div class="modal-body">
+        <div class="run-summary">
+          <span id="mStatus" class="badge">-</span>
+          <span id="mMeta" class="muted small"></span>
+        </div>
+        <div class="tabs" id="modalTabs">
+          <button data-tab="result">结果</button>
+          <button data-tab="detail">详情</button>
+          <button data-tab="trace" class="on">追踪</button>
+        </div>
+        <div class="modal-panes">
+          <div class="pane" data-tab="result" id="paneResult"></div>
+          <div class="pane" data-tab="detail" id="paneDetail"></div>
+          <div class="pane on" data-tab="trace" id="paneTrace"></div>
         </div>
       </div>
     </div>

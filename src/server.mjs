@@ -13,7 +13,8 @@ import { source } from './source.mjs';
 import { syncAll } from './sync.mjs';
 import {
   listApps, appGraph, summary, listRuns, runWithNodes, hasNodeExecs,
-  saveNodeExecs, counts, getMeta, decodeCursor,
+  saveNodeExecs, saveRunIo, counts, getMeta, decodeCursor,
+  runsMissingIo, ioStats,
 } from './store.mjs';
 
 const PORT = Number(process.env.PORT || 4190);
@@ -29,8 +30,49 @@ const parseJson = (v) => {
   if (typeof v !== 'string') return v ?? null;
   try { return JSON.parse(v); } catch { return v; }
 };
+const readBody = (req) => new Promise((resolve, reject) => {
+  let data = '';
+  req.on('data', (c) => { data += c; if (data.length > 1e6) { req.destroy(); reject(new Error('body too large')); } });
+  req.on('end', () => resolve(data));
+  req.on('error', reject);
+});
 const hydrateRun = (r) => (r ? { ...r, inputs: parseJson(r.inputs), outputs: parseJson(r.outputs) } : r);
 const hydrateNode = (n) => ({ ...n, inputs: parseJson(n.inputs), outputs: parseJson(n.outputs), process_data: parseJson(n.process_data) });
+
+/**
+ * 批量补充一批运行的输入/输出：逐条拉远端 node-executions 的 start/end 节点，写回 runs 表。
+ * 已缓存过 node-executions 的直接读库，避免重复请求远程。并发 10 + source 层超时兜底。
+ */
+async function enrichRuns(appId, ids) {
+  const concurrency = 10;
+  let next = 0;
+  const results = [];
+  const worker = async () => {
+    while (next < ids.length) {
+      const id = ids[next++];
+      try {
+        let nodes;
+        if (hasNodeExecs(id)) {
+          nodes = runWithNodes(appId, id).nodes.map(hydrateNode);
+        } else {
+          nodes = await source.nodeExecutions(appId, id);
+          if (nodes.length) saveNodeExecs(appId, id, nodes); // 顺带缓存，点击行时无需再拉
+        }
+        const start = nodes.find((n) => n.node_type === 'start');
+        const end = nodes.find((n) => n.node_type === 'end' && n.status === 'succeeded')
+          || [...nodes].reverse().find((n) => n.status === 'succeeded');
+        const inputs = start?.inputs ?? null;
+        const outputs = end?.outputs ?? null;
+        if (inputs || outputs) saveRunIo(appId, id, inputs, outputs);
+        results.push({ id, ok: true, inputs, outputs });
+      } catch (e) {
+        results.push({ id, ok: false, error: e.message });
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: concurrency }, worker));
+  return results;
+}
 
 async function api(req, res, url) {
   const p = url.pathname;
@@ -42,13 +84,25 @@ async function api(req, res, url) {
       counts: counts(),
       lastSync: getMeta('last_sync'),
       lastSyncRuns: Number(getMeta('last_sync_runs') || 0),
+      syncing: globalThis.__syncRunning === true,
     });
   }
 
   if (p === '/api/sync' && req.method === 'POST') {
     const days = Number(url.searchParams.get('days') || 30);
-    const result = await syncAll({ days, log: (m) => console.log('[sync]', m) });
-    return json(res, 200, result);
+    // 可选：body {appIds:[...]} 只同步选中的应用；不传则同步全部
+    let appIds = null;
+    try {
+      const body = JSON.parse(await readBody(req));
+      if (Array.isArray(body?.appIds) && body.appIds.length) appIds = body.appIds.slice(0, 200);
+    } catch { /* 无 body → 全量同步 */ }
+    if (globalThis.__syncRunning) return json(res, 409, { error: '同步已在运行中' });
+    globalThis.__syncRunning = true;
+    // 后台执行，接口立即返回；前端轮询 bootstrap.syncing/lastSync 感知完成
+    syncAll({ days, appIds, log: (m) => console.log('[sync]', m) })
+      .then((r) => { globalThis.__syncRunning = false; console.log('[sync] done', JSON.stringify(r)); })
+      .catch((e) => { globalThis.__syncRunning = false; console.error('[sync] failed:', e); });
+    return json(res, 200, { started: true, days, appIds });
   }
 
   let m = p.match(/^\/api\/apps\/([^/]+)\/summary$/);
@@ -69,7 +123,7 @@ async function api(req, res, url) {
     const limit = Math.min(Math.max(Number(url.searchParams.get('limit') || 50), 1), 200);
     const days = Number(url.searchParams.get('days') || 7);
     const rawStatus = url.searchParams.get('status');
-    const status = rawStatus === 'succeeded' || rawStatus === 'failed' ? rawStatus : null;
+    const status = rawStatus === 'succeeded' || rawStatus === 'failed' || rawStatus === 'partial-succeeded' ? rawStatus : null;
     const rawCursor = url.searchParams.get('cursor');
     const cursor = decodeCursor(rawCursor);
     if (rawCursor && !cursor) return json(res, 400, { error: 'invalid cursor' });
@@ -81,17 +135,59 @@ async function api(req, res, url) {
     });
   }
 
+  // 批量补充运行的真实输入/输出（app-logs 不带，需逐条拉 node-executions 的 start/end 节点）
+  m = p.match(/^\/api\/apps\/([^/]+)\/runs\/enrich$/);
+  if (m && req.method === 'POST') {
+    let ids = [];
+    try { ids = JSON.parse(await readBody(req)).ids; } catch { /* fallthrough */ }
+    if (!Array.isArray(ids) || !ids.length) return json(res, 400, { error: 'ids required' });
+    ids = ids.slice(0, 50);
+    const results = await enrichRuns(m[1], ids);
+    return json(res, 200, { done: results.filter((r) => r.ok).length, failed: results.filter((r) => !r.ok).length, results });
+  }
+
+  // 看板2：输入/输出统计。先批量回填范围内缺失的输入/输出（最多 300 条，超出标记 partial），再按字段聚合
+  m = p.match(/^\/api\/apps\/([^/]+)\/io-stats$/);
+  if (m) {
+    const days = Number(url.searchParams.get('days') || 7);
+    const appId = m[1];
+    const missing = runsMissingIo(appId, days, 301);
+    const partial = missing.length > 300;
+    const ids = missing.slice(0, 300);
+    const enriched = ids.length ? (await enrichRuns(appId, ids)).filter((r) => r.ok).length : 0;
+    const stats = ioStats(appId, days);
+    return json(res, 200, { appId, days, enriched, partial, stats });
+  }
+
   m = p.match(/^\/api\/runs\/([^/]+)\/nodes$/);
   if (m) {
     const runId = m[1];
     const appId = url.searchParams.get('appId');
     if (!appId) return json(res, 400, { error: 'appId required' });
-    if (!hasNodeExecs(runId)) {
-      const nodes = await source.nodeExecutions(appId, runId);
-      saveNodeExecs(appId, runId, nodes);
+    const first = runWithNodes(appId, runId);
+    if (!first?.run) return json(res, 404, { error: 'run not found' });
+    // 对话/聊天流应用的消息运行没有 workflow node-executions，追踪走 chat-messages 会话详情
+    const isChat = first.run.conversation_id != null || first.run.triggered_from === 'advanced-chat';
+    if (!isChat && !hasNodeExecs(runId)) {
+      let nodes = [];
+      try {
+        nodes = await source.nodeExecutions(appId, runId);
+      } catch { /* 无节点执行数据时返回空即可 */ }
+      if (nodes.length) saveNodeExecs(appId, runId, nodes);
     }
     const data = runWithNodes(appId, runId);
-    return json(res, 200, { run: hydrateRun(data.run), nodes: data.nodes.map(hydrateNode) });
+    // 顺带回填该运行的输入/输出摘要（start/end），让列表页输入/输出列展示真实数据
+    const start = data.nodes.find((n) => n.node_type === 'start');
+    const end = data.nodes.find((n) => n.node_type === 'end' && n.status === 'succeeded')
+      || [...data.nodes].reverse().find((n) => n.status === 'succeeded');
+    const inputs = parseJson(start?.inputs);
+    const outputs = parseJson(end?.outputs);
+    if (inputs || outputs) saveRunIo(appId, runId, inputs, outputs);
+    let messages = null;
+    if (isChat && first.run.conversation_id) {
+      try { messages = await source.chatMessages(appId, first.run.conversation_id, 10); } catch { /* 拉取失败不阻断弹窗 */ }
+    }
+    return json(res, 200, { run: hydrateRun(data.run), nodes: data.nodes.map(hydrateNode), messages });
   }
 
   return json(res, 404, { error: 'unknown api' });

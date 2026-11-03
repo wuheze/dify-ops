@@ -1,10 +1,11 @@
-﻿# 运行时数据（含真实日志内容，不入库）
+# 运行时数据（含真实日志内容，不入库）
 data/*.db
 data/*.db-shm
 data/*.db-wal
 node_modules/
 .env
 *.log
+shot-*.png
 
 # 技能包的演示与备份
 _demo/
