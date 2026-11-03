@@ -226,8 +226,13 @@ async function boot() {
   const c = counts();
   if (!c.apps) {
     console.log('empty store, first sync...');
-    const r = await syncAll({ days: 30, log: (m) => console.log('[sync]', m) });
-    console.log('synced', r);
+    try {
+      const r = await syncAll({ days: 30, log: (m) => console.log('[sync]', m) });
+      console.log('synced', r);
+    } catch (e) {
+      // 首次同步失败（如离线/VPN 未连）不阻断启动：空数据也能开界面，点「同步」可重试
+      console.error('first sync failed, starting with empty store:', e.message);
+    }
   }
   server.listen(PORT, '127.0.0.1', () => {
     console.log(`dify-ops on http://127.0.0.1:${PORT}  (source: ${source.base})`);
