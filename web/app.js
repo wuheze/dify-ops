@@ -49,6 +49,11 @@ const state = {
   watched: [],
   view: 1,
   insCache: null,
+  errStatus: 'open',
+  errApp: '',
+  errOpen: null,
+  modalAppId: null,
+  modalRuns: null,
   cloudView: 'cloud',
   dslMetric: 'latShare',
 };
@@ -728,9 +733,167 @@ function focusNode(id) {
   setTimeout(() => n?.classList.remove('flash'), 2000);
 }
 
+/* ---------- 错误看板（全部工作流） ---------- */
+const ERR_CAT = { timeout: '超时', ratelimit: '限流', code: '代码异常', empty: '检索为空', other: '其他' };
+const ERR_STATUS = { open: { t: '未处理', cls: 'bad' }, reopened: { t: '复发', cls: 'bad' }, resolved: { t: '已处理', cls: 'ok' } };
+const SYNC_TRIGGER = { schedule: '定时', manual: '手动', boot: '启动' };
+
+function paintHeader() {
+  if (state.view === 3) {
+    $('#appName').textContent = '错误看板';
+    $('#appMode').textContent = '全部工作流';
+    $('#appDesc').textContent = '定时同步全部工作流日志，失败运行按节点和错误信息归类';
+    return;
+  }
+  const app = state.apps.find((a) => a.id === state.appId);
+  $('#appName').textContent = app?.name || '—';
+  $('#appMode').textContent = app?.mode || '—';
+  $('#appDesc').textContent = app?.description || '';
+}
+
+async function renderErrors() {
+  const q = new URLSearchParams({ days: state.days, status: state.errStatus, app: state.errApp || '' });
+  let d;
+  try { d = await get(`/api/errors?${q}`); } catch { $('#errKpis').innerHTML = '<div class="empty-json">加载失败，请稍后重试</div>'; return; }
+  if (state.view !== 3) return;
+  state.errData = d;
+  paintErrors(d);
+}
+
+function paintErrors(d) {
+  const k = d.kpi;
+  const sch = d.schedule;
+  const nextTxt = sch.enabled && sch.next ? new Date(sch.next).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }) : '已关闭';
+  const cards = [
+    { label: `失败运行（${d.days} 天）`, value: fmt(k.failed), sub: `失败率 ${fmtPct(k.failRate, 1)} · 涉及 ${k.apps} 个工作流`, cls: k.failed ? 'bad' : 'ok' },
+    { label: '错误类型', value: fmt(k.groups), sub: `未处理 ${k.open} 类`, cls: k.open ? 'bad' : 'ok' },
+    { label: '近 24 小时失败', value: fmt(k.recent24h), sub: '按失败运行计' },
+    { label: '下次定时同步', value: nextTxt, sub: sch.enabled ? `每天 ${sch.times.join(' / ')}` : '设置 SYNC_SCHEDULE 开启', small: true },
+  ];
+  $('#errKpis').innerHTML = cards.map((c) => `<div class="kpi"><div class="label">${c.label}</div><div class="value ${c.cls || ''}${c.small ? ' small-val' : ''}">${esc(c.value)}</div><div class="sub">${esc(c.sub)}</div></div>`).join('');
+  paintErrDaily(d);
+  paintErrApps(d);
+  paintErrGroups(d);
+  paintSyncLog(d);
+}
+
+function paintErrDaily(d) {
+  const rows = d.daily;
+  $('#errDailyMeta').textContent = `共 ${fmt(d.kpi.failed)} 次失败`;
+  if (!rows.length) { $('#errDaily').innerHTML = '<div class="empty-json">暂无数据</div>'; return; }
+  const W = 600, H = 170, P = { l: 30, r: 8, t: 10, b: 22 };
+  const max = Math.max(...rows.map((r) => r.failed), 1);
+  const bw = (W - P.l - P.r) / rows.length;
+  const y = (v) => H - P.b - (v / max) * (H - P.t - P.b);
+  const step = Math.ceil(rows.length / 8);
+  const bars = rows.map((r, i) => {
+    const x = P.l + i * bw;
+    const rate = r.total ? r.failed / r.total : 0;
+    return `<rect x="${(x + bw * 0.15).toFixed(1)}" y="${y(r.failed).toFixed(1)}" width="${(bw * 0.7).toFixed(1)}" height="${(H - P.b - y(r.failed)).toFixed(1)}" rx="2" fill="var(--bad)" opacity="${(0.45 + 0.5 * Math.min(1, rate * 8)).toFixed(2)}"><title>${r.date}：失败 ${r.failed} / ${r.total}（${fmtPct(rate, 1)}）</title></rect>
+      ${i % step === 0 ? `<text x="${(x + bw / 2).toFixed(1)}" y="${H - 6}" font-size="10" fill="var(--muted)" text-anchor="middle">${r.date.slice(5)}</text>` : ''}`;
+  }).join('');
+  const grid = [0, 0.5, 1].map((f) => `<line x1="${P.l}" x2="${W - P.r}" y1="${y(max * f).toFixed(1)}" y2="${y(max * f).toFixed(1)}" stroke="var(--line)"/><text x="${P.l - 4}" y="${(y(max * f) + 3).toFixed(1)}" font-size="10" fill="var(--muted)" text-anchor="end">${Math.round(max * f)}</text>`).join('');
+  $('#errDaily').innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="err-svg">${grid}${bars}</svg><div class="muted small">颜色越深失败率越高，悬停看当日明细</div>`;
+}
+
+function paintErrApps(d) {
+  $('#errApps').innerHTML = `<thead><tr><th>工作流</th><th>运行</th><th>失败</th><th>失败率</th></tr></thead><tbody>${d.byApp.map((a) => `
+    <tr class="err-apps-row${state.errApp === a.app_id ? ' on' : ''}" data-app="${esc(a.app_id)}">
+      <td><b>${esc(a.app_name)}</b> <span class="muted small">${esc(a.mode || '')}</span></td>
+      <td>${fmt(a.total)}</td><td class="${a.failed ? 'bad-ink' : ''}">${fmt(a.failed)}</td>
+      <td><div class="share"><span class="io-bar"><i style="width:${Math.min(100, Math.round(a.rate * 1000))}%;background:var(--bad)"></i></span><span>${fmtPct(a.rate, 1)}</span></div></td>
+    </tr>`).join('')}</tbody>`;
+  $('#errApps').querySelectorAll('.err-apps-row').forEach((r) => {
+    r.onclick = () => { state.errApp = state.errApp === r.dataset.app ? '' : r.dataset.app; renderErrors(); };
+  });
+}
+
+function paintErrGroups(d) {
+  const c = d.counts;
+  const seg = $('#errStatusSeg');
+  seg.querySelectorAll('button').forEach((b) => {
+    b.classList.toggle('on', b.dataset.s === state.errStatus);
+    b.querySelector('.cnt').textContent = c[b.dataset.s] ?? '';
+  });
+  const appName = d.byApp.find((a) => a.app_id === state.errApp)?.app_name;
+  $('#errGroupMeta').innerHTML = appName
+    ? `只看 <b>${esc(appName)}</b> <button class="rail-link" id="errClearApp">看全部</button>`
+    : '按「工作流 + 失败节点 + 错误信息」归类，点一行看样本和处理建议';
+  $('#errClearApp')?.addEventListener('click', () => { state.errApp = ''; renderErrors(); });
+  const tb = $('#errGroups');
+  if (!d.groups.length) { tb.innerHTML = `<tbody><tr><td class="muted">${state.errStatus === 'open' ? '没有未处理的错误' : '暂无记录'}</td></tr></tbody>`; return; }
+  tb.innerHTML = `<thead><tr><th>状态</th><th>工作流</th><th>失败节点</th><th>错误信息</th><th>类型</th><th>次数</th><th>近 24h</th><th>最近一次</th></tr></thead><tbody>${d.groups.map((g, i) => `
+    <tr class="err-row${state.errOpen === g.key ? ' on' : ''}" data-i="${i}">
+      <td><span class="pill ${ERR_STATUS[g.status].cls}">${ERR_STATUS[g.status].t}</span></td>
+      <td>${esc(g.appName)}</td>
+      <td>${g.nodeTitle ? `${esc(g.nodeTitle)}<div class="muted small">${esc(TYPE_LABEL[g.nodeType] || g.nodeType || '')}</div>` : '<span class="muted">运行级</span>'}</td>
+      <td><div class="err-msg">${esc(trunc(g.message, 160))}</div></td>
+      <td><span class="cat-pill">${ERR_CAT[g.category]}</span></td>
+      <td>${fmt(g.count)}</td>
+      <td class="${g.last24h ? 'bad-ink' : 'muted'}">${fmt(g.last24h)}</td>
+      <td class="muted small">${fmtTime(g.lastSeen)}<div>首次 ${fmtTime(g.firstSeen)}</div></td>
+    </tr>
+    <tr class="err-detail${state.errOpen === g.key ? '' : ' hidden'}" data-for="${i}"><td colspan="8">
+      <div class="err-advice">处理建议：${esc(g.advice)}</div>
+      ${g.samples.map((x) => `<div class="tsample" data-run="${esc(x.id)}" data-i="${i}"><span class="pill bad">失败</span><span class="tq">${esc(trunc(x.error, 120))}</span><span class="muted small">${fmtMs(x.elapsed_time)}</span><span class="muted small">${fmtTime(x.created_at)}</span></div>`).join('')}
+      <div class="err-actions">
+        <input type="text" placeholder="处理备注（可选），如：已开启重试 / 已补知识库" value="${esc(g.note)}" maxlength="500">
+        ${g.status === 'resolved' ? '<button data-act="open">重新打开</button>' : '<button data-act="resolved" class="primary">标记已处理</button>'}
+        ${g.updatedAt ? `<span class="muted small">更新于 ${fmtTime(g.updatedAt)}</span>` : ''}
+      </div>
+    </td></tr>`).join('')}</tbody>`;
+  tb.querySelectorAll('.err-row').forEach((r) => {
+    r.onclick = () => {
+      const g = d.groups[Number(r.dataset.i)];
+      state.errOpen = state.errOpen === g.key ? null : g.key;
+      tb.querySelectorAll('.err-detail').forEach((x) => x.classList.toggle('hidden', x.dataset.for !== r.dataset.i || !state.errOpen));
+      tb.querySelectorAll('.err-row').forEach((x) => x.classList.toggle('on', x === r && !!state.errOpen));
+    };
+  });
+  tb.querySelectorAll('.tsample').forEach((r) => {
+    r.onclick = () => {
+      const g = d.groups[Number(r.dataset.i)];
+      openRunModal(r.dataset.run, { appId: g.appId, runs: g.samples });
+    };
+  });
+  tb.querySelectorAll('.err-actions button').forEach((b) => {
+    b.onclick = async () => {
+      const row = b.closest('.err-detail');
+      const g = d.groups[Number(row.dataset.for)];
+      b.disabled = true;
+      await fetch('/api/errors/state', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ appId: g.appId, sig: g.sig, status: b.dataset.act, note: row.querySelector('input').value.trim() }),
+      });
+      await renderErrors();
+    };
+  });
+}
+
+function paintSyncLog(d) {
+  const s = d.schedule;
+  $('#errSchedMeta').textContent = s.enabled ? `定时：每天 ${s.times.join(' / ')} 同步全部工作流（SYNC_SCHEDULE 可改）` : '定时同步已关闭';
+  if (!d.syncLogs.length) { $('#errSyncLog').innerHTML = '<tbody><tr><td class="muted">还没有同步记录</td></tr></tbody>'; return; }
+  const st = { ok: { t: '成功', cls: 'ok' }, failed: { t: '失败', cls: 'bad' }, running: { t: '进行中', cls: 'warn' } };
+  $('#errSyncLog').innerHTML = `<thead><tr><th>开始时间</th><th>触发方式</th><th>状态</th><th>应用</th><th>同步运行</th><th>新增失败</th><th>耗时</th><th>错误</th></tr></thead><tbody>${d.syncLogs.map((l) => `
+    <tr><td>${fmtTime(l.started_at)}</td><td>${SYNC_TRIGGER[l.trigger] || esc(l.trigger)}</td>
+      <td><span class="pill ${st[l.status]?.cls || ''}">${st[l.status]?.t || esc(l.status)}</span></td>
+      <td>${l.apps ?? '—'}</td><td>${fmt(l.runs)}</td><td class="${l.new_failed ? 'bad-ink' : ''}">${fmt(l.new_failed)}</td>
+      <td>${l.finished_at ? fmtMs(Date.parse(l.finished_at) - Date.parse(l.started_at)) : '—'}</td>
+      <td class="muted small">${esc(trunc(l.error || '', 80))}</td></tr>`).join('')}</tbody>`;
+}
+
+$('#errStatusSeg').addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-s]');
+  if (!btn || btn.dataset.s === state.errStatus) return;
+  state.errStatus = btn.dataset.s;
+  renderErrors();
+});
+
 /* ---------- data load ---------- */
 async function selectApp(id) {
   state.appId = id;
+  if (state.view === 3) setView(1);
   const app = state.apps.find((a) => a.id === id);
   $('#appName').textContent = app?.name || '—';
   $('#appMode').textContent = app?.mode || '—';
@@ -753,13 +916,15 @@ async function loadApp() {
 }
 
 /* ---------- log detail modal ---------- */
-async function openRunModal(runId) {
+async function openRunModal(runId, { appId = state.appId, runs = null } = {}) {
+  state.modalAppId = appId;
+  state.modalRuns = runs;
   $('#detailModal').classList.remove('hidden');
   await loadModalRun(runId);
 }
 
 async function loadModalRun(runId) {
-  const data = await get(`/api/runs/${runId}/nodes?appId=${state.appId}`);
+  const data = await get(`/api/runs/${runId}/nodes?appId=${state.modalAppId || state.appId}`);
   state.run = data.run;
   state.nodes = data.nodes;
   state.chatTrace = data.messages || null;
@@ -782,7 +947,7 @@ function renderModalRun() {
     run.triggered_from ? TRIGGER_LABEL[run.triggered_from] || run.triggered_from : null,
   ].filter(Boolean).join(' · ');
 
-  $('#modalRunPicker').innerHTML = state.runs
+  $('#modalRunPicker').innerHTML = (state.modalRuns || state.runs)
     .map((r) => `<option value="${r.id}"${r.id === run.id ? ' selected' : ''}>${fmtTime(r.created_at)} · ${statusInfo(r.status).text} · ${fmt(r.total_tokens)} tok</option>`)
     .join('');
 
@@ -973,12 +1138,19 @@ $('#runFilter').addEventListener('click', async (e) => {
 $('#viewSeg').addEventListener('click', (e) => {
   const btn = e.target.closest('button[data-view]');
   if (!btn) return;
-  state.view = Number(btn.dataset.view);
-  $('#viewSeg').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b === btn));
-  $('#view1').classList.toggle('hidden', state.view !== 1);
-  $('#view2').classList.toggle('hidden', state.view !== 2);
-  if (state.view === 2) renderInsights();
+  setView(Number(btn.dataset.view));
 });
+
+function setView(v) {
+  state.view = v;
+  $('#viewSeg').querySelectorAll('button').forEach((b) => b.classList.toggle('on', Number(b.dataset.view) === v));
+  $('#view1').classList.toggle('hidden', v !== 1);
+  $('#view2').classList.toggle('hidden', v !== 2);
+  $('#view3').classList.toggle('hidden', v !== 3);
+  paintHeader();
+  if (v === 2) renderInsights();
+  if (v === 3) renderErrors();
+}
 
 $('#cloudSeg').addEventListener('click', (e) => {
   const btn = e.target.closest('button[data-v]');
@@ -1001,6 +1173,7 @@ $('#rangeSeg').addEventListener('click', async (e) => {
   if (!btn) return;
   state.days = Number(btn.dataset.days);
   $('#rangeSeg').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b === btn));
+  if (state.view === 3) renderErrors();
   await loadApp();
 });
 
@@ -1060,6 +1233,7 @@ async function refreshIfSynced() {
     $('#lastSync').textContent = b.lastSync ? fmtTime(b.lastSync) : '—';
     renderApps();
     await loadApp();
+    if (state.view === 3) renderErrors();
   }
   btn.disabled = false;
   btn.textContent = '同步';

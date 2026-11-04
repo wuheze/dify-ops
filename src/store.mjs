@@ -279,3 +279,95 @@ export function counts() {
   const runs = db.prepare('SELECT COUNT(*) AS c FROM runs').get().c;
   return { apps, runs };
 }
+
+/* ---------- 定时同步记录 / 错误看板 ---------- */
+db.exec(`
+  CREATE TABLE IF NOT EXISTS sync_log (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    trigger TEXT NOT NULL,
+    started_at TEXT NOT NULL,
+    finished_at TEXT,
+    status TEXT NOT NULL DEFAULT 'running',
+    apps INTEGER,
+    runs INTEGER,
+    new_failed INTEGER,
+    error TEXT
+  );
+  CREATE TABLE IF NOT EXISTS error_state (
+    app_id TEXT NOT NULL,
+    sig TEXT NOT NULL,
+    status TEXT NOT NULL,
+    note TEXT,
+    updated_at TEXT NOT NULL,
+    PRIMARY KEY (app_id, sig)
+  );
+  CREATE INDEX IF NOT EXISTS idx_runs_status_created ON runs(status, created_at DESC);
+`);
+// 上次进程异常退出时残留的 running 记录
+db.prepare("UPDATE sync_log SET status = 'failed', error = '进程中断' WHERE status = 'running'").run();
+
+export function syncLogStart(trigger) {
+  return Number(db.prepare('INSERT INTO sync_log (trigger, started_at) VALUES (?, ?)').run(trigger, new Date().toISOString()).lastInsertRowid);
+}
+export function syncLogEnd(id, { status, apps = null, runs = null, newFailed = null, error = null }) {
+  db.prepare('UPDATE sync_log SET finished_at = ?, status = ?, apps = ?, runs = ?, new_failed = ?, error = ? WHERE id = ?')
+    .run(new Date().toISOString(), status, apps, runs, newFailed, error, id);
+}
+export function recentSyncLogs(limit = 12) {
+  return db.prepare('SELECT * FROM sync_log ORDER BY id DESC LIMIT ?').all(limit);
+}
+export function lastSyncOf(trigger) {
+  return db.prepare("SELECT * FROM sync_log WHERE trigger = ? AND status = 'ok' ORDER BY id DESC LIMIT 1").get(trigger) || null;
+}
+export function failedRunCount() {
+  return db.prepare("SELECT COUNT(*) AS c FROM runs WHERE status = 'failed'").get().c;
+}
+/** 近 N 天还没拉过节点轨迹的失败运行（用于定位失败节点） */
+export function failedRunsWithoutNodes(days, limit = 500) {
+  const since = new Date(Date.now() - days * 86400000).toISOString();
+  return db.prepare(`
+    SELECT r.id, r.app_id FROM runs r
+    WHERE r.status = 'failed' AND r.created_at >= ? AND r.node_fetch IS NULL
+      AND NOT EXISTS (SELECT 1 FROM node_execs n WHERE n.run_id = r.id)
+    ORDER BY r.created_at DESC LIMIT ?
+  `).all(since, limit);
+}
+/** 失败运行 + 第一个失败节点 */
+export function errorRuns(days) {
+  const since = new Date(Date.now() - days * 86400000).toISOString();
+  return db.prepare(`
+    SELECT r.id, r.app_id, a.name AS app_name, a.mode, r.created_at, r.error, r.elapsed_time, r.total_tokens,
+           n.node_id, n.title AS node_title, n.node_type, n.error AS node_error
+    FROM runs r
+    JOIN apps a ON a.id = r.app_id
+    LEFT JOIN node_execs n ON n.rowid = (
+      SELECT n2.rowid FROM node_execs n2 WHERE n2.run_id = r.id AND n2.status IN ('failed', 'exception') ORDER BY n2.idx LIMIT 1
+    )
+    WHERE r.status = 'failed' AND r.created_at >= ?
+    ORDER BY r.created_at DESC
+  `).all(since);
+}
+export function errorDaily(days) {
+  const since = new Date(Date.now() - days * 86400000).toISOString();
+  return db.prepare(`
+    SELECT substr(created_at, 1, 10) AS date, COUNT(*) AS total, SUM(status = 'failed') AS failed
+    FROM runs WHERE created_at >= ? GROUP BY date ORDER BY date
+  `).all(since);
+}
+export function errorByApp(days) {
+  const since = new Date(Date.now() - days * 86400000).toISOString();
+  return db.prepare(`
+    SELECT a.id AS app_id, a.name AS app_name, a.mode, COUNT(r.id) AS total, COALESCE(SUM(r.status = 'failed'), 0) AS failed
+    FROM apps a LEFT JOIN runs r ON r.app_id = a.id AND r.created_at >= ?
+    GROUP BY a.id ORDER BY failed DESC, total DESC
+  `).all(since);
+}
+export function errorStates() {
+  return db.prepare('SELECT * FROM error_state').all();
+}
+export function setErrorState(appId, sig, status, note) {
+  db.prepare(`
+    INSERT INTO error_state (app_id, sig, status, note, updated_at) VALUES (?, ?, ?, ?, ?)
+    ON CONFLICT(app_id, sig) DO UPDATE SET status = excluded.status, note = excluded.note, updated_at = excluded.updated_at
+  `).run(appId, sig, status, note ?? null, new Date().toISOString());
+}

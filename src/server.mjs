@@ -15,8 +15,14 @@ import {
   listApps, appGraph, summary, listRuns, runWithNodes, hasNodeExecs,
   saveNodeExecs, saveRunIo, counts, getMeta, decodeCursor,
   insightRuns, insightNodes, runMeta, setNodeFetch,
+  syncLogStart, syncLogEnd, recentSyncLogs, failedRunCount, failedRunsWithoutNodes,
+  errorRuns, errorDaily, errorByApp, errorStates, setErrorState,
 } from './store.mjs';
 import { buildInsights, sampleMissing, SAMPLE_BATCH } from './insights.mjs';
+import { buildErrorGroups } from './errors.mjs';
+import { startScheduler, scheduleInfo, prevFire } from './scheduler.mjs';
+
+const SYNC_DAYS = Number(process.env.SYNC_DAYS || 2);
 
 const PORT = Number(process.env.PORT || 4190);
 const WEB = join(fileURLToPath(new URL('.', import.meta.url)), '..', 'web');
@@ -85,6 +91,33 @@ async function enrichRuns(appId, ids) {
   return results;
 }
 
+/**
+ * 一次完整同步（手动 / 定时 / 启动共用）：拉日志入库 → 给新失败运行拉节点轨迹定位失败节点 → 写同步记录。
+ */
+async function runSync({ trigger, days, appIds = null, maxPagesPerApp = 40 }) {
+  if (globalThis.__syncRunning) return { skipped: true };
+  globalThis.__syncRunning = true;
+  const logId = syncLogStart(trigger);
+  const before = failedRunCount();
+  const log = (m) => console.log(`[sync:${trigger}]`, m);
+  try {
+    const r = await syncAll({ days, appIds, maxPagesPerApp, log });
+    const pending = failedRunsWithoutNodes(days).filter((x) => !appIds || appIds.includes(x.app_id));
+    const byApp = new Map();
+    for (const x of pending) byApp.set(x.app_id, [...(byApp.get(x.app_id) || []), x.id]);
+    for (const [appId, ids] of byApp) await enrichRuns(appId, ids);
+    const newFailed = Math.max(0, failedRunCount() - before);
+    syncLogEnd(logId, { status: 'ok', apps: r.apps, runs: r.runs, newFailed });
+    log(`done: ${r.runs} runs, 新增失败 ${newFailed}，定位失败节点 ${pending.length} 条`);
+    return { ...r, newFailed };
+  } catch (e) {
+    syncLogEnd(logId, { status: 'failed', error: e.message });
+    throw e;
+  } finally {
+    globalThis.__syncRunning = false;
+  }
+}
+
 async function api(req, res, url) {
   const p = url.pathname;
 
@@ -96,6 +129,7 @@ async function api(req, res, url) {
       lastSync: getMeta('last_sync'),
       lastSyncRuns: Number(getMeta('last_sync_runs') || 0),
       syncing: globalThis.__syncRunning === true,
+      schedule: scheduleInfo(),
     });
   }
 
@@ -108,12 +142,44 @@ async function api(req, res, url) {
       if (Array.isArray(body?.appIds) && body.appIds.length) appIds = body.appIds.slice(0, 200);
     } catch { /* 无 body → 全量同步 */ }
     if (globalThis.__syncRunning) return json(res, 409, { error: '同步已在运行中' });
-    globalThis.__syncRunning = true;
     // 后台执行，接口立即返回；前端轮询 bootstrap.syncing/lastSync 感知完成
-    syncAll({ days, appIds, log: (m) => console.log('[sync]', m) })
-      .then((r) => { globalThis.__syncRunning = false; console.log('[sync] done', JSON.stringify(r)); })
-      .catch((e) => { globalThis.__syncRunning = false; console.error('[sync] failed:', e); });
+    runSync({ trigger: 'manual', days, appIds }).catch((e) => console.error('[sync] failed:', e));
     return json(res, 200, { started: true, days, appIds });
+  }
+
+  if (p === '/api/errors') {
+    const days = Math.min(Math.max(Number(url.searchParams.get('days') || 7), 1), 90);
+    const status = url.searchParams.get('status') || 'open';
+    const appFilter = url.searchParams.get('app') || '';
+    const all = buildErrorGroups(errorRuns(days), errorStates());
+    const isOpen = (g) => g.status !== 'resolved';
+    const byApp = errorByApp(days).map((a) => ({ ...a, rate: a.total ? a.failed / a.total : 0 }));
+    const total = byApp.reduce((n, a) => n + a.total, 0);
+    const failed = byApp.reduce((n, a) => n + a.failed, 0);
+    const scoped = appFilter ? all.filter((g) => g.appId === appFilter) : all;
+    return json(res, 200, {
+      days,
+      schedule: scheduleInfo(),
+      syncLogs: recentSyncLogs(),
+      kpi: {
+        runs: total, failed, failRate: total ? failed / total : 0,
+        apps: byApp.filter((a) => a.failed).length,
+        groups: all.length, open: all.filter(isOpen).length,
+        recent24h: all.reduce((n, g) => n + g.last24h, 0),
+      },
+      daily: errorDaily(days),
+      byApp,
+      counts: { open: scoped.filter(isOpen).length, resolved: scoped.length - scoped.filter(isOpen).length, all: scoped.length },
+      groups: scoped.filter((g) => status === 'all' || (status === 'resolved' ? !isOpen(g) : isOpen(g))),
+    });
+  }
+
+  if (p === '/api/errors/state' && req.method === 'POST') {
+    let body;
+    try { body = JSON.parse(await readBody(req)); } catch { return json(res, 400, { error: 'bad json' }); }
+    if (!body?.appId || !body?.sig || !['open', 'resolved'].includes(body.status)) return json(res, 400, { error: 'appId / sig / status 必填' });
+    setErrorState(String(body.appId), String(body.sig), body.status, body.note ? String(body.note).slice(0, 500) : null);
+    return json(res, 200, { ok: true });
   }
 
   let m = p.match(/^\/api\/apps\/([^/]+)\/summary$/);
@@ -243,7 +309,7 @@ async function boot() {
   if (!c.apps) {
     console.log('empty store, first sync...');
     try {
-      const r = await syncAll({ days: 30, log: (m) => console.log('[sync]', m) });
+      const r = await runSync({ trigger: 'boot', days: 30 });
       console.log('synced', r);
     } catch (e) {
       // 首次同步失败（如离线/VPN 未连）不阻断启动：空数据也能开界面，点「同步」可重试
@@ -253,6 +319,16 @@ async function boot() {
   server.listen(PORT, '127.0.0.1', () => {
     console.log(`dify-ops on http://127.0.0.1:${PORT}  (source: ${source.base})`);
   });
+  // 定时同步全部工作流（不受左侧勾选影响）；窗口 SYNC_DAYS 天，靠 upsert 去重
+  const scheduled = () => runSync({ trigger: 'schedule', days: SYNC_DAYS, maxPagesPerApp: 200 });
+  startScheduler(scheduled);
+  // 服务在定时点没运行（关机 / 睡眠）→ 启动后补跑一次
+  const last = getMeta('last_sync');
+  const missed = prevFire();
+  if (missed && (!last || new Date(last) < missed)) {
+    console.log(`[schedule] 错过了 ${missed.toLocaleString()} 的定时同步，启动后补跑`);
+    setTimeout(() => scheduled().catch((e) => console.error('[schedule] 补跑失败:', e.message)), 3000);
+  }
 }
 
 boot().catch((e) => { console.error('boot failed:', e); process.exit(1); });

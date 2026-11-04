@@ -472,7 +472,7 @@ export function buildInsights({ rows, nodeRows, graph, days, mode }) {
 
 /* ---------------- 规则 ---------------- */
 
-function classifyError(e) {
+export function classifyError(e) {
   if (/timeout|timed out|超时/i.test(e)) return 'timeout';
   if (/rate limit|429|quota|too many requests/i.test(e)) return 'ratelimit';
   if (/KeyError|TypeError|NoneType|IndexError|undefined|AttributeError|ValueError/.test(e)) return 'code';

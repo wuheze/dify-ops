@@ -305,9 +305,9 @@ pre.json {
 .trend { font-size: 11px; padding: 1px 6px; border-radius: 999px; white-space: nowrap; }
 .trend.up { color: var(--warn); background: rgba(210, 153, 34, 0.12); }
 .trend.down { color: var(--ok); background: var(--tint-ok-bg); }
-#topicTable { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-#topicTable th { text-align: left; color: var(--muted); font-weight: 500; font-size: 11.5px; padding: 6px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
-#topicTable td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+#topicTable, .err-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+#topicTable th, .err-table th { text-align: left; color: var(--muted); font-weight: 500; font-size: 11.5px; padding: 6px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+#topicTable td, .err-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .topic-row { cursor: pointer; }
 .topic-row:hover, .topic-row.on { background: var(--bg-row-hover); }
 .topic-row.flash, .dnode.flash rect { animation: flash 0.5s ease-in-out 3; }
@@ -331,3 +331,22 @@ pre.json {
   .tsample > :nth-child(n+3) { display: none; }
 }
 .sug-list, .dsl-box, .table-wrap { scrollbar-color: var(--line) transparent; }
+
+/* 错误看板 */
+#view3 { display: flex; flex-direction: column; gap: 16px; }
+#view3.hidden { display: none; }
+#errKpis .value.small-val { font-size: 20px; }
+.err-row { cursor: pointer; }
+.err-row:hover, .err-row.on { background: var(--bg-row-hover); }
+.err-msg { max-width: 420px; word-break: break-all; color: var(--text); }
+.err-detail td { background: var(--bg-code); }
+.err-advice { color: var(--muted); font-size: 12px; margin-bottom: 8px; }
+.err-actions { display: flex; gap: 8px; align-items: center; margin-top: 10px; }
+.err-actions input { flex: 1; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; color: var(--text); padding: 6px 10px; font-size: 12px; }
+.err-actions button, .err-btn { background: var(--panel-2); border: 1px solid var(--line); color: var(--text); border-radius: 8px; padding: 5px 12px; font-size: 12px; cursor: pointer; }
+.err-actions button:hover, .err-btn:hover { border-color: var(--accent-dim); }
+.err-actions button.primary { border-color: var(--accent-dim); color: var(--accent); }
+.err-apps-row { cursor: pointer; }
+.err-apps-row:hover, .err-apps-row.on { background: var(--bg-row-hover); }
+.err-svg { width: 100%; height: auto; display: block; }
+.cat-pill { font-size: 11px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }

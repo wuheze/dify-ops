@@ -45,5 +45,5 @@ export async function syncAll({ days = 30, maxPagesPerApp = 40, log = () => {}, 
   const took = Date.now() - started;
   setMeta('last_sync', new Date().toISOString());
   setMeta('last_sync_runs', String(runs));
-  return { apps: apps.length, runs, took_ms: took, ...counts() };
+  return { ...counts(), apps: apps.length, runs, took_ms: took };
 }
