@@ -116,6 +116,7 @@ function chatMessageToRun(m) {
     exceptions_count: m.status === 'error' ? 1 : 0,
     created_by: null,
     version: null,
+    workflow_run_id: m.workflow_run_id ?? null,
   };
 }
 

@@ -48,7 +48,9 @@ const state = {
   managing: false,
   watched: [],
   view: 1,
-  ioStatsCache: null,
+  insCache: null,
+  cloudView: 'cloud',
+  dslMetric: 'latShare',
 };
 
 async function get(url) {
@@ -394,99 +396,336 @@ function renderRuns() {
   }
 }
 
-/* ---------- 看板2：输入/输出统计 ---------- */
+/* ---------- 看板2：输入 / 输出洞察 + DSL 优化建议 ---------- */
 const trunc = (v, n = 120) => {
   if (v == null) return '';
   const s = typeof v === 'string' ? v : JSON.stringify(v);
   return s.length > n ? `${s.slice(0, n)}…` : s;
 };
+const fmtPct = (x, d = 0) => (x == null ? '—' : `${(x * 100).toFixed(d)}%`);
+const TOPIC_COLORS = ['#37d6c0', '#6ea8fe', '#f0a35e', '#c792ea', '#e5c07b', '#ff7b9c', '#7ee787', '#56d4dd', '#d2a8ff', '#ffa657'];
+const topicColor = (i) => (i == null ? '#6e7681' : TOPIC_COLORS[i % TOPIC_COLORS.length]);
+const LEVEL = { high: { t: '高', cls: 'bad' }, mid: { t: '中', cls: 'warn' }, low: { t: '低', cls: '' } };
 
-async function renderIoStats() {
+function trendBadge(tr) {
+  if (!tr) return '';
+  if (tr.isNew) return '<span class="trend up">新出现</span>';
+  if (tr.ratio == null) return '<span class="muted">—</span>';
+  const d = Math.round((tr.ratio - 1) * 100);
+  if (d >= 30) return `<span class="trend up">↑ ${d}%</span>`;
+  if (d <= -30) return `<span class="trend down">↓ ${-d}%</span>`;
+  return `<span class="muted">${d >= 0 ? '+' : ''}${d}%</span>`;
+}
+
+function insEmpty(msg) {
+  $('#insKpis').innerHTML = `<div class="empty-json">${msg}</div>`;
+  for (const id of ['#sugList', '#cloudBox', '#inFields', '#outFields', '#topicTable', '#dslBox']) $(id).innerHTML = '';
+  $('#insNote').textContent = '';
+}
+
+async function renderInsights() {
   const appId = state.appId;
-  if (!appId) {
-    $('#ioKpis').innerHTML = '<div class="empty-json">请先在左侧选择一个应用</div>';
-    $('#ioInputs').innerHTML = '';
-    $('#ioOutputs').innerHTML = '';
-    $('#ioNote').textContent = '';
+  if (!appId) { insEmpty('请先在左侧选择一个应用'); return; }
+  const key = `${appId}:${state.days}`;
+  if (state.insCache?.key === key) { paintInsights(state.insCache.data); return; }
+  insEmpty('统计中… 首次需要抽样拉取节点轨迹，请稍候');
+  // 服务端每次补拉一批抽样轨迹；pending > 0 时继续请求，边拉边刷新
+  for (let round = 0; round < 8; round++) {
+    let d;
+    try {
+      d = await get(`/api/apps/${appId}/insights?days=${state.days}`);
+    } catch {
+      if (state.appId === appId) insEmpty('统计失败，请稍后重试');
+      return;
+    }
+    if (state.appId !== appId || state.days !== Number(key.split(':')[1])) return;
+    state.insCache = { key, data: d };
+    if (state.view === 2) paintInsights(d);
+    if (!d.sample?.pending) return;
+  }
+}
+
+function paintInsights(d) {
+  const o = d.overall;
+  const s = d.sample || {};
+  const high = d.suggestions.filter((x) => x.level === 'high').length;
+  const cards = [
+    { label: `运行（${d.days} 天）`, value: fmt(o.runs), sub: `失败率 ${fmtPct(o.failRate, 1)} · P95 ${fmtMs(o.p95)}` },
+    { label: '分析的用户输入', value: fmt(o.docs), sub: d.inputs.textFields.length ? `字段 ${d.inputs.textFields.map((f) => f.label).join('、')}` : '该工作流没有文本输入' },
+    { label: '识别出的话题', value: fmt(d.topics.length), sub: o.unresolvedRate != null ? `未解决回复 ${fmtPct(o.unresolvedRate)}` : `高频词 ${fmt(d.terms.length)} 个` },
+    { label: '优化建议', value: fmt(d.suggestions.length), sub: `高优先级 ${high} 条`, cls: high ? 'bad' : 'ok' },
+  ];
+  $('#insKpis').innerHTML = cards.map((c) => `<div class="kpi"><div class="label">${c.label}</div><div class="value ${c.cls || ''}">${c.value}</div><div class="sub">${esc(c.sub)}</div></div>`).join('');
+  const note = [`节点指标基于按时间均匀抽样的 ${fmt(o.sampled)} 次运行${s.pending ? `（抽样补齐中，还差 ${fmt(s.pending)} 条…）` : ''}。`];
+  if (d.mode === 'workflow' && o.docs < o.runs) note.push(`workflow 的输入需逐条回填，文本分析基于已回填的 ${fmt(o.docs)} 条。`);
+  if (s.failed) note.push(`${s.failed} 条轨迹拉取失败，可稍后切换时间范围重试。`);
+  $('#insNote').textContent = note.join(' ');
+  paintSuggestions(d);
+  paintCloud(d);
+  paintFields(d);
+  paintTopics(d);
+  paintDsl(d);
+}
+
+function paintSuggestions(d) {
+  $('#sugMeta').textContent = '基于统计规则自动生成，点击定位到对应话题 / 节点';
+  if (!d.suggestions.length) { $('#sugList').innerHTML = '<div class="empty-json">暂未发现明显问题</div>'; return; }
+  $('#sugList').innerHTML = d.suggestions.map((x, i) => `
+    <div class="sug ${x.target ? 'link' : ''}" data-i="${i}">
+      <span class="pill ${LEVEL[x.level].cls}">${LEVEL[x.level].t}</span>
+      <div class="sug-body">
+        <div class="sug-title">${esc(x.title)}${x.tag ? `<span class="sug-tag">${esc(x.tag)}</span>` : ''}</div>
+        <div class="sug-detail">${esc(x.detail)}</div>
+      </div>
+    </div>`).join('');
+  $('#sugList').querySelectorAll('.sug.link').forEach((n) => {
+    n.onclick = () => {
+      const t = d.suggestions[Number(n.dataset.i)].target;
+      if (t.type === 'topic') focusTopic(t.idx);
+      if (t.type === 'node') focusNode(t.id);
+    };
+  });
+}
+
+/* 词云 / 关系图 */
+const textWidth = (s, size) => [...s].reduce((w, c) => w + (/[\u0000-\u00ff]/.test(c) ? size * 0.6 : size), 0);
+
+function paintCloud(d) {
+  const box = $('#cloudBox');
+  const noText = !d.inputs.textFields.length;
+  box.closest('.card').classList.toggle('hidden', noText);
+  box.closest('.io-grid').classList.toggle('single', noText);
+  $('#topicCard').classList.toggle('hidden', noText);
+  if (!d.terms.length) {
+    box.innerHTML = `<div class="empty-json">${d.inputs.textFields.length ? '输入太少，暂无高频词' : `该工作流没有文本类输入${d.inputs.fileFields.length ? `（输入为文件：${esc(d.inputs.fileFields.join('、'))}）` : ''}，看右侧字段分布和下方节点分析`}</div>`;
+    $('#termDetail').textContent = '';
     return;
   }
-  const key = `${appId}:${state.days}`;
-  if (state.ioStatsCache?.key === key) { paintIoStats(state.ioStatsCache.stats, state.ioStatsCache.partial); return; }
-  $('#ioKpis').innerHTML = '<div class="kpi"><div class="label">统计中…</div><div class="value small">首次统计需回填运行输入/输出，请稍候</div></div>';
-  $('#ioInputs').innerHTML = '<div class="empty-json">统计中…</div>';
-  $('#ioOutputs').innerHTML = '<div class="empty-json">统计中…</div>';
-  $('#ioNote').textContent = '';
-  try {
-    const r = await get(`/api/apps/${appId}/io-stats?days=${state.days}`);
-    if (state.appId !== appId || state.view !== 2) return; // 等待期间已切换，丢弃结果
-    state.ioStatsCache = { key, stats: r.stats, partial: r.partial };
-    paintIoStats(r.stats, r.partial);
-  } catch {
-    $('#ioKpis').innerHTML = '<div class="empty-json">统计失败，请稍后重试</div>';
-    $('#ioInputs').innerHTML = '';
-    $('#ioOutputs').innerHTML = '';
-  }
+  if (state.cloudView === 'graph') paintTermGraph(d, box); else paintWordCloud(d, box);
+  box.querySelectorAll('[data-term]').forEach((n) => { n.onclick = () => showTerm(d, n.dataset.term); });
 }
 
-function paintIoStats(s, partial) {
-  if (!s) return;
-  const n = s.total || 0;
-  const inRate = n ? Math.round(((s.withInput || 0) / n) * 100) : 0;
-  const outRate = n ? Math.round(((s.withOutput || 0) / n) * 100) : 0;
-  const inKeys = Object.keys(s.inputs || {}).length;
-  const outKeys = Object.keys(s.outputs || {}).length;
-  const cards = [
-    { label: '运行总数', value: fmt(n), sub: `近 ${state.days} 天` },
-    { label: '有输入数据', value: `${inRate}%`, sub: `${fmt(s.withInput || 0)} / ${fmt(n)} 条运行`, cls: inRate >= 90 ? 'ok' : inRate < 50 ? 'bad' : '' },
-    { label: '有输出数据', value: `${outRate}%`, sub: `${fmt(s.withOutput || 0)} / ${fmt(n)} 条运行`, cls: outRate >= 90 ? 'ok' : outRate < 50 ? 'bad' : '' },
-    { label: '统计字段', value: `${inKeys} 入 · ${outKeys} 出`, sub: '输入键 · 输出键' },
+function paintWordCloud(d, box) {
+  const W = 640, H = 300;
+  const max = d.terms[0].df, min = d.terms[d.terms.length - 1].df;
+  const placed = [];
+  let html = '';
+  for (const t of d.terms) {
+    const size = Math.round(12 + 30 * Math.sqrt((t.df - min) / Math.max(1, max - min)));
+    const w = textWidth(t.term, size) + 6, h = size * 1.1;
+    let ok = null;
+    for (let i = 0; i < 1600 && !ok; i++) {
+      const a = i * 0.25, r = 2.2 * a;
+      const cx = W / 2 + r * Math.cos(a) * 1.6, cy = H / 2 + r * Math.sin(a);
+      const rect = { x: cx - w / 2, y: cy - h / 2, w, h };
+      if (rect.x < 2 || rect.y < 2 || rect.x + w > W - 2 || rect.y + h > H - 2) continue;
+      if (!placed.some((p) => rect.x < p.x + p.w && p.x < rect.x + w && rect.y < p.y + p.h && p.y < rect.y + h)) ok = rect;
+    }
+    if (!ok) continue;
+    placed.push(ok);
+    const hot = t.trend?.isNew || ((t.trend?.ratio ?? 0) >= 2 && t.trend.late >= 10);
+    html += `<text data-term="${esc(t.term)}" x="${(ok.x + w / 2).toFixed(1)}" y="${(ok.y + h * 0.8).toFixed(1)}" font-size="${size}" fill="${topicColor(t.topic)}" text-anchor="middle" class="cloud-word${hot ? ' hot' : ''}"><title>${esc(t.term)}：${t.df} 次提问（${fmtPct(t.share, 1)}）</title>${esc(t.term)}</text>`;
+  }
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="cloud-svg">${html}</svg><div class="cloud-legend muted small">字号 = 提问次数，颜色 = 所属话题，<span class="hot-mark">下划线</span> = 近期上升</div>`;
+}
+
+function paintTermGraph(d, box) {
+  const W = 640, H = 320;
+  const g = d.termGraph;
+  const n = g.nodes.length;
+  const maxDf = Math.max(...g.nodes.map((x) => x.df), 1);
+  const P = g.nodes.map((x, i) => {
+    const a = ((x.topic ?? 10) / 11) * Math.PI * 2 + (i % 5) * 0.2;
+    return { x: W / 2 + Math.cos(a) * 120 + (i % 7) * 3, y: H / 2 + Math.sin(a) * 90 + (i % 3) * 3, r: 4 + 14 * Math.sqrt(x.df / maxDf) };
+  });
+  const maxCo = Math.max(...g.edges.map((e) => e.co), 1);
+  for (let it = 0; it < 320; it++) {
+    const f = P.map(() => ({ x: 0, y: 0 }));
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+      const dx = P[i].x - P[j].x, dy = P[i].y - P[j].y;
+      const dist = Math.max(8, Math.hypot(dx, dy));
+      const rep = 1800 / (dist * dist);
+      f[i].x += (dx / dist) * rep; f[i].y += (dy / dist) * rep;
+      f[j].x -= (dx / dist) * rep; f[j].y -= (dy / dist) * rep;
+    }
+    for (const e of g.edges) {
+      const a = P[e.a], b = P[e.b];
+      const dx = b.x - a.x, dy = b.y - a.y;
+      const dist = Math.max(1, Math.hypot(dx, dy));
+      const k = 0.02 * (0.4 + e.co / maxCo) * (dist - 60) / dist;
+      f[e.a].x += dx * k; f[e.a].y += dy * k; f[e.b].x -= dx * k; f[e.b].y -= dy * k;
+    }
+    const cool = 1 - it / 320;
+    P.forEach((p, i) => {
+      f[i].x += (W / 2 - p.x) * 0.01; f[i].y += (H / 2 - p.y) * 0.012;
+      p.x = Math.min(W - 30, Math.max(30, p.x + Math.max(-8, Math.min(8, f[i].x)) * cool));
+      p.y = Math.min(H - 12, Math.max(26, p.y + Math.max(-8, Math.min(8, f[i].y)) * cool));
+    });
+  }
+  const lines = g.edges.map((e) => `<line x1="${P[e.a].x.toFixed(1)}" y1="${P[e.a].y.toFixed(1)}" x2="${P[e.b].x.toFixed(1)}" y2="${P[e.b].y.toFixed(1)}" stroke="var(--edge)" stroke-width="${(0.6 + 3 * e.co / maxCo).toFixed(1)}" opacity="0.8"><title>${esc(g.nodes[e.a].term)} + ${esc(g.nodes[e.b].term)}：${e.co} 次同时出现</title></line>`).join('');
+  const dots = g.nodes.map((x, i) => `<g data-term="${esc(x.term)}" class="gnode"><circle cx="${P[i].x.toFixed(1)}" cy="${P[i].y.toFixed(1)}" r="${P[i].r.toFixed(1)}" fill="${topicColor(x.topic)}" opacity="0.85"/><text x="${P[i].x.toFixed(1)}" y="${(P[i].y - P[i].r - 3).toFixed(1)}" text-anchor="middle" font-size="11" fill="var(--text)">${esc(x.term)}</text><title>${esc(x.term)}：${x.df} 次</title></g>`).join('');
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="cloud-svg">${lines}${dots}</svg><div class="cloud-legend muted small">圆大小 = 提问次数，连线 = 常在同一句里出现，颜色 = 话题</div>`;
+}
+
+function showTerm(d, term) {
+  const t = d.terms.find((x) => x.term === term);
+  const topic = t?.topic != null ? d.topics[t.topic] : null;
+  if (!t) { $('#termDetail').textContent = term; return; }
+  $('#termDetail').innerHTML = `
+    <div class="term-head"><b style="color:${topicColor(t.topic)}">${esc(t.term)}</b>
+      <span>${fmt(t.df)} 次提问 · ${fmtPct(t.share, 1)}</span>${trendBadge(t.trend)}
+      ${topic ? `<button class="rail-link" data-topic="${topic.idx}">话题「${esc(topic.name)}」›</button>` : ''}</div>
+    ${t.samples.map((x) => `<div class="io-sample">${esc(x)}</div>`).join('')}`;
+  $('#termDetail').querySelector('[data-topic]')?.addEventListener('click', (e) => focusTopic(Number(e.target.dataset.topic)));
+}
+
+/* 字段 */
+const barRows = (top, total) => {
+  const max = Math.max(...top.map((x) => x.n), 1);
+  return top.map(({ v, n: c }) => `
+    <div class="io-row" title="${esc(trunc(v, 300))}">
+      <span class="io-bar-label">${esc(trunc(v, 40)) || '（空值）'}</span>
+      <span class="io-bar"><i style="width:${Math.round((c / max) * 100)}%"></i></span>
+      <span class="io-cnt">${total ? fmtPct(c / total) : `×${fmt(c)}`}</span>
+    </div>`).join('');
+};
+
+function paintFields(d) {
+  const inp = d.inputs;
+  $('#inMeta').textContent = `${fmt(d.overall.docs)} 条文本输入`;
+  const parts = [];
+  for (const f of inp.textFields) parts.push(`<div class="io-key"><div class="io-key-head"><span class="io-key-name mono">${esc(f.label)}</span><span class="io-key-meta">文本 · 平均 ${fmt(f.avgLen)} 字 · 已做话题分析</span></div></div>`);
+  for (const f of inp.fileFields) parts.push(`<div class="io-key"><div class="io-key-head"><span class="io-key-name mono">${esc(f)}</span><span class="io-key-meta">文件</span></div></div>`);
+  for (const f of inp.catFields) {
+    const total = f.top.reduce((n, x) => n + x.n, 0);
+    parts.push(`<div class="io-key"><div class="io-key-head"><span class="io-key-name mono">${esc(f.label)}</span><span class="io-key-meta">选项分布</span></div><div class="io-top">${barRows(f.top, total)}</div></div>`);
+  }
+  $('#inFields').innerHTML = parts.join('') || '<div class="empty-json">暂无输入数据</div>';
+
+  const out = d.outputs;
+  $('#outMeta').textContent = `${fmt(out.total)} 次成功运行`;
+  $('#outFields').innerHTML = out.fields.map((f) => {
+    const miss = f.missingRate ? `<span class="${f.missingRate >= 0.1 ? 'bad-ink' : ''}">缺失 ${fmtPct(f.missingRate)}</span>` : '无缺失';
+    let body = '';
+    let meta = '';
+    if (f.kind === 'text') {
+      meta = `文本 · 平均 ${fmt(f.avgLen)} 字 · ${miss}${f.unresolvedRate != null ? ` · <span class="${f.unresolvedRate >= 0.15 ? 'bad-ink' : ''}">未解决 ${fmtPct(f.unresolvedRate)}</span>` : ''}`;
+      body = f.unresolvedSamples?.length
+        ? `<div class="pane-label">"抱歉 / 未找到" 类回复示例</div>${f.unresolvedSamples.map((x) => `<div class="io-sample">${esc(trunc(x.v, 140))}</div>`).join('')}`
+        : (f.samples || []).map((x) => `<div class="io-sample">${esc(trunc(x.v, 140))}</div>`).join('');
+    } else if (f.kind === 'date') {
+      meta = `日期 · ${miss}`;
+      body = `<div class="muted small">${esc(f.min)} ~ ${esc(f.max)} · ${fmt(f.uniq)} 个不同值</div>`;
+    } else if (f.kind === 'num') {
+      meta = `数值 · ${miss}`;
+      body = `<div class="muted small">最小 ${fmt(f.min)} · 平均 ${fmt(f.avg)} · 最大 ${fmt(f.max)}</div>`;
+    } else {
+      meta = `类别 · ${miss}`;
+      body = barRows(f.top || [], f.filled);
+    }
+    return `<div class="io-key"><div class="io-key-head"><span class="io-key-name mono">${esc(f.key)}</span><span class="io-key-meta">${meta}</span></div><div class="io-top">${body}</div></div>`;
+  }).join('') || '<div class="empty-json">暂无输出数据</div>';
+}
+
+/* 话题表 */
+function paintTopics(d) {
+  const tb = $('#topicTable');
+  if (!d.topics.length) { tb.innerHTML = '<tbody><tr><td class="muted">没有可聚类的文本输入</td></tr></tbody>'; return; }
+  const has = (k) => d.topics.some((t) => t[k] != null);
+  const cols = [
+    ['话题', (t) => `<span class="tdot" style="background:${topicColor(t.idx)}"></span><b>${esc(t.name)}</b><div class="muted small">${esc(t.terms.join('、'))}</div>`],
+    ['提问量', (t) => `<div class="share"><span class="io-bar"><i style="width:${Math.round((t.share / d.topics[0].share) * 100)}%;background:${topicColor(t.idx)}"></i></span><span>${fmt(t.count)} · ${fmtPct(t.share)}</span></div>`],
+    ['趋势', (t) => trendBadge(t.trend)],
+    ['失败率', (t) => `<span class="${t.failRate >= Math.max(0.05, (d.overall.failRate || 0) * 2) ? 'bad-ink' : ''}">${fmtPct(t.failRate, 1)}</span>`],
   ];
-  $('#ioKpis').innerHTML = '';
-  for (const c of cards) {
-    $('#ioKpis').appendChild(el('div', 'kpi', `
-      <div class="label">${c.label}</div>
-      <div class="value ${c.cls || ''}">${c.value}</div>
-      <div class="sub">${c.sub}</div>`));
-  }
-  $('#ioInputMeta').textContent = inKeys ? `${fmt(s.withInput)} 条运行 · ${inKeys} 个字段` : '';
-  $('#ioOutputMeta').textContent = outKeys ? `${fmt(s.withOutput)} 条运行 · ${outKeys} 个字段` : '';
-  $('#ioInputs').innerHTML = renderIoKeys(s.inputs, true);
-  $('#ioOutputs').innerHTML = renderIoKeys(s.outputs, false);
-  const note = [];
-  if (partial) note.push('运行较多，本次仅回填了最近 300 条；同步或切换时间范围后可继续回填更多。');
-  if (s.analyzed != null && s.analyzed < Math.max(s.withInput || 0, s.withOutput || 0)) note.push(`字段统计基于最近 ${fmt(s.analyzed)} 条已回填的运行。`);
-  $('#ioNote').textContent = note.join(' ');
+  if (has('unresolvedRate')) cols.push(['未解决', (t) => `<span class="${t.unresolvedRate >= 0.3 ? 'bad-ink' : ''}">${fmtPct(t.unresolvedRate)}</span>`]);
+  if (has('fallbackRate')) cols.push(['走兜底', (t) => `<span class="${t.fallbackRate >= 0.35 ? 'bad-ink' : ''}">${fmtPct(t.fallbackRate)}</span>`]);
+  if (has('retrievalAvg')) cols.push(['检索相关度', (t) => `<span class="${t.retrievalAvg != null && t.retrievalAvg < 0.55 ? 'bad-ink' : ''}">${t.retrievalAvg ?? '—'}</span>`]);
+  cols.push(['平均 Token', (t) => fmt(t.avgTokens)], ['P95 耗时', (t) => fmtMs(t.p95)]);
+  tb.innerHTML = `<thead><tr>${cols.map((c) => `<th>${c[0]}</th>`).join('')}</tr></thead><tbody>${d.topics.map((t) => `
+    <tr class="topic-row" data-idx="${t.idx}">${cols.map((c) => `<td>${c[1](t)}</td>`).join('')}</tr>
+    <tr class="topic-samples hidden" data-for="${t.idx}"><td colspan="${cols.length}">
+      ${Object.entries(t.outCats || {}).map(([k, c]) => `<span class="muted small">输出 ${esc(k)}：${c.dist.map((x) => `${esc(trunc(x.v, 20))} ${Math.round((x.n / c.n) * 100)}%`).join(' / ')}</span>`).join('<br>')}
+      ${t.samples.map((x) => `<div class="tsample" data-run="${esc(x.id)}"><span class="pill ${statusInfo(x.status).cls}">${statusInfo(x.status).text}</span><span class="tq">${esc(x.text)}</span><span class="muted small">${esc(trunc(x.out, 70))}</span><span class="muted small">${fmtTime(x.created_at)}</span></div>`).join('')}
+    </td></tr>`).join('')}</tbody>`;
+  tb.querySelectorAll('.topic-row').forEach((r) => { r.onclick = () => toggleTopic(Number(r.dataset.idx)); });
+  tb.querySelectorAll('.tsample').forEach((r) => { r.onclick = (e) => { e.stopPropagation(); openRunModal(r.dataset.run); }; });
 }
 
-/** 输入：展示高频值条形排行；输出：展示最近样本 */
-function renderIoKeys(keys, isInput) {
-  const entries = Object.entries(keys || {});
-  if (!entries.length) {
-    return '<div class="empty-json">暂无数据：该时间范围内还没有回填过输入/输出，打开本看板会自动回填。</div>';
-  }
-  return entries.map(([k, st]) => {
-    const rows = isInput
-      ? (() => {
-          const maxC = Math.max(...(st.top || []).map((x) => x.n), 1);
-          return (st.top || []).map(({ v, n: c }) => `
-            <div class="io-row" title="${esc(trunc(v))}">
-              <span class="io-bar-label">${esc(trunc(v, 60)) || '（空值）'}</span>
-              <span class="io-bar"><i style="width:${Math.round((c / maxC) * 100)}%"></i></span>
-              <span class="io-cnt">×${fmt(c)}</span>
-            </div>`).join('') || '<div class="empty-json">没有可统计的值</div>';
-        })()
-      : (st.samples || []).map(({ v }) => `
-          <div class="io-sample" title="${esc(trunc(v))}">${esc(trunc(v, 140)) || '（空值）'}</div>`).join('')
-        || '<div class="empty-json">没有可统计的值</div>';
-    return `
-      <div class="io-key">
-        <div class="io-key-head">
-          <span class="io-key-name mono">${esc(k)}</span>
-          <span class="io-key-meta">${fmt(st.count)} 次 · 去重 ${fmt(st.unique)} · 平均 ${fmt(st.avgLen)} 字</span>
-        </div>
-        <div class="io-top">${rows}</div>
-      </div>`;
+function toggleTopic(idx, force) {
+  const row = $(`#topicTable tr[data-for="${idx}"]`);
+  if (!row) return;
+  row.classList.toggle('hidden', force === undefined ? !row.classList.contains('hidden') : !force);
+  $(`#topicTable tr[data-idx="${idx}"]`)?.classList.toggle('on', !row.classList.contains('hidden'));
+}
+
+function focusTopic(idx) {
+  toggleTopic(idx, true);
+  const r = $(`#topicTable tr[data-idx="${idx}"]`);
+  r?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  r?.classList.add('flash');
+  setTimeout(() => r?.classList.remove('flash'), 1600);
+}
+
+/* DSL 节点图 */
+const DSL_METRIC_LABEL = { latShare: '耗时占比', tokShare: 'Token 占比', failRate: '失败率', execRate: '执行率' };
+
+function paintDsl(d) {
+  const box = $('#dslBox');
+  const g = d.dsl;
+  if (!g?.nodes.length) { box.innerHTML = '<div class="empty-json">没有拿到该应用的 DSL（workflows/draft），无法做节点分析</div>'; $('#dslMeta').textContent = ''; return; }
+  $('#dslMeta').textContent = `抽样 ${fmt(d.overall.sampled)} 次运行 · 颜色越深 ${DSL_METRIC_LABEL[state.dslMetric]}越高，虚线 = 从未执行`;
+  const NW = 150, NH = 52;
+  const xs = g.nodes.map((n) => n.x), ys = g.nodes.map((n) => n.y);
+  const minX = Math.min(...xs) - 20, minY = Math.min(...ys) - 30;
+  const W = Math.max(...xs) - minX + NW + 20, H = Math.max(...ys) - minY + NH + 30;
+  const pos = new Map(g.nodes.map((n) => [n.id, { x: n.x - minX, y: n.y - minY }]));
+  const m = state.dslMetric;
+  const vals = g.nodes.map((n) => n.stats[m] || 0);
+  const vmax = Math.max(...vals, 0.0001);
+  const edges = g.edges.map((e) => {
+    const a = pos.get(e.source), b = pos.get(e.target);
+    const x1 = a.x + NW, y1 = a.y + NH / 2, x2 = b.x, y2 = b.y + NH / 2;
+    const mx = (x1 + x2) / 2;
+    const show = e.hit != null && (e.handle !== 'source' || e.hit < 0.98);
+    const w = e.hit == null ? 1.2 : 1 + 3 * e.hit;
+    return `<path d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}" fill="none" stroke="${e.hit === 0 ? 'var(--edge-skip)' : 'var(--edge-done)'}" stroke-width="${w.toFixed(1)}" ${e.hit === 0 ? 'stroke-dasharray="4 4"' : ''}/>
+      ${show ? `<text x="${mx}" y="${(y1 + y2) / 2 - 4}" font-size="10" fill="var(--muted)" text-anchor="middle">${fmtPct(e.hit)}</text>` : ''}`;
   }).join('');
+  const nodes = g.nodes.map((n) => {
+    const p = pos.get(n.id);
+    const v = n.stats[m] || 0;
+    const k = v / vmax;
+    const fill = m === 'failRate' && v > 0 ? `rgba(248,81,73,${0.15 + 0.6 * k})` : `rgba(55,214,192,${0.06 + 0.5 * k})`;
+    const dead = n.stats.exec === 0 && n.type !== 'start' && d.overall.sampled > 0;
+    return `<g class="dnode" data-id="${esc(n.id)}" transform="translate(${p.x},${p.y})">
+      <rect width="${NW}" height="${NH}" rx="8" fill="${fill}" stroke="${n.stats.fail ? 'var(--bad)' : 'var(--line)'}" ${dead ? 'stroke-dasharray="4 3"' : ''}/>
+      <text x="10" y="20" font-size="12" font-weight="600" fill="var(--text)">${esc(trunc(n.title, 11))}</text>
+      <text x="10" y="38" font-size="10.5" fill="var(--muted)">${esc(TYPE_LABEL[n.type]?.replace('节点', '') || n.type)} · ${DSL_METRIC_LABEL[m]} ${fmtPct(v)}</text>
+    </g>`;
+  }).join('');
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="min-width:${Math.min(W, 1200)}px">${edges}${nodes}</svg><div id="dslTip" class="ctip dsl-tip" style="display:none"></div>`;
+  const tip = $('#dslTip');
+  box.querySelectorAll('.dnode').forEach((el2) => {
+    const n = g.nodes.find((x) => x.id === el2.dataset.id);
+    el2.addEventListener('mousemove', (e) => {
+      const s = n.stats, c = n.cfg;
+      const cfg = [c.model && `模型 ${c.model}`, c.temperature != null && `温度 ${c.temperature}`, c.topK != null && `top_k ${c.topK}`, c.dataset && `知识库 ${c.dataset}`, c.timeoutRead != null && `超时 ${c.timeoutRead}s`, (n.type === 'http-request' || n.type === 'llm') && `重试 ${c.retry ? '开' : '关'}`].filter(Boolean).join(' · ');
+      tip.innerHTML = `<b>${esc(n.title)}</b><span>执行 ${fmt(s.exec)} 次（${fmtPct(s.execRate)}） · 失败 ${fmtPct(s.failRate, 1)}</span><span>平均 ${fmtMs(s.avgMs)} · P95 ${fmtMs(s.p95Ms)} · 耗时占比 ${fmtPct(s.latShare)}</span><span>平均 ${fmt(s.avgTokens)} tok · Token 占比 ${fmtPct(s.tokShare)}</span>${cfg ? `<span>${esc(cfg)}</span>` : ''}${s.errors.map((x) => `<span class="bad-ink">✕ ${esc(trunc(x.e, 60))} ×${x.n}</span>`).join('')}`;
+      tip.style.display = 'block';
+      const r = box.getBoundingClientRect();
+      tip.style.left = `${Math.min(e.clientX - r.left + box.scrollLeft + 14, box.scrollWidth - 280)}px`;
+      tip.style.top = `${e.clientY - r.top + 12}px`;
+    });
+    el2.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+  });
+}
+
+function focusNode(id) {
+  $('#dslCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const n = $(`#dslBox .dnode[data-id="${CSS.escape(id)}"]`);
+  n?.classList.add('flash');
+  setTimeout(() => n?.classList.remove('flash'), 2000);
 }
 
 /* ---------- data load ---------- */
@@ -509,8 +748,8 @@ async function loadApp() {
   resetPaging();
   await loadPage(0);
   // 看板2 统计依赖刚回填的数据：换应用/换时间范围/同步完成后作废旧缓存
-  state.ioStatsCache = null;
-  if (state.view === 2) renderIoStats();
+  state.insCache = null;
+  if (state.view === 2) renderInsights();
 }
 
 /* ---------- log detail modal ---------- */
@@ -738,7 +977,23 @@ $('#viewSeg').addEventListener('click', (e) => {
   $('#viewSeg').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b === btn));
   $('#view1').classList.toggle('hidden', state.view !== 1);
   $('#view2').classList.toggle('hidden', state.view !== 2);
-  if (state.view === 2) renderIoStats();
+  if (state.view === 2) renderInsights();
+});
+
+$('#cloudSeg').addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-v]');
+  if (!btn) return;
+  state.cloudView = btn.dataset.v;
+  $('#cloudSeg').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b === btn));
+  if (state.insCache) paintCloud(state.insCache.data);
+});
+
+$('#dslMetric').addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-m]');
+  if (!btn) return;
+  state.dslMetric = btn.dataset.m;
+  $('#dslMetric').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b === btn));
+  if (state.insCache) paintDsl(state.insCache.data);
 });
 
 $('#rangeSeg').addEventListener('click', async (e) => {

@@ -14,8 +14,9 @@ import { syncAll } from './sync.mjs';
 import {
   listApps, appGraph, summary, listRuns, runWithNodes, hasNodeExecs,
   saveNodeExecs, saveRunIo, counts, getMeta, decodeCursor,
-  runsMissingIo, ioStats,
+  insightRuns, insightNodes, runMeta, setNodeFetch,
 } from './store.mjs';
+import { buildInsights, sampleMissing, SAMPLE_BATCH } from './insights.mjs';
 
 const PORT = Number(process.env.PORT || 4190);
 const WEB = join(fileURLToPath(new URL('.', import.meta.url)), '..', 'web');
@@ -51,13 +52,23 @@ async function enrichRuns(appId, ids) {
     while (next < ids.length) {
       const id = ids[next++];
       try {
+        const meta = runMeta(id);
+        // 对话消息：节点轨迹挂在 workflow_run_id 上；输入输出已随消息同步，不覆盖
+        const isChat = meta?.triggered_from === 'advanced-chat' || meta?.conversation_id != null;
         let nodes;
         if (hasNodeExecs(id)) {
           nodes = runWithNodes(appId, id).nodes.map(hydrateNode);
         } else {
-          nodes = await source.nodeExecutions(appId, id);
+          const remoteId = isChat ? meta?.workflow_run_id : id;
+          try {
+            nodes = remoteId ? await source.nodeExecutions(appId, remoteId) : [];
+          } catch (e) {
+            if (/-> 404/.test(e.message)) nodes = []; else throw e;
+          }
           if (nodes.length) saveNodeExecs(appId, id, nodes); // 顺带缓存，点击行时无需再拉
+          setNodeFetch(id, nodes.length ? 'ok' : 'none');
         }
+        if (isChat) { results.push({ id, ok: true, inputs: null, outputs: null }); continue; }
         const start = nodes.find((n) => n.node_type === 'start');
         const end = nodes.find((n) => n.node_type === 'end' && n.status === 'succeeded')
           || [...nodes].reverse().find((n) => n.status === 'succeeded');
@@ -146,17 +157,22 @@ async function api(req, res, url) {
     return json(res, 200, { done: results.filter((r) => r.ok).length, failed: results.filter((r) => !r.ok).length, results });
   }
 
-  // 看板2：输入/输出统计。先批量回填范围内缺失的输入/输出（最多 300 条，超出标记 partial），再按字段聚合
-  m = p.match(/^\/api\/apps\/([^/]+)\/io-stats$/);
+  // 看板2：输入/输出洞察。每次请求先为均匀抽样中缺轨迹的运行补拉一批节点执行（SAMPLE_BATCH 条），
+  // 返回 sample.pending，前端据此继续请求直到抽样补齐
+  m = p.match(/^\/api\/apps\/([^/]+)\/insights$/);
   if (m) {
-    const days = Number(url.searchParams.get('days') || 7);
+    const days = Math.min(Math.max(Number(url.searchParams.get('days') || 7), 1), 90);
     const appId = m[1];
-    const missing = runsMissingIo(appId, days, 301);
-    const partial = missing.length > 300;
-    const ids = missing.slice(0, 300);
-    const enriched = ids.length ? (await enrichRuns(appId, ids)).filter((r) => r.ok).length : 0;
-    const stats = ioStats(appId, days);
-    return json(res, 200, { appId, days, enriched, partial, stats });
+    const app = listApps().find((a) => a.id === appId);
+    if (!app) return json(res, 404, { error: 'app not found' });
+    const { missing } = sampleMissing(insightRuns(appId, days));
+    const batch = missing.slice(0, SAMPLE_BATCH);
+    const results = batch.length ? await enrichRuns(appId, batch) : [];
+    const rows = insightRuns(appId, days);
+    const after = sampleMissing(rows);
+    const failed = results.filter((r) => !r.ok).length;
+    const data = buildInsights({ rows, nodeRows: insightNodes(appId, days), graph: appGraph(appId), days, mode: app.mode });
+    return json(res, 200, { appId, ...data, sample: { want: after.want, pending: failed ? 0 : after.missing.length, fetched: results.length - failed, failed } });
   }
 
   m = p.match(/^\/api\/runs\/([^/]+)\/nodes$/);
@@ -182,7 +198,7 @@ async function api(req, res, url) {
       || [...data.nodes].reverse().find((n) => n.status === 'succeeded');
     const inputs = parseJson(start?.inputs);
     const outputs = parseJson(end?.outputs);
-    if (inputs || outputs) saveRunIo(appId, runId, inputs, outputs);
+    if (!isChat && (inputs || outputs)) saveRunIo(appId, runId, inputs, outputs);
     let messages = null;
     if (isChat && first.run.conversation_id) {
       try { messages = await source.chatMessages(appId, first.run.conversation_id, 10); } catch { /* 拉取失败不阻断弹窗 */ }

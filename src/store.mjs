@@ -66,6 +66,8 @@ addRunCol('exceptions_count', 'INTEGER');
 addRunCol('created_by', 'TEXT');
 addRunCol('created_from', 'TEXT');
 addRunCol('version', 'TEXT');
+addRunCol('workflow_run_id', 'TEXT'); // 对话消息对应的 workflow run，用于拉 chatflow 节点轨迹
+addRunCol('node_fetch', 'TEXT'); // 节点轨迹拉取结果：ok / none（远端无轨迹，不再重试）
 
 const upsertAppStmt = db.prepare(`
   INSERT INTO apps (id, name, mode, description, graph, synced_at)
@@ -76,8 +78,8 @@ const upsertAppStmt = db.prepare(`
 `);
 
 const upsertRunStmt = db.prepare(`
-  INSERT INTO runs (id, app_id, status, total_tokens, total_price, elapsed_time, created_at, conversation_id, inputs, outputs, error, triggered_from, total_steps, exceptions_count, created_by, created_from, version)
-  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  INSERT INTO runs (id, app_id, status, total_tokens, total_price, elapsed_time, created_at, conversation_id, inputs, outputs, error, triggered_from, total_steps, exceptions_count, created_by, created_from, version, workflow_run_id)
+  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   ON CONFLICT(id) DO UPDATE SET
     status = excluded.status, total_tokens = excluded.total_tokens, total_price = excluded.total_price,
     elapsed_time = excluded.elapsed_time,
@@ -85,7 +87,8 @@ const upsertRunStmt = db.prepare(`
     inputs = COALESCE(excluded.inputs, runs.inputs), outputs = COALESCE(excluded.outputs, runs.outputs),
     error = excluded.error,
     triggered_from = excluded.triggered_from, total_steps = excluded.total_steps, exceptions_count = excluded.exceptions_count,
-    created_by = excluded.created_by, created_from = excluded.created_from, version = excluded.version
+    created_by = excluded.created_by, created_from = excluded.created_from, version = excluded.version,
+    workflow_run_id = COALESCE(excluded.workflow_run_id, runs.workflow_run_id)
 `);
 
 const upsertNodeStmt = db.prepare(`
@@ -112,7 +115,7 @@ export function saveRuns(appId, runs) {
         r.outputs ? JSON.stringify(r.outputs) : null,
         r.error ?? null,
         r.triggered_from ?? null, r.total_steps ?? null, r.exceptions_count ?? null,
-        r.created_by ?? null, r.created_from ?? null, r.version ?? null,
+        r.created_by ?? null, r.created_from ?? null, r.version ?? null, r.workflow_run_id ?? null,
       );
     }
     db.exec('COMMIT');
@@ -185,69 +188,35 @@ export function summary(appId, days) {
   return { kpi, p95: p95?.elapsed_time ?? null, daily };
 }
 
-/** 时间范围内尚未回填输入/输出的运行 id（最近优先），供 io-stats 批量回填 */
-export function runsMissingIo(appId, days, limit) {
+/** 看板2：时间范围内的全部运行（含是否已有节点轨迹） */
+export function insightRuns(appId, days) {
   const since = new Date(Date.now() - days * 86400000).toISOString();
-  return db.prepare(
-    'SELECT id FROM runs WHERE app_id = ? AND created_at >= ? AND inputs IS NULL AND outputs IS NULL ORDER BY created_at DESC LIMIT ?'
-  ).all(appId, since, limit).map((r) => r.id);
+  return db.prepare(`
+    SELECT r.id, r.status, r.total_tokens, r.elapsed_time, r.created_at, r.inputs, r.outputs, r.error,
+           r.conversation_id, r.triggered_from, r.workflow_run_id, r.node_fetch,
+           EXISTS (SELECT 1 FROM node_execs n WHERE n.run_id = r.id) AS has_nodes
+    FROM runs r WHERE r.app_id = ? AND r.created_at >= ?
+    ORDER BY r.created_at DESC
+  `).all(appId, since);
 }
 
-/** 汇总时间范围内已回填运行的输入/输出字段统计（仅分析最近 cap 条，控制内存） */
-export function ioStats(appId, days, cap = 500) {
+/** 看板2：时间范围内已缓存的节点执行（只取分支/检索节点的输出，避免读入大段 LLM 文本） */
+export function insightNodes(appId, days) {
   const since = new Date(Date.now() - days * 86400000).toISOString();
-  const count = (cond) => db.prepare(`SELECT COUNT(*) AS c FROM runs WHERE app_id = ? AND created_at >= ? ${cond}`).get(appId, since).c;
-  const total = count('');
-  const withInput = count('AND inputs IS NOT NULL');
-  const withOutput = count('AND outputs IS NOT NULL');
-  const rows = db.prepare(`
-    SELECT inputs, outputs, created_at FROM runs
-    WHERE app_id = ? AND created_at >= ? AND (inputs IS NOT NULL OR outputs IS NOT NULL)
-    ORDER BY created_at DESC LIMIT ?
-  `).all(appId, since, cap);
-
-  const inputRows = [];
-  const outputRows = [];
-  for (const r of rows) {
-    let inp = null, outp = null;
-    try { inp = r.inputs ? JSON.parse(r.inputs) : null; } catch { /* 跳过坏 JSON */ }
-    try { outp = r.outputs ? JSON.parse(r.outputs) : null; } catch { /* 跳过坏 JSON */ }
-    if (inp && typeof inp === 'object' && !Array.isArray(inp)) inputRows.push({ v: inp, t: r.created_at });
-    if (outp && typeof outp === 'object' && !Array.isArray(outp)) outputRows.push({ v: outp, t: r.created_at });
-  }
-  return { total, withInput, withOutput, analyzed: rows.length, inputs: analyzeIo(inputRows), outputs: analyzeIo(outputRows) };
+  return db.prepare(`
+    SELECT n.run_id, n.node_id, n.node_type, n.title, n.status, n.elapsed_time, n.tokens, n.error,
+           CASE WHEN n.node_type IN ('knowledge-retrieval', 'if-else', 'question-classifier') THEN n.outputs END AS outputs
+    FROM node_execs n JOIN runs r ON r.id = n.run_id
+    WHERE r.app_id = ? AND r.created_at >= ?
+  `).all(appId, since);
 }
 
-/** 按字段聚合：出现次数 / 去重数 / 平均长度 / 高频值 / 最近样本 */
-function analyzeIo(rows) {
-  const byKey = new Map();
-  for (const { v, t } of rows) {
-    for (const [k, val] of Object.entries(v)) {
-      if (val == null) continue;
-      let rec = byKey.get(k);
-      if (!rec) { rec = { count: 0, lenSum: 0, values: [] }; byKey.set(k, rec); }
-      rec.count++;
-      const str = typeof val === 'string' ? val : JSON.stringify(val);
-      rec.lenSum += str.length;
-      rec.values.push({ val, t });
-    }
-  }
-  const out = {};
-  for (const [k, rec] of byKey) {
-    const freq = new Map();
-    for (const { val } of rec.values) {
-      const fk = typeof val === 'string' ? val : JSON.stringify(val);
-      freq.set(fk, (freq.get(fk) || 0) + 1);
-    }
-    out[k] = {
-      count: rec.count,
-      unique: freq.size,
-      avgLen: Math.round(rec.lenSum / rec.count),
-      top: [...freq.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([v, n]) => ({ v, n })),
-      samples: rec.values.slice(-5).reverse().map(({ val, t }) => ({ v: val, t })),
-    };
-  }
-  return out;
+export function runMeta(runId) {
+  return db.prepare('SELECT id, conversation_id, triggered_from, workflow_run_id FROM runs WHERE id = ?').get(runId) || null;
+}
+
+export function setNodeFetch(runId, value) {
+  db.prepare('UPDATE runs SET node_fetch = ? WHERE id = ?').run(value, runId);
 }
 
 /**

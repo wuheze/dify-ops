@@ -95,24 +95,66 @@
       </div>
 
       <div id="view2" class="hidden">
-        <section class="kpis" id="ioKpis"></section>
+        <section class="kpis" id="insKpis"></section>
+        <div id="insNote" class="muted small"></div>
+
+        <section class="card">
+          <div class="card-head">
+            <h3>优化建议</h3>
+            <span id="sugMeta" class="muted small"></span>
+          </div>
+          <div id="sugList" class="sug-list"></div>
+        </section>
+
         <div class="io-grid">
           <section class="card">
             <div class="card-head">
-              <h3>输入统计</h3>
-              <span id="ioInputMeta" class="muted small"></span>
+              <h3>用户在问什么</h3>
+              <div class="seg small" id="cloudSeg">
+                <button data-v="cloud" class="on">词云</button>
+                <button data-v="graph">关系图</button>
+              </div>
             </div>
-            <div id="ioInputs" class="io-keys"></div>
+            <div id="cloudBox" class="cloud-box"></div>
+            <div id="termDetail" class="term-detail muted small">点一个词，查看包含它的原始提问</div>
           </section>
           <section class="card">
             <div class="card-head">
-              <h3>输出统计</h3>
-              <span id="ioOutputMeta" class="muted small"></span>
+              <h3>输入字段</h3>
+              <span id="inMeta" class="muted small"></span>
             </div>
-            <div id="ioOutputs" class="io-keys"></div>
+            <div id="inFields" class="field-list"></div>
+            <div class="card-head sub-head">
+              <h3>输出分析</h3>
+              <span id="outMeta" class="muted small"></span>
+            </div>
+            <div id="outFields" class="field-list"></div>
           </section>
         </div>
-        <div id="ioNote" class="muted small"></div>
+
+        <section class="card" id="topicCard">
+          <div class="card-head">
+            <h3>话题质量</h3>
+            <span class="muted small">按话题拆开看输出质量；点一行查看样本，点样本打开运行详情</span>
+          </div>
+          <div class="table-wrap"><table id="topicTable"></table></div>
+        </section>
+
+        <section class="card" id="dslCard">
+          <div class="card-head">
+            <div class="runs-head-left">
+              <h3>工作流节点（DSL）</h3>
+              <span id="dslMeta" class="muted small"></span>
+            </div>
+            <div class="seg small" id="dslMetric">
+              <button data-m="latShare" class="on">耗时占比</button>
+              <button data-m="tokShare">Token 占比</button>
+              <button data-m="failRate">失败率</button>
+              <button data-m="execRate">执行率</button>
+            </div>
+          </div>
+          <div id="dslBox" class="dsl-box"></div>
+        </section>
       </div>
     </main>
   </div>
