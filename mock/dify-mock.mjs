@@ -117,6 +117,17 @@ const APPS = [
   },
 ];
 
+// 与真实 Dify 一致：所有 id 都是 UUID（控制台路由是 <uuid:app_id> 等）。key 仅供 mock 内部区分应用
+function uuidOf(str) {
+  let h = '';
+  for (let i = 0; h.length < 32; i++) h += hashString(`${i}:${str}`).toString(16).padStart(8, '0');
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-${'89ab'[parseInt(h[16], 16) % 4]}${h.slice(17, 20)}-${h.slice(20, 32)}`;
+}
+for (const a of APPS) { a.key = a.id; a.id = uuidOf(a.key); a.workflowId = uuidOf(`${a.key}-workflow`); }
+const ts = (iso) => Math.floor(Date.parse(iso) / 1000);
+const CREATED_AT = ts('2026-01-01T08:00:00+08:00');
+const ACCOUNT = { id: uuidOf('account-admin'), name: 'admin', email: 'admin@example.com' };
+const END_USER = { id: uuidOf('end-user'), type: 'service-api', is_anonymous: false, session_id: 'mock-session' };
 const APP_BY_ID = new Map(APPS.map((a) => [a.id, a]));
 
 /**
@@ -164,11 +175,11 @@ function plan(app, r, daysAgo) {
   const fail = (p) => r() < p;
   let inputs; let outputs = null; let error = null;
 
-  if (app.id === 'app-kb-chat') {
+  if (app.key === 'app-kb-chat') {
     const t = pickTopic(r, KB_TOPICS, daysAgo);
     const q = pick(r, t.phrases);
     inputs = { 'sys.query': q };
-    add('start', 5, 0, { 'sys.query': q, 'sys.files': [] }, { 'sys.query': q });
+    add('start', 5, 0, { language: 'zh' }, {});
     add('rewrite', 400 + r() * 500, 150 + r() * 100, { query: q }, { text: q });
     const score = t.gap ? 0.3 + r() * 0.35 : 0.62 + r() * 0.3;
     const hits = t.gap && r() < 0.25 ? 0 : 6;
@@ -193,7 +204,7 @@ function plan(app, r, daysAgo) {
       }
       if (outputs) add('reply', 5, 0, outputs, outputs);
     }
-  } else if (app.id === 'app-ticket-classifier') {
+  } else if (app.key === 'app-ticket-classifier') {
     const t = pickTopic(r, TICKET_TOPICS, daysAgo);
     const text = pick(r, t.phrases) + pick(r, TICKET_SUFFIX);
     const tier = r() > 0.75 ? 'vip' : 'normal';
@@ -222,7 +233,9 @@ function plan(app, r, daysAgo) {
     }
   } else {
     const type = pick(r, CONTRACT_TYPES);
-    inputs = { file: { type: 'document', filename: `合同-${Math.floor(r() * 9000 + 1000)}.pdf`, transfer_method: 'local_file' }, contract_type: type };
+    const fname = `合同-${Math.floor(r() * 9000 + 1000)}.pdf`;
+    const fid = uuidOf(fname + r());
+    inputs = { file: { dify_model_identity: '__dify__file__', id: fid, tenant_id: uuidOf('tenant'), type: 'document', transfer_method: 'local_file', remote_url: null, related_id: fid, filename: fname, extension: '.pdf', mime_type: 'application/pdf', size: 80000 + Math.floor(r() * 900000), url: `/files/${fid}/file-preview` }, contract_type: type };
     add('start', 5, 0, inputs, inputs);
     add('extract', 400 + r() * 800, 0, { file: inputs.file.filename }, { text: '合同正文…', pages: 8 + Math.floor(r() * 20) });
     add('chunk', 50 + r() * 100, 0, { code: '# 切分' }, { chunks: 6 + Math.floor(r() * 10) });
@@ -249,11 +262,26 @@ function plan(app, r, daysAgo) {
   }
   const nodes = steps.map((s, i) => {
     const n = node(s.id);
+    const usage = { prompt_tokens: Math.round(s.tokens * 0.7), completion_tokens: s.tokens - Math.round(s.tokens * 0.7), total_tokens: s.tokens, latency: s.ms / 1000 };
+    if (s.outputs && (n.type === 'llm' || n.type === 'question-classifier')) s.outputs = { text: s.outputs.text, reasoning_content: '', usage, finish_reason: 'stop' };
+    if (s.outputs && n.type === 'http-request') s.outputs = { status_code: s.outputs.status_code ?? 200, body: s.outputs.body ?? '{"ok":true}', headers: { 'content-type': 'application/json' }, files: [] };
+    if (s.outputs && n.type === 'answer') s.outputs = { answer: s.outputs.answer, files: [] };
+    if (s.outputs && n.type === 'knowledge-retrieval') {
+      s.outputs = { result: s.outputs.result.map((it, k) => ({
+        metadata: {
+          _source: 'knowledge', dataset_id: uuidOf(it.metadata.dataset_name || n.title), dataset_name: it.metadata.dataset_name || '历史工单库',
+          document_id: uuidOf(it.title), document_name: `${it.title}.md`, data_source_type: 'upload_file', segment_id: uuidOf(`${it.title}-${k}`),
+          retriever_from: 'workflow', score: it.metadata.score, child_chunks: [], segment_hit_count: 0, segment_word_count: it.content.length,
+          segment_position: k + 1, segment_index_node_hash: null, doc_metadata: null, position: k + 1,
+        },
+        title: it.title, files: null, content: it.content, summary: null,
+      })) };
+    }
     return {
       node_id: s.id, node_type: n.type, title: n.title, index: i + 1, status: s.status,
       elapsed_time: s.ms, execution_metadata: { total_tokens: s.tokens, total_price: Number((s.tokens * 0.000002).toFixed(6)) },
       inputs: s.inputs, outputs: s.outputs,
-      process_data: n.type === 'llm' ? { model_mode: 'chat', usage: { prompt_tokens: Math.round(s.tokens * 0.7), completion_tokens: Math.round(s.tokens * 0.3) } } : {},
+      process_data: n.type === 'llm' ? { model_mode: 'chat', prompts: [], usage, finish_reason: s.error ? null : 'stop', model_provider: n.data?.model?.provider ?? null, model_name: n.data?.model?.name ?? null } : null,
       error: s.error,
     };
   });
@@ -262,7 +290,7 @@ function plan(app, r, daysAgo) {
 
 /** Deterministic per-app run history. */
 function buildRuns(app) {
-  const rnd = mulberry32(hashString(app.id));
+  const rnd = mulberry32(hashString(app.key));
   const runs = [];
   const now = new Date();
   let seq = 0;
@@ -279,11 +307,11 @@ function buildRuns(app) {
       const p = plan(app, rnd, d);
       const tokens = p.nodes.reduce((n, x) => n + x.execution_metadata.total_tokens, 0);
       const elapsed = p.nodes.reduce((n, x) => n + x.elapsed_time, 0);
-      const id = `${app.id}-run-${String(++seq).padStart(5, '0')}`;
+      const id = uuidOf(`${app.key}-run-${++seq}`);
       runs.push({
         id,
-        app_id: app.id,
-        workflow_id: `${app.id}-wf`,
+        app_id: app.key,
+        workflow_id: app.workflowId,
         status: p.error ? 'failed' : 'succeeded',
         total_tokens: tokens,
         total_price: Number((tokens * 0.000002).toFixed(6)),
@@ -293,7 +321,7 @@ function buildRuns(app) {
         inputs: p.inputs,
         outputs: p.outputs,
         error: p.error,
-        _nodes: p.nodes.map((n) => ({ ...n, id: `${id}-node-${n.node_id}`, workflow_run_id: id })),
+        _nodes: p.nodes.map((n) => ({ ...n, id: uuidOf(`${id}-node-${n.node_id}`) })),
       });
     }
   }
@@ -310,18 +338,53 @@ const RUNS = new Map(APPS.map((a) => [a.id, buildRuns(a)]));
 const RUN_BY_ID = new Map();
 for (const list of RUNS.values()) for (const r of list) RUN_BY_ID.set(r.id, r);
 
+/** 真实 Dify WorkflowRunForLogResponse 字段（不含 inputs/outputs）；时间为 Unix 秒、elapsed_time 为秒 */
+const runView = (r) => ({
+  id: r.id, version: '2026-01-01 00:00:00.000000', status: r.status, triggered_from: 'app-run', error: r.error,
+  elapsed_time: r.elapsed_time / 1000, total_tokens: r.total_tokens, total_steps: r._nodes.length,
+  created_at: ts(r.created_at), finished_at: ts(r.created_at) + Math.ceil(r.elapsed_time / 1000), exceptions_count: 0,
+});
+
+/** 真实 Dify WorkflowRunNodeExecutionResponse；start 节点 outputs 带 sys.* 系统变量 */
+function nodeExecView(app, run) {
+  let t = Date.parse(run.created_at) / 1000;
+  let prev = null;
+  return run._nodes.map((n) => {
+    const started = t;
+    t += n.elapsed_time / 1000;
+    let outputs = n.outputs;
+    if (n.node_type === 'start') {
+      const sys = app.mode === 'advanced-chat'
+        ? { 'sys.query': run.inputs['sys.query'], 'sys.files': [], 'sys.conversation_id': run._conv, 'sys.user_id': END_USER.session_id, 'sys.dialogue_count': 1 }
+        : { 'sys.files': [], 'sys.user_id': END_USER.session_id, 'sys.timestamp': Math.floor(started) };
+      outputs = { ...n.inputs, ...sys, 'sys.app_id': app.id, 'sys.workflow_id': app.workflowId, 'sys.workflow_run_id': run.id };
+    }
+    const v = {
+      id: n.id, index: n.index, predecessor_node_id: prev, node_id: n.node_id, node_type: n.node_type, title: n.title,
+      inputs: n.inputs, process_data: n.process_data, outputs, status: n.status, error: n.error,
+      elapsed_time: n.elapsed_time / 1000, execution_metadata: { ...n.execution_metadata, currency: 'USD' }, extras: {},
+      created_at: Math.floor(started), created_by_role: 'end_user', created_by_account: null, created_by_end_user: END_USER,
+      finished_at: Math.floor(t), inputs_truncated: false, outputs_truncated: false, process_data_truncated: false,
+    };
+    prev = n.node_id;
+    return v;
+  });
+}
+
 /** 对话应用：把运行记录按 3 条一组打包成会话，消息即运行（确定性） */
 const CHAT_GROUPS = new Map();
 function chatGroups(app) {
   if (CHAT_GROUPS.has(app.id)) return CHAT_GROUPS.get(app.id);
   const groups = [];
   (RUNS.get(app.id) || []).forEach((r, i) => {
-    if (i % 3 === 0) groups.push({ id: `${app.id}-conv-${groups.length + 1}`, msgs: [] });
+    if (i % 3 === 0) groups.push({ id: uuidOf(`${app.key}-conv-${groups.length + 1}`), msgs: [] });
     groups[groups.length - 1].msgs.push(r);
+    r._conv = groups[groups.length - 1].id;
   });
   CHAT_GROUPS.set(app.id, groups);
   return groups;
 }
+for (const a of APPS) if (a.mode === 'advanced-chat') chatGroups(a);
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
@@ -334,67 +397,78 @@ const server = http.createServer(async (req, res) => {
   const limit = Number(url.searchParams.get('limit') || 20);
 
   if (req.method === 'POST' && p === '/console/api/login') {
-    return send(200, { result: 'success', data: { access_token: 'mock-token', refresh_token: 'mock-refresh' } });
+    // 与新版 Dify 一致：token 通过 Set-Cookie 下发，响应体只有 result
+    res.setHeader('Set-Cookie', '__Host-access_token=mock-token; Path=/; Secure; HttpOnly; SameSite=Lax');
+    return send(200, { result: 'success' });
   }
   if (p === '/console/api/apps') {
-    return send(200, { data: APPS.map((a) => ({ id: a.id, name: a.name, mode: a.mode, description: a.description, tags: a.tags })), total: APPS.length, page, limit });
+    const s0 = (page - 1) * limit;
+    return send(200, {
+      page, limit, total: APPS.length, has_more: s0 + limit < APPS.length,
+      data: APPS.slice(s0, s0 + limit).map((a) => ({
+        id: a.id, name: a.name, max_active_requests: null, description: a.description, mode: a.mode,
+        icon_type: 'emoji', icon: '🤖', icon_background: '#FFEAD5', model_config: null,
+        workflow: { id: a.workflowId, created_by: ACCOUNT.id, created_at: CREATED_AT, updated_by: ACCOUNT.id, updated_at: CREATED_AT },
+        use_icon_as_answer_icon: false, created_by: ACCOUNT.id, created_at: CREATED_AT, updated_by: ACCOUNT.id, updated_at: CREATED_AT,
+        tags: [], access_mode: 'public', create_user_name: ACCOUNT.name, author_name: ACCOUNT.name, has_draft_trigger: false, permission_keys: [],
+        bound_agent_id: null, app_id: null, is_starred: false, maintainer: null,
+      })),
+    });
   }
   const appMatch = p.match(/^\/console\/api\/apps\/([^/]+)$/);
   if (appMatch) {
     const a = APP_BY_ID.get(appMatch[1]);
-    return a ? send(200, { id: a.id, name: a.name, mode: a.mode, description: a.description }) : send(404, { code: 'not_found' });
+    return a ? send(200, { id: a.id, name: a.name, description: a.description, mode: a.mode, icon_type: 'emoji', icon: '🤖', icon_background: '#FFEAD5', enable_site: true, enable_api: true, created_at: CREATED_AT, updated_at: CREATED_AT }) : send(404, { code: 'not_found' });
   }
   const draftMatch = p.match(/^\/console\/api\/apps\/([^/]+)\/workflows\/draft$/);
   if (draftMatch) {
     const a = APP_BY_ID.get(draftMatch[1]);
     if (!a) return send(404, { code: 'not_found' });
+    const typeOf = new Map(a.nodes.map((n) => [n.id, n.type]));
+    // 与真实 DSL 一致：节点外层 type 恒为 custom，真实类型在 data.type
     return send(200, {
-      id: `${a.id}-wf`, version: 'draft', graph: {
-        nodes: a.nodes.map((n) => ({ id: n.id, type: n.type, position: { x: n.x, y: n.y }, data: { type: n.type, title: n.title, ...n.data } })),
-        edges: a.edges.map(([s, t, h], i) => ({ id: `e${i}`, source: s, target: t, sourceHandle: h || 'source', targetHandle: 'target' })),
+      id: uuidOf(`${a.key}-draft`), graph: {
+        nodes: a.nodes.map((n) => ({
+          id: n.id, type: 'custom', data: { type: n.type, title: n.title, desc: '', selected: false, ...n.data },
+          position: { x: n.x, y: n.y }, positionAbsolute: { x: n.x, y: n.y }, width: 244, height: 90,
+          sourcePosition: 'right', targetPosition: 'left', selected: false,
+        })),
+        edges: a.edges.map(([src, tgt, h]) => ({
+          id: `${src}-${h || 'source'}-${tgt}-target`, type: 'custom', source: src, target: tgt,
+          sourceHandle: h || 'source', targetHandle: 'target', zIndex: 0,
+          data: { sourceType: typeOf.get(src), targetType: typeOf.get(tgt), isInIteration: false, isInLoop: false },
+        })),
+        viewport: { x: 0, y: 0, zoom: 0.8 },
       },
+      features: {}, hash: uuidOf(`${a.key}-hash`).replace(/-/g, ''), version: 'draft', version_number: null,
+      marked_name: '', marked_comment: '', created_by: ACCOUNT, created_at: CREATED_AT, updated_by: ACCOUNT, updated_at: CREATED_AT,
+      tool_published: false, environment_variables: [], conversation_variables: [], rag_pipeline_variables: [],
     });
   }
   const runsMatch = p.match(/^\/console\/api\/apps\/([^/]+)\/workflow-runs$/);
   if (runsMatch) {
     const list = RUNS.get(runsMatch[1]) || [];
     const start = (page - 1) * limit;
-    return send(200, {
-      data: list.slice(start, start + limit).map(({ _nodes, ...r }) => r),
-      total: list.length, page, limit,
-    });
+    return send(200, { limit, has_more: start + limit < list.length, data: list.slice(start, start + limit).map(runView) });
   }
   const appLogsMatch = p.match(/^\/console\/api\/apps\/([^/]+)\/workflow-app-logs$/);
   if (appLogsMatch) {
     const app = APP_BY_ID.get(appLogsMatch[1]);
     // 与真实 Dify 一致：对话/聊天流应用没有 workflow-app-logs，日志走 chat-conversations
     if (!app || app.mode === 'advanced-chat') return send(404, { code: 'not_found' });
-    const list = RUNS.get(appLogsMatch[1]) || [];
+    const after = url.searchParams.get('created_at__after');
+    const before = url.searchParams.get('created_at__before');
+    const list = (RUNS.get(appLogsMatch[1]) || []).filter((r) =>
+      (!after || Date.parse(r.created_at) >= Date.parse(after)) && (!before || Date.parse(r.created_at) <= Date.parse(before)));
     const start = (page - 1) * limit;
-    const slice = list.slice(start, start + limit);
     return send(200, {
-      data: slice.map((r) => {
-        // 与真实 Dify 一致：app-logs 的 workflow_run 不带 inputs/outputs（恒为 null），
-        // 需通过 enrich（node-executions 的 start/end）回填
-        const { _nodes, inputs, outputs, ...run } = r;
-        return {
-          id: `${r.id}-log`,
-          workflow_run: {
-            ...run,
-            triggered_from: 'service-api',
-            total_steps: r._nodes.length,
-            exceptions_count: r.status === 'failed' ? 1 : 0,
-            version: '2026-01-01 00:00:00.000000',
-          },
-          details: { trigger_metadata: {} },
-          created_from: 'service-api',
-          created_by_role: 'end_user',
-          created_by_account: null,
-          created_by_end_user: { id: 'mock-end-user', type: 'service-api', is_anonymous: false, session_id: 'mock-session' },
-          created_at: run.created_at,
-        };
-      }),
-      total: list.length, page, limit, has_more: start + limit < list.length,
+      page, limit, total: list.length, has_more: start + limit < list.length,
+      // 与真实 Dify 一致：app-logs 的 workflow_run 不带 inputs/outputs，需通过 node-executions 的 start/end 回填
+      data: list.slice(start, start + limit).map((r) => ({
+        id: uuidOf(`${r.id}-log`), workflow_run: runView(r), details: null,
+        created_from: 'service-api', created_by_role: 'end_user', created_by_account: null, created_by_end_user: END_USER,
+        created_at: ts(r.created_at),
+      })),
     });
   }
   // 对话应用日志：会话 + 消息（每条消息 = 一次运行）
@@ -405,20 +479,27 @@ const server = http.createServer(async (req, res) => {
     const groups = chatGroups(app);
     const start = new Date(url.searchParams.get('start') || 0).getTime();
     const end = new Date(url.searchParams.get('end') || Date.now() + 86400000).getTime();
+    // end 只精确到分钟，与真实控制台一致按「该分钟结束」算
     const inRange = groups.filter((g) => {
-      const first = new Date(g.msgs[0].created_at).getTime();
-      const last = new Date(g.msgs[g.msgs.length - 1].created_at).getTime();
-      return last >= start && first <= end;
+      const first = new Date(g.msgs[g.msgs.length - 1].created_at).getTime();
+      const last = new Date(g.msgs[0].created_at).getTime();
+      return last >= start && first <= end + 60000;
     });
-    const s = (page - 1) * limit;
+    const s0 = (page - 1) * limit;
     return send(200, {
-      data: inRange.slice(s, s + limit).map((g) => ({
-        id: g.id, name: g.msgs[0].inputs['sys.query']?.slice(0, 10) || `对话 ${g.id.slice(-3)}`,
-        inputs: g.msgs[0].inputs, status: 'normal',
-        created_at: g.msgs[0].created_at, updated_at: g.msgs[g.msgs.length - 1].created_at,
-        message_count: g.msgs.length,
-      })),
-      total: inRange.length, page, limit,
+      page, limit, total: inRange.length, has_more: s0 + limit < inRange.length,
+      data: inRange.slice(s0, s0 + limit).map((g) => {
+        const firstMsg = g.msgs[g.msgs.length - 1];
+        const failed = g.msgs.filter((m) => m.status === 'failed').length;
+        return {
+          id: g.id, status: 'normal', from_source: 'api', from_end_user_id: END_USER.id, from_end_user_session_id: END_USER.session_id,
+          from_account_id: null, from_account_name: null, name: firstMsg.inputs['sys.query']?.slice(0, 20) || 'New conversation',
+          summary: firstMsg.inputs['sys.query'] ?? '', read_at: null, created_at: ts(firstMsg.created_at), updated_at: ts(g.msgs[0].created_at),
+          annotated: false, model_config: null, message_count: g.msgs.length,
+          user_feedback_stats: { like: 0, dislike: 0 }, admin_feedback_stats: { like: 0, dislike: 0 },
+          status_count: { success: g.msgs.length - failed, failed, partial_success: 0, paused: 0 },
+        };
+      }),
     });
   }
   const chatMsgMatch = p.match(/^\/console\/api\/apps\/([^/]+)\/chat-messages$/);
@@ -427,27 +508,39 @@ const server = http.createServer(async (req, res) => {
     const convId = url.searchParams.get('conversation_id');
     const g = app && CHAT_GROUPS.get(app.id)?.find((x) => x.id === convId);
     if (!app || !g) return send(404, { code: 'not_found' });
+    // 与真实 Dify 一致：按时间正序返回，first_id 往前翻页，只有 limit / has_more 没有 total
+    const asc = [...g.msgs].reverse();
+    const firstId = url.searchParams.get('first_id');
+    const cut = firstId ? asc.findIndex((m) => uuidOf(`${m.id}-msg`) === firstId) : asc.length;
+    const pageMsgs = asc.slice(Math.max(0, cut - limit), cut);
     return send(200, {
-      data: g.msgs.map((r) => ({
-        id: `${r.id}-msg`, conversation_id: g.id,
-        // 与真实场景一致：query 是用户输入，inputs 是额外参数
-        inputs: { language: 'zh' },
-        query: r.inputs['sys.query'] ?? '', answer: r.outputs?.answer ?? null,
-        status: r.status === 'failed' ? 'error' : 'normal', error: r.error ?? null,
-        message_tokens: Math.round(r.total_tokens * 0.7), answer_tokens: Math.round(r.total_tokens * 0.3),
-        total_token_count: r.total_tokens, latency: r.elapsed_time / 1000, elapsed_time: r.elapsed_time,
-        created_at: r.created_at, workflow_run_id: `${r.id}-wf`,
-      })),
-      total: g.msgs.length,
+      limit, has_more: cut - limit > 0,
+      data: pageMsgs.map((r, i) => {
+        const failed = r.status === 'failed';
+        const answer = r.outputs?.answer ?? '';
+        const msgTokens = Math.round(r.total_tokens * 0.7);
+        const latency = r.elapsed_time / 1000;
+        return {
+          retriever_resources: [], id: uuidOf(`${r.id}-msg`), conversation_id: g.id,
+          // 与真实场景一致：query 是用户输入，inputs 是开始节点的额外参数
+          inputs: { language: 'zh' }, query: r.inputs['sys.query'] ?? '', message: [{ role: 'user', text: r.inputs['sys.query'] ?? '' }],
+          message_tokens: msgTokens, answer: failed ? '' : answer, answer_tokens: r.total_tokens - msgTokens,
+          provider_response_latency: latency, from_source: 'api', from_end_user_id: END_USER.id, from_account_id: null,
+          feedbacks: [], workflow_run_id: r.id, annotation: null, annotation_hit_history: null, created_at: ts(r.created_at),
+          agent_thoughts: [], message_files: [],
+          metadata: { usage: { prompt_tokens: msgTokens, completion_tokens: r.total_tokens - msgTokens, total_tokens: r.total_tokens, latency, currency: 'USD' } },
+          status: failed ? 'error' : 'normal', error: r.error ?? null,
+          parent_message_id: i > 0 ? uuidOf(`${pageMsgs[i - 1].id}-msg`) : null, extra_contents: [],
+        };
+      }),
     });
   }
   const nodesMatch = p.match(/^\/console\/api\/apps\/([^/]+)\/workflow-runs\/([^/]+)\/node-executions$/);
   if (nodesMatch) {
     const app = APP_BY_ID.get(nodesMatch[1]);
-    // 对话消息的 workflow_run_id 形如 <runId>-wf
-    const run = RUN_BY_ID.get(nodesMatch[2].replace(/-wf$/, ''));
-    if (!app || !run) return send(404, { code: 'not_found' });
-    return send(200, { data: run._nodes, total: run._nodes.length });
+    const run = RUN_BY_ID.get(nodesMatch[2]);
+    if (!app || !run || run.app_id !== app.key) return send(404, { code: 'not_found' });
+    return send(200, { data: nodeExecView(app, run) });
   }
   return send(404, { code: 'not_found', path: p });
 });

@@ -69,7 +69,7 @@ npm start        # 打开 http://127.0.0.1:4190
 | `src/sync.mjs` | 从 Dify 拉日志并落库（workflow + chatflow 双通道） |
 | `src/source.mjs` | 数据源抽象（真实 Dify / mock），带网络重试 |
 | `web/` | 前端：纯 HTML + CSS + 原生 JS，无构建 |
-| `mock/dify-mock.mjs` | 本地假 Dify 服务，用于演示与测试 |
+| `mock/dify-mock.mjs` | 本地假 Dify 服务，用于演示与测试；各接口返回结构与真实 Dify Console API 一致（UUID、Unix 秒时间戳、秒级耗时、分页字段、节点 outputs 形态） |
 
 ## 数据说明
 

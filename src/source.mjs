@@ -19,9 +19,9 @@ const REQUEST_TIMEOUT_MS = Number(process.env.DIFY_TIMEOUT_MS || 30000);
 
 if (INSECURE) process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
 
-// This Dify (v1.x) returns timestamps in Unix seconds and elapsed_time in seconds;
-// the bundled mock mimics the older format (ISO strings, milliseconds).
-const SECONDS_FORMAT = !BASE.includes('127.0.0.1:4191');
+// Dify Console API（含 bundled mock）：时间戳为 Unix 秒，elapsed_time / latency 为秒；本地统一存 ISO 和毫秒
+const toIso = (v) => (typeof v === 'number' ? new Date(v * 1000).toISOString() : v);
+const toMs = (sec) => Math.round(Number(sec || 0) * 1000);
 
 /** ISO timestamp with the local UTC offset, e.g. 2026-11-02T00:00:00+08:00. */
 const localIsoWithOffset = (d) => {
@@ -94,19 +94,21 @@ async function get(path) {
   return res.json();
 }
 
-/** 对话消息 → 运行记录。真实 Dify 的时间戳是 Unix 秒、latency 是秒；mock 用老格式（ISO / 毫秒） */
+/** 消息的总 token / 耗时：chatflow 的 message_tokens / answer_tokens 可能为 0，优先取 metadata.usage */
+const msgTokens = (m) => Number(m.metadata?.usage?.total_tokens ?? (m.message_tokens ?? 0) + (m.answer_tokens ?? 0));
+const msgLatency = (m) => m.provider_response_latency ?? m.metadata?.usage?.latency ?? 0;
+
+/** 对话消息 → 运行记录 */
 function chatMessageToRun(m) {
-  const isReal = SECONDS_FORMAT;
-  const elapsed = isReal ? (m.latency ?? m.elapsed_time ?? 0) : (m.elapsed_time ?? m.latency ?? 0);
   // advanced-chat：query 是用户输入，inputs 只是额外参数 → 合并展示，query 优先
   const extra = m.inputs && typeof m.inputs === 'object' && !Array.isArray(m.inputs) ? m.inputs : {};
   return {
     id: m.id,
     status: m.status === 'error' ? 'failed' : 'succeeded',
-    total_tokens: Number(m.total_token_count ?? (m.message_tokens ?? 0) + (m.answer_tokens ?? 0)),
-    total_price: 0,
-    elapsed_time: isReal ? Math.round(elapsed * 1000) : elapsed,
-    created_at: typeof m.created_at === 'number' ? new Date(m.created_at * 1000).toISOString() : m.created_at,
+    total_tokens: msgTokens(m),
+    total_price: Number(m.metadata?.usage?.total_price ?? 0),
+    elapsed_time: toMs(msgLatency(m)),
+    created_at: toIso(m.created_at),
     conversation_id: m.conversation_id ?? null,
     inputs: { ...extra, query: m.query ?? '' },
     outputs: m.status === 'error' || m.answer == null ? null : { answer: m.answer },
@@ -159,8 +161,8 @@ export const source = {
           // app-logs 在 workflow_run 之外还携带调用侧信息
           created_from: entry.created_from ?? null,
           created_by: entry.created_by_end_user?.session_id ?? entry.created_by_end_user?.id ?? null,
-          created_at: typeof r.created_at === 'number' ? new Date(r.created_at * 1000).toISOString() : r.created_at,
-          elapsed_time: SECONDS_FORMAT ? Math.round(r.elapsed_time * 1000) : r.elapsed_time,
+          created_at: toIso(r.created_at),
+          elapsed_time: toMs(r.elapsed_time),
         };
       }),
       total: json.total ?? rows.length,
@@ -209,16 +211,16 @@ export const source = {
       query: m.query ?? '',
       answer: m.answer ?? null,
       error: m.error ?? null,
-      created_at: typeof m.created_at === 'number' ? new Date(m.created_at * 1000).toISOString() : m.created_at,
-      total_tokens: Number(m.total_token_count ?? (m.message_tokens ?? 0) + (m.answer_tokens ?? 0)),
-      elapsed_time: SECONDS_FORMAT ? Math.round((m.latency ?? m.elapsed_time ?? 0) * 1000) : (m.elapsed_time ?? m.latency ?? 0),
+      created_at: toIso(m.created_at),
+      total_tokens: msgTokens(m),
+      elapsed_time: toMs(msgLatency(m)),
     }));
   },
   async nodeExecutions(appId, runId) {
     const json = await get(`/console/api/apps/${appId}/workflow-runs/${runId}/node-executions`);
     return (json.data || []).map((n) => ({
       ...n,
-      elapsed_time: SECONDS_FORMAT ? Math.round(n.elapsed_time * 1000) : n.elapsed_time,
+      elapsed_time: toMs(n.elapsed_time),
     }));
   },
 };
