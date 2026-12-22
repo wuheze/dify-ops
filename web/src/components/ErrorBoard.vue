@@ -1,73 +1,26 @@
 <script setup>
 // 错误看板：失败趋势图 + 按应用统计 + 错误分组 + 同步记录
-import { ref, computed, onMounted, onUnmounted, watch } from 'vue';
+import { ref, computed, onMounted, watch } from 'vue';
 import { state } from '../state.js';
 import { api } from '../api.js';
 import { fmt, fmtTime, fmtDate, fmtMs, fmtTokens } from '../utils.js';
-import * as echarts from 'echarts';
+import EChart from './EChart.vue';
 
 const data = ref(null);
 const loading = ref(false);
-const trendRef = ref(null);
-let trendChart = null;
 
 async function load() {
   loading.value = true;
   try {
     data.value = await api.errors(state.days, { status: state.errStatus, app: state.errApp, date: state.errDate });
-  } catch { data.value = null; }
+  } catch {
+    // 筛选/刷新失败时保留旧数据
+  }
   loading.value = false;
-  requestAnimationFrame(renderTrend2);
-}
-
-function renderTrend2() {
-  if (!trendRef.value || !data.value?.daily?.length) return;
-  if (!trendChart) trendChart = echarts.init(trendRef.value, 'dark');
-  const daily = data.value.daily;
-  trendChart.setOption({
-    backgroundColor: 'transparent',
-    tooltip: { trigger: 'axis' },
-    grid: { left: 50, right: 30, top: 20, bottom: 30, containLabel: true },
-    xAxis: {
-      type: 'category',
-      data: daily.map((d) => d.date.slice(5)),
-      axisLabel: { color: '#8b98a8', fontSize: 11 },
-      axisTick: { show: false },
-    },
-    yAxis: {
-      type: 'value',
-      axisLabel: { color: '#8b98a8', fontSize: 10 },
-      splitLine: { lineStyle: { color: 'rgba(139,152,168,.08)' } },
-    },
-    series: [
-      {
-        name: '总运行',
-        type: 'bar',
-        barMaxWidth: 20,
-        itemStyle: { borderRadius: [3, 3, 0, 0], color: 'rgba(55,214,192,.4)' },
-        data: daily.map((d) => d.total),
-      },
-      {
-        name: '失败',
-        type: 'line',
-        smooth: true,
-        symbol: 'circle',
-        symbolSize: 5,
-        lineStyle: { color: '#f85149', width: 2 },
-        itemStyle: { color: '#f85149' },
-        data: daily.map((d) => d.failed),
-      },
-    ],
-  }, { notMerge: true });
 }
 
 watch(() => [state.days, state.errStatus, state.errApp, state.errDate], load);
-onMounted(() => {
-  load();
-  const ro = new ResizeObserver(() => trendChart?.resize());
-  if (trendRef.value) ro.observe(trendRef.value);
-});
-onUnmounted(() => { trendChart?.dispose(); trendChart = null; });
+onMounted(() => { load(); });
 
 const kpi = computed(() => {
   const k = data.value?.kpi || {};
@@ -80,52 +33,14 @@ const kpi = computed(() => {
 });
 
 const topApps = computed(() => {
-  const apps = (data.value?.byApp || []).filter((a) => a.failed > 0).slice(0, 15);
-  return apps;
+  return (data.value?.byApp || []).filter((a) => a.failed > 0).slice(0, 15);
 });
 
-function setStatus(s) { state.errStatus = s; }
-async function resolveGroup(g) {
-  await api.setErrorState(g.appId, g.sig, 'resolved');
-  load();
-}
-
-/** 打开单条失败运行的详情弹窗（含节点轨迹） */
-function openRunDetail(g, s) {
-  state.runModal = {
-    appId: g.appId,
-    runId: s.id,
-    run: {
-      id: s.id,
-      created_at: s.created_at,
-      status: 'failed',
-      total_tokens: s.total_tokens,
-      elapsed_time: s.elapsed_time,
-      error: s.error,
-      conversation_id: null,
-      triggered_from: null,
-    },
-    nodes: [],
-    chatTrace: null,
-  };
-}
-
-// ---- 筛选 ----
-function filterByApp(a) {
-  state.errApp = state.errApp === a.app_id ? '' : a.app_id;
-}
-const filterAppName = computed(() => {
-  if (!state.errApp) return '';
-  const a = (data.value?.byApp || []).find((x) => x.app_id === state.errApp);
-  return a?.app_name || state.errApp;
-});
-
-// 趋势图点击日期筛选
-function renderTrend() {
-  if (!trendRef.value || !data.value?.daily?.length) return;
-  if (!trendChart) trendChart = echarts.init(trendRef.value, 'dark');
-  const daily = data.value.daily;
-  trendChart.setOption({
+// 趋势图配置（computed，EChart 组件自动响应变化）
+const trendOption = computed(() => {
+  const daily = data.value?.daily || [];
+  if (!daily.length) return null;
+  return {
     backgroundColor: 'transparent',
     tooltip: { trigger: 'axis' },
     grid: { left: 50, right: 30, top: 20, bottom: 30, containLabel: true },
@@ -159,23 +74,50 @@ function renderTrend() {
         data: daily.map((d) => d.failed),
       },
     ],
-  }, { notMerge: true });
-  trendChart.resize();
+  };
+});
 
-  trendChart.off('click');
-  trendChart.on('click', (params) => {
-    const d = daily[params.dataIndex];
-    if (d) {
-      state.errDate = state.errDate === d.date ? '' : d.date;
-    }
-  });
+function onTrendClick(params) {
+  const daily = data.value?.daily || [];
+  const d = daily[params.dataIndex];
+  if (d) state.errDate = state.errDate === d.date ? '' : d.date;
 }
+
+function setStatus(s) { state.errStatus = s; }
+async function resolveGroup(g) {
+  await api.setErrorState(g.appId, g.sig, 'resolved');
+  load();
+}
+
+function openRunDetail(g, s) {
+  state.runModal = {
+    appId: g.appId,
+    runId: s.id,
+    run: { id: s.id, created_at: s.created_at, status: 'failed', total_tokens: s.total_tokens, elapsed_time: s.elapsed_time, error: s.error, conversation_id: null, triggered_from: null },
+    nodes: [],
+    chatTrace: null,
+  };
+}
+
+function filterByApp(a) {
+  state.errApp = state.errApp === a.app_id ? '' : a.app_id;
+}
+const filterAppName = computed(() => {
+  if (!state.errApp) return '';
+  const a = (data.value?.byApp || []).find((x) => x.app_id === state.errApp);
+  return a?.app_name || state.errApp;
+});
 </script>
 
 <template>
   <div>
-    <div v-if="loading" class="muted" style="padding:40px;text-align:center">加载中…</div>
-    <template v-else-if="data">
+    <div v-if="!data && loading" class="muted" style="padding:40px;text-align:center">加载中…</div>
+    <div v-else-if="!data" class="muted" style="padding:40px;text-align:center">暂无数据</div>
+    <div v-else class="err-content">
+      <!-- 刷新中提示（不隐藏内容，保持图表/表格可见） -->
+      <div v-if="loading" class="refreshing-tag">
+        <span class="muted small">刷新中…</span>
+      </div>
       <section class="kpis">
         <div v-for="k in kpi" :key="k.label" class="kpi">
           <div class="label">{{ k.label }}</div>
@@ -197,7 +139,7 @@ function renderTrend() {
               <span><i class="dot line-red" />失败</span>
             </div>
           </div>
-          <div ref="trendRef" style="height:220px;width:100%" />
+          <EChart v-if="trendOption" :option="trendOption" height="220px" @chart-click="onTrendClick" />
           <div class="muted small" style="text-align:center;margin-top:2px">点击柱子按日期筛选</div>
         </section>
 
@@ -337,8 +279,7 @@ function renderTrend() {
           </table>
         </div>
       </section>
-    </template>
-    <div v-else class="muted" style="padding:40px;text-align:center">加载失败，请稍后重试</div>
+    </div>
   </div>
 </template>
 
@@ -360,6 +301,11 @@ function renderTrend() {
 .app-filter-row { cursor: pointer; }
 .app-filter-row:hover { background: var(--bg-row-hover); }
 .app-filter-row.active { background: var(--accent-dim); }
+.refreshing-tag {
+  position: fixed; top: 60px; right: 24px; z-index: 50;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+  padding: 4px 12px; box-shadow: 0 2px 8px rgba(0,0,0,.3);
+}
 .samples-list { margin-top: 8px; border-top: 1px dashed var(--line); padding-top: 6px; }
 .samples-head { margin-bottom: 6px; }
 .sample-row {
