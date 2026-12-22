@@ -67,15 +67,6 @@ async function boot() {
   state.syncing = b.syncing;
   state.appId = b.apps[0]?.id;
 
-  // 加载工作空间列表
-  state.wsLoading = true;
-  try {
-    const wsr = await api.workspaces();
-    state.workspaces = wsr.workspaces || [];
-    state.activeWorkspaceId = wsr.activeId || '';
-  } catch { state.workspaces = []; }
-  state.wsLoading = false;
-
   // 恢复本地选中应用
   try {
     const sel = JSON.parse(localStorage.getItem(APPSEL_KEY) || '{}');
@@ -91,12 +82,22 @@ async function boot() {
   const wantApp = q.get('app');
   if (wantApp && b.apps.find((a) => a.id === wantApp)) state.appId = wantApp;
 
+  // 先显示界面，工作空间列表异步加载（不阻塞启动）
   booted.value = true;
+  loadWorkspaces();
 
   if (state.appId) await selectApp(state.appId);
-
-  // 同步轮询
   startSyncPolling();
+}
+
+async function loadWorkspaces() {
+  state.wsLoading = true;
+  try {
+    const wsr = await api.workspaces();
+    state.workspaces = wsr.workspaces || [];
+    state.activeWorkspaceId = wsr.activeId || '';
+  } catch { state.workspaces = []; }
+  state.wsLoading = false;
 }
 
 function startSyncPolling(ms = 10_000) {
@@ -169,7 +170,7 @@ defineExpose({ selectApp, loadAppData });
     />
     <main class="main">
       <header class="topbar">
-        <div class="topbar-left">
+        <div class="topbar-title">
           <h2>{{ viewTitle.name }}</h2>
           <div class="meta">
             <span class="badge">{{ viewTitle.mode }}</span>
@@ -179,7 +180,7 @@ defineExpose({ selectApp, loadAppData });
             </span>
           </div>
         </div>
-        <div class="topbar-right">
+        <div class="topbar-controls">
           <div class="seg" title="切换看板">
             <button v-for="tab in viewTabs" :key="tab.v" :class="{ on: state.view === tab.v }" @click="setView(tab.v)">
               {{ tab.label }}
