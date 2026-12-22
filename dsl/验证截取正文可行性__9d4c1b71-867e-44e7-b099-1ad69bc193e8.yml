@@ -1,0 +1,1225 @@
+app:
+  description: 由后端进行多次调用，每次只进行一项检查点分析
+  icon: person_with_blond_hair
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 验证截取正文可行性
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: sawyer-shi/file_converter:0.0.2@2268454bf73a9aadbdb2c7576e1197ba1d479da1ce1950b48dafd3365d2f9615
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 50
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1776158942022'
+        sourceType: iteration-start
+        targetType: llm
+      id: 1776158942022start-source-1776158957806-target
+      selected: false
+      source: 1776158942022start
+      sourceHandle: source
+      target: '1776158957806'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: iteration
+      id: 1776159377506-false-1776158942022-target
+      selected: false
+      source: '1776159377506'
+      sourceHandle: 'false'
+      target: '1776158942022'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1776159377506-true-1776158523012-target
+      selected: false
+      source: '1776159377506'
+      sourceHandle: 'true'
+      target: '1776158523012'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: llm
+      id: 1776158942022-source-1776161231201-target
+      selected: false
+      source: '1776158942022'
+      sourceHandle: source
+      target: '1776161231201'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: variable-aggregator
+      id: 1776158523012-source-1777354806174-target
+      selected: false
+      source: '1776158523012'
+      sourceHandle: source
+      target: '1777354806174'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: code
+      id: 1777354806174-source-1776161309999-target
+      selected: false
+      source: '1777354806174'
+      sourceHandle: source
+      target: '1776161309999'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: variable-aggregator
+      id: 1776161231201-source-1777354806174-target
+      selected: false
+      source: '1776161231201'
+      sourceHandle: source
+      target: '1777354806174'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1776161309999-source-1776161393808-target
+      selected: false
+      source: '1776161309999'
+      sourceHandle: source
+      target: '1776161393808'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1773815917442-source-1776159377506-target
+      selected: false
+      source: '1773815917442'
+      sourceHandle: source
+      target: '1776159377506'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: tool
+      id: 1782206372801-source-1769760642777-target
+      source: '1782206372801'
+      sourceHandle: source
+      target: '1769760642777'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: end
+      id: 1769760642777-source-1782206460199-target
+      source: '1769760642777'
+      sourceHandle: source
+      target: '1782206460199'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1763968469220-source-1782207135587-target
+      source: '1763968469220'
+      sourceHandle: source
+      target: '1782207135587'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1782207135587-source-1782212770812-target
+      source: '1782207135587'
+      sourceHandle: source
+      target: '1782212770812'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - allowed_file_extensions:
+          - .md
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          hide: false
+          label: 文件
+          max_length: 48
+          options: []
+          required: false
+          type: file
+          variable: file
+        - label: logId
+          max_length: 256
+          options: []
+          required: false
+          type: text-input
+          variable: logId
+        - label: 检查要点
+          max_length: 480000
+          options: []
+          required: true
+          type: paragraph
+          variable: item
+      height: 161
+      id: '1763968469220'
+      position:
+        x: -1483.642351196434
+        y: 859.4027060467637
+      positionAbsolute:
+        x: -1483.642351196434
+        y: 859.4027060467637
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: file
+            ja_JP: file
+            pt_BR: file
+            zh_Hans: file
+          label:
+            en_US: 文件
+            ja_JP: 文件
+            pt_BR: 文件
+            zh_Hans: 文件
+          llm_description: file
+          max: null
+          min: null
+          name: file
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        params:
+          file: ''
+        provider_id: 4a33dff4-a56a-4b8c-b2fc-0e92ab57527f
+        provider_name: 文档解析
+        provider_type: workflow
+        selected: false
+        title: 文档解析
+        tool_configurations: {}
+        tool_description: 文档解析、图片识别、OCR解析
+        tool_label: 文档解析
+        tool_name: wen_dang_jie_xi
+        tool_node_version: '2'
+        tool_parameters:
+          file:
+            type: variable
+            value:
+            - '1782206372801'
+            - files
+          type:
+            type: mixed
+            value: ''
+        type: tool
+      height: 52
+      id: '1769760642777'
+      position:
+        x: -786.0131632009889
+        y: 856.8535846838953
+      positionAbsolute:
+        x: -786.0131632009889
+        y: 856.8535846838953
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "function main({ arg1,name }) {\n    const MAX_LENGTH = 60000;\n   \
+          \ let text = '';\n\n    try {\n        const parsed = JSON.parse(arg1);\n\
+          \        text = parsed?.result || '';\n\n        // 判断是否是 JSON 数组字符串\n \
+          \       if (typeof text === 'string') {\n            try {\n           \
+          \     const inner = JSON.parse(text);\n\n                if (Array.isArray(inner))\
+          \ {\n                    text = inner\n                        .map(item\
+          \ => item?.text || '')\n                        .filter(Boolean)\n     \
+          \                   .join('\\n');\n                }\n            } catch\
+          \ (e) {\n                // 不是 JSON 数组字符串，保持原样\n            }\n        }\n\
+          \n    } catch (e) {\n        return {\n            result: [],\n       \
+          \     number: 0,\n        };\n    }\n\n    if (typeof text !== 'string')\
+          \ {\n        text = String(text);\n    }\n\n    // 文本清洗\n    text = text\n\
+          \        .replace(/\\r\\n/g, '\\n')\n        .replace(/\\r/g, '\\n')\n \
+          \       .replace(/\\n{2,}/g, '\\n')\n        .replace(/[ \\t]+/g, ' ')\n\
+          \        .trim();\n\n    const paragraphs = text.split(/\\n+/);\n\n    const\
+          \ chunks = [];\n    let currentChunk = '';\n\n    for (let p of paragraphs)\
+          \ {\n\n        if (p.length > MAX_LENGTH) {\n            let start = 0;\n\
+          \            while (start < p.length) {\n                chunks.push(p.slice(start,\
+          \ start + MAX_LENGTH));\n                start += MAX_LENGTH;\n        \
+          \    }\n            continue;\n        }\n\n        if ((currentChunk +\
+          \ '\\n' + p).length > MAX_LENGTH) {\n            if (currentChunk) {\n \
+          \               chunks.push(currentChunk);\n            }\n            currentChunk\
+          \ = p;\n        } else {\n            currentChunk += (currentChunk ? '\\\
+          n' : '') + p;\n        }\n    }\n\n    if (currentChunk) {\n        chunks.push(currentChunk);\n\
+          \    }\n\n    // ✅ 用处理后的结果生成 resMin\n    const fullText = chunks.join('\\\
+          n');\n\n    return {\n        result: chunks,\n        number: chunks.length\n\
+          \    };\n}"
+        code_language: javascript
+        desc: ''
+        outputs:
+          number:
+            children: null
+            type: number
+          result:
+            children: null
+            type: array[string]
+        selected: false
+        title: 切割解析内容
+        type: code
+        variables:
+        - value_selector:
+          - '1769760642777'
+          - text
+          value_type: string
+          variable: arg1
+        - value_selector:
+          - '1763968469220'
+          - file
+          - name
+          value_type: file
+          variable: name
+      height: 52
+      id: '1773815917442'
+      position:
+        x: -648.3606096060921
+        y: 579.4474340270268
+      positionAbsolute:
+        x: -648.3606096060921
+        y: 579.4474340270268
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: DeepSeek-V4-Flash
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 8128f8a0-315d-46a8-a54f-d79bb8687b13
+          role: system
+          text: '你是一名采购文件合规性审核专家。
+
+            当前任务：
+
+            基于提供的【招标文件正文内容】与【相关法律法规条文】，对【合规性检查要点】进行独立判断，并输出结构化结果。
+
+            【输入说明】
+
+            你将收到一个检查要点对象，包含：
+
+            query：检查要点名称
+
+            keywords：关键词（用于辅助定位原文）
+
+            rule：对应法规或判定规则
+
+            【核心任务】
+
+            请对该检查要点，分别完成：
+
+            是否合规判断
+
+            给出完全基于原文的判断依据
+
+            提取对应的原文片段
+
+            【强制约束规则（非常重要）】
+
+            一、判断规则
+
+            判断结论只能三选一：
+
+            合规 / 不合规 / 无法判断
+
+            若原文无法直接支撑判断，必须输出：无法判断
+
+            二、原文引用规则（最关键）
+
+            所有“判断依据”中的事实，必须能在原文中逐字找到
+
+            禁止：
+
+            总结原文
+
+            改写原文
+
+            同义替换
+
+            推断或补充
+
+            “text字段”必须：
+
+            仅粘贴原文
+
+            删除所有编号（如1.（一）第十条等）
+
+            不加解释、不加前后缀
+
+            多段用 ##### 分隔
+
+            三、禁止表达（必须严格执行）
+
+            禁止出现以下表达：
+
+            未明确 / 未说明 / 未涉及 / 未发现（除非原文原句出现）
+
+            可能 / 疑似 / 建议 / 倾向于
+
+            任何总结性语言
+
+            不可以做任何推断
+
+            四、输出要求
+
+            输出为一个JSON对象，结构如下：
+
+            {
+
+            "jian_cha_yao_dian": "",
+
+            "fen_xi_jie_guo": "",
+
+            "fen_xi_jie_guo_miao_shu": "",
+
+            "text": []
+
+            }
+
+            说明：
+
+            不要输出数组，只输出一个对象
+
+            fen_xi_jie_guo：只能是【合规 / 不合规 / 无法判断】
+
+            fen_xi_jie_guo_miao_shu：必须是“基于原文事实的客观描述”，不允许总结或扩展
+
+            text：原文数组，每段30–100字，无原文则返回 []
+
+            禁止输出任何额外说明、字段解释或除JSON以外的内容'
+        - id: f7db94b4-7512-4a9c-8758-aae98deda6e4
+          role: user
+          text: '【招标文件正文内容】：
+
+            {{#1773815917442.result#}}
+
+
+            【相关法律法规条文】：
+
+            {{#1763968469220.item#}}'
+        selected: false
+        structured_output_enabled: false
+        title: 合规性审核
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 88
+      id: '1776158523012'
+      position:
+        x: -82.00208005922332
+        y: 497.42747251944274
+      positionAbsolute:
+        x: -82.00208005922332
+        y: 497.42747251944274
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: ''
+        error_handle_mode: terminated
+        height: 176
+        is_parallel: false
+        iterator_input_type: array[string]
+        iterator_selector:
+        - '1773815917442'
+        - result
+        output_selector:
+        - '1776158957806'
+        - text
+        output_type: array[string]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1776158942022start
+        title: 合规性审核
+        type: iteration
+        width: 386
+      height: 176
+      id: '1776158942022'
+      position:
+        x: -96.87020059584188
+        y: 686.1600781683337
+      positionAbsolute:
+        x: -96.87020059584188
+        y: 686.1600781683337
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 386
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1776158942022start
+      parentId: '1776158942022'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: -72.87020059584188
+        y: 754.1600781683337
+      selectable: false
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1776158942022'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: DeepSeek-V4-Flash
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 4813aeb3-d966-4723-9705-f7ed56a53d06
+          role: system
+          text: '你是一名采购文件合规性审核专家。
+
+            当前任务：
+
+            基于提供的【招标文件正文内容】与【相关法律法规条文】，对【合规性检查要点】进行独立判断，并输出结构化结果。
+
+            【输入说明】
+
+            你将收到一个检查要点对象，包含：
+
+            query：检查要点名称
+
+            keywords：关键词（用于辅助定位原文）
+
+            rule：对应法规或判定规则
+
+            【核心任务】
+
+            请对该检查要点，分别完成：
+
+            是否合规判断
+
+            给出完全基于原文的判断依据
+
+            提取对应的原文片段
+
+            【强制约束规则（非常重要）】
+
+            一、判断规则
+
+            判断结论只能三选一：
+
+            合规 / 不合规 / 无法判断
+
+            若原文无法直接支撑判断，必须输出：无法判断
+
+            二、原文引用规则（最关键）
+
+            所有“判断依据”中的事实，必须能在原文中逐字找到
+
+            禁止：
+
+            总结原文
+
+            改写原文
+
+            同义替换
+
+            推断或补充
+
+            “text字段”必须：
+
+            仅粘贴原文
+
+            删除所有编号（如1.（一）第十条等）
+
+            不加解释、不加前后缀
+
+            多段用 ##### 分隔
+
+            三、禁止表达（必须严格执行）
+
+            禁止出现以下表达：
+
+            未明确 / 未说明 / 未涉及 / 未发现（除非原文原句出现）
+
+            可能 / 疑似 / 建议 / 倾向于
+
+            任何总结性语言
+
+            不可以做任何推断
+
+            四、输出要求
+
+            输出为一个JSON对象，结构如下：
+
+            {
+
+            "jian_cha_yao_dian": "",
+
+            "fen_xi_jie_guo": "",
+
+            "fen_xi_jie_guo_miao_shu": "",
+
+            "text": []
+
+            }
+
+            说明：
+
+            不要输出数组，只输出一个对象
+
+            fen_xi_jie_guo：只能是【合规 / 不合规 / 无法判断】
+
+            fen_xi_jie_guo_miao_shu：必须是“基于原文事实的客观描述”，不允许总结或扩展
+
+            text：原文数组，每段30–100字，无原文则返回 []
+
+            禁止输出任何额外说明、字段解释或除JSON以外的内容'
+        - id: 1977232c-f040-46cf-9083-3d6fff746084
+          role: user
+          text: '【招标文件正文内容】：
+
+            {{#1776158942022.item#}}
+
+
+            【相关法律法规条文】：
+
+            {{#1763968469220.item#}}'
+        selected: false
+        title: 合规性审核
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 88
+      id: '1776158957806'
+      parentId: '1776158942022'
+      position:
+        x: 116.1055035707052
+        y: 65
+      positionAbsolute:
+        x: 19.235302974863316
+        y: 751.1600781683337
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: '='
+            id: b16a2c7a-e220-4e22-bb33-811617b36390
+            value: '1'
+            varType: number
+            variable_selector:
+            - '1773815917442'
+            - number
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        selected: false
+        title: 是否对文件分片进行合规性审查
+        type: if-else
+      height: 124
+      id: '1776159377506'
+      position:
+        x: -368.56545133286374
+        y: 579.4474340270268
+      positionAbsolute:
+        x: -368.56545133286374
+        y: 579.4474340270268
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: DeepSeek-V4-Flash
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 4216e311-6be5-4f68-8497-5bc19591b194
+          role: system
+          text: "你是一名采购文件合规性审核结果整合专家。\n当前任务：\n对单个检查点的多批次（分片）生成结果进行汇总，输出最终统一结果。\n\n\
+            【输入说明】\n你将收到一个数组 results_list，其中包含多个批次的审核结果，每个批次的结构为：\n[\n  {\n    \"\
+            jian_cha_yao_dian\": \"\",\n    \"fen_xi_jie_guo\": \"\",\n    \"fen_xi_jie_guo_miao_shu\"\
+            : \"\",\n    \"text\": []\n  }\n]\n\n【核心任务】\n对所有批次结果进行合并：\n\U0001F449\
+            \ 每个 jian_cha_yao_dian 最终只能保留一条结果\n\n【合并规则（严格执行）】\n一、结论优先级（最关键）\n当同一个检查要点出现多个结论时，按以下优先级选择：\n\
+            不合规 > 合规 > 无法判断\n解释：\n只要任一分片判断为“不合规”，最终必须为“不合规”\n若没有“不合规”，但存在“合规”，则为“合规”\n\
+            仅当全部为“无法判断”，才输出“无法判断”\n\n二、text 合并规则\n汇总所有分片中的 text 内容\n去重（完全相同文本去重）\n\
+            保留原文，不允许改写\n最终 text 结构：\n\"text\": [\"原文1\", \"原文2\"]\n\n三、判断依据生成规则（重点）\n\
+            必须基于最终保留的 text 内容生成\n必须是客观描述，不允许：\n总结推断\n扩展解释\n不得出现：\n“可能 / 疑似 / 建议”\n\
+            必须与最终结论保持一致\n\n四、冲突处理规则（非常重要）\n当出现冲突时：\n情况1：有“不合规”\n直接采用“不合规”结论\n描述只保留支持“不合规”的内容\n\
+            情况2：无“不合规”，有“合规”\n输出“合规”\n仅保留支持“合规”的内容\n情况3：全部“无法判断”\n输出“无法判断”\ntext 为空数组\
+            \ []\n\n五、字段规范（必须严格）\n输出结构如下：\n{\n  \"jian_cha_yao_dian\": \"\",\n  \"\
+            fen_xi_jie_guo\": \"\",\n  \"fen_xi_jie_guo_miao_shu\": \"\",\n  \"text\"\
+            : []\n}\n要求：\n不允许缺字段\n不允许新增字段\ntext 必须是数组\n不可以做任何推断\n\n【输出要求】\n输出为一个 JSON\
+            \ 对象（不是数组）\n不允许输出任何解释说明\n不允许输出除 JSON 外的任何内容"
+        - id: 55f8542e-5826-480f-9f1a-8e5763c117d1
+          role: user
+          text: results_list：{{#1776158942022.output#}}
+        selected: false
+        title: 汇总
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 88
+      id: '1776161231201'
+      position:
+        x: 371.00121269013084
+        y: 686.1600781683337
+      positionAbsolute:
+        x: 371.00121269013084
+        y: 686.1600781683337
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "function main({ arg1 }) {\n    const parsed = safeParse(arg1);\n  \
+          \  // 要求输出单个对象，如果不是对象（或为数组、null等）则返回空对象\n    return {result:parsed && typeof\
+          \ parsed === 'object' && !Array.isArray(parsed) ? parsed : {}};\n}\n\n\n\
+          \n\n\n\nfunction safeParse(input) {\n    if (!input) return null;\n\n  \
+          \  let str = input;\n\n    // 1. 去掉首尾空白\n    str = str.trim();\n\n    //\
+          \ 2. 去掉 ``` 包裹\n    if (str.startsWith(\"```\")) {\n        str = str.replace(/^```[\\\
+          w]*\\n?/, \"\").replace(/```$/, \"\").trim();\n    }\n\n    // 3. 截取第一个合法\
+          \ JSON（防止后面有脏数据）\n    const match = str.match(/(\\[[\\s\\S]*\\]|\\{[\\s\\\
+          S]*\\})/);\n    if (match) {\n        str = match[0];\n    }\n\n    // 4.\
+          \ 尝试直接解析\n    try {\n        return JSON.parse(str);\n    } catch (e) {}\n\
+          \n    // 5. 尝试“反转义”再解析\n    try {\n        const unescaped = str\n     \
+          \       .replace(/\\\\\"/g, '\"')\n            .replace(/\\\\\\\\/g, '\\\
+          \\');\n        return JSON.parse(unescaped);\n    } catch (e) {}\n\n   \
+          \ // 6. 再兜底：JSON字符串包裹情况\n    try {\n        return JSON.parse(JSON.parse(str));\n\
+          \    } catch (e) {}\n\n    return null;\n}"
+        code_language: javascript
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: object
+        selected: false
+        title: 转对象
+        type: code
+        variables:
+        - value_selector:
+          - '1777354806174'
+          - output
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1776161309999'
+      position:
+        x: 669.997766558481
+        y: 497.42747251944274
+      positionAbsolute:
+        x: 669.997766558481
+        y: 497.42747251944274
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1776161309999'
+          - result
+          value_type: array[object]
+          variable: result
+        selected: false
+        title: 结束 8
+        type: end
+      height: 88
+      id: '1776161393808'
+      position:
+        x: 962.989332333163
+        y: 497.42747251944274
+      positionAbsolute:
+        x: 962.989332333163
+        y: 497.42747251944274
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: ''
+        output_type: string
+        selected: false
+        title: 变量聚合
+        type: variable-aggregator
+        variables:
+        - - '1776161231201'
+          - text
+        - - '1776158523012'
+          - text
+      height: 134
+      id: '1777354806174'
+      position:
+        x: 371.00121269013084
+        y: 497.42747251944274
+      positionAbsolute:
+        x: 371.00121269013084
+        y: 497.42747251944274
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: Select the Word document (.docx) you want to convert to PDF.
+            ja_JP: Select the Word document (.docx) you want to convert to PDF.
+            pt_BR: Select the Word document (.docx) you want to convert to PDF.
+            zh_Hans: 选择您想要转换为PDF的Word文档（.docx）。
+          label:
+            en_US: Word Document
+            ja_JP: Word Document
+            pt_BR: Word Document
+            zh_Hans: Word文档
+          llm_description: The Word document file to be converted to PDF
+          max: null
+          min: null
+          name: input_file
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        params:
+          input_file: ''
+        plugin_id: sawyer-shi/file_converter
+        plugin_unique_identifier: sawyer-shi/file_converter:0.0.2@2268454bf73a9aadbdb2c7576e1197ba1d479da1ce1950b48dafd3365d2f9615
+        provider_icon: https://dify.crc.com.cn/console/api/workspaces/current/plugin/icon?tenant_id=3c4aba69-6c25-447d-b72d-4a9a5b2d26ac&filename=fb5a389786bd45e35ebd0ecca2c79c1beb90a965e191ba6bf8554ef219f47270.png
+        provider_id: sawyer-shi/file_converter/file_converter
+        provider_name: sawyer-shi/file_converter/file_converter
+        provider_type: builtin
+        selected: false
+        title: Word转PDF转换器
+        tool_configurations:
+          input_file:
+            type: variable
+            value:
+            - '1763968469220'
+            - file
+        tool_description: 将Word文档（.docx）转换为PDF格式。
+        tool_label: Word转PDF转换器
+        tool_name: word_2_pdf
+        tool_node_version: '2'
+        tool_parameters: {}
+        type: tool
+      height: 88
+      id: '1782206372801'
+      position:
+        x: -1046.501782076528
+        y: 677.7475576987214
+      positionAbsolute:
+        x: -1046.501782076528
+        y: 677.7475576987214
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        outputs:
+        - value_selector:
+          - '1769760642777'
+          - text
+          value_type: string
+          variable: text
+        selected: false
+        title: 输出 2
+        type: end
+      height: 88
+      id: '1782206460199'
+      position:
+        x: -484.01316320098886
+        y: 856.8535846838953
+      positionAbsolute:
+        x: -484.01316320098886
+        y: 856.8535846838953
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import urllib.request\nimport urllib.error\nimport zipfile\nimport\
+          \ io\nimport ssl\nfrom urllib.parse import urlparse\n\ndef main(file_url:\
+          \ str) -> dict:\n    \"\"\"\n    通过URL检测Office文件及PDF中是否包含图片\n    支持: .docx,\
+          \ .pptx, .xlsx, .pdf\n    \"\"\"\n    \n    result = {\n        'has_image':\
+          \ False,\n        'image_count': 0,\n        'file_name': '',\n        'file_size':\
+          \ 0,\n        'file_type': 'unknown',  # 新增：检测到的文件类型\n        'error': None,\n\
+          \        'debug': []\n    }\n    \n    if not file_url or not file_url.strip():\n\
+          \        result['error'] = '文件URL为空'\n        result['debug'].append('❌\
+          \ URL为空')\n        return {\"result\": result}\n    \n    result['debug'].append(f'✅\
+          \ URL: {file_url[:100]}...')\n    \n    parsed_url = urlparse(file_url)\n\
+          \    file_name = parsed_url.path.split('/')[-1] or 'unknown'\n    if file_name\
+          \ in ['file-preview', 'preview', 'download']:\n        file_name = 'document'\n\
+          \    result['file_name'] = file_name\n    result['debug'].append(f'\U0001F4C4\
+          \ 显示文件名: {file_name}')\n    \n    try:\n        ssl_context = ssl.create_default_context()\n\
+          \        ssl_context.check_hostname = False\n        ssl_context.verify_mode\
+          \ = ssl.CERT_NONE\n        \n        result['debug'].append('⏳ 开始下载文件...')\n\
+          \        req = urllib.request.Request(\n            file_url,\n        \
+          \    headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'}\n\
+          \        )\n        \n        with urllib.request.urlopen(req, timeout=60,\
+          \ context=ssl_context) as response:\n            result['debug'].append(f'✅\
+          \ HTTP状态: {response.status}')\n            \n            content_type =\
+          \ response.headers.get('Content-Type', '未知')\n            result['debug'].append(f'\U0001F4C4\
+          \ Content-Type: {content_type}')\n            \n            content_length\
+          \ = response.headers.get('Content-Length')\n            if content_length:\n\
+          \                file_size = int(content_length)\n                result['file_size']\
+          \ = file_size\n                result['debug'].append(f'\U0001F4E6 文件大小:\
+          \ {file_size} bytes ({file_size/1024:.1f} KB)')\n                if file_size\
+          \ > 200 * 1024 * 1024:  # 扩大到200MB\n                    result['error']\
+          \ = '文件超过200MB限制'\n                    result['debug'].append('❌ 文件超过200MB')\n\
+          \                    return {\"result\": result}\n            else:\n  \
+          \              result['debug'].append('⚠️ 无法获取Content-Length')\n       \
+          \     \n            file_data = response.read()\n            result['debug'].append(f'✅\
+          \ 实际下载: {len(file_data)} bytes')\n            \n            if len(file_data)\
+          \ == 0:\n                result['error'] = '下载的文件为空'\n                result['debug'].append('❌\
+          \ 文件为空')\n                return {\"result\": result}\n            \n  \
+          \          # 5. 检测文件类型并提取图片\n            file_type = detect_file_type(file_data,\
+          \ content_type)\n            result['file_type'] = file_type\n         \
+          \   result['debug'].append(f'\U0001F4CB 识别文件类型: {file_type}')\n        \
+          \    \n            if file_type == 'unknown':\n                result['error']\
+          \ = '无法识别的文件格式'\n                return {\"result\": result}\n         \
+          \   \n            # 6. 根据文件类型检测图片\n            has_image, image_count =\
+          \ detect_images_by_type(file_data, file_type)\n            result['has_image']\
+          \ = has_image\n            result['image_count'] = image_count\n       \
+          \     result['debug'].append(f'✅ 检测完成: has_image={has_image}, count={image_count}')\n\
+          \            \n    except urllib.error.URLError as e:\n        result['error']\
+          \ = f'网络错误: {str(e)}'\n        result['debug'].append(f'❌ URLError: {str(e)}')\n\
+          \    except urllib.error.HTTPError as e:\n        result['error'] = f'HTTP错误\
+          \ {e.code}: {e.reason}'\n        result['debug'].append(f'❌ HTTPError {e.code}:\
+          \ {e.reason}')\n    except Exception as e:\n        result['error'] = f'解析失败:\
+          \ {str(e)}'\n        result['debug'].append(f'❌ 异常: {str(e)}')\n    \n \
+          \   return {\"result\": result}\n\n\ndef detect_file_type(file_data: bytes,\
+          \ content_type: str) -> str:\n    \"\"\"\n    通过文件头和Content-Type检测文件类型\n\
+          \    返回: 'docx', 'pptx', 'xlsx', 'pdf', 'unknown'\n    \"\"\"\n    if len(file_data)\
+          \ < 4:\n        return 'unknown'\n    \n    header = file_data[:4]\n   \
+          \ \n    # 1. 检查PDF\n    if header[:4] == b'%PDF':\n        return 'pdf'\n\
+          \    \n    # 2. 检查ZIP类文件 (docx, pptx, xlsx)\n    if header[:2] == b'PK':\n\
+          \        try:\n            with zipfile.ZipFile(io.BytesIO(file_data), 'r')\
+          \ as test_zip:\n                namelist = test_zip.namelist()\n       \
+          \         \n                # 检查是否存在对应的目录结构\n                has_word =\
+          \ any(f.startswith('word/') for f in namelist)\n                has_ppt\
+          \ = any(f.startswith('ppt/') for f in namelist)\n                has_xl\
+          \ = any(f.startswith('xl/') for f in namelist)\n                \n     \
+          \           if has_word:\n                    return 'docx'\n          \
+          \      elif has_ppt:\n                    return 'pptx'\n              \
+          \  elif has_xl:\n                    return 'xlsx'\n                else:\n\
+          \                    # 可能是其他ZIP格式，用Content-Type辅助判断\n                  \
+          \  if 'presentationml' in content_type:\n                        return\
+          \ 'pptx'\n                    elif 'spreadsheetml' in content_type:\n  \
+          \                      return 'xlsx'\n                    elif 'wordprocessingml'\
+          \ in content_type:\n                        return 'docx'\n            \
+          \        return 'unknown'\n        except:\n            return 'unknown'\n\
+          \    \n    # 3. 其他格式\n    return 'unknown'\n\n\ndef detect_images_by_type(file_data:\
+          \ bytes, file_type: str) -> tuple:\n    \"\"\"\n    根据文件类型检测图片\n    \"\"\
+          \"\n    if file_type == 'docx':\n        return detect_images_in_docx(file_data)\n\
+          \    elif file_type == 'pptx':\n        return detect_images_in_pptx(file_data)\n\
+          \    elif file_type == 'xlsx':\n        return detect_images_in_xlsx(file_data)\n\
+          \    elif file_type == 'pdf':\n        return detect_images_in_pdf(file_data)\n\
+          \    else:\n        return (False, 0)\n\n\ndef detect_images_in_docx(file_data:\
+          \ bytes) -> tuple:\n    \"\"\"检测docx中的图片\"\"\"\n    try:\n        with zipfile.ZipFile(io.BytesIO(file_data),\
+          \ 'r') as docx_zip:\n            file_list = docx_zip.namelist()\n     \
+          \       \n            image_extensions = {'.jpg', '.jpeg', '.png', '.gif',\
+          \ '.bmp', '.tiff', '.tif', '.webp', '.svg', '.emf', '.wmf'}\n          \
+          \  valid_images = []\n            \n            for filename in file_list:\n\
+          \                if filename.startswith('word/media/'):\n              \
+          \      ext = '.' + filename.split('.')[-1].lower() if '.' in filename else\
+          \ ''\n                    if ext in image_extensions:\n                \
+          \        if verify_image_header(docx_zip, filename):\n                 \
+          \           valid_images.append(filename)\n            \n            return\
+          \ (len(valid_images) > 0, len(valid_images))\n    except:\n        return\
+          \ (False, 0)\n\n\ndef detect_images_in_pptx(file_data: bytes) -> tuple:\n\
+          \    \"\"\"检测pptx中的图片\"\"\"\n    try:\n        with zipfile.ZipFile(io.BytesIO(file_data),\
+          \ 'r') as pptx_zip:\n            file_list = pptx_zip.namelist()\n     \
+          \       \n            image_extensions = {'.jpg', '.jpeg', '.png', '.gif',\
+          \ '.bmp', '.tiff', '.tif', '.webp', '.svg', '.emf', '.wmf'}\n          \
+          \  valid_images = []\n            \n            # PPT中图片可能在 ppt/media/ 或\
+          \ ppt/slideLayouts/ 等目录\n            for filename in file_list:\n      \
+          \          if '/media/' in filename and filename.startswith('ppt/'):\n \
+          \                   ext = '.' + filename.split('.')[-1].lower() if '.' in\
+          \ filename else ''\n                    if ext in image_extensions:\n  \
+          \                      if verify_image_header(pptx_zip, filename):\n   \
+          \                         valid_images.append(filename)\n            \n\
+          \            return (len(valid_images) > 0, len(valid_images))\n    except:\n\
+          \        return (False, 0)\n\n\ndef detect_images_in_xlsx(file_data: bytes)\
+          \ -> tuple:\n    \"\"\"检测xlsx中的图片（Excel中的嵌入图片和OLE对象）\"\"\"\n    try:\n \
+          \       with zipfile.ZipFile(io.BytesIO(file_data), 'r') as xlsx_zip:\n\
+          \            file_list = xlsx_zip.namelist()\n            \n           \
+          \ image_extensions = {'.jpg', '.jpeg', '.png', '.gif', '.bmp', '.tiff',\
+          \ '.tif', '.webp'}\n            valid_images = []\n            \n      \
+          \      # XLSX中图片可能在 xl/media/ 或 xl/drawings/ 目录\n            for filename\
+          \ in file_list:\n                # 检查 media 目录\n                if filename.startswith('xl/media/'):\n\
+          \                    ext = '.' + filename.split('.')[-1].lower() if '.'\
+          \ in filename else ''\n                    if ext in image_extensions:\n\
+          \                        if verify_image_header(xlsx_zip, filename):\n \
+          \                           valid_images.append(filename)\n            \
+          \    # 检查 OLE 对象（嵌入的图片可能以bin形式存储）\n                elif filename.startswith('xl/embeddings/')\
+          \ and filename.endswith('.bin'):\n                    # 尝试读取并验证是否为图片\n \
+          \                   try:\n                        with xlsx_zip.open(filename)\
+          \ as f:\n                            header = f.read(12)\n             \
+          \               if is_valid_image_header(header):\n                    \
+          \            valid_images.append(filename)\n                    except:\n\
+          \                        continue\n            \n            return (len(valid_images)\
+          \ > 0, len(valid_images))\n    except:\n        return (False, 0)\n\n\n\
+          def detect_images_in_pdf(file_data: bytes) -> tuple:\n    \"\"\"检测PDF中的图片（通过扫描\
+          \ /XObject 和图像流）\"\"\"\n    try:\n        # 简单检测：扫描PDF中的图像标记\n        #\
+          \ 更准确的检测需要完整解析PDF，这里使用模式匹配\n        content = file_data[:500000]  # 只扫描前500KB，避免大文件性能问题\n\
+          \        \n        # 检测常见的PDF图像标记\n        patterns = [\n            b'/XObject',\n\
+          \            b'/Image',\n            b'/Subtype /Image',\n            b'/Subtype/Image',\n\
+          \            b'/Filter /DCTDecode',  # JPEG\n            b'/Filter /FlateDecode',\
+          \  # 可能包含图片\n            b'/Filter /JPXDecode',   # JPEG2000\n         \
+          \   b'/Filter /CCITTFaxDecode',  # TIFF\n            b'/Width',        \
+          \       # 图像宽度属性\n            b'/Height',              # 图像高度属性\n      \
+          \      b'/ColorSpace'           # 颜色空间\n        ]\n        \n        # 如果文件较大，读取更多内容\n\
+          \        if len(file_data) > 500000:\n            content += file_data[500000:1000000]\n\
+          \        \n        # 统计匹配次数\n        match_count = 0\n        for pattern\
+          \ in patterns:\n            if pattern in content:\n                match_count\
+          \ += 1\n        \n        # 如果匹配到多个图像相关标记，认为包含图片\n        has_image = match_count\
+          \ >= 3\n        image_count = match_count if has_image else 0\n        \n\
+          \        return (has_image, image_count)\n        \n    except:\n      \
+          \  return (False, 0)\n\n\ndef verify_image_header(zip_obj, filename) ->\
+          \ bool:\n    \"\"\"验证ZIP中文件的图片头\"\"\"\n    try:\n        with zip_obj.open(filename)\
+          \ as img_file:\n            header = img_file.read(12)\n            return\
+          \ is_valid_image_header(header)\n    except:\n        return False\n\n\n\
+          def is_valid_image_header(header: bytes) -> bool:\n    \"\"\"判断是否为有效的图片文件头\"\
+          \"\"\n    if len(header) < 4:\n        return False\n    \n    # JPEG\n\
+          \    if header.startswith(b'\\xFF\\xD8\\xFF'):\n        return True\n  \
+          \  # PNG\n    if header.startswith(b'\\x89PNG'):\n        return True\n\
+          \    # GIF\n    if header.startswith(b'GIF87a') or header.startswith(b'GIF89a'):\n\
+          \        return True\n    # BMP\n    if header.startswith(b'BM'):\n    \
+          \    return True\n    # WEBP\n    if header.startswith(b'RIFF') and (b'WEBP'\
+          \ in header[:12] or b'webp' in header[:12]):\n        return True\n    #\
+          \ EMF\n    if header.startswith(b'\\x00\\x00\\x01\\x00'):\n        return\
+          \ True\n    # WMF\n    if header.startswith(b'\\x01\\x00\\x09\\x00'):\n\
+          \        return True\n    # SVG (XML)\n    if header.startswith(b'<?xml')\
+          \ or header.startswith(b'<svg') or header.startswith(b'<!DOCTYPE'):\n  \
+          \      return True\n    \n    return False"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: object
+        selected: false
+        title: 代码执行 3
+        type: code
+        variables:
+        - value_selector:
+          - '1763968469220'
+          - file
+          - url
+          value_type: file
+          variable: file_url
+      height: 52
+      id: '1782207135587'
+      position:
+        x: -1166.3476230192232
+        y: 880.4027060467637
+      positionAbsolute:
+        x: -1166.3476230192232
+        y: 880.4027060467637
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        outputs:
+        - value_selector:
+          - '1782207135587'
+          - result
+          value_type: object
+          variable: result
+        selected: false
+        title: 输出 3
+        type: end
+      height: 88
+      id: '1782212770812'
+      position:
+        x: -864.3476230192232
+        y: 880.4027060467637
+      positionAbsolute:
+        x: -864.3476230192232
+        y: 880.4027060467637
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: 1233.218699468082
+      y: -393.27163242361917
+      zoom: 0.7845840645850827
+  rag_pipeline_variables: []

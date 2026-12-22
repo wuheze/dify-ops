@@ -1,0 +1,673 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 制度审核可行性验证
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: tool
+      id: 1776998290774-source-1776999275398-target
+      source: '1776998290774'
+      sourceHandle: source
+      target: '1776999275398'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: tool
+      id: 1776998290774-source-1776999309095-target
+      source: '1776998290774'
+      sourceHandle: source
+      target: '1776999309095'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 1776999275398-source-1777001133024-target
+      source: '1776999275398'
+      sourceHandle: source
+      target: '1777001133024'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 1776999309095-source-1777001135465-target
+      source: '1776999309095'
+      sourceHandle: source
+      target: '1777001135465'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1777001133024-source-1777001222198-target
+      source: '1777001133024'
+      sourceHandle: source
+      target: '1777001222198'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1777001135465-source-1777001227081-target
+      source: '1777001135465'
+      sourceHandle: source
+      target: '1777001227081'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1777001227081-source-1777015048979-target
+      source: '1777001227081'
+      sourceHandle: source
+      target: '1777015048979'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1777015048979-source-1777001210008-target
+      source: '1777015048979'
+      sourceHandle: source
+      target: '1777001210008'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1777001222198-source-1777015048979-target
+      source: '1777001222198'
+      sourceHandle: source
+      target: '1777015048979'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          default:
+            base64Url: ''
+            id: c3ea78ca-f151-478d-bebb-99a2c4a3c5bf
+            name: 华润集团EHS年度考核实施细则.pdf
+            originalFile: {}
+            progress: 100
+            size: 232529
+            supportFileType: document
+            transferMethod: local_file
+            type: application/pdf
+            uploadedId: 0fb996a3-c760-4a35-81b1-f2ce8b16f946
+          label: 上位制度
+          max_length: 48
+          options: []
+          required: true
+          type: file
+          variable: superior_system
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          default:
+            base64Url: ''
+            id: 10f513be-daac-4957-983e-7b5bb6f0606f
+            name: 华润五丰有限公司EHSQ管理年度考核实施细则（2022版）.pdf
+            originalFile: {}
+            progress: 100
+            size: 395458
+            supportFileType: document
+            transferMethod: local_file
+            type: application/pdf
+            uploadedId: 478a8af2-c12f-40fb-92b6-1daec774a6c6
+          label: 下位制度
+          max_length: 48
+          options: []
+          required: true
+          type: file
+          variable: lowlevel_system
+      height: 135
+      id: '1776998290774'
+      position:
+        x: 80
+        y: 282
+      positionAbsolute:
+        x: 80
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: file
+            ja_JP: file
+            pt_BR: file
+            zh_Hans: file
+          label:
+            en_US: 文件
+            ja_JP: 文件
+            pt_BR: 文件
+            zh_Hans: 文件
+          llm_description: file
+          max: null
+          min: null
+          name: file
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: RULE、OTHER
+            ja_JP: RULE、OTHER
+            pt_BR: RULE、OTHER
+            zh_Hans: RULE、OTHER
+          label:
+            en_US: 类型
+            ja_JP: 类型
+            pt_BR: 类型
+            zh_Hans: 类型
+          llm_description: RULE、OTHER
+          max: null
+          min: null
+          name: type
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          file: ''
+          type: ''
+        provider_id: 4a33dff4-a56a-4b8c-b2fc-0e92ab57527f
+        provider_name: 文档解析
+        provider_type: workflow
+        selected: false
+        title: 上位制度解析
+        tool_configurations: {}
+        tool_description: 文档解析、图片识别、OCR解析
+        tool_label: 文档解析
+        tool_name: wen_dang_jie_xi
+        tool_node_version: '2'
+        tool_parameters:
+          file:
+            type: variable
+            value:
+            - '1776998290774'
+            - superior_system
+          type:
+            type: mixed
+            value: OTHER
+        type: tool
+      height: 52
+      id: '1776999275398'
+      position:
+        x: 382
+        y: 225
+      positionAbsolute:
+        x: 382
+        y: 225
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: file
+            ja_JP: file
+            pt_BR: file
+            zh_Hans: file
+          label:
+            en_US: 文件
+            ja_JP: 文件
+            pt_BR: 文件
+            zh_Hans: 文件
+          llm_description: file
+          max: null
+          min: null
+          name: file
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: RULE、OTHER
+            ja_JP: RULE、OTHER
+            pt_BR: RULE、OTHER
+            zh_Hans: RULE、OTHER
+          label:
+            en_US: 类型
+            ja_JP: 类型
+            pt_BR: 类型
+            zh_Hans: 类型
+          llm_description: RULE、OTHER
+          max: null
+          min: null
+          name: type
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          file: ''
+          type: ''
+        provider_id: 4a33dff4-a56a-4b8c-b2fc-0e92ab57527f
+        provider_name: 文档解析
+        provider_type: workflow
+        selected: false
+        title: 下位制度解析
+        tool_configurations: {}
+        tool_description: 文档解析、图片识别、OCR解析
+        tool_label: 文档解析
+        tool_name: wen_dang_jie_xi
+        tool_node_version: '2'
+        tool_parameters:
+          file:
+            type: variable
+            value:
+            - '1776998290774'
+            - lowlevel_system
+          type:
+            type: mixed
+            value: OTHER
+        type: tool
+      height: 52
+      id: '1776999309095'
+      position:
+        x: 382
+        y: 373
+      positionAbsolute:
+        x: 382
+        y: 373
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: bbdb758d-3097-450d-b672-fadefefeddd6
+          role: system
+          text: "你是制度解析专家。\n\n请将输入的制度文本拆解为结构化条款，要求：\n\n1. 按条款粒度拆分（不要按段落随意切）\n2. 每个条款输出：\n\
+            \   - 条款编号\n   - 条款标题（若无则概括）\n   - 条款内容（原文）\n   - 关键词（3-5个）\n   - 约束类型（从以下选择：强制\
+            \ / 禁止 / 条件 / 流程 / 描述）\n\n3. 输出必须为JSON数组，不要解释\n\n输出格式参考：\n[\n{\n\"条款编号\"\
+            : \"3.2\",\n\"条款标题\": \"安全事故上报\",\n\"条款内容\": \"发生1人及以上安全事故需在24小时内上报\"\
+            ,\n\"关键词\": [\"安全事故\", \"上报\", \"人数\", \"时限\"],\n\"约束类型\": \"强制/禁止/条件/流程\"\
+            \n}\n]"
+        - id: 55e1c3e6-7835-41ae-af39-d4bf4bb5fbeb
+          role: user
+          text: '【制度文本】
+
+            {{#1776999275398.text#}}'
+        selected: true
+        title: LLM
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 88
+      id: '1777001133024'
+      position:
+        x: 769
+        y: 235
+      positionAbsolute:
+        x: 769
+        y: 235
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: d1946fd1-7159-4029-93b7-2f070b0b5945
+          role: system
+          text: "你是制度解析专家。\n\n请将输入的制度文本拆解为结构化条款，要求：\n\n1. 按条款粒度拆分（不要按段落随意切）\n2. 每个条款输出：\n\
+            \   - 条款编号\n   - 条款标题（若无则概括）\n   - 条款内容（原文）\n   - 关键词（3-5个）\n   - 约束类型（从以下选择：强制\
+            \ / 禁止 / 条件 / 流程 / 描述）\n\n3. 输出必须为JSON数组，不要解释\n\n输出格式参考：\n[\n{\n\"条款编号\"\
+            : \"3.2\",\n\"条款标题\": \"安全事故上报\",\n\"条款内容\": \"发生1人及以上安全事故需在24小时内上报\"\
+            ,\n\"关键词\": [\"安全事故\", \"上报\", \"人数\", \"时限\"],\n\"约束类型\": \"强制/禁止/条件/流程\"\
+            \n}\n]"
+        - id: 6fa1fef8-12f4-40f9-bf9a-e356904c097f
+          role: user
+          text: '【制度文本】
+
+            {{#1776999309095.text#}}
+
+
+            '
+        selected: false
+        title: LLM 2
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 88
+      id: '1777001135465'
+      position:
+        x: 684
+        y: 373
+      positionAbsolute:
+        x: 684
+        y: 373
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1777015048979'
+          - text
+          value_type: string
+          variable: result
+        selected: false
+        title: 结束
+        type: end
+      height: 88
+      id: '1777001210008'
+      position:
+        x: 1988
+        y: 350
+      positionAbsolute:
+        x: 1988
+        y: 350
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "\nfunction main({arg1}) {\n    return {\n        result: JSON.parse(arg1)\n\
+          \    }\n}\n"
+        code_language: javascript
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: array[object]
+        selected: false
+        title: 代码执行
+        type: code
+        variables:
+        - value_selector:
+          - '1777001133024'
+          - text
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1777001222198'
+      position:
+        x: 1016
+        y: 225
+      positionAbsolute:
+        x: 1016
+        y: 225
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "\nfunction main({arg1}) {\n    return {\n        result: JSON.parse(arg1)\n\
+          \    }\n}\n"
+        code_language: javascript
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: array[object]
+        selected: false
+        title: 代码执行 2
+        type: code
+        variables:
+        - value_selector:
+          - '1777001135465'
+          - text
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1777001227081'
+      position:
+        x: 1016
+        y: 382
+      positionAbsolute:
+        x: 1016
+        y: 382
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 19b08462-c911-410f-b004-7ef0bc7a757f
+          role: system
+          text: "你是制度合规审查专家。\n\n请对比“集团制度条款”和“业务制度条款”，判断业务条款是否符合集团要求。\n\n【判断类型】\n必须从以下选择：\n\
+            - 一致\n- 未涉及（业务制度未覆盖该要求）\n- 相反（业务制度与集团要求方向相反）\n- 稀释（业务制度弱化了集团要求）\n- 更严格（业务制度比集团更严格）\n\
+            \n【判断标准说明】\n- 未涉及：集团有明确要求，但业务制度没有任何相关内容\n- 相反：如“必须上报” vs “无需上报”\n- 稀释：如“1人以上”变为“3人以上”\n\
+            - 更严格：如“24小时”变为“12小时”\n\n【输出格式】\n{\n  \"结论\": \"\",\n  \"差异说明\": \"\"\
+            ,\n  \"风险等级\": \"高/中/低\",\n  \"依据\": \"引用关键原文\"\n}\n\n"
+        - id: 87983247-34b0-4c69-bcd6-4f71b8639c96
+          role: user
+          text: '【集团条款】
+
+            {{#1777001133024.text#}}
+
+
+            【业务条款】
+
+            {{#1777001135465.text#}}'
+        selected: false
+        title: LLM 3
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 88
+      id: '1777015048979'
+      position:
+        x: 1500
+        y: 325
+      positionAbsolute:
+        x: 1500
+        y: 325
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: -484
+      y: 85.5
+      zoom: 1
+  rag_pipeline_variables: []

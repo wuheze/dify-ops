@@ -1,0 +1,609 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: FlowToken
+  use_icon_as_answer_icon: false
+dependencies: []
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1791967144686-source-1791968911723-target
+      source: '1791967144686'
+      sourceHandle: source
+      target: '1791968911723'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1791968911723-source-1792145443796-target
+      source: '1791968911723'
+      sourceHandle: source
+      target: '1792145443796'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: http-request
+      id: 1792145443796-true-1791967224132-target
+      source: '1792145443796'
+      sourceHandle: 'true'
+      target: '1791967224132'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: http-request
+      id: 1792145443796-false-17921454690760-target
+      source: '1792145443796'
+      sourceHandle: 'false'
+      target: '17921454690760'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: variable-aggregator
+      id: 1791967224132-source-1792146957157-target
+      source: '1791967224132'
+      sourceHandle: source
+      target: '1792146957157'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: end
+      id: 1792146957157-source-1792032834728-target
+      source: '1792146957157'
+      sourceHandle: source
+      target: '1792032834728'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: variable-aggregator
+      id: 17921454690760-source-1792146957157-target
+      source: '17921454690760'
+      sourceHandle: source
+      target: '1792146957157'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - default: ''
+          hide: true
+          hint: ''
+          label: 大模型返回信息
+          max_length: 9999999
+          options: []
+          placeholder: ''
+          required: false
+          type: json_object
+          variable: LLM_msg
+        - default: ''
+          hint: ''
+          label: 元信息
+          max_length: 999999
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: meta
+        - default: ''
+          hint: ''
+          label: workflowId
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: workflowId
+        - default: ''
+          hint: ''
+          label: workflowRunId
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: workflowRunId
+        - default: ''
+          hide: true
+          hint: ''
+          label: 模型名称
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: modelName
+        - default: ''
+          hide: true
+          hint: ''
+          label: 节点名称
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: nodeName
+        - default: ''
+          hide: true
+          hint: ''
+          label: LLM_msgs
+          max_length: 999999999
+          options: []
+          placeholder: ''
+          required: false
+          type: paragraph
+          variable: LLM_msgs
+      height: 265
+      id: '1791967144686'
+      position:
+        x: -27.962789784801316
+        y: 260
+      positionAbsolute:
+        x: -27.962789784801316
+        y: 260
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - type: text
+            value: "{\n    \"REQUEST\": {\n        \"API_ATTRS\": {\n            \"\
+              App_Sub_ID\": \"0000006Y000A\",\n            \"App_Token\": \"f67d9ef0796443839c522008e11cc4ed\"\
+              ,\n            \"Api_ID\": \"crc.crccia.IAA.workflow.log\",\n      \
+              \      \"Api_Version\": \"2.0\",\n            \"Time_Stamp\": \"{{#1791968911723.timestamp#}}\"\
+              ,\n            \"User_Token\": \"\",\n            \"Sign\": \"NO_SIGN\"\
+              ,\n            \"Partner_ID\": \"00000000\",\n            \"Sys_ID\"\
+              : \"0000006Y\"\n        },\n        \"REQUEST_DATA\": {{#1791968911723.REQUEST_DATA#}}\n\
+              \    }\n}"
+          type: raw-text
+        headers: 'Content-Type:application/json;charset=UTF-8
+
+          Accept:application/json'
+        method: post
+        params: ssdp:{{#1791968911723.ssdp#}}
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: HTTP 请求
+        type: http-request
+        url: '{{#1791968911723.REQUEST_URL#}}'
+        variables: []
+      height: 124
+      id: '1791967224132'
+      position:
+        x: 945.6328887254474
+        y: 295.9330786149614
+      positionAbsolute:
+        x: 945.6328887254474
+        y: 295.9330786149614
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import json\nimport base64\nfrom datetime import datetime, timezone,\
+          \ timedelta\n\n\ndef _safe_json(raw):\n    \"\"\"解析 JSON 字符串（主要用于 meta /\
+          \ LLM_msgs）；兼容中文引号 + 多层嵌套；失败返回空\"\"\"\n    if raw is None:\n        return\
+          \ {}\n    if isinstance(raw, (dict, list)):\n        return raw\n    if\
+          \ not isinstance(raw, str):\n        return {}\n    s = raw.strip().lstrip('\\\
+          ufeff')\n    for _ in range(5):\n        try:\n            parsed = json.loads(s)\n\
+          \        except Exception:\n            fixed = (s.replace('“', '\"').replace('”',\
+          \ '\"')\n                      .replace('‘', \"'\").replace('’', \"'\")\n\
+          \                      .replace('：', ':').replace('，', ','))\n         \
+          \   try:\n                parsed = json.loads(fixed)\n            except\
+          \ Exception:\n                return {}\n        if isinstance(parsed, str):\n\
+          \            s = parsed.strip()\n            continue\n        return parsed\
+          \ if isinstance(parsed, (dict, list)) else {}\n    return {}\n\n\ndef _to_int(v,\
+          \ default=0):\n    try:\n        return int(v)\n    except Exception:\n\
+          \        try:\n            return int(float(v))\n        except Exception:\n\
+          \            return default\n\n\ndef _to_float(v, default=0.0):\n    try:\n\
+          \        return float(v)\n    except Exception:\n        return default\n\
+          \n\ndef _pick(d, *keys, default=\"\"):\n    for k in keys:\n        if isinstance(d,\
+          \ dict) and k in d and d.get(k) not in (None, \"\"):\n            return\
+          \ d.get(k)\n    return default\n\n\ndef _normalize_list(raw):\n    \"\"\"\
+          把入参统一成 list[dict]：\n    - None / \"\" -> []\n    - dict      -> [dict]\n\
+          \    - list      -> 逐项过滤，只保留 dict（字符串项尝试 json 解析）\n    - str       -> 解析成\
+          \ dict 或 list 后再处理\n    \"\"\"\n    if raw is None or raw == \"\":\n   \
+          \     return []\n    if isinstance(raw, str):\n        parsed = _safe_json(raw)\n\
+          \        if parsed == {} and not raw.strip().startswith((\"{\", \"[\")):\n\
+          \            return []\n        return _normalize_list(parsed)\n    if isinstance(raw,\
+          \ dict):\n        return [raw]\n    if isinstance(raw, list):\n        out\
+          \ = []\n        for item in raw:\n            if isinstance(item, dict):\n\
+          \                out.append(item)\n            elif isinstance(item, str):\n\
+          \                p = _safe_json(item)\n                if isinstance(p,\
+          \ dict) and p:\n                    out.append(p)\n        return out\n\
+          \    return []\n\n\n# ===== 环境相关常量 =====\nTEST_URL = \"https://ecsb-uat.crcloud.com:443/ecsb/gw/soa/rs/\"\
+          \nPROD_URL = \"https://ecsb.crcloud.com/ecsb/gw/soa/rf\"\n\nTEST_SSDP_PARAMS\
+          \ = (\n    \"Api_ID=crc.crccia.IAA.workflow.log\"\n    \"&Api_Version=2.0\"\
+          \n    \"&App_Sub_ID=0000006Y000A\"\n    \"&App_Token=f67d9ef0796443839c522008e11cc4ed\"\
+          \n    \"&ENV=test\"\n    \"&Partner_ID=00000000\"\n    \"&Sign=NO_SIGN\"\
+          \n    \"&Sys_ID=0000006Y\"\n    \"&Time_Stamp={ts}\"\n    \"&User_Token=\"\
+          \n)\nPROD_SSDP_PARAMS = (\n    \"Api_ID=crinfo.crccia.IAA.workflow.log\"\
+          \n    \"&Api_Version=1.0\"\n    \"&App_Sub_ID=0006004D000A\"\n    \"&App_Token=9db6da2eda3046e0a424b6e7227a8462\"\
+          \n    \"&Partner_ID=00060000\"\n    \"&Sign=NO_SIGN\"\n    \"&Sys_ID=0006004D\"\
+          \n    \"&Time_Stamp={ts}\"\n    \"&User_Token=\"\n)\n\n\ndef _now_ts():\n\
+          \    \"\"\"北京时间 UTC+8，格式：YYYY-MM-DD HH:MM:SS:mmm\"\"\"\n    dt = datetime.now(timezone.utc).astimezone(timezone(timedelta(hours=8)))\n\
+          \    return dt.strftime('%Y-%m-%d %H:%M:%S:') + f\"{dt.microsecond // 1000:03d}\"\
+          \n\n\ndef _build_item(workflow_id, workflow_run_id, item, meta_obj, default_model,\
+          \ default_node, env):\n    \"\"\"把单条 {usage, modelName, nodeName} 拼成一个上报对象\"\
+          \"\"\n    # item 里 usage 可能是 dict，也可能是字符串；也可能直接把 usage 字段平铺在顶层\n    raw_usage\
+          \ = item.get(\"usage\") if isinstance(item, dict) else None\n    if raw_usage\
+          \ is None and isinstance(item, dict):\n        # 兼容：item 本身就是 usage\n  \
+          \      raw_usage = item\n    usage = raw_usage if isinstance(raw_usage,\
+          \ dict) else _safe_json(raw_usage)\n    if not isinstance(usage, dict):\n\
+          \        usage = {}\n\n    model_name = _pick(item, \"modelName\", \"model_name\"\
+          , \"model\", default=default_model or \"\")\n    node_name = _pick(item,\
+          \ \"nodeName\", \"node_name\", \"node\", default=default_node or \"\")\n\
+          \n    prompt_tokens = _to_int(_pick(usage, \"prompt_tokens\", \"promptTokens\"\
+          , default=0))\n    completion_tokens = _to_int(_pick(usage, \"completion_tokens\"\
+          , \"completionTokens\", default=0))\n    total_tokens = _to_int(\n     \
+          \   _pick(usage, \"total_tokens\", \"totalTokens\", default=prompt_tokens\
+          \ + completion_tokens)\n    )\n    latency = _to_float(_pick(usage, \"latency\"\
+          , \"latency_seconds\", default=0))\n    ttf = _to_float(\n        _pick(usage,\
+          \ \"time_to_first_token\", \"timeToFirst_token\", \"time_toFirstToken\"\
+          , default=0)\n    )\n    ttg = _to_float(_pick(usage, \"time_to_generate\"\
+          , \"timeToGenerate\", default=0))\n\n    return {\n        \"workflowId\"\
+          : workflow_id,\n        \"workflowRunId\": workflow_run_id,\n        \"\
+          apiId\": _pick(meta_obj, \"apiId\", \"api_id\", \"API_ID\"),\n        \"\
+          createBy\": _pick(meta_obj, \"createBy\", \"create_by\", \"CREAT_BY\"),\n\
+          \        \"nodeName\": node_name,\n        \"modelName\": model_name,\n\
+          \        \"promptTokens\": prompt_tokens,\n        \"completionTokens\"\
+          : completion_tokens,\n        \"totalTokens\": total_tokens,\n        \"\
+          latency\": latency,\n        \"timeToFirstToken\": ttf,\n        \"timeToGenerate\"\
+          : ttg,\n        \"env\": env,\n        \"tenantCode\": _pick(meta_obj, \"\
+          tenantCode\", \"tenant_code\", \"TENANT_CODE\"),\n        \"businessId\"\
+          : _pick(meta_obj, \"businessId\", \"business_id\", \"BUSINESS_ID\"),\n \
+          \       \"systemCode\": _pick(meta_obj, \"systemCode\", \"system_code\"\
+          , \"SYSTEM_CODE\"),\n    }\n\n\ndef main(workflowId: str, workflowRunId:\
+          \ str, meta: str,\n         modelName: str = \"\", nodeName: str = \"\"\
+          ,\n         LLM_msg: dict = None, LLM_msgs: str = None) -> dict:\n    \"\
+          \"\"LLM_msg 与 LLM_msgs 均为选填，二选一：\n       - LLM_msg  单个对象 -> REQUEST_DATA\
+          \ 为 [{...}]\n       - LLM_msgs 批量（字符串或数组）-> REQUEST_DATA 为 [{...}, {...},\
+          \ ...]\n       两者都传时以 LLM_msgs 为准。\n    \"\"\"\n    meta_obj = _safe_json(meta)\n\
+          \n    # ---- 环境判定（提前，供每条数据使用）----\n    env = _pick(meta_obj, \"env\", \"\
+          ENV\", \"enviroment\", \"environment\", default=\"local\")\n    if str(env).strip().lower()\
+          \ == \"uat\":\n        env = \"sit\"\n\n    # ---- 归一化入参 ----\n    batch\
+          \ = _normalize_list(LLM_msgs)\n    if not batch:\n        single = _normalize_list(LLM_msg)\n\
+          \        batch = single  # 单个 -> [{...}]；都为空 -> []\n\n    # ---- 组装 REQUEST_DATA（始终为数组）----\n\
+          \    request_list = [\n        _build_item(workflowId, workflowRunId, item,\
+          \ meta_obj, modelName, nodeName, env)\n        for item in batch\n    ]\n\
+          \    request_data = json.dumps(request_list, ensure_ascii=False)\n\n   \
+          \ # ---- 时间戳 + ssdp ----\n    ts = _now_ts()\n    env_lower = str(env).strip().lower()\n\
+          \    is_prod = env_lower in (\"prd\", \"prod\")\n\n    if is_prod:\n   \
+          \     url_prefix = PROD_URL\n        ssdp_raw = PROD_SSDP_PARAMS.format(ts=ts)\n\
+          \    else:\n        url_prefix = TEST_URL\n        ssdp_raw = TEST_SSDP_PARAMS.format(ts=ts)\n\
+          \n    ssdp = base64.b64encode(ssdp_raw.encode('utf-8')).decode('utf-8')\n\
+          \n    return {\n        \"REQUEST_DATA\": request_data,\n        \"ssdp\"\
+          : ssdp,\n        \"REQUEST_URL\": url_prefix,\n        \"REQUEST_SSDP_PARAMS\"\
+          : ssdp_raw,\n        \"timestamp\": ts,\n        \"env\": env,\n    }\n"
+        code_language: python3
+        outputs:
+          REQUEST_DATA:
+            children: null
+            type: string
+          REQUEST_SSDP_PARAMS:
+            children: null
+            type: string
+          REQUEST_URL:
+            children: null
+            type: string
+          env:
+            children: null
+            type: string
+          ssdp:
+            children: null
+            type: string
+          timestamp:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行
+        type: code
+        variables:
+        - value_selector:
+          - '1791967144686'
+          - workflowId
+          value_type: string
+          variable: workflowId
+        - value_selector:
+          - '1791967144686'
+          - workflowRunId
+          value_type: string
+          variable: workflowRunId
+        - value_selector:
+          - '1791967144686'
+          - meta
+          value_type: string
+          variable: meta
+        - value_selector:
+          - '1791967144686'
+          - LLM_msg
+          value_type: string
+          variable: LLM_msg
+        - value_selector:
+          - '1791967144686'
+          - modelName
+          value_type: string
+          variable: modelName
+        - value_selector:
+          - '1791967144686'
+          - nodeName
+          value_type: string
+          variable: nodeName
+        - value_selector:
+          - '1791967144686'
+          - LLM_msgs
+          value_type: string
+          variable: LLM_msgs
+      height: 52
+      id: '1791968911723'
+      position:
+        x: 278.14515208975354
+        y: 281
+      positionAbsolute:
+        x: 278.14515208975354
+        y: 281
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1792146957157'
+          - body
+          - output
+          value_type: object
+          variable: body
+        - value_selector:
+          - '1792146957157'
+          - status_code
+          - output
+          value_type: object
+          variable: status_code
+        selected: false
+        title: 输出
+        type: end
+      height: 114
+      id: '1792032834728'
+      position:
+        x: 1708.4506584250323
+        y: 315.46095064991107
+      positionAbsolute:
+        x: 1708.4506584250323
+        y: 315.46095064991107
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is not
+            id: b9bfd0fb-0c2e-4801-8257-bb103faf195a
+            value: prd
+            varType: string
+            variable_selector:
+            - '1791968911723'
+            - env
+          - comparison_operator: is not
+            id: 6e26a1c3-59c4-42ab-b46f-53b86652b864
+            value: prod
+            varType: string
+            variable_selector:
+            - '1791968911723'
+            - env
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: 条件分支
+        type: if-else
+      height: 150
+      id: '1792145443796'
+      position:
+        x: 645.6328887254474
+        y: 281
+      positionAbsolute:
+        x: 645.6328887254474
+        y: 281
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - type: text
+            value: '{{#1791968911723.REQUEST_DATA#}}'
+          type: raw-text
+        desc: ''
+        headers: 'Content-Type:application/json;charset=UTF-8
+
+          Accept:application/json'
+        isInIteration: false
+        isInLoop: false
+        method: post
+        params: ssdp:{{#1791968911723.ssdp#}}
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: HTTP 请求 (1)
+        type: http-request
+        url: '{{#1791968911723.REQUEST_URL#}}'
+        variables: []
+      height: 124
+      id: '17921454690760'
+      position:
+        x: 945.6328887254474
+        y: 443.68024865972734
+      positionAbsolute:
+        x: 945.6328887254474
+        y: 443.68024865972734
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        advanced_settings:
+          group_enabled: true
+          groups:
+          - groupId: 8c5348d3-c205-4e0a-ba5a-812fa09dd4cc
+            group_name: body
+            output_type: string
+            variables:
+            - - '1791967224132'
+              - body
+            - - '17921454690760'
+              - body
+          - groupId: 174aa4ff-0544-4ed6-b99d-5162a6bd634c
+            group_name: status_code
+            output_type: number
+            variables:
+            - - '1791967224132'
+              - status_code
+            - - '17921454690760'
+              - status_code
+        output_type: string
+        selected: false
+        title: 变量聚合器
+        type: variable-aggregator
+        variables:
+        - - '1791967224132'
+          - body
+        - - '17921454690760'
+          - body
+      height: 214
+      id: '1792146957157'
+      position:
+        x: 1323.4469801552514
+        y: 315.46095064991107
+      positionAbsolute:
+        x: 1323.4469801552514
+        y: 315.46095064991107
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: -294.94174776217585
+      y: 84.93293610916389
+      zoom: 1
+  rag_pipeline_variables: []

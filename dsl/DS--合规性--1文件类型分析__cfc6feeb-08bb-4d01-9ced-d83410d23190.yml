@@ -1,0 +1,879 @@
+app:
+  description: 合规性只针对采购文件进行处理
+  icon: one
+  icon_background: '#FFE4E8'
+  icon_type: emoji
+  mode: workflow
+  name: DS--合规性--1文件类型分析
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables:
+  - description: ''
+    id: ee177bd8-d960-4a9d-a0fb-3b7032743525
+    name: errorMsg
+    selector:
+    - env
+    - errorMsg
+    value: 文件id和文件不可同时上传，请重新选择上传方式！
+    value_type: string
+  - description: ''
+    id: 1d81ad7e-5939-4a34-954f-9227088a468b
+    name: typeErrorMsg
+    selector:
+    - env
+    - typeErrorMsg
+    value: 当前文件不属于采购文件，请重新上传文件！
+    value_type: string
+  - description: ''
+    id: 4af80f21-16c2-4277-a0f0-d42d0e47ef7b
+    name: token
+    selector:
+    - env
+    - token
+    value: eee
+    value_type: string
+  - description: ''
+    id: bb4b6fe5-3c24-40c6-b841-f4ca49e31ea3
+    name: email
+    selector:
+    - env
+    - email
+    value: wuheze@crdigital.com.cn
+    value_type: string
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1769760642777-source-1773815917442-target
+      selected: false
+      source: '1769760642777'
+      sourceHandle: source
+      target: '1773815917442'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1773815917442-source-1774860162598-target
+      selected: false
+      source: '1773815917442'
+      sourceHandle: source
+      target: '1774860162598'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1763968469220-source-1767856691325-target
+      source: '1763968469220'
+      sourceHandle: source
+      target: '1767856691325'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 1767856691325-source-1769760642777-target
+      source: '1767856691325'
+      sourceHandle: source
+      target: '1769760642777'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1774860162598-source-1792379600130-target
+      source: '1774860162598'
+      sourceHandle: source
+      target: '1792379600130'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1792379600130-source-1778054042229-target
+      source: '1792379600130'
+      sourceHandle: source
+      target: '1778054042229'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: tool
+      id: 1774860162598-source-1792376099751-target
+      source: '1774860162598'
+      sourceHandle: source
+      target: '1792376099751'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - allowed_file_extensions:
+          - .md
+          allowed_file_types:
+          - document
+          - image
+          allowed_file_upload_methods:
+          - local_file
+          hide: false
+          label: 文件
+          max_length: 48
+          options: []
+          required: false
+          type: file
+          variable: file
+        - label: logId
+          max_length: 256
+          options: []
+          required: false
+          type: text-input
+          variable: logId
+        - default: ''
+          hide: true
+          hint: ''
+          label: meta
+          options: []
+          placeholder: ''
+          required: false
+          type: paragraph
+          variable: meta
+      height: 160
+      id: '1763968469220'
+      position:
+        x: -1238.1506658438425
+        y: 396.139621621703
+      positionAbsolute:
+        x: -1238.1506658438425
+        y: 396.139621621703
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "\nfunction main({}) {\n  let T = true\n  let F = false\n    let list\
+          \ = [\n {\n  query: \"限定营业执照经营范围\",\n  keywords: [\"营业执照\", \"经营范围\", \"\
+          资格要求\", \"资格审查\", \"投标人须具备\"],\n  rule: `\n不合规情形（命中任一即不合规）：\n1. 明确限定营业执照中必须包含特定、具体、狭窄或指向性的经营项目名称\n\
+          2. 对经营范围作排他性或倾向性限定，刻意排除某些类型投标人\n3. 将经营范围作为加分项、评分项或中标优先条件\n4. 要求营业执照经营范围与招标项目一致或涵盖招标项目范围，并将其作为资格评审标准\n\
+          5. 在与项目履约无直接关联的情况下限定经营范围\n\n合规情形（命中任一即可合规）：\n1. 仅要求提供合法有效的营业执照\n2. 仅要求填写或说明经营范围，但未作任何限定或指向\n\
+          3. 仅核验投标人名称、执照期限等基本信息一致性\n4. 正文中未出现将经营范围作为排斥性条件的表述\n\n特别说明：\n- 要求\"招标项目与营业执照的营业范围一致\"\
+          属于对经营范围的限定，判定为不合规\n- 仅当仅要求提供有效营业执照、未对经营范围作任何限定时，才判定为合规\n`\n},\n  {\n   \
+          \ query: \"限定指定特定专利、商标、原产地或者供应商\",\n    keywords: [ ],\n    rule: `\n不合规情形：\n\
+          1. 明确或变相限定特定供应商（如指定品牌、厂家、唯一来源等）。\n2. 通过技术参数、性能指标、组合条件等形成排他性要求，导致仅少数或特定供应商满足。\n\
+          3. 无合法依据限定原产地、本地生产或特定来源。\n4. 要求投标人对供应来源进行限定、推荐或组合选择，并附加特殊计价规则（如按不利价格计入、统一调整报价等）或赋予招标人对未纳入报价内容的选择权，导致投标报价失去比较基础或评标结果不具备客观性，构成不合理限制竞争。\n\
+          5. 通过“推荐品牌名单”“备选库”“入围清单”等方式限制选择范围，且未允许充分竞争或等同替代的。\n\n【排除情形（不作为本规则不合规判定依据）】：\n\
+          1. 是否接受代理商投标（如允许或不允许代理商投标），本身不作为限定供应商的判定依据；\n2. 要求提供原厂授权、代理证明、供货渠道证明等，若未限定具体品牌或供应商，不视为不合规；\n\
+          3. 对代理商或经销商设置一般性资格要求（如授权、服务能力、售后支持等），不视为排他性限制；\n4. 明确允许“同等或等效产品”的，不视为限定特定品牌或供应商。\n\
+          \n【补充说明】：\n仅当“代理商限制”与“指定品牌/供应商/来源”结合，形成实质排他性时，才判定为不合规。\n\n    `\n  },\n\
+          \  {\n    query: \"限定区域、特定行业业绩或奖项\",\n    keywords: [\"限定区域\", \"本地\", \"\
+          业绩要求\", \"获奖\", \"行业经验\"],\n    rule: `\n判定原则：\n未命中任何不合规情形（包括正文为空、未检索到相关内容），一律判定为合规，不得输出“无法判断”。\n\
+          \n不合规情形（命中任一即不合规）：\n1. 明确限定特定行政区域的业绩或奖项（如本地、本市、本省等），并作为资格、评分或中标条件；\n2. 明确限定特定行业或细分行业业绩、奖项，与项目履约能力无直接必要关联，排斥其他投标人；\n\
+          3. 将区域、行业业绩或奖项作为加分、排序或优先中标依据；\n4. 通过注册地、本地机构、驻点、案例指向等方式变相形成区域或行业排他性。\n5.\
+          \ 将注册资本、资产总额、净资产规模作为资格条件或评分项（与项目履约无直接关联的）\n6. 将从业人员数量、社保缴纳人数、营业面积等作为资格门槛或评分因素\n\
+          7. 将合同累计金额或金额排序作为评审因素，变相排斥新进入者\n8. 设置与项目实际需要不相适应的过高的财务指标\n\n【排除情形（不作为不合规判定依据）】：\n\
+          1. 仅对业绩设置时间范围要求（如“近三年”“2019年以来”“一定时间内完成”等），不视为限定区域或行业；\n2. 时间范围与业绩要求结合出现，但未叠加区域或特定行业限制的，不视为不合规；\n\
+          3. 不得仅因存在“时间段限制”即判定为排他性或不合规。\n\n合规情形（未命中上述不合规情形即为合规）：\n1. 招标文件正文未涉及区域或行业业绩、奖项相关内容；\n\
+          2. 仅要求类似项目业绩，未限定区域或特定行业（包括附带合理时间范围的情形）；\n3. 业绩或经验要求与项目履约直接、必要相关，未超出合理范围；\n\
+          4. 区域或行业限定具有明确法律法规或政策依据，且文件中予以说明。\n    `\n  },\n  {\n  query: \"退还投标保证金时间不合规\"\
+          ,\n  keywords: [\"退还投标保证金\", \"返还时间\", \"未中标\", \"退还,返还,返退,退回,返付\"],\n \
+          \ rule: `\n判定原则：\n仅当招标文件中明确涉及\"投标保证金退还时间\"相关内容时，才进行合规性判断；\n如文件内容未提及退还时间，不作为本规则的不合规判定依据，应判定为合规；\n\
+          仅对文件内容中实际出现的情形进行判断，未出现的情形（如中标人、未中标人等）不得用于不合规判定；\n已提及退还时间的，需满足\"起算点 + 明确天数\"\
+          且符合 ≤5 日要求；\n不得输出\"无法判断\"。\n\n不合规情形（命中任一即不合规）：\n1. 明确约定了退还时间，但超过法定时限（如明确规定退还时间超过5日）\n\
+          2. 未中标投标人：仅当文件内容中明确出现该情形时，若退还时间超过中标通知书发出后 5 个工作日\n3. 中标投标人：仅当文件内容中明确出现该情形时，若退还时间超过合同签订后\
+          \ 5 个工作日\n4. 投标人依法撤回投标：仅当文件内容中明确出现该情形时，若退还时间超过收到撤回通知后 5 日\n5. 已同时出现\"中标人\"\
+          和\"未中标人\"情形，但未分别明确退还时限\n\n合规情形（命中任一即可）：\n1. 文件内容未提及投标保证金退还时间相关内容\n2. 提及退还时间但仅写\"\
+          按规定退还\"\"及时退还\"等模糊表述，未明确具体时限\n3. 投标人依法撤回投标：明确写明\"收到撤回通知后 ≤5 日退还\"\n4. 未中标投标人：在文件内容中出现该情形，且符合\
+          \ ≤5 个工作日要求\n5. 中标投标人：在文件内容中出现该情形，且符合 ≤5 个工作日要求\n\n【强约束】：\n不得基于文件内容中未出现的信息进行推断、补充或延伸判断。\n\
+          `\n},\n  {\n    query: \"无息退还投标保证金\",\n    keywords: [\"无息\", \"投标保证金\"\
+          , \"退还\", \"不计利息\", \"利息\"],\n    rule: `\n判定优先级：\n若正文任一处明确写明“退还投标保证金及利息”或类似表述，应优先判定为合规；\n\
+          不得因其他条款未提及利息而判定为不合规。\n\n不合规情形\n1. 明确写明投标保证金“无息退还”“不计利息退还”“仅退还本金”等，判定为不合规。\n\
+          2. 明确约定投标保证金在退还期间不产生任何利息，或利息归招标人/采购人所有的，判定为不合规。\n3. 明确排除投标人依法应得利息的，判定为不合规。\n\
+          \n合规情形\n1. 明确写明退还投标保证金时一并退还利息，或包含银行同期存款利息的，判定为合规。\n2. 明确写明投标保证金按实际存放期间计算利息并随保证金一并退还的，判定为合规。\n\
+          3. 明确约定保证金利息全部归投标人所有的，判定为合规。\n4. 招标文件未对投标保证金利息的归属或计算方式作出明确约定的，视为未限制投标人权益，判定为合规。\n\
+          \    `\n},\n  {\n    query: \"以不合理理由没收投标保证金\",\n    keywords: [\"没收投标保证金\"\
+          , \"不予退还投标保证金\", \"保证金不退\", \"违约没收\", \"自动没收\"],\n    rule: `\n一、不合规情形（命中任一条，判定为不合规）\n\
+          1. 规定的没收情形超出法定范围： 未中标但未配合澄清、评分较低、报价偏低、未中选、未按招标人内部要求配合工作的，仍约定没收保证金。\n2. 使用模糊、兜底式表述作为没收依据：违反招标文件相关约定”“不服从管理”“影响项目推进”“其他不当行为”等，未明确具体可判断行为。\n\
+          3. 将本应退还保证金的情形列为没收：投标截止前依法撤回投标文件，却仍约定没收保证金。\n4. 将合同履行阶段的一般违约直接对应没收投标保证金：履约迟延、一般质量问题、履约争议，直接与投标保证金没收挂钩。\n\
+          5. 未明确区分“可不退还”与“应没收”的情形：导致招标人可自由裁量是否没收，缺乏客观判断标准。\n二、合规情形（命中任一条，判定为合规）\n\
+          1. 仅约定以下明确、具体情形可没收投标保证金：投标截止后撤回投标；\n 中标后无正当理由拒绝签订合同；签约时提出实质性附加条件；拒绝或未按要求提交履约保证金。\n\
+          2. 没收条件表述具体、可判断、无扩大解释空间：行为明确、触发条件清晰，普通投标人可预期是否会被没收。\n3. 正文搜索为空（未出现任何“没收\
+          \ / 不予退还投标保证金”表述）：未设置任何没收条件，不存在不合理没收问题，判定为合规。\n    `\n  },\n  {\n    query:\
+          \ \"投标保证金金额超限额\",\n    keywords: [\"投标保证金\", \"保证金金额\", \"保证金数额\", \"保证金比例\"\
+          , \"投标担保\"],\n    rule: `\n【第一步：项目类型识别】\n- 若出现“设计”“勘察设计”“设计服务”等，判定为【设计类项目】\n\
+          - 其他情形统一判定为【非设计类项目】\n\n--------------------------------\n\n不合规情形（命中任一即可判定为不合规）\n\
+          1. 明确写明投标保证金金额或比例，但计算结果 > 项目估算价 / 预算金额的 2%。\n2. 写明固定金额，但结合文件中的预算金额或估算价计算，实际比例超过\
+          \ 2%。\n3. 同时写明“投标保证金金额 + 比例”，但任一口径计算结果超过 2%。\n4. 设计类项目：投标保证金金额 > 10万元（无论比例是否超过2%，均判定为不合规）。\n\
+          5. 非设计类项目：投标保证金金额 > 80万元（无论比例是否超过2%，均判定为不合规）。\n\n--------------------------------\n\
+          \n合规情形（命中任一即可判定为合规）\n1. 明确写明投标保证金金额或比例，且以“项目估算价 / 预算金额”为基数计算，比例 ≤ 2%，且未超过对应金额上限。\n\
+          2. 政府采购项目：投标保证金 ≤ 采购项目预算金额的 2%，且未超过金额上限。\n3. 非政府采购项目：投标保证金 ≤ 项目估算价的 2%，且未超过金额上限。\n\
+          4. 只写明比例（≤2%），且文本中能找到预算金额或估算价，经计算未超过2%，同时未超过金额上限。\n5. 仅写明金额，但金额 ≤ 对应上限（设计类≤10万元，非设计类≤80万元），且无法计算比例的，判定为合规。\n\
+          6. 正文未出现任何“投标保证金”相关内容（即未要求提交投标保证金），判定为合规。\n`\n},\n  {\n  query: \"保证金比例合规性校验\"\
+          ,\n  keywords: [\n    \"质量保证金\",\n    \"质保金\",\n    \"保修保证金\",\n    \"履约保证金\"\
+          ,\n    \"合同价款百分比\",\n    \"质保期\"\n  ],\n  rule: `\n【第一步：项目类型识别】\n优先根据文本判断项目类型：\n\
+          - 若出现\"工程\"\"施工\"\"竣工\"\"结算\"\"工程量\"等，判定为【工程类】\n- 若出现\"设备\"\"货物\"\"采购\"\"\
+          供货\"等，判定为【货物/设备类】\n- 若出现\"服务\"\"运维\"\"技术支持\"等，判定为【服务类】\n- 若无法判断类型，默认按【工程类】处理（从严）\n\
+          \n--------------------------------\n【第二步：分类判定规则】\n\n一、工程类（重点检测：质量保证金 ≤3%）\n\
+          \n判定原则：\n仅在正文中明确出现质量保证金且比例或金额超过 3% 时，判定为不合规；\n未命中任何不合规情形（包括未提及），一律判定为合规。\n\
+          \n合规情形（符合任一即可）：\n1. 明确约定质量保证金比例 ≤3%；\n2. 按合同价或结算金额计算，比例清晰且 ≤3%；\n3. 未出现质量保证金相关内容，视为未设置，判定为合规。\n\
+          \n不合规情形（命中任一即不合规）：\n1. 明确约定质量保证金比例 >3%；\n2. 固定金额折算后 >3%；\n3. 质量保证金 + 其他扣留（如保修金等）合计\
+          \ >3%。\n\n--------------------------------\n二、货物/设备类、服务类（重点检测：履约保证金 ≤10%）\n\
+          \n判定原则：\n仅在正文中明确出现履约保证金且比例或金额超过 10% 时，判定为不合规；\n未命中不合规情形（包括未提及），一律判定为合规。\n\
+          \n合规情形：\n1. 履约保证金比例 ≤10%；\n2. 按合同金额计算，比例清晰且 ≤10%；\n3. 未出现履约保证金，判定为合规。\n\n\
+          不合规情形：\n1. 履约保证金比例 >10%；\n2. 固定金额折算后 >10%。\n\n--------------------------------\n\
+          【重要补充规则】\n1. \"质量保证金\"仅在工程类中作为强校验项；\n2. 货物/设备/服务类中如出现\"质量保证金\"，不直接判不合规，仅作为参考，不纳入3%限制；\n\
+          3. 如同时出现\"履约保证金 + 质量保证金\"，分别按对应规则判断，不叠加计算；\n4. \"履约担保\"不属于保证金范畴，不纳入本规则检查；\n\
+          5. 严禁基于常识推测，必须依据原文判断。\n`\n},\n  {\n  query: \"随意设定保证金种类\",\n  keywords:\
+          \ [\"保证金种类\", \"履约保证金\", \"质量保证金\", \"安全文明保证金\", \"其他保证金\"],\n  rule: `\n\
+          【适用范围说明】\n以下费用不属于保证金范畴，不纳入本规则检查：\n- 招标文件购买费用\n- 图纸费用\n- 押金（非保证金性质）\n- 预付款、定金\n\
+          \n--------------------------------\n合规情形（命中任一即可）\n1. 仅设置常见保证金类型（如投标保证金、履约保证金、质量保证金等），未新增其他名目。\n\
+          2. 招标文件中未出现任何新增或特殊保证金种类相关表述（全文未涉及保证金种类设置）。\n\n\n不合规情形（命中任一即不合规）\n1. 设置目录外或非常见保证金种类（如安全文明保证金、协调保证金、诚信保证金等），无法律或必要性说明。\n\
+          2. 通过更换名称、拆分名目等方式，实质新增保证金种类，增加投标人资金负担。\n3. 指定特定机构出具保函、保单，限制投标人选择权。\n\n注意：设置农民工工资保证金合规；\n\
+          限定现金属于合规，不属于不合规\n`\n},\n  {\n    query: \"开标时间与递交截止时间不一致\",\n    keywords:\
+          \ [\"投标截止时间\", \"开标时间\", \"递交截止\", \"截止时间\",\"开标地点\"],\n    rule: `\n合规情形（命中任一即可）\n\
+          1. 明确载明投标文件递交截止时间与开标时间，且两者时间点完全一致。\n2. 仅出现一个时间点，且该时间同时被表述为“递交截止时间/投标截止时间”和“开标时间”，视为一致。\n\
+          3. 招标文件全文未出现开标时间或递交截止时间相关表述，视为未发现不一致情形，判定为合规。\n不合规情形（命中任一即不合规）\n1. 明确载明递交截止时间与开标时间，但两个时间点不一致。\n\
+          2. 不同章节出现多个开标时间或截止时间，彼此矛盾，无法对应同一时间点。\n3. 约定开标时间晚于或早于递交截止时间，未说明调整或统一规则。\n\
+          \    `\n  },\n  {\n    query: \"设置不合理商务条款\",\n    keywords: [\"商务条款\", \"\
+          付款条件\", \" 结算方式\", \"违约责任\", \"合同条款\"],\n    rule: `\n\"合规情形（命中任一即可）\n1.\
+          \ 商务条款与项目履约直接相关，内容合理、常规，未明显加重投标人责任。\n2. 权利义务安排相对对等，付款、结算、违约责任等未出现明显单方倾斜。\n\
+          3. 招标文件全文未出现具体商务条款内容（未设置或未展开商务条件），视为未发现不合理情形，判定为合规。\n不合规情形（命中任一即不合规）\n1.\
+          \ 明显单方转移风险，将全部或主要风险无条件压给投标人（如无限期垫资、无限责任、免责条款仅对招标人有利）。\n2. 设置与项目实际履约无直接关系的商务要求，增加投标人额外负担或准入门槛。\n\
+          3. 商务条款对不同投标人适用结果明显不一致，构成差别待遇或变相歧视。\n4. 违约责任明显不对等，对投标人处罚严苛，而对招标人责任缺失或极轻。\n\
+          5. 要求取得与项目履约无关的特定地区或特定行业组织颁发的相关证书\n6. 要求取得特定行业组织成员身份\n7. 将国家已经明令取消的资质资格作为投标条件、加分条件、中标条件\n\
+          8. 要求提供境外标准检测报告（非进口产品采购项目）\n\"\n    `\n  }\n]\n    return {\n      listStr:JSON.stringify(list),\n\
+          \        list,\n        T,\n        F\n    }\n}\n"
+        code_language: javascript
+        desc: ''
+        outputs:
+          F:
+            children: null
+            type: boolean
+          T:
+            children: null
+            type: boolean
+          list:
+            children: null
+            type: array[object]
+          listStr:
+            children: null
+            type: string
+        selected: false
+        title: 采购计划与方式合规检查清单
+        type: code
+        variables: []
+      height: 51
+      id: '1767856691325'
+      position:
+        x: -948.3606096060921
+        y: 417.139621621703
+      positionAbsolute:
+        x: -948.3606096060921
+        y: 417.139621621703
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: file
+            ja_JP: file
+            pt_BR: file
+            zh_Hans: file
+          label:
+            en_US: 文件
+            ja_JP: 文件
+            pt_BR: 文件
+            zh_Hans: 文件
+          llm_description: file
+          max: null
+          min: null
+          name: file
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        params:
+          file: ''
+        provider_id: 4a33dff4-a56a-4b8c-b2fc-0e92ab57527f
+        provider_name: 文档解析
+        provider_type: workflow
+        selected: false
+        title: 文档解析
+        tool_configurations: {}
+        tool_description: 文档解析、图片识别、OCR解析
+        tool_label: 文档解析
+        tool_name: wen_dang_jie_xi
+        tool_node_version: '2'
+        tool_parameters:
+          file:
+            type: variable
+            value:
+            - '1763968469220'
+            - file
+        type: tool
+      height: 51
+      id: '1769760642777'
+      position:
+        x: -948.3606096060921
+        y: 497.42747251944274
+      positionAbsolute:
+        x: -948.3606096060921
+        y: 497.42747251944274
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "function main({ arg1,name }) {\n    const MAX_LENGTH = 50000;\n   \
+          \ let text = '';\n\n    try {\n        const parsed = JSON.parse(arg1);\n\
+          \        text = parsed?.result || '';\n\n        // 判断是否是 JSON 数组字符串\n \
+          \       if (typeof text === 'string') {\n            try {\n           \
+          \     const inner = JSON.parse(text);\n\n                if (Array.isArray(inner))\
+          \ {\n                    text = inner\n                        .map(item\
+          \ => item?.text || '')\n                        .filter(Boolean)\n     \
+          \                   .join('\\n');\n                }\n            } catch\
+          \ (e) {\n                // 不是 JSON 数组字符串，保持原样\n            }\n        }\n\
+          \n    } catch (e) {\n        return {\n            result: [],\n       \
+          \     resMin: (arg1 || '').slice(0, 2000),\n            number: 0,\n   \
+          \         type: name.includes(\"招标文件\")\n        };\n    }\n\n    if (typeof\
+          \ text !== 'string') {\n        text = String(text);\n    }\n\n    // 文本清洗\n\
+          \    text = text\n        .replace(/\\r\\n/g, '\\n')\n        .replace(/\\\
+          r/g, '\\n')\n        .replace(/\\n{2,}/g, '\\n')\n        .replace(/[ \\\
+          t]+/g, ' ')\n        .trim();\n\n    const paragraphs = text.split(/\\n+/);\n\
+          \n    const chunks = [];\n    let currentChunk = '';\n\n    for (let p of\
+          \ paragraphs) {\n\n        if (p.length > MAX_LENGTH) {\n            let\
+          \ start = 0;\n            while (start < p.length) {\n                chunks.push(p.slice(start,\
+          \ start + MAX_LENGTH));\n                start += MAX_LENGTH;\n        \
+          \    }\n            continue;\n        }\n\n        if ((currentChunk +\
+          \ '\\n' + p).length > MAX_LENGTH) {\n            if (currentChunk) {\n \
+          \               chunks.push(currentChunk);\n            }\n            currentChunk\
+          \ = p;\n        } else {\n            currentChunk += (currentChunk ? '\\\
+          n' : '') + p;\n        }\n    }\n\n    if (currentChunk) {\n        chunks.push(currentChunk);\n\
+          \    }\n\n    // ✅ 用处理后的结果生成 resMin\n    const fullText = chunks.join('\\\
+          n');\n\n    return {\n        result: chunks,\n        resMin: fullText.slice(0,\
+          \ 2000),\n        number: chunks.length,\n        type: name.includes(\"\
+          招标文件\")\n    };\n}"
+        code_language: javascript
+        desc: ''
+        outputs:
+          number:
+            children: null
+            type: number
+          resMin:
+            children: null
+            type: string
+          result:
+            children: null
+            type: array[string]
+          type:
+            children: null
+            type: boolean
+        selected: false
+        title: 切割解析内容
+        type: code
+        variables:
+        - value_selector:
+          - '1769760642777'
+          - text
+          value_type: string
+          variable: arg1
+        - value_selector:
+          - '1763968469220'
+          - file
+          - name
+          value_type: file
+          variable: name
+      height: 51
+      id: '1773815917442'
+      position:
+        x: -948.3606096060921
+        y: 579.4474340270268
+      positionAbsolute:
+        x: -948.3606096060921
+        y: 579.4474340270268
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: DeepSeek-V4-Flash-0731
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: c2070627-8d3f-4cee-8f36-e10fb85a874f
+          role: system
+          text: "你是采购与招投标领域的文档分类专家。\n请仅依据【文件正文内容片段】判断该文件的类型，不进行主观推断。\n\n你只能从以下三类中选择其一作为最终输出结果：\n\
+            - 采购文件\n- 投标文件\n- 其他\n\n请严格按照以下规则进行判断：\n\n【一、判定为“投标文件”的情形】\n若文件内容中主要体现“投标人/供应商视角”，或用于响应采购文件要求，包含以下任意特征之一，则判定为【投标文件】：\n\
+            - 明确出现“投标人”“我方”“本公司”“供应商”等自述性主体\n- 包含投标文件结构性内容，如但不限于：\n  - 技术方案 / 技术响应\
+            \ / 技术偏离表 / 技术规范表\n  - 商务响应 / 商务偏离表\n  - 报价说明 / 报价表 / 投标价格\n  - 法定代表人授权书、投标承诺函、投标声明\n\
+            \  - 资格证明文件、业绩证明、人员资质\n  - 投标文件目录、投标文件组成说明\n- 出现“响应招标文件”“满足/偏离采购要求”“按招标文件要求”等表述\n\
+            - 内容以“证明自身能力、资质、方案、报价”为核心目的\n\n满足上述任一条件，直接输出：投标文件\n\n【二、判定为“采购文件”的情形】\n\
+            若文件内容中主要体现“采购人/招标人视角”，用于发布采购规则或要求，且不符合投标文件特征，则判定为【采购文件】：\n- 明确出现“采购人”“招标人”“采购需求”“招标文件”“投标人须知”等表述\n\
+            - 包含以下类型内容：\n  - 采购公告 / 招标公告\n  - 投标人须知、评标办法、评分标准\n  - 技术规格书、采购需求说明\n\
+            \  - 商务条款、合同条款、付款方式\n  - 投标文件编制要求、提交要求、评审规则\n- 内容以“提出规则、要求、条件、标准”为核心目的\n\
+            - 标题为招标文件的\n\n明确属于规则制定与要求发布的，输出：采购文件\n\n【三、判定为“其他”的情形（兜底）】\n若文件内容不明显属于以上两类，或仅为：\n\
+            - 单纯法律法规、制度文件\n- 与具体投标/采购行为无直接关系的说明性材料\n- 无法判断主体角色与用途\n- 内容残缺、过短、信息不足\n\
+            \n一律输出：其他\n\n【输出要求】\n- 仅输出一个字符串\n- 不要解释、不附加任何说明\n- 输出值只能是以下三者之一：\n  采购文件\
+            \ / 投标文件 / 其他\n"
+        - id: 11649c7b-0bb7-4829-9cbe-b80033a88996
+          role: user
+          text: 文件片段：{{#1773815917442.resMin#}}
+        selected: false
+        title: 文件类型分析
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 87
+      id: '1774860162598'
+      position:
+        x: -948.3606096060921
+        y: 657.3703288983526
+      positionAbsolute:
+        x: -948.3606096060921
+        y: 657.3703288983526
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1792379600130'
+          - result
+          value_type: boolean
+          variable: result
+        - value_selector:
+          - '1767856691325'
+          - list
+          value_type: array[object]
+          variable: list
+        - value_selector:
+          - '1774860162598'
+          - text
+          value_type: string
+          variable: FILE_TYPE
+        selected: false
+        title: 结束
+        type: end
+      height: 140
+      id: '1778054042229'
+      position:
+        x: -333.46609242876355
+        y: 657.3703288983526
+      positionAbsolute:
+        x: -333.46609242876355
+        y: 657.3703288983526
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        default_value:
+        - key: text
+          type: string
+          value: '[]'
+        - key: json
+          type: array[object]
+          value: '[]'
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 大模型返回信息
+            ja_JP: 大模型返回信息
+            pt_BR: 大模型返回信息
+            zh_Hans: 大模型返回信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: LLM_msg
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: object
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 元信息
+            ja_JP: 元信息
+            pt_BR: 元信息
+            zh_Hans: 元信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: meta
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowId
+            ja_JP: workflowId
+            pt_BR: workflowId
+            zh_Hans: workflowId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowRunId
+            ja_JP: workflowRunId
+            pt_BR: workflowRunId
+            zh_Hans: workflowRunId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowRunId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 模型名称
+            ja_JP: 模型名称
+            pt_BR: 模型名称
+            zh_Hans: 模型名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: modelName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 节点名称
+            ja_JP: 节点名称
+            pt_BR: 节点名称
+            zh_Hans: 节点名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: nodeName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          LLM_msg: ''
+          meta: ''
+          modelName: ''
+          nodeName: ''
+          workflowId: ''
+          workflowRunId: ''
+        plugin_id: null
+        plugin_unique_identifier: null
+        provider_icon:
+          background: '#FFEAD5'
+          content: 🤖
+        provider_id: a4235fc4-cc0f-4048-b334-e5b1573beb66
+        provider_name: FlowToken
+        provider_show_name: FlowToken
+        provider_type: workflow
+        selected: true
+        title: FlowToken
+        tool_configurations: {}
+        tool_description: ''
+        tool_label: FlowToken
+        tool_name: FlowToken
+        tool_node_version: '2'
+        tool_parameters:
+          LLM_msg:
+            type: variable
+            value:
+            - '1774860162598'
+            - usage
+          meta:
+            type: mixed
+            value: '{{#1763968469220.meta#}}'
+          modelName:
+            type: mixed
+            value: DeepSeek-V4-Flash-0731
+          nodeName:
+            type: mixed
+            value: 文件类型分析
+          workflowId:
+            type: mixed
+            value: '{{#sys.workflow_id#}}'
+          workflowRunId:
+            type: mixed
+            value: '{{#sys.workflow_run_id#}}'
+        type: tool
+      height: 87
+      id: '1792376099751'
+      position:
+        x: -692.7410975825944
+        y: 827.4312693370719
+      positionAbsolute:
+        x: -692.7410975825944
+        y: 827.4312693370719
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "\nfunction main({text, type}) {\n    return {\n        result: checkCondition(text,type)\n\
+          \    }\n}\nfunction checkCondition(fileType, type) {\n    return (fileType.includes(\"\
+          采购文件\") || type === true) \n        ? true  // 命中条件返回 true\n        : false;\
+          \ // 否则返回 false\n}\n"
+        code_language: javascript
+        outputs:
+          result:
+            children: null
+            type: boolean
+        selected: false
+        title: 文件类型分析
+        type: code
+        variables:
+        - value_selector:
+          - '1774860162598'
+          - text
+          value_type: string
+          variable: text
+        - value_selector:
+          - '1773815917442'
+          - type
+          value_type: boolean
+          variable: type
+      height: 51
+      id: '1792379600130'
+      position:
+        x: -662.3695676490055
+        y: 652.1338582201475
+      positionAbsolute:
+        x: -662.3695676490055
+        y: 652.1338582201475
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: 1269.9221799544039
+      y: -318.07882072567395
+      zoom: 0.9548415922218
+  rag_pipeline_variables: []

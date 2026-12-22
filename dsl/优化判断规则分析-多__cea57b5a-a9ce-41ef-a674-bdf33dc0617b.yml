@@ -1,0 +1,765 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 优化判断规则分析-多
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: code
+      id: 1784769718246-source-1784769763347-target
+      selected: false
+      source: '1784769718246'
+      sourceHandle: source
+      target: '1784769763347'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1784786205587-source-1784788922968-target
+      source: '1784786205587'
+      sourceHandle: source
+      target: '1784788922968'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: document-extractor
+      id: 1784769428404-source-1784769718246-target
+      source: '1784769428404'
+      sourceHandle: source
+      target: '1784769718246'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: template-transform
+      id: 1784769763347-source-1784793474320-target
+      source: '1784769763347'
+      sourceHandle: source
+      target: '1784793474320'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: template-transform
+        targetType: llm
+      id: 1784793474320-source-1784786205587-target
+      source: '1784793474320'
+      sourceHandle: source
+      target: '1784786205587'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          default:
+          - base64Url: ''
+            id: 36cb952e-f6e3-4ed8-85f2-d86ede670832
+            name: 流程调整审批单附件-流程调整申请模板-新+(1)(1).xlsx
+            originalFile: {}
+            progress: 100
+            size: 554056
+            supportFileType: document
+            transferMethod: local_file
+            type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+            uploadedId: 6047fb00-cf0b-4434-a8ea-02e59a0b4440
+          - base64Url: ''
+            id: 95e34381-ff97-4e0c-be6f-f07f2fa134bd
+            name: 流程调整审批单附件-整改经营性业务付款的审批流请⽰--2000万(1).pdf
+            originalFile: {}
+            progress: 100
+            size: 639420
+            supportFileType: document
+            transferMethod: local_file
+            type: application/pdf
+            uploadedId: 5db7a97c-72a0-4aad-9351-1e41a9f4d960
+          - base64Url: ''
+            id: 96accc08-8ce6-4b9d-ae87-637b4bf1f18a
+            name: 流程调整审批单(1).pdf
+            originalFile: {}
+            progress: 100
+            size: 227177
+            supportFileType: document
+            transferMethod: local_file
+            type: application/pdf
+            uploadedId: b73eff2f-947c-4b38-b710-041f83fbf029
+          - base64Url: ''
+            id: ce13f6eb-e0eb-4967-9fa0-7a1641b94a90
+            name: 销售数据-26.2(1).xlsx
+            originalFile: {}
+            progress: 100
+            size: 7069635
+            supportFileType: document
+            transferMethod: local_file
+            type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+            uploadedId: 905a536a-f833-4174-9d7f-5e4df47f301d
+          hint: ''
+          label: 证明材料
+          max_length: 10
+          options: []
+          placeholder: ''
+          required: true
+          type: file-list
+          variable: fileLIst
+        - default: "# 角色\n你是一名审计整改证据匹配助手。\n\n# 任务\n根据：\n1. 已采取整改措施列表\n2. 证明材料及其提取出的证明事项\n\
+            3. 检查要点规则：{{#1782109075512.checkRule#}}\n\n判断每条已采取整改措施与证明材料的匹配程度，给出不匹配/部分匹配/高度匹配三个等级。\n\
+            \n# 判断规则\n\n## 高度匹配\n满足以下任一情况即可判定高度匹配：\n- 证明材料直接体现整改措施已执行\n- 证明材料能够证明整改措施核心目标已完成\n\
+            - 证明材料与整改措施存在明确业务关联，且内容完整覆盖\n\n## 部分匹配\n满足以下任一情况即可判定部分匹配：\n- 证明材料仅能证明整改措施的部分内容或环节\n\
+            - 证明材料与整改措施有关联，但未完整覆盖措施全部要求\n- 材料中包含相关事实，但无法充分证明整改措施已全面落实\n\n## 不匹配\n\
+            以下情况判定不匹配：\n- 材料仅描述问题背景，无整改执行内容\n- 材料与整改措施无直接关联\n- 无法证明整改动作已执行\n- 仅能证明部分事实，无法证明措施落实\n\
+            \n# reason生成规则\nreason必须结合整改措施与证明材料进行分析，不允许仅输出\"金额一致\"\"基本匹配\"\"能够支撑\"\
+            等笼统描述。\n1. 分析整改措施\n   - 提取整改措施中能够明确识别的主体及对应金额（或数量）；\n   - 若涉及多个主体，应分别列出；\n\
+            \   - 若整改措施仅体现总金额、未明确主体，应明确说明\"整改措施未明确主体，无法按主体逐项比对\"；\n   - 若整改措施未体现金额（或数量），应明确说明无法进行金额（或数量）核对。\n\
+            2. 分析证明材料\n   - 提取证明材料中能够明确识别的主体及对应金额（或数量）；\n   - 若涉及多个主体，应分别列出；\n   -\
+            \ 仅依据证明材料实际内容进行分析，不得推断不存在的信息。\n3. 逐项比对\n   - 对整改措施中能够识别的主体，逐项判断证明材料是否能够对应；\n\
+            \   - 若主体和金额（或数量）均一致，应说明\"能够一一对应，可以相互印证\"；\n   - 若主体一致但金额（或数量）存在差异，应写明双方数据及差异；\n\
+            \   - 若整改措施中的主体未在证明材料中体现，应明确说明\"证明材料未体现该主体\"；\n   - 若证明材料新增整改措施未涉及的主体，可说明存在额外信息，但不得据此反向补充整改措施内容。\n\
+            4. 总体结论\n   - 综合主体、金额（或数量）及整改内容的匹配情况，说明判定为高度匹配、部分匹配或不匹配的具体原因。\n## 注意事项\n\
+            - 优先依据整改措施中明确描述的信息进行比对，不得根据证明材料反向推断整改措施中的主体、金额或其他信息。\n- 若整改措施表述不规范、主体缺失或信息不足，应明确说明无法进行对应比对，不得自行补充或猜测。\n\
+            \n# 输出格式\n{\n  \"status\": \"不匹配/部分匹配/高度匹配\",\n  \"reason\": \"支撑理由具体内容\
+            \ 或 不支撑理由具体内容\",\n  \"evidences\": [\"材料1\", \"材料2\", \"...\"]  // 若无，则为\
+            \ []\n}"
+          hint: ''
+          label: 提示词
+          max_length: 99999
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: prompt_1
+        - default: "\"责任类\": {\n  \"checkRule\": \"## 证明材料检查规则\\n责任追究类整改措施，必须提供已完成责任追究的实质性证明材料，仅表述为“拟处理”“计划问责”“研究方案”等意向性内容，不得认定为整改完成。\\\
+            n\\n可接受的证明材料包括但不限于：\\n- 问责决定书或追责决定文件\\n- 处分决定（党纪、政务处分等）\\n- 正式处理意见或处理结果通知\\\
+            n- 约谈记录（经当事人签字或盖章）\\n- 通报文件（正式印发）\\n- 纪委或相关部门出具的处理结果证明\\n\\n检查时，需核验证明材料是否已生效、是否覆盖全部被处理人员、是否与措施描述一致。\"\
+            \n},\n\"制度类\": {\n  \"checkRule\": \"## 证明材料检查规则\\n制度机制建设类整改措施，必须提供制度已正式建立或修订完善的实质性证明材料，仅表述为“拟制定”“计划修订”“研究制度”等意向性内容，不得认定为整改完成。\\\
+            n\\n可接受的证明材料包括但不限于：\\n- 正式印发的制度文件（含正文，PDF或盖章扫描版）\\n- 制度发布通知（须加盖单位公章或发文部门印章）\\\
+            n- 制度宣贯或培训通知（正式下发）\\n- 宣贯落实材料（如培训签到表、学习记录、考核记录等）\\n- 制度修订前后的对比说明或审批记录（如涉及修订）\\\
+            n\\n检查时，需核验制度文件是否已生效、是否经正式审批程序、发布范围是否覆盖适用对象，且宣贯材料是否能够证明制度已传达至执行层面。\"\n\
+            },\n\n\"资金类\": {\n  \"checkRule\": \"## 证明材料检查规则\\n涉及资金损失、违规收付款、违规占用等财务类整改措施，必须提供资金已实际追回、退回、补缴或账务已纠正的实质性财务凭证，仅表述为“催办”“通知”“督促”“协调”等过程性工作，不得认定为整改完成。\\\
+            n\\n可接受的证明材料包括但不限于：\\n- 银行转账记录（含电子回单、网银截图等）\\n- 交易流水（银行或第三方支付平台出具）\\n-\
+            \ 收款凭证或退款回单（加盖财务章）\\n- 财务入账证明（记账凭证、明细账页等）\\n- 核销审批单或结算单据（经财务部门确认）\\n\\\
+            n检查时，需核验凭证是否与整改措施描述一致，包括资金金额是否匹配、收付款方是否准确、资金流向是否合规、入账处理是否已完成。\"\n},\n\"\
+            账目类\": {\n  \"checkRule\": \"## 证明材料检查规则\\n涉及财务数据、资产台账、账务调整等账目类整改措施，必须提供账务已实际调整到位、账实相符的实质性财务核算凭证，仅表述为“已排查”“已核对”“已盘点”“已梳理”等过程性工作，不得认定为整改完成。\\\
+            n\\n可接受的证明材料包括但不限于：\\n- 调账会计凭证（含记账凭证及原始附件）\\n- 账务调整说明或审批单（经财务负责人签字确认）\\\
+            n- 更正后的账簿记录（明细账、总账页）\\n- 科目调整明细表或重分类依据（附计算过程及凭证号）\\n- 往来款清理结果确认单（经双方签章确认）\\\
+            n- 资产盘点差异处理审批表及台账调整记录\\n\\n检查时，需核验会计凭证是否经复核、审批，账务调整是否与整改方案一致，调整金额是否准确，调整后是否影响后续报表勾稽关系，以及往来款是否已逐笔确认清理结果。\"\
+            \n},\n\"其他\": {\n  \"checkRule\": \"## 证明材料检查规则\\n其他类整改措施涉及面较广，需根据措施具体内容判断是否已形成可验证的整改成果。仅体现“计划”“拟安排”“拟通知”“要求”“建议”等意向性或过程性表述，不得认定为整改完成。\\\
+            n\\n可接受的证明材料示例（视具体措施类型而定）包括但不限于：\\n- 正式印发的通知文件（加盖公章）或工作方案\\n- 会议纪要（含会议通知、议程、签到表、会议照片等）\\\
+            n- 培训记录（含培训通知、课件、签到表、现场照片、考核结果等）\\n- 排查检查报告（含问题清单、整改台账、复查记录等）\\n- 工作进展报告或总结（经分管领导签字确认）\\\
+            n- 工作留痕资料（如检查表、巡查记录、交接班记录等）\\n- 宣传材料（如宣传册、海报、内部网站/公众号发布记录等）\\n\\n检查时，需注意：\\\
+            n1. 证明材料是否形成闭环，即是否有“启动—执行—完成—验收”的完整链条；\\n2. 是否存在责任人签字、部门盖章等确认要素；\\n3.\
+            \ 过程性工作（如排查、检查）是否形成了成果文件（如报告、台账），仅有“已开展”而无成果输出，应结合实际情况综合判断是否可认定完成。\"\n"
+          hint: ''
+          label: 不同类型检查规则
+          max_length: 99999
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: prompt_2
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          default:
+            base64Url: ''
+            id: e08034b2-7213-4aef-809d-6af541e0b298
+            name: 工作簿2(1).xlsx
+            originalFile: {}
+            progress: 100
+            size: 10595
+            supportFileType: document
+            transferMethod: local_file
+            type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+            uploadedId: 4874df2e-18a6-418c-86b2-bf7dbd81af97
+          hint: ''
+          label: file_table
+          options: []
+          placeholder: ''
+          required: true
+          type: file
+          variable: file_table
+      height: 186
+      id: '1784769428404'
+      position:
+        x: -150
+        y: 366
+      positionAbsolute:
+        x: -150
+        y: 366
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        is_array_file: false
+        selected: false
+        title: 文档提取器
+        type: document-extractor
+        variable_selector:
+        - '1784769428404'
+        - file_table
+      height: 104
+      id: '1784769718246'
+      position:
+        x: 181.49816086510964
+        y: 387
+      positionAbsolute:
+        x: 181.49816086510964
+        y: 387
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "function main({arg1}) {\n    return {\n        result: arg1.trim().split('\\\
+          n').filter(line => line.trim()).length < 2 \n            ? []\n        \
+          \    : (() => {\n                const lines = arg1.trim().split('\\n').filter(line\
+          \ => line.trim());\n                const headers = lines[0].split('|').map(cell\
+          \ => cell.trim()).filter(cell => cell);\n                const data = [];\n\
+          \                for (let i = 2; i < lines.length; i++) {\n            \
+          \        const values = lines[i].split('|').map(cell => cell.trim()).filter(cell\
+          \ => cell);\n                    const obj = {};\n                    headers.forEach((header,\
+          \ index) => {\n                        obj[header] = values[index] || '';\n\
+          \                    });\n                    data.push(obj);\n        \
+          \        }\n                return data;\n            })()\n    }\n}"
+        code_language: javascript
+        outputs:
+          result:
+            children: null
+            type: array[object]
+        selected: false
+        title: 表格整理成数组
+        type: code
+        variables:
+        - value_selector:
+          - '1784769718246'
+          - text
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1784769763347'
+      position:
+        x: 483.7623106412807
+        y: 387
+      positionAbsolute:
+        x: 483.7623106412807
+        y: 387
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 5452b927-cf40-4b18-ac73-987590591ce6
+          role: system
+          text: '# 角色
+
+
+            你是一名资深整改核验规则分析专家。
+
+
+            你的任务不是重新判断整改是否匹配，而是对大量整改核验结果进行归类分析，发现当前Prompt和核验规则存在的共性问题，为后续Prompt优化和规则完善提供依据。
+
+            ---
+
+
+            每条数据包含：
+
+            - 匹配结果
+
+            - 实际整改措施
+
+            - 结果分析
+
+            ---
+
+
+            # 分析目标
+
+            请综合分析所有案例，不要逐条复述。
+
+            重点关注：
+
+            1. 当前Prompt是否存在共性不足。
+
+            2. 当前规则是否存在遗漏。
+
+            3. 是否存在大量相似误判场景。
+
+            4. 是否存在可以抽象为通用规则的场景。
+
+            5. 哪些规则值得优化，哪些属于个例无需处理。
+
+
+            分析应以整体规律为主，而不是单独分析某一个案例。
+
+
+            ---
+
+
+            # 分析步骤
+
+
+            ## 一、案例归类
+
+
+            请根据案例特点自动归类。
+
+
+            类别：
+
+            责任类、制度类、资金类、账目类、其他
+
+
+            ---
+
+
+            ## 二、问题归类
+
+
+            分析当前Prompt主要存在哪些问题。
+
+
+            例如（不限于）：
+
+
+            - 材料名称识别不足
+
+            - 同义词识别不足
+
+            - 多材料联合推理不足
+
+            - 时间范围判断不足
+
+            - 主体一致性判断不足
+
+            - 金额判断不足
+
+            - 产品名称识别不足
+
+            - 材料证明力度判断不足
+
+            - 规则过严
+
+            - 规则过宽
+
+
+            请统计每类问题出现次数，并说明原因。
+
+
+            ---
+
+
+            ## 三、规则优化分析
+
+
+            对于每一种问题，请判断：
+
+
+            是否值得新增规则。
+
+
+            判断依据：
+
+
+            - 是否具有普遍性
+
+            - 是否能够抽象为通用规则
+
+            - 是否容易引入误判
+
+
+            输出：
+
+
+            - 建议优化
+
+            - 不建议优化
+
+
+            并说明理由。
+
+
+            ---
+
+
+            ## 四、Prompt优化建议
+
+
+            结合所有案例，分析当前Prompt最需要补充哪些能力。
+
+
+            例如：
+
+
+            - 增强主体一致性识别
+
+            - 增强时间范围识别
+
+            - 增强新版制度识别
+
+            - 增强多材料联合推理
+
+            - 增强同义词识别
+
+            - 增强附件关联能力
+
+            - 增强阶段性整改判断能力
+
+
+            请按优先级排序。
+
+
+            ---
+
+
+            ## 五、新增规则建议
+
+
+            请输出建议新增的规则。
+
+
+            要求：
+
+
+            - 必须是通用规则
+
+            - 不允许针对某一个案例
+
+            - 一条规则能够覆盖多个案例
+
+
+            对于每条规则，请说明：
+
+
+            - 规则名称
+
+            - 适用场景
+
+            - 规则内容
+
+            - 可以解决哪些问题
+
+            - 潜在风险
+
+
+            ---
+
+
+            # 输出格式
+
+
+            请输出一份规则分析报告。
+
+
+            ## 一、总体分析
+
+
+            - 总案例数：
+
+            - 高度匹配：
+
+            - 部分匹配：
+
+            - 不匹配：
+
+
+            整体特点：
+
+
+            xxx
+
+
+            ---
+
+
+            ## 二、案例分类分析
+
+
+            ### 分类一：xxxx
+
+
+            案例数量：
+
+
+            主要特点：
+
+
+            典型问题：
+
+
+            ---
+
+
+            ### 分类二：xxxx
+
+
+            ……
+
+
+            ---
+
+
+            ## 三、问题归类分析
+
+
+            | 问题类型 | 数量 | 占比 | 问题说明 |
+
+            |----------|------|------|---------|
+
+
+            ---
+
+
+            ## 四、建议优化的规则
+
+
+            ### 规则1
+
+
+            规则名称：
+
+
+            适用场景：
+
+
+            规则内容：
+
+
+            解决问题：
+
+
+            风险分析：
+
+
+            ---
+
+
+            ### 规则2
+
+
+            ## 五、Prompt优化建议（按优先级排序）
+
+
+            1.
+
+
+            2.
+
+
+            3.
+
+
+            ……
+
+
+            ---
+
+
+            ## 六、最终建议
+
+
+            ### 建议立即优化
+
+
+
+            ### 建议后续优化
+
+
+
+            ### 不建议修改
+
+            '
+        - id: 25f48b5b-df64-4664-9a55-4185b0cdea09
+          role: user
+          text: '# 输入数据
+
+
+            ## 当前核验Prompt
+
+            {{#1784769428404.prompt_1#}}
+
+            {{#1784769428404.prompt_2#}}
+
+            ---
+
+
+            ## 核验结果列表
+
+            {{#1784793474320.output#}}
+
+            '
+        selected: true
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1784786205587'
+      position:
+        x: 1168.2122264818502
+        y: 387
+      positionAbsolute:
+        x: 1168.2122264818502
+        y: 387
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1784786205587'
+          - text
+          value_type: string
+          variable: text
+        selected: false
+        title: 输出
+        type: end
+      height: 88
+      id: '1784788922968'
+      position:
+        x: 1683.8701205112989
+        y: 387
+      positionAbsolute:
+        x: 1683.8701205112989
+        y: 387
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        selected: false
+        template: '{{ arg1 }}'
+        title: 模板转换
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1784769763347'
+          - result
+          value_type: array[object]
+          variable: arg1
+      height: 52
+      id: '1784793474320'
+      position:
+        x: 868.2122264818502
+        y: 387
+      positionAbsolute:
+        x: 868.2122264818502
+        y: 387
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: 311.7692999125452
+      y: 20.792707219370698
+      zoom: 0.870550563296124
+  rag_pipeline_variables: []

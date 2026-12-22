@@ -1,0 +1,30 @@
+[Unit]
+Description=Dify Ops - 多产品线 Dify 工作流运营台
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/dify-ops
+# 按实际 node 路径修改（需 Node >= 22.5）
+ExecStart=/usr/bin/node --no-warnings src/server.mjs
+Restart=always
+RestartSec=5
+# 从项目目录 .env 读取配置（可选）；也可用 EnvironmentFile=/opt/dify-ops/.env
+Environment=NODE_ENV=production
+Environment=TZ=Asia/Shanghai
+Environment=HOST=0.0.0.0
+Environment=PORT=4190
+Environment=DIFY_OPS_DATA_DIR=/opt/dify-ops/data
+# 建议以非 root 用户运行：User=dify-ops
+# User=dify-ops
+# Group=dify-ops
+
+# 基本加固
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/opt/dify-ops/data
+
+[Install]
+WantedBy=multi-user.target

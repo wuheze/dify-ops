@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dify DSL 导出</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; margin: 0; }
+    body { font: 14px/1.6 system-ui, "Microsoft YaHei", sans-serif; background: #0e1116; color: #e6e9ee; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 0; }
+    .card { width: min(620px, 94vw); background: #161b22; border: 1px solid #262d38; border-radius: 14px; padding: 28px; }
+    h1 { font-size: 18px; margin-bottom: 4px; }
+    .sub { color: #8b96a5; font-size: 12px; margin-bottom: 10px; }
+    label { display: block; font-size: 12px; color: #8b96a5; margin: 14px 0 6px; }
+    input { background: #0e1116; border: 1px solid #262d38; color: #e6e9ee; border-radius: 8px; padding: 9px 12px; font-size: 13px; outline: none; }
+    .fields input { width: 100%; }
+    input:focus { border-color: #1f6feb; }
+    .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+    .fields label:first-child { grid-column: 1 / -1; }
+    .row { display: flex; gap: 10px; margin-top: 20px; }
+    button { background: #1f2937; border: 1px solid #2d3748; color: #e6e9ee; border-radius: 8px; padding: 9px 14px; font-size: 13px; cursor: pointer; white-space: nowrap; }
+    button.primary { background: #1f6feb; border-color: #1f6feb; color: #fff; flex: 1; }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    .panel { margin-top: 18px; border: 1px solid #262d38; border-radius: 10px; overflow: hidden; }
+    .panel-head { display: flex; gap: 8px; padding: 10px; border-bottom: 1px solid #262d38; background: #12161d; }
+    .panel-head input { flex: 1; }
+    .panel-head button { padding: 6px 12px; font-size: 12px; }
+    .counter { padding: 6px 12px; font-size: 12px; color: #8b96a5; border-bottom: 1px solid #262d38; background: #12161d; }
+    .app-list { max-height: 280px; overflow: auto; }
+    .app-row { display: flex; align-items: center; gap: 10px; padding: 7px 12px; font-size: 13px; cursor: pointer; border-bottom: 1px solid #1c232d; }
+    .app-row:hover { background: #1a2029; }
+    .app-row input { accent-color: #1f6feb; width: 15px; height: 15px; flex: none; }
+    .app-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .app-mode { color: #8b96a5; font-size: 11px; border: 1px solid #262d38; border-radius: 999px; padding: 0 8px; flex: none; }
+    .empty { padding: 16px; color: #8b96a5; font-size: 12px; text-align: center; }
+    .bar { margin-top: 12px; height: 4px; background: #21262d; border-radius: 2px; overflow: hidden; display: none; }
+    .bar i { display: block; height: 100%; width: 0; background: #1f6feb; transition: width .2s; }
+    .status { margin-top: 12px; font-size: 12px; color: #8b96a5; min-height: 18px; word-break: break-all; }
+    .status.ok { color: #3fb950; }
+    .status.err { color: #f85149; }
+    .hidden { display: none; }
+    a.back { position: fixed; top: 16px; left: 20px; color: #8b96a5; font-size: 12px; text-decoration: none; }
+    a.back:hover { color: #e6e9ee; }
+  </style>
+</head>
+<body>
+<a class="back" href="/">&#8592; 返回运营台</a>
+<div class="card">
+  <h1>Dify DSL 导出</h1>
+  <div class="sub">登录 Dify 控制台，勾选要导出的工作流，打包下载 YAML（不含模型密钥）</div>
+  <div class="fields">
+    <label>Dify 地址</label>
+    <input id="baseUrl" placeholder="https://dify.example.com" spellcheck="false" />
+    <label>邮箱</label><input id="email" type="email" placeholder="user@example.com" autocomplete="username" spellcheck="false" />
+    <label>密码</label><input id="password" type="password" autocomplete="current-password" />
+  </div>
+  <div class="row">
+    <button id="loginBtn">登录</button>
+    <button id="exportBtn" class="primary" disabled>导出全部 YAML</button>
+  </div>
+  <div id="appPanel" class="panel hidden">
+    <div class="panel-head">
+      <input id="appSearch" placeholder="搜索工作流名…" spellcheck="false" />
+      <button id="selAll">全选</button>
+      <button id="selNone">清空</button>
+    </div>
+    <div class="counter" id="appCount">已选 0 / 0</div>
+    <div class="app-list" id="appList"></div>
+  </div>
+  <div class="bar" id="bar"><i id="barFill"></i></div>
+  <div class="status" id="status">加载中…</div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const creds = () => ({ baseUrl: $('baseUrl').value.trim(), email: $('email').value.trim(), password: $('password').value });
+const setStatus = (t, cls) => { const s = $('status'); s.textContent = t; s.className = 'status' + (cls ? ' ' + cls : ''); };
+
+let apps = [];           // [{id, name, mode}]
+const selected = new Set();
+
+function updateCount() {
+  $('appCount').textContent = `已选 ${selected.size} / ${apps.length}`;
+  $('exportBtn').textContent = apps.length && selected.size === apps.length ? '导出全部 YAML' : `导出选中 ${selected.size} 个`;
+}
+
+function renderList() {
+  const kw = $('appSearch').value.trim().toLowerCase();
+  const rows = apps.filter((a) => !kw || (a.name || '').toLowerCase().includes(kw));
+  $('appList').innerHTML = rows.length ? rows.map((a) => `
+    <label class="app-row"><input type="checkbox" data-id="${esc(a.id)}" ${selected.has(a.id) ? 'checked' : ''} /><span class="app-name" title="${esc(a.name)}">${esc(a.name)}</span><span class="app-mode">${esc(a.mode || '')}</span></label>`).join('')
+    : '<div class="empty">无匹配</div>';
+  $('appList').querySelectorAll('input[type=checkbox]').forEach((c) => {
+    c.onchange = () => { if (c.checked) selected.add(c.dataset.id); else selected.delete(c.dataset.id); updateCount(); };
+  });
+  updateCount();
+}
+
+(async () => {
+  try {
+    const b = await (await fetch('/api/bootstrap')).json();
+    if (b.source && !$('baseUrl').value) $('baseUrl').value = b.source;
+    setStatus('表单留空则使用服务器已配置的账号');
+  } catch { /* 静态打开也能填表，只是没有默认值 */ }
+
+  $('loginBtn').onclick = async () => {
+    setStatus('登录中…');
+    $('loginBtn').disabled = true;
+    try {
+      const r = await fetch('/api/export-login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(creds()) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || `HTTP ${r.status}`);
+      apps = Array.isArray(j.apps) ? j.apps : [];
+      selected.clear();
+      for (const a of apps) selected.add(a.id);   // 默认全选，直接点导出 = 全部导出
+      $('appSearch').value = '';
+      $('appPanel').classList.remove('hidden');
+      $('exportBtn').disabled = false;
+      renderList();
+      setStatus(`登录成功，共 ${apps.length} 个工作流，默认全选`, 'ok');
+    } catch (e) {
+      setStatus(e.message, 'err');
+    }
+    $('loginBtn').disabled = false;
+  };
+
+  $('appSearch').oninput = renderList;
+  $('selAll').onclick = () => {
+    const kw = $('appSearch').value.trim().toLowerCase();
+    for (const a of apps) if (!kw || (a.name || '').toLowerCase().includes(kw)) selected.add(a.id);
+    renderList();
+  };
+  $('selNone').onclick = () => { selected.clear(); renderList(); };
+
+  $('exportBtn').onclick = async () => {
+    if (!selected.size) { setStatus('请至少勾选一个工作流', 'err'); return; }
+    const ids = [...selected];
+    const estMb = Math.max(0.2, 8.4 * ids.length / Math.max(apps.length, 1));
+    $('exportBtn').disabled = true;
+    $('loginBtn').disabled = true;
+    setStatus('导出中…（边拉取边打包，完成后自动下载）');
+    $('bar').style.display = 'block';
+    $('barFill').style.width = '0';
+    try {
+      const res = await fetch('/api/export-dsl', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...creds(), appIds: ids }) });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const total = Number(res.headers.get('content-length')) || 0;
+      const reader = res.body.getReader();
+      const chunks = [];
+      let got = 0;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        chunks.push(value);
+        got += value.length;
+        // chunked 流没有总长，按勾选数量折算经验进度
+        $('barFill').style.width = `${Math.min(total ? (got / total) * 100 : (got / (estMb * 1048576)) * 100, 96).toFixed(1)}%`;
+        setStatus(`导出中…已打包 ${(got / 1048576).toFixed(1)} MB`);
+      }
+      const blob = new Blob(chunks, { type: 'application/zip' });
+      if (blob.size < 100) throw new Error('导出内容为空');
+      const d = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `dify-dsl-${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}.zip`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 30_000);
+      $('barFill').style.width = '100%';
+      setStatus(`完成，已下载 ${(blob.size / 1048576).toFixed(1)} MB（${ids.length} 个工作流）`, 'ok');
+    } catch (e) {
+      setStatus(`导出失败：${e.message}`, 'err');
+    }
+    $('exportBtn').disabled = false;
+    $('loginBtn').disabled = false;
+  };
+})();
+</script>
+</body>
+</html>

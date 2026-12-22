@@ -1,0 +1,565 @@
+app:
+  description: ''
+  icon: one
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 测试-措施与证明材料--单个证明材料提取
+  use_icon_as_answer_icon: false
+dependencies: []
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 1782023280971-source-1782024842504-target
+      source: '1782023280971'
+      sourceHandle: source
+      target: '1782024842504'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1782024842504-source-1782110361007-target
+      source: '1782024842504'
+      sourceHandle: source
+      target: '1782110361007'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1782110361007-source-1782024872377-target
+      source: '1782110361007'
+      sourceHandle: source
+      target: '1782024872377'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: tool
+      id: 1780395468475-source-1792747349238-target
+      source: '1780395468475'
+      sourceHandle: source
+      target: '1792747349238'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1792747349238-source-1782023280971-target
+      source: '1792747349238'
+      sourceHandle: source
+      target: '1782023280971'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - image
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          hint: ''
+          label: 证明材料
+          max_length: 1
+          options: []
+          placeholder: ''
+          required: true
+          type: file-list
+          variable: file
+        - default: false
+          hint: ''
+          label: 版本是否变化
+          options: []
+          placeholder: ''
+          required: true
+          type: checkbox
+          variable: version_changes
+        - default: ''
+          hint: ''
+          label: logId
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: logId
+        - default: ''
+          hint: ''
+          label: meta
+          options: []
+          placeholder: ''
+          required: false
+          type: paragraph
+          variable: meta
+      height: 186
+      id: '1780395468475'
+      position:
+        x: -568.5195760802529
+        y: 614.5093846216511
+      positionAbsolute:
+        x: -568.5195760802529
+        y: 614.5093846216511
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "function main({ arg1, name }) {\n    let res = \"\";\n\n    try {\n\
+          \        res = JSON.parse(arg1)?.result || \"\";\n    } catch (e) {\n  \
+          \      res = \"\";\n    }\n\n    res = `${res}`;\n\n    if (res.length >\
+          \ 400000) {\n        res = res.slice(0, 390000);\n    }\n\n    return {\n\
+          \        result: res,\n        filename: name[0]['filename']\n    };\n}\n\
+          \n"
+        code_language: javascript
+        outputs:
+          filename:
+            children: null
+            type: string
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 处理返回结果
+        type: code
+        variables:
+        - value_selector:
+          - '1792747349238'
+          - text
+          value_type: string
+          variable: arg1
+        - value_selector:
+          - '1780395468475'
+          - file
+          value_type: array[file]
+          variable: name
+      height: 52
+      id: '1782023280971'
+      position:
+        x: 28.48661849074159
+        y: 635.5093846216511
+      positionAbsolute:
+        x: 28.48661849074159
+        y: 635.5093846216511
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: file
+            ja_JP: file
+            pt_BR: file
+            zh_Hans: file
+          llm_description: ''
+          max: null
+          min: null
+          name: fiTxt
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: fileName
+            ja_JP: fileName
+            pt_BR: fileName
+            zh_Hans: fileName
+          llm_description: ''
+          max: null
+          min: null
+          name: fileName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          fiTxt: ''
+          fileName: ''
+        plugin_id: null
+        plugin_unique_identifier: null
+        provider_icon:
+          background: '#FFEAD5'
+          content: 🤖
+        provider_id: 6bdfe01c-a24c-4dc8-a7ad-551bcb871f4c
+        provider_name: 证明内容提取
+        provider_type: workflow
+        selected: false
+        title: 证明内容提取
+        tool_configurations: {}
+        tool_description: ''
+        tool_label: 证明内容提取
+        tool_name: zhengmingneirongtiqu
+        tool_node_version: '2'
+        tool_parameters:
+          completion_time_change:
+            type: variable
+            value:
+            - '1780395468475'
+            - version_changes
+          fiTxt:
+            type: mixed
+            value: '{{#1782023280971.result#}}'
+          fileName:
+            type: mixed
+            value: '{{#1782023280971.filename#}}'
+          meta:
+            type: mixed
+            value: '{{#1780395468475.meta#}}'
+        type: tool
+      height: 52
+      id: '1782024842504'
+      position:
+        x: 350.0338029257512
+        y: 635.5093846216511
+      positionAbsolute:
+        x: 350.0338029257512
+        y: 635.5093846216511
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1782110361007'
+          - result
+          value_type: object
+          variable: result
+        - value_selector:
+          - '1780395468475'
+          - version_changes
+          value_type: boolean
+          variable: version_changes
+        selected: false
+        title: 输出 2
+        type: end
+      height: 114
+      id: '1782024872377'
+      position:
+        x: 1140.1754531127183
+        y: 635.5093846216511
+      positionAbsolute:
+        x: 1140.1754531127183
+        y: 635.5093846216511
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "function main({ arg1, filename }) {\n    let res = arg1[0];\n    let\
+          \ result = res[\"result\"];\n\n    // 解析失败时自动修复被截断的数组\n    let objRes =\
+          \ parseArraySafely(result);\n\n    let elementList = {};\n    let isUploadCommitteeMaterial\
+          \ = false;\n\n    if (res[\"element\"]) {\n        elementList = res[\"\
+          element\"];\n    }\n    if (res[\"is_upload_materials\"]) {\n        isUploadCommitteeMaterial\
+          \ = res[\"is_upload_materials\"];\n    }\n\n    return {\n        result:\
+          \ {\n            fileName: filename,\n            fileResult: objRes,\n\
+          \            elementList,\n            isUploadCommitteeMaterial\n     \
+          \   }\n    };\n}\n\n/**\n * 安全解析 JSON 数组。\n * 大模型输出被截断时（最后一个子项未闭合、缺右括号），\n\
+          \ * 丢弃未闭合的子项，手动补 ']' 后重新解析。\n * 注：修复逻辑针对「字符串元素数组」这一形态。\n */\nfunction parseArraySafely(str)\
+          \ {\n    if (Array.isArray(str)) return str;   // 已经是数组\n    if (str ==\
+          \ null) return [];\n    const s = String(str).trim();\n\n    // 1) 优先正常解析\n\
+          \    try {\n        return JSON.parse(s);\n    } catch (e) {\n        /*\
+          \ 走截断修复 */\n    }\n\n    // 2) 定位第一个 '['，扫描找到最后一个「完整闭合」的字符串子项\n    const\
+          \ start = s.indexOf('[');\n    if (start === -1) return [];\n\n    let inString\
+          \ = false;\n    let lastCompleteEnd = -1; // 最后一个完整子项闭合引号之后的位置\n\n    for\
+          \ (let i = start; i < s.length; i++) {\n        const ch = s[i];\n     \
+          \   if (!inString) {\n            if (ch === '\"') inString = true;\n  \
+          \      } else if (ch === '\\\\') {\n            i++;                 //\
+          \ 跳过转义字符，避免 \\\" 干扰判断\n        } else if (ch === '\"') {\n            inString\
+          \ = false;\n            lastCompleteEnd = i + 1;\n        }\n    }\n\n \
+          \   // 一个完整子项都没有，直接返回空数组\n    if (lastCompleteEnd === -1) return [];\n\n\
+          \    // 3) 截取到最后一个完整子项，补 ']' 重新解析\n    try {\n        return JSON.parse(s.slice(start,\
+          \ lastCompleteEnd) + ']');\n    } catch (e) {\n        return [];\n    }\n\
+          }\n"
+        code_language: javascript
+        desc: fileResult证明材料内容，isUploadCommitteeMaterial是否上传党委会批复等证明材料，elementList
+        outputs:
+          result:
+            children: null
+            type: object
+        selected: false
+        title: 代码执行 2
+        type: code
+        variables:
+        - value_selector:
+          - '1782024842504'
+          - json
+          value_type: array[object]
+          variable: arg1
+        - value_selector:
+          - '1782023280971'
+          - filename
+          value_type: string
+          variable: filename
+      height: 112
+      id: '1782110361007'
+      position:
+        x: 747.4919545461867
+        y: 635.5093846216511
+      positionAbsolute:
+        x: 747.4919545461867
+        y: 635.5093846216511
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 文件
+            ja_JP: 文件
+            pt_BR: 文件
+            zh_Hans: 文件
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: file
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        - auto_generate: null
+          default: OTHER
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 类型
+            ja_JP: 类型
+            pt_BR: 类型
+            zh_Hans: 类型
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: type
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: meta
+            ja_JP: meta
+            pt_BR: meta
+            zh_Hans: meta
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: meta
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          file: ''
+          meta: ''
+          type: ''
+        plugin_id: null
+        plugin_unique_identifier: null
+        provider_icon:
+          background: '#FFEAD5'
+          content: earth_asia
+        provider_id: 5cfaf70d-0586-44c7-9f49-418cf7cfe07a
+        provider_name: AMS_文档解析
+        provider_show_name: AMS_文档解析
+        provider_type: workflow
+        selected: false
+        title: AMS_文档解析
+        tool_configurations: {}
+        tool_description: ''
+        tool_label: AMS_文档解析
+        tool_name: Ams_jiexi2
+        tool_node_version: '2'
+        tool_parameters:
+          file:
+            type: variable
+            value:
+            - '1780395468475'
+            - file
+          meta:
+            type: mixed
+            value: '{{#1780395468475.meta#}}'
+          type:
+            type: mixed
+            value: AuditRectification
+        type: tool
+      height: 52
+      id: '1792747349238'
+      position:
+        x: -260.6632334174472
+        y: 640.8629266042768
+      positionAbsolute:
+        x: -260.6632334174472
+        y: 640.8629266042768
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: 236.59176231433048
+      y: -154.99785855759797
+      zoom: 0.6830201424866146
+  rag_pipeline_variables: []

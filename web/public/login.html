@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>登录 · Dify 工作流运营台</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; margin: 0; }
+    body { font: 14px/1.6 system-ui, "Microsoft YaHei", sans-serif; background: #0d1117; color: #e6edf3; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 0; }
+    .card { width: min(380px, 92vw); background: #151b23; border: 1px solid #263140; border-radius: 14px; padding: 28px; }
+    .brand { display: flex; gap: 12px; align-items: center; margin-bottom: 18px; }
+    .logo { width: 36px; height: 36px; border-radius: 9px; background: linear-gradient(135deg, #37d6c0, #2b8f9e); color: #04211f; font-weight: 700; display: grid; place-items: center; font-size: 17px; }
+    h1 { font-size: 16px; font-weight: 600; }
+    .sub { color: #8b98a8; font-size: 12px; margin-top: 2px; }
+    label { display: block; font-size: 12px; color: #8b98a8; margin: 14px 0 6px; }
+    input { width: 100%; background: #0d1117; border: 1px solid #263140; color: #e6edf3; border-radius: 8px; padding: 10px 12px; font-size: 13px; outline: none; }
+    input:focus { border-color: #1f6f66; }
+    button { width: 100%; margin-top: 20px; background: #1f6f66; border: 1px solid #2b8f9e; color: #e6edf3; border-radius: 8px; padding: 10px 14px; font-size: 13px; cursor: pointer; font-weight: 600; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    .err { margin-top: 12px; color: #f85149; font-size: 12px; min-height: 18px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand">
+      <div class="logo">D</div>
+      <div>
+        <h1>Dify 工作流运营台</h1>
+        <div class="sub">可直接输入 Dify 邮箱和密码登录（也可用管理员分配的账号）</div>
+      </div>
+    </div>
+    <form id="form" autocomplete="on">
+      <label for="username">用户名 / Dify 邮箱</label>
+      <input id="username" name="username" autocomplete="username" spellcheck="false" required />
+      <label for="password">密码</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required />
+      <button id="btn" type="submit">登录</button>
+      <div id="err" class="err"></div>
+    </form>
+  </div>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    // 已登录则直接进入
+    fetch('/api/me').then((r) => { if (r.ok) location.replace('/'); }).catch(() => {});
+    $('form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      $('btn').disabled = true;
+      $('err').textContent = '';
+      try {
+        const r = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: $('username').value.trim(), password: $('password').value }),
+        });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(j.error || `登录失败 HTTP ${r.status}`);
+        location.replace('/');
+      } catch (ex) {
+        $('err').textContent = ex.message;
+        $('btn').disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

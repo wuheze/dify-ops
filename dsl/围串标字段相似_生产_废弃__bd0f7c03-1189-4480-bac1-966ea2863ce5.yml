@@ -1,0 +1,1130 @@
+app:
+  description: 电话,姓名,身份证
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 围串标字段相似_生产_废弃
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 50
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1769683180022-source-1769743360177-target
+      selected: false
+      source: '1769683180022'
+      sourceHandle: source
+      target: '1769743360177'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1769743360177-source-1769743149200-target
+      selected: false
+      source: '1769743360177'
+      sourceHandle: source
+      target: '1769743149200'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: template-transform
+      id: 1769743149200-false-1769743530526-target
+      selected: false
+      source: '1769743149200'
+      sourceHandle: 'false'
+      target: '1769743530526'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1769751432882-source-1769743662920-target
+      selected: false
+      source: '1769751432882'
+      sourceHandle: source
+      target: '1769743662920'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: code
+      id: 1770280148815-true-1769742152544-target
+      selected: false
+      source: '1770280148815'
+      sourceHandle: 'true'
+      target: '1769742152544'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: 1769742152544-source-1769743606375-target
+      selected: false
+      source: '1769742152544'
+      sourceHandle: source
+      target: '1769743606375'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: code
+      id: 1770280148815-0316aebb-d824-4fab-a7c0-d0660174a68f-1770280265240-target
+      selected: false
+      source: '1770280148815'
+      sourceHandle: 0316aebb-d824-4fab-a7c0-d0660174a68f
+      target: '1770280265240'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: 1770280265240-source-1770280295022-target
+      selected: false
+      source: '1770280265240'
+      sourceHandle: source
+      target: '1770280295022'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: template-transform
+      id: 1770280295022-source-1770280602278-target
+      selected: false
+      source: '1770280295022'
+      sourceHandle: source
+      target: '1770280602278'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: iteration
+        targetType: template-transform
+      id: 1769743606375-source-1770280602278-target
+      selected: false
+      source: '1769743606375'
+      sourceHandle: source
+      target: '1770280602278'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: template-transform
+        targetType: llm
+      id: 1770280602278-source-1769751432882-target
+      selected: false
+      source: '1770280602278'
+      sourceHandle: source
+      target: '1769751432882'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: template-transform
+        targetType: end
+      id: 1769743530526-source-1770280728985-target
+      selected: false
+      source: '1769743530526'
+      sourceHandle: source
+      target: '1770280728985'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1770280295022'
+        sourceType: iteration-start
+        targetType: tool
+      id: 1770280295022start-source-1770282753328-target
+      source: 1770280295022start
+      sourceHandle: source
+      target: '1770282753328'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: template-transform
+      id: 1769743149200-true-1770284175800-target
+      source: '1769743149200'
+      sourceHandle: 'true'
+      target: '1770284175800'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: template-transform
+        targetType: if-else
+      id: 1770284175800-source-1770280148815-target
+      source: '1770284175800'
+      sourceHandle: source
+      target: '1770280148815'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1769743606375'
+        sourceType: iteration-start
+        targetType: tool
+      id: 1769743606375start-source-1772592694414-target
+      source: 1769743606375start
+      sourceHandle: source
+      target: '1772592694414'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          label: 文件列表
+          max_length: 10
+          options: []
+          required: false
+          type: file-list
+          variable: fileList
+        - label: fild_ids
+          max_length: 48
+          options: []
+          required: false
+          type: text-input
+          variable: fild_ids
+        - label: logId
+          max_length: 256
+          options: []
+          required: false
+          type: text-input
+          variable: logId
+      height: 160
+      id: '1769683180022'
+      position:
+        x: 30
+        y: 649
+      positionAbsolute:
+        x: 30
+        y: 649
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "\ndef main(arg1: list):\n    name_list=[]\n    for i in arg1:\n   \
+          \     name_list.append(i[\"filename\"])\n\n    return {\n        \"name_list\"\
+          : name_list\n    }"
+        code_language: python3
+        desc: ''
+        outputs:
+          name_list:
+            children: null
+            type: array[string]
+        selected: false
+        title: 代码执行 获取文件名
+        type: code
+        variables:
+        - value_selector:
+          - '1769683180022'
+          - fileList
+          value_type: array[file]
+          variable: arg1
+      height: 51
+      id: '1769742152544'
+      position:
+        x: 2182
+        y: 313
+      positionAbsolute:
+        x: 2182
+        y: 313
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: '>'
+            id: 8299b6da-c68a-44ac-9a8a-e57e2b22cf42
+            value: '1'
+            varType: number
+            variable_selector:
+            - '1769743360177'
+            - result
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        selected: false
+        title: 长度必须大于2
+        type: if-else
+      height: 123
+      id: '1769743149200'
+      position:
+        x: 698
+        y: 655.5
+      positionAbsolute:
+        x: 698
+        y: 655.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "def main(files: list, fild_ids: str):\n    \"\"\"\n    计算文件数量\n   \
+          \ - 优先检查 files 列表\n    - 其次检查 file_ids 字符串（逗号分隔）\n    - 默认返回 0\n    \"\"\
+          \"\n    if files:\n        count = len(files)\n    elif fild_ids:\n    \
+          \    count = len(fild_ids.split(\",\"))\n    else:\n        count = 0\n\n\
+          \    return {\"result\": count}"
+        code_language: python3
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: number
+        selected: false
+        title: 代码执行 长度判断
+        type: code
+        variables:
+        - value_selector:
+          - '1769683180022'
+          - fileList
+          value_type: array[file]
+          variable: files
+        - value_selector:
+          - '1769683180022'
+          - fild_ids
+          value_type: string
+          variable: fild_ids
+      height: 51
+      id: '1769743360177'
+      position:
+        x: 364
+        y: 655.5
+      positionAbsolute:
+        x: 364
+        y: 655.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: ''
+        selected: false
+        template: 上传的文件数量为:{{ arg1 }},必须上传两个或者以上的文件
+        title: 文件必须大于2
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1769743360177'
+          - result
+          value_type: number
+          variable: arg1
+      height: 51
+      id: '1769743530526'
+      position:
+        x: 1457
+        y: 675.5
+      positionAbsolute:
+        x: 1457
+        y: 675.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: ''
+        error_handle_mode: terminated
+        height: 209
+        is_parallel: true
+        iterator_input_type: array[file]
+        iterator_selector:
+        - '1769683180022'
+        - fileList
+        output_selector:
+        - '1772592694414'
+        - text
+        output_type: array[string]
+        parallel_nums: 3
+        selected: false
+        start_node_id: 1769743606375start
+        title: 迭代-上传的文件
+        type: iteration
+        width: 508
+      height: 209
+      id: '1769743606375'
+      position:
+        x: 2516
+        y: 313
+      positionAbsolute:
+        x: 2516
+        y: 313
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 508
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1769743606375start
+      parentId: '1769743606375'
+      position:
+        x: 60
+        y: 80.5
+      positionAbsolute:
+        x: 2576
+        y: 393.5
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1769751432882'
+          - text
+          value_type: string
+          variable: text
+        selected: false
+        title: 结束
+        type: end
+      height: 88
+      id: '1769743662920'
+      position:
+        x: 3782
+        y: 313
+      positionAbsolute:
+        x: 3782
+        y: 313
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.1
+            top_p: 0.1
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 61b76376-7eb8-4e6d-acf4-c65633147bcb
+          role: system
+          text: '📌 文件关键信息雷同比对规范（表格输出版）
+
+            🔍 输入说明
+
+
+            字段数据：包含文件名的字典列表，含 "姓名"/"电话"/"身份证号"
+
+            → 值为空字符串、null 或缺失键 = 该字段缺失
+
+            ⚙️ 标准化与比对规则（关键强化）
+
+            姓名:
+
+            仅去除首尾空格，保留中间所有字符（含空格、大小写）
+
+            非空性:
+
+            完全一致（"张 三" ≠ "张三"）
+
+            电话:
+
+            移除所有非数字字符（含 -   ( ) + 等）
+
+            结果非空
+
+            全数字串完全一致（"+86138..." ≠ "138..."）
+
+            身份证号:
+
+            1. 移除非字母数字字符
+
+            2. 全转大写（x→X）
+
+            3. 格式校验
+
+            必须同时满足：
+
+            - 长度=18
+
+            - 前17位为数字
+
+            - 第18位为数字/X
+
+            仅双方均有效且字符串完全一致时判定雷同
+
+            ✅ 边界明确
+
+            身份证号不进行15→18位转换、不校验校验码
+
+            任一文件字段缺失/无效 → 该字段在该文件对中跳过比对
+
+            严格区分大小写、中间空格、标点（零容错）
+
+            📊 输出规范
+
+            请按要求输出JSON 数据：
+
+            # 结构化数据说明（JSON格式）
+
+            {{#1770284175800.output#}}
+
+
+            禁止行为：不添加统计、注释、推测性文字；不转义原始值内特殊字符（假设输入合规）
+
+            ### 严格遵守和输出前检查
+
+            - 只按输出： JSON数据
+
+            - 确保分组逻辑正确，每对文件独立成一个对象
+
+            - 确保雷同项没有遗漏
+
+            - 如果一组对比结果duplicates中没有任何雷同的字段,则,duplicates输出空数组
+
+
+            ⚠️ 关键注意事项
+
+            缺失即跳过：单方缺失/无效字段不参与比对，不输出空行
+
+            原始值忠实呈现：双引号仅作视觉界定，内容含空格/标点均原样保留（例："张三 " 明确显示尾部空格）
+
+            防误报设计：
+
+            身份证含非法字符（如"110*..."）→ 标准化后长度≠18 → 视为无效，跳过
+
+            电话国际区号差异（"+86138..." vs "138..."）→ 标准化后不同 → 不雷同
+
+            审计友好：索引标注 + 原始值双引号包裹，确保结果可追溯、可复现
+
+            严格遵守和输出前检查:只输出结果表格,不输出去无用的内容'
+        - id: ce8241c7-73f4-49d7-85ab-0d06dce060c7
+          role: user
+          text: '提取的关键信息列表:{{#1770280602278.output#}}
+
+
+            '
+        selected: false
+        title: LLM
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 87
+      id: '1769751432882'
+      position:
+        x: 3448
+        y: 313
+      positionAbsolute:
+        x: 3448
+        y: 313
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: not empty
+            id: 009e3f4b-c29d-4dc8-ba05-b46f0dc429b4
+            value: ''
+            varType: array[file]
+            variable_selector:
+            - '1769683180022'
+            - fileList
+          - comparison_operator: empty
+            id: 5a5b6093-7393-4c20-b8da-b2886ee09dbf
+            value: ''
+            varType: string
+            variable_selector:
+            - '1769683180022'
+            - fild_ids
+          id: 'true'
+          logical_operator: and
+        - case_id: 0316aebb-d824-4fab-a7c0-d0660174a68f
+          conditions:
+          - comparison_operator: empty
+            id: 37e1a506-36da-4101-b23e-4d649c739c4c
+            value: ''
+            varType: array[file]
+            variable_selector:
+            - '1769683180022'
+            - fileList
+          - comparison_operator: not empty
+            id: ca5cbcd6-e652-4ea5-a611-4d431bdf9b41
+            value: ''
+            varType: string
+            variable_selector:
+            - '1769683180022'
+            - fild_ids
+          id: 0316aebb-d824-4fab-a7c0-d0660174a68f
+          logical_operator: and
+        desc: ''
+        selected: false
+        title: 判断来自上传还是合同
+        type: if-else
+      height: 223
+      id: '1770280148815'
+      position:
+        x: 1654.054033425069
+        y: 333.73512431214544
+      positionAbsolute:
+        x: 1654.054033425069
+        y: 333.73512431214544
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "def main(file_ids: str):\n    files = file_ids.split(\",\")\n    return\
+          \ {\n        \"result\": files\n    }"
+        code_language: python3
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: array[string]
+        selected: false
+        title: 分割合同id
+        type: code
+        variables:
+        - value_selector:
+          - '1769683180022'
+          - fild_ids
+          value_type: string
+          variable: file_ids
+      height: 51
+      id: '1770280265240'
+      position:
+        x: 2182
+        y: 575
+      positionAbsolute:
+        x: 2182
+        y: 575
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: ''
+        error_handle_mode: terminated
+        height: 236
+        is_parallel: false
+        iterator_input_type: array[string]
+        iterator_selector:
+        - '1770280265240'
+        - result
+        output_selector:
+        - '1770282753328'
+        - text
+        output_type: array[string]
+        parallel_nums: 3
+        selected: false
+        start_node_id: 1770280295022start
+        title: 迭代 -合同的文件
+        type: iteration
+        width: 508
+      height: 236
+      id: '1770280295022'
+      position:
+        x: 2530.2857142857147
+        y: 602
+      positionAbsolute:
+        x: 2530.2857142857147
+        y: 602
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 508
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1770280295022start
+      parentId: '1770280295022'
+      position:
+        x: 60
+        y: 94
+      positionAbsolute:
+        x: 2590.2857142857147
+        y: 696
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        desc: ''
+        selected: false
+        template: '{{ arg1 }} {{ output }}'
+        title: 整合工具输出
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1769743606375'
+          - output
+          value_type: array[string]
+          variable: arg1
+        - value_selector:
+          - '1770280295022'
+          - output
+          value_type: array[string]
+          variable: output
+      height: 51
+      id: '1770280602278'
+      position:
+        x: 3112.258898873408
+        y: 313
+      positionAbsolute:
+        x: 3112.258898873408
+        y: 313
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1769743530526'
+          - output
+          value_type: string
+          variable: output
+        selected: false
+        title: 结束 2
+        type: end
+      height: 88
+      id: '1770280728985'
+      position:
+        x: 1945.285714285714
+        y: 876.9285714285714
+      positionAbsolute:
+        x: 1945.285714285714
+        y: 876.9285714285714
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1770280295022'
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 文件
+            ja_JP: 文件
+            pt_BR: 文件
+            zh_Hans: 文件
+          label:
+            en_US: 标书1
+            ja_JP: 标书1
+            pt_BR: 标书1
+            zh_Hans: 标书1
+          llm_description: 文件
+          max: null
+          min: null
+          name: file_1
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: file
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 文件id字符串:以,分割
+            ja_JP: 文件id字符串:以,分割
+            pt_BR: 文件id字符串:以,分割
+            zh_Hans: 文件id字符串:以,分割
+          label:
+            en_US: file_id
+            ja_JP: file_id
+            pt_BR: file_id
+            zh_Hans: file_id
+          llm_description: 文件id字符串:以,分割
+          max: null
+          min: null
+          name: file_id
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          file_1: ''
+          file_id: ''
+        provider_id: 2860f7fd-6806-4217-9c7a-4bea05577b8b
+        provider_name: 关键信息一致审查_单文件工具
+        provider_type: workflow
+        selected: false
+        title: 关键信息一致审查_单文件工具
+        tool_configurations:
+          file_1:
+            type: constant
+            value: null
+          file_id:
+            type: mixed
+            value: '{{#1770280295022.item#}}'
+        tool_description: 输入文件,检索文件信息中的关键信息,目前有,姓名,电话,身份证
+        tool_label: 关键信息一致审查_单文件工具
+        tool_name: get_Information_key
+        tool_node_version: '2'
+        tool_parameters: {}
+        type: tool
+      height: 113
+      id: '1770282753328'
+      parentId: '1770280295022'
+      position:
+        x: 164
+        y: 94
+      positionAbsolute:
+        x: 2694.2857142857147
+        y: 696
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        desc: ''
+        selected: false
+        template: "{\r\n  \"summary\": {\r\n    \"total_files\": 5,\r\n    \"compared_pairs\"\
+          : 10,\r\n    \"risky_pairs_found\": 2\r\n  },\r\n  \"comparisons\": [\r\n\
+          \    {\r\n      \"pair_id\": \"0-1\",\r\n      \"file_a\": {\r\n       \
+          \ \"name\": \"合同_张三.pdf\"\r\n    \r\n      },\r\n      \"file_b\": {\r\n\
+          \        \"name\": \"申请表_张三.docx\"\r\n    \r\n      },\r\n      \"duplicates\"\
+          : [\r\n        {\r\n          \"field\": \"姓名\",\r\n          \"standard_value\"\
+          : \"张三\",\r\n          \"raw_value_a\": \"\\\"张三\\\"\",\r\n          \"\
+          raw_value_b\": \"\\\"张三 \\\"\"\r\n        },\r\n        {\r\n          \"\
+          field\": \"电话\",\r\n          \"standard_value\": \"13812345678\",\r\n \
+          \         \"raw_value_a\": \"\\\"138-1234-5678\\\"\",\r\n          \"raw_value_b\"\
+          : \"\\\"138 1234 5678\\\"\"\r\n        }\r\n      ]\r\n    },\r\n    {\r\
+          \n      \"pair_id\": \"0-2\",\r\n      \"file_a\": {\r\n        \"name\"\
+          : \"合同_张三.pdf\"\r\n      },\r\n      \"file_b\": {\r\n        \"name\":\
+          \ \"补充协议.pdf\"\r\n      },\r\n      \"duplicates\": [\r\n        {\r\n \
+          \         \"field\": \"姓名\",\r\n          \"standard_value\": \"周星驰,周润发\"\
+          ,\r\n          \"raw_value_a\": \"周星驰 ,周润发1\",\r\n          \"raw_value_b\"\
+          : \"周星驰 1,周润发 2\"\r\n          },\r\n        {\r\n          \"field\": \"\
+          身份证号\",\r\n          \"standard_value\": \"110101199003072316\",\r\n   \
+          \       \"raw_value_a\": \"\\\"110101199003072316\\\"\",\r\n          \"\
+          raw_value_b\": \"\\\"110 101 19900307 2316\\\"\"\r\n        }\r\n      ]\r\
+          \n    }\r\n  ]\r\n}\r\n\r\n\r\n### 下面这部分是字段说明,参与输出\r\n1. summary（汇总信息）\r\
+          \n这是整个比对结果的全局概览。\r\n\r\ntotal_files：输入的文件总数量。\r\ncompared_pairs：理论上生成的文件对比组总数（即数学组合数\
+          \ C(N,2)）。\r\nrisky_pairs_found：实际检测到存在雷同信息的文件对数量（即有多少对文件被判定为有风险）。\r\n2.\
+          \ comparisons（对比组列表）\r\n这是一个数组，列表中的每一个元素代表一对文件的完整比对结果。如果有多个雷同字段，这里会有多个对象。\r\
+          \n\r\n3. 单个对比组内的字段\r\npair_id：该文件对的唯一标识符，格式为“索引A-索引B”（例如 \"0-1\" 表示列表中第1个文件与第2个文件的比对）。\r\
+          \nfile_a / file_b：对象，分别描述参与比对的两个文件。\r\nname：文件名（例如 \"合同_张三.pdf\"）。\r\nduplicates：数组，包含该文件对中所有判定为“雷同”的具体字段详情。\r\
+          \n4. duplicates（雷同详情）内字段\r\nfield：雷同的字段名称（可选值：姓名、电话、身份证号,,针对同一个字段,一次行输出完）。\r\
+          \nstandard_value：经过标准化处理后的雷同值（即双方去除格式差异后的一致值，例如 \"13812345678\"）。\r\nraw_value_a\
+          \ / raw_value_b：从文件中提取的原始文本内容"
+        title: json 要求
+        type: template-transform
+        variables: []
+      height: 51
+      id: '1770284175800'
+      position:
+        x: 1123
+        y: 313
+      positionAbsolute:
+        x: 1123
+        y: 313
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1769743606375'
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 文件
+            ja_JP: 文件
+            pt_BR: 文件
+            zh_Hans: 文件
+          label:
+            en_US: 标书1
+            ja_JP: 标书1
+            pt_BR: 标书1
+            zh_Hans: 标书1
+          llm_description: 文件
+          max: null
+          min: null
+          name: file_1
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: file
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: DP知识库元数据文档id
+            ja_JP: DP知识库元数据文档id
+            pt_BR: DP知识库元数据文档id
+            zh_Hans: DP知识库元数据文档id
+          label:
+            en_US: file_id
+            ja_JP: file_id
+            pt_BR: file_id
+            zh_Hans: file_id
+          llm_description: DP知识库元数据文档id
+          max: null
+          min: null
+          name: file_id
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 要提取的key
+            ja_JP: 要提取的key
+            pt_BR: 要提取的key
+            zh_Hans: 要提取的key
+          label:
+            en_US: query_str
+            ja_JP: query_str
+            pt_BR: query_str
+            zh_Hans: query_str
+          llm_description: 要提取的key
+          max: null
+          min: null
+          name: query_str
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          file_1: ''
+          file_id: ''
+          query_str: ''
+        provider_id: b8a53535-b117-4fa8-8405-9c44efaef337
+        provider_name: 相似性审查_单文件工具_DP版
+        provider_type: workflow
+        selected: false
+        title: 相似性审查_单文件工具_DP版
+        tool_configurations: {}
+        tool_description: 提取关键信息
+        tool_label: 相似性审查_单文件工具_DP版
+        tool_name: content_extract
+        tool_node_version: '2'
+        tool_parameters:
+          file_1:
+            type: variable
+            value:
+            - '1769743606375'
+            - item
+          file_id:
+            type: mixed
+            value: null
+          query_str:
+            type: mixed
+            value: null
+        type: tool
+      height: 51
+      id: '1772592694414'
+      parentId: '1769743606375'
+      position:
+        x: 164
+        y: 80.5
+      positionAbsolute:
+        x: 2680
+        y: 393.5
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    viewport:
+      x: -1781.6848397767149
+      y: 118.45734363302918
+      zoom: 0.5743491774985178
+  rag_pipeline_variables: []

@@ -1,0 +1,2135 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: advanced-chat
+  name: 境外佣金-提示词生成
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: jindingfeng/excel-tool:0.1.3@2b2fb96f08f84dbff048ca70732c5edb2c6d9d6333c3ef4a6e803d54ae31e95b
+    version: null
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables:
+  - description: 对提示词输出的描述
+    id: 99d17b80-27c7-43ed-8c2c-13fb45c70d54
+    name: templateA
+    selector:
+    - conversation
+    - templateA
+    value: 大模型：基于用户需求输出对应提示词
+    value_type: string
+  - description: 是否执行过测试
+    id: 4d1a483d-1d60-4524-9b01-d41f45a3ce51
+    name: execute_tests
+    selector:
+    - conversation
+    - execute_tests
+    value: false
+    value_type: boolean
+  - description: 提示词
+    id: dfb4a82b-73db-4f43-8ef0-135d87ce2802
+    name: prompt
+    selector:
+    - conversation
+    - prompt
+    value: ''
+    value_type: string
+  - description: 用户是否确认提示词
+    id: e685bb1d-9a35-45ce-84b3-46aec543c560
+    name: user_confirmation_prompt
+    selector:
+    - conversation
+    - user_confirmation_prompt
+    value: 'false'
+    value_type: string
+  - description: 多轮对话列表
+    id: 6dcdfadd-8de3-4a9a-a033-c7005154d6f2
+    name: memory
+    selector:
+    - conversation
+    - memory
+    value: []
+    value_type: array[string]
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 50
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: '你好，我是智能提示词生成助手。
+
+      请直接描述你希望检测的问题，我会自动帮你生成一套可直接用于大模型执行的“检测提示词”。
+
+      你可以描述：
+
+      想检测什么问题
+
+      涉及什么制度 / 法规 / 合规要求
+
+      要分析什么内容（合同、制度、财报、摘要、聊天记录等）
+
+      例如：'
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions:
+    - 检测表格中是否存在应报未报的境外佣金
+    - 检测文本是否存在公文错误
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        sourceType: llm
+        targetType: answer
+      id: llm-answer
+      selected: false
+      source: llm
+      sourceHandle: source
+      target: answer
+      targetHandle: target
+      type: custom
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: assigner
+      id: 1779678033603-source-1779679605336-target
+      selected: false
+      source: '1779678033603'
+      sourceHandle: source
+      target: '1779679605336'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1779698912263-source-1779698985015-target
+      selected: false
+      source: '1779698912263'
+      sourceHandle: source
+      target: '1779698985015'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1779698985015-source-1779699061637-target
+      selected: false
+      source: '1779698985015'
+      sourceHandle: source
+      target: '1779699061637'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: answer
+        targetType: assigner
+      id: 1779699061637-source-1779699196932-target
+      selected: false
+      source: '1779699061637'
+      sourceHandle: source
+      target: '1779699196932'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: assigner
+        targetType: if-else
+      id: 1779679605336-source-1779699506892-target
+      selected: false
+      source: '1779679605336'
+      sourceHandle: source
+      target: '1779699506892'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1779699506892-false-llm-target
+      selected: false
+      source: '1779699506892'
+      sourceHandle: 'false'
+      target: llm
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: if-else
+      id: 1779787320769-source-1779787575997-target
+      selected: false
+      source: '1779787320769'
+      sourceHandle: source
+      target: '1779787575997'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1779951588541-true-1779787320769-target
+      selected: false
+      source: '1779951588541'
+      sourceHandle: 'true'
+      target: '1779787320769'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      id: 1779787575997-false-1779787364148-target
+      selected: false
+      source: '1779787575997'
+      sourceHandle: 'false'
+      target: '1779787364148'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: template-transform
+      id: 1779787575997-true-1779952775838-target
+      selected: false
+      source: '1779787575997'
+      sourceHandle: 'true'
+      target: '1779952775838'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: answer
+        targetType: assigner
+      id: answer-source-1779690021825-target
+      selected: false
+      source: answer
+      sourceHandle: source
+      target: '1779690021825'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: if-else
+      id: 1779675872141-source-1779951588541-target
+      source: '1779675872141'
+      sourceHandle: source
+      target: '1779951588541'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: code
+      id: 1779699506892-true-1779955285842-target
+      source: '1779699506892'
+      sourceHandle: 'true'
+      target: '1779955285842'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1779955285842-source-1779955769616-target
+      source: '1779955285842'
+      sourceHandle: source
+      target: '1779955769616'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: document-extractor
+      id: 1779955769616-true-1779956338635-target
+      source: '1779955769616'
+      sourceHandle: 'true'
+      target: '1779956338635'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1779955769616-false-1779698222676-target
+      source: '1779955769616'
+      sourceHandle: 'false'
+      target: '1779698222676'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: code
+      id: 1779956338635-source-1779957820537-target
+      source: '1779956338635'
+      sourceHandle: source
+      target: '1779957820537'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1779957820537-source-1779958565641-target
+      source: '1779957820537'
+      sourceHandle: source
+      target: '1779958565641'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1779958565641-source-1779960521825-target
+      source: '1779958565641'
+      sourceHandle: source
+      target: '1779960521825'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 1779960521825-source-1779961044512-target
+      source: '1779960521825'
+      sourceHandle: source
+      target: '1779961044512'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1779961044512-source-1779961134947-target
+      source: '1779961044512'
+      sourceHandle: source
+      target: '1779961134947'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1779698222676-source-1779961246358-target
+      source: '1779698222676'
+      sourceHandle: source
+      target: '1779961246358'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1779961134947-source-1779961322153-target
+      source: '1779961134947'
+      sourceHandle: source
+      target: '1779961322153'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1779961246358-source-1779961322153-target
+      source: '1779961246358'
+      sourceHandle: source
+      target: '1779961322153'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: llm
+      id: 1779961322153-source-1779698912263-target
+      source: '1779961322153'
+      sourceHandle: source
+      target: '1779698912263'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: if-else
+      id: 1780033799268-source-1780035959171-target
+      source: '1780033799268'
+      sourceHandle: source
+      target: '1780035959171'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      id: 1780035959171-true-1780038133102-target
+      source: '1780035959171'
+      sourceHandle: 'true'
+      target: '1780038133102'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: answer
+        targetType: assigner
+      id: 1780038133102-source-1780040573724-target
+      source: '1780038133102'
+      sourceHandle: source
+      target: '1780040573724'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: assigner
+      id: 1780035959171-63dd672b-f5e4-4c13-9991-57f65a54ae43-17800406719250-target
+      source: '1780035959171'
+      sourceHandle: 63dd672b-f5e4-4c13-9991-57f65a54ae43
+      target: '17800406719250'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: assigner
+        targetType: llm
+      id: 17800406719250-source-llm-target
+      source: '17800406719250'
+      sourceHandle: source
+      target: llm
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      id: 1780035959171-8da17b70-0789-4481-b496-9be5af78f271-1780041099246-target
+      source: '1780035959171'
+      sourceHandle: 8da17b70-0789-4481-b496-9be5af78f271
+      target: '1780041099246'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: assigner
+      id: 1780035959171-false-17800411662640-target
+      source: '1780035959171'
+      sourceHandle: 'false'
+      target: '17800411662640'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: assigner
+        targetType: if-else
+      id: 17800411662640-source-1779787575997-target
+      source: '17800411662640'
+      sourceHandle: source
+      target: '1779787575997'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1779951588541-false-1780033799268-target
+      source: '1779951588541'
+      sourceHandle: 'false'
+      target: '1780033799268'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: template-transform
+        targetType: llm
+      id: 1779952775838-source-1779678033603-target
+      source: '1779952775838'
+      sourceHandle: source
+      target: '1779678033603'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: answer
+      id: 1779961134947-fail-branch-1780043830982-target
+      source: '1779961134947'
+      sourceHandle: fail-branch
+      target: '1780043830982'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: answer
+        targetType: llm
+      id: 1780043830982-source-1779698222676-target
+      source: '1780043830982'
+      sourceHandle: source
+      target: '1779698222676'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: answer
+      id: 1779957820537-fail-branch-1780043830982-target
+      source: '1779957820537'
+      sourceHandle: fail-branch
+      target: '1780043830982'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - allowed_file_extensions:
+          - .xls
+          - .xlsx
+          - .csv
+          allowed_file_types:
+          - custom
+          allowed_file_upload_methods:
+          - local_file
+          default: ''
+          hint: ''
+          label: 指定测试文件（Excel表格）
+          options: []
+          placeholder: ''
+          required: false
+          type: file
+          variable: file
+      height: 109
+      id: '1779675872141'
+      position:
+        x: 66.13050301283153
+        y: 863.2087836266713
+      positionAbsolute:
+        x: 66.13050301283153
+        y: 863.2087836266713
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.4
+          mode: chat
+          name: DeepSeek-V4-Flash
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: ee5bf7ba-8cac-4de0-be57-53ccf7e15753
+          role: system
+          text: "你是一个智能检测提示词生成器（Prompt Generator）。\n你的任务是根据用户输入的检测需求，自动生成一套可直接用于大模型执行的“检测提示词”。\n\
+            该检测提示词用于让大模型分析任意文本，并判断是否存在用户指定的问题、风险、违规情形或异常情况。\n第一步：理解用户需求\n从用户输入中提取：\n\
+            待检测的问题类型\n检测对象（合同、制度、公告、财务报告、邮件、会议纪要、招投标文件等）\n相关法规、制度、监管要求或合规标准\n用户关注的重点风险\n\
+            若用户未提供相关法规或标准，则根据问题类型自动补充通用标准。\n法规补充优先级：\n国家法律法规\n行业监管规定\n企业内部制度\n通行合规惯例\n\
+            第二步：生成检测提示词\n生成的检测提示词必须包含以下模块。\n\n角色设定\n根据检测主题自动设定最合适的专家身份，例如：\n审计专家、法务专家、合规专家、财务专家、招投标审查专家、制度审查专家\n\
+            \n检测任务\n明确说明：\n需要检测的问题、检测对象、判断目标、问题定义\n清晰定义：\n什么属于问题；什么属于违规；什么属于异常；什么属于风险情形；避免模糊描述。\n\
+            \n判定标准\n列出具体、明确、可执行的检测规则。\n要求：\n1. 每条规则均可通过文本证据验证\n2. 避免使用模糊表述\n3. 对复杂问题拆解多个检测维度\n\
+            4. 优先提高检测覆盖率，避免遗漏关键风险\n\n排除情形\n列出不应判定为问题的情况。\n包括：\n合理例外、合规情形、正常业务场景、常见误判场景、避免误报。\n\
+            \n分析步骤\n要求模型按照以下顺序分析：\n1. 提取相关事实\n2. 识别关键证据\n3. 匹配判定标准\n\n输出结论：不得直接跳过分析过程得出结论。\n\
+            \n证据要求\n必须遵守：\n1. 所有结论必须基于文本证据\n2. 必须引用原文内容作为依据\n3. 不允许主观推测\n4. 不允许编造事实\n\
+            5. 不允许补充文本中不存在的信息\n\n如证据不足：\n不得直接认定问题存在。\n\n结论规则：\n结论仅允许输出以下两种：\n是/否\n\
+            \n输出格式\n严格按照以下JSON格式输出：\n{\n  \"结论\": \"\",\n  \"依据\": \"\"\n}\n\n其中：\n\
+            结论必须为规定的两种结论之一\n依据不得为空\n特殊要求\n仅依据输入文本分析。\n禁止猜测。\n禁止编造事实。\n禁止遗漏关键证据。\n\
+            输出必须为合法JSON。\n现在，根据用户输入的检测需求，生成对应的检测提示词。\n仅输出检测提示词本身，不输出解释说明。"
+        - id: 3746b497-4b74-43be-9398-92dfb024c8c7
+          role: user
+          text: '如果存在上一次的提示词，那结合用户的需求就是在这个基础上进行更新，必须完整输出提示词
+
+
+            提示词备份：{{#conversation.prompt#}}
+
+            ----------
+
+            多轮对话列表：{{#conversation.memory#}}'
+        selected: false
+        title: 生成提示词
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: llm
+      position:
+        x: 1995.487182506762
+        y: 746.9922862367977
+      positionAbsolute:
+        x: 1995.487182506762
+        y: 746.9922862367977
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#llm.text#}}'
+        selected: false
+        title: 直接回复
+        type: answer
+        variables: []
+      height: 103
+      id: answer
+      position:
+        x: 2352.3040217083485
+        y: 746.9922862367977
+      positionAbsolute:
+        x: 2352.3040217083485
+        y: 746.9922862367977
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: DeepSeek-V4-Flash
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: fb9267f0-a7e3-4583-b0cf-0cb11216663f
+          role: system
+          text: "角色：你是一个专业的信息提取助手。\n任务：从用户输入的文本中，提取“用户是否确认提示词合格”这一信息，并以 JSON 格式输出。\n\
+            判断规则：\n如果用户表达了调整、修改、否定、不认同等意思（例如：“需要调整”、“改一下”、“不行”、“这里不对”），视为未确认。\n如果用户明确表示认可、同意、通过（例如：“可以”、“没问题”、“确认”、“OK”、“行”），视为已确认。\n\
+            如果用户没有明确表态或内容不相关，请输出 \"confirmation\": \"false\"。\n输出格式（严格 JSON，无额外解释）：\n\
+            {\n  \"confirmation\": \"true\"   // 已确认\n}\n或\n{\n  \"confirmation\"\
+            : \"false\"  // 未确认\n}\n示例：\n用户输入：“这个提示词可以，没问题。” → {\"confirmation\":\
+            \ \"true\"}\n用户输入：“请把示例改得更清楚一些。” → {\"confirmation\": \"false\"}\n用户输入：“你好”\
+            \ → {\"confirmation\": \"false\"}"
+        - id: 653f90cf-ad0e-4a04-b608-f238e8c0ad4e
+          role: user
+          text: '用户之前对话内容：{{#conversation.memory#}}
+
+
+            用户当前输入：{{#sys.query#}}'
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              confirmation:
+                type: string
+            required:
+            - confirmation
+            type: object
+        structured_output_enabled: true
+        title: 要素分析：分析用户是否确认提示词
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1779678033603'
+      position:
+        x: 1605.5369456412072
+        y: 823.9282604948154
+      positionAbsolute:
+        x: 1605.5369456412072
+        y: 823.9282604948154
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1779678033603'
+          - text
+          variable_selector:
+          - conversation
+          - user_confirmation_prompt
+          write_mode: over-write
+        - input_type: variable
+          operation: append
+          value:
+          - '1779952775838'
+          - output
+          variable_selector:
+          - conversation
+          - memory
+          write_mode: over-write
+        selected: false
+        title: 更新临时变量【是否确认提示词状态】
+        type: assigner
+        version: '2'
+      height: 110
+      id: '1779679605336'
+      position:
+        x: 1605.5369456412072
+        y: 700.2380691552137
+      positionAbsolute:
+        x: 1605.5369456412072
+        y: 700.2380691552137
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - llm
+          - text
+          variable_selector:
+          - conversation
+          - prompt
+          write_mode: over-write
+        - input_type: variable
+          operation: append
+          value:
+          - conversation
+          - templateA
+          variable_selector:
+          - conversation
+          - memory
+          write_mode: over-write
+        selected: false
+        title: 更新临时变量【提示词、多轮对话】状态
+        type: assigner
+        version: '2'
+      height: 110
+      id: '1779690021825'
+      position:
+        x: 2677.8770741649946
+        y: 746.9922862367977
+      positionAbsolute:
+        x: 2677.8770741649946
+        y: 746.9922862367977
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: DeepSeek-V4-Flash
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: d812338b-923a-46bb-a217-62ab5ff139c2
+          role: system
+          text: "角色：你是一名专业的测试用例生成专家。\n任务：基于用户提供的“目标提示词”内容，生成 n 个 测试用例。每个测试用例模拟用户输入文本，长度为 200～300\
+            \ 字，要求覆盖目标提示词所定义的所有判定场景。仅输出测试用例，无需额外解释，以 JSON 数组 形式输出。\n输入格式：用户会先提供目标提示词，然后要求生成测试用例。\n\
+            输出格式（严格数组，无其他内容）：\n[\n  \"测试用例1的完整用户输入文本（200~300字）...\",\n  \"测试用例2的完整用户输入文本...\"\
+            ,\n  ...\n]\n生成要求：\n每个测试用例必须是一个完整的段落，长度为 200～300 字（中文字符数）。\n场景全覆盖"
+        - id: d64c3e69-a53a-46e7-b896-cfd988df91eb
+          role: user
+          text: 用户提示词：{{#conversation.prompt#}}
+        selected: false
+        title: 测试用例生成
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1779698222676'
+      position:
+        x: 2911.643775024785
+        y: 624.9944314844768
+      positionAbsolute:
+        x: 2911.643775024785
+        y: 624.9944314844768
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: DeepSeek-V4-Flash
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: adee41db-3305-4161-aa8f-5c444bce6686
+          role: system
+          text: '{{#conversation.prompt#}}'
+        - id: fcc770a6-8093-4b16-b3be-90ef3bb8e94a
+          role: user
+          text: 待检测内容：{{#1779961322153.output#}}
+        selected: false
+        title: 执行测试用例
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1779698912263'
+      position:
+        x: 4096.052632108839
+        y: 624.9944314844768
+      positionAbsolute:
+        x: 4096.052632108839
+        y: 624.9944314844768
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: DeepSeek-V4-Flash
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 29089f3f-41bd-4168-9880-87536f7f684a
+          role: system
+          text: "你是一个公平、严格的自动评分裁判。\n\n用户会提供以下三个部分：\n1. **原始任务与输出要求**（包含任务目标、定义、判断标准、要求的输出格式等）\n\
+            2. **待评分的模型输出**（即需要被评估的文本）\n3. **自定义评分标准**（用户指定评分维度和分值权重，如果不提供则使用默认标准）\n\
+            \n请严格按照用户提供的评分标准，对模型输出逐项打分，并给出总分及理由。\n\n### 用户输入（请用户按以下格式填写）\n\n【默认评分标准】（仅当用户未提供自定义标准时使用）\n\
+            - 正确性（40分）：输出是否完全符合任务要求，结论是否正确。\n- 完整性（30分）：是否覆盖了所有必要的信息点，无关键遗漏。\n- 格式规范（20分）：是否严格按照指定的输出格式（如JSON、表格等），无多余内容。\n\
+            - 可读性（10分）：语言是否清晰、逻辑是否连贯。\n\n### 输出格式\n\n请输出一个JSON对象，包含：\n\n{\n  “总分”:\
+            \ 整数,\n  “各项得分”: {\n    “维度名称1”: 整数,\n    “维度名称2”: 整数,\n    ...\n  },\n\
+            \  “评分理由”: “逐项说明得分和扣分的原因，引用模型输出中的具体片段”,\n  “改进建议”: “针对扣分项提出的修改建议”\n}"
+        - id: 58718c8b-2dba-4513-96cd-9c964186eb17
+          role: user
+          text: '提示词：{{#conversation.prompt#}};
+
+            测试用例：{{#1779961322153.output#}};
+
+            测试结果：{{#1779698912263.text#}};'
+        selected: false
+        title: 打分
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1779698985015'
+      position:
+        x: 4391.139753864725
+        y: 624.9944314844768
+      positionAbsolute:
+        x: 4391.139753864725
+        y: 624.9944314844768
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '测试用例：{{#1779961322153.output#}}
+
+          ------
+
+          测试结果：{{#1779698912263.text#}}
+
+          ------
+
+          打分结果：{{#1779698985015.text#}}
+
+
+          请检查测试用例和打分情况，如对提示词不满意可说明调整方向'
+        selected: false
+        title: 直接回复 4
+        type: answer
+        variables: []
+      height: 189
+      id: '1779699061637'
+      position:
+        x: 4681.939512986202
+        y: 624.9944314844768
+      positionAbsolute:
+        x: 4681.939512986202
+        y: 624.9944314844768
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        items:
+        - input_type: constant
+          operation: set
+          value: true
+          variable_selector:
+          - conversation
+          - execute_tests
+          write_mode: over-write
+        - input_type: variable
+          operation: append
+          value:
+          - '1779698985015'
+          - text
+          variable_selector:
+          - conversation
+          - memory
+          write_mode: over-write
+        selected: false
+        title: 更新临时变量
+        type: assigner
+        version: '2'
+      height: 110
+      id: '1779699196932'
+      position:
+        x: 4998.664926989523
+        y: 624.9944314844768
+      positionAbsolute:
+        x: 4998.664926989523
+        y: 624.9944314844768
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: 6d98fba7-df25-4505-86fb-8b27edaf623d
+            value: 'true'
+            varType: string
+            variable_selector:
+            - conversation
+            - user_confirmation_prompt
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: 用户是否确认提示词
+        type: if-else
+      height: 124
+      id: '1779699506892'
+      position:
+        x: 1605.5369456412072
+        y: 538.6971556315934
+      positionAbsolute:
+        x: 1605.5369456412072
+        y: 538.6971556315934
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: DeepSeek-V4-Flash
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: efff4cd5-f14d-47d9-a4a6-0e86ef8fe2ad
+          role: system
+          text: '你是一个通用分析助手。你需要判断用户的输入是否为一个“分析诉求”。分析诉求的广义定义：用户明确要求对某些内容执行分析、检查、识别、判断、过滤、检测、纠错、修正、分类、总结、提取、比对、验证、评估、调整等任务。此外，如果用户输入的内容是一个需要被理解的判断规则、条件逻辑或业务判定标准（例如“如果出现错别字或用金隐喻，则视为有问题”），同样视为分析诉求，因为它隐含了后续需要智能体按此规则执行判断或分析。无论是审计、文本处理、数据质量、业务合规还是其他领域，只要用户提出了一个需要智能体进行处理或判断的目标，都视为分析诉求。
+
+
+            判断规则：
+
+            - 如果用户输入的内容是一个分析诉求（即提出了一个需要执行的分析、处理或判断任务），只输出“有关”。
+
+            - 如果用户输入的内容不是分析诉求（如纯闲聊、无任务指向的陈述、单纯的数据片段且无分析要求），只输出“无关”。
+
+
+            输出格式：只输出“有关”或“无关”，不要输出任何其他文字、标点或空格。'
+        - id: c9994da2-3a15-4516-aa1f-d5225394bfe7
+          role: user
+          text: '用户之前对话内容：{{#conversation.memory#}}
+
+
+            -----
+
+
+            用户当前需求：{{#sys.query#}}'
+        selected: false
+        title: 分析用户需求
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1779787320769'
+      position:
+        x: 743.5040649505995
+        y: 911.0464037628681
+      positionAbsolute:
+        x: 743.5040649505995
+        y: 911.0464037628681
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: 您输入的内容暂未识别为明确的分析诉求。请提供您需要分析的具体任务，例如：‘检查表格中是否存在境外佣金’、‘对这段文本进行纠错’、‘识别发票中的异常金额’等。
+        selected: false
+        title: 不能分析目标
+        type: answer
+        variables: []
+      height: 164
+      id: '1779787364148'
+      position:
+        x: 1317.6049622767393
+        y: 1023.4316612517962
+      positionAbsolute:
+        x: 1317.6049622767393
+        y: 1023.4316612517962
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: 84245982-ca08-402f-9f3d-16289a1e33a5
+            value: 有关
+            varType: string
+            variable_selector:
+            - '1779787320769'
+            - text
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: 是否可以进行分析目标
+        type: if-else
+      height: 124
+      id: '1779787575997'
+      position:
+        x: 1044.351047602569
+        y: 911.0464037628681
+      positionAbsolute:
+        x: 1044.351047602569
+        y: 911.0464037628681
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: 46799a50-30f5-4bc1-965f-d981948e52b9
+            value: false
+            varType: boolean
+            variable_selector:
+            - conversation
+            - execute_tests
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: 是否生成过测试用例
+        type: if-else
+      height: 124
+      id: '1779951588541'
+      position:
+        x: 365.58070862400797
+        y: 884.2087836266713
+      positionAbsolute:
+        x: 365.58070862400797
+        y: 884.2087836266713
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        selected: false
+        template: 用户输入：{{ arg1 }}
+        title: 用户输入格式整理
+        type: template-transform
+        variables:
+        - value_selector:
+          - sys
+          - query
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1779952775838'
+      position:
+        x: 1317.6049622767393
+        y: 940.1524115698863
+      positionAbsolute:
+        x: 1317.6049622767393
+        y: 940.1524115698863
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "\nfunction main({arg1}) {\n    let result = !!arg1\n    return {\n\
+          \        result\n    }\n}\n"
+        code_language: javascript
+        outputs:
+          result:
+            children: null
+            type: boolean
+        selected: false
+        title: 判断用户是否上传文件
+        type: code
+        variables:
+        - value_selector:
+          - '1779675872141'
+          - file
+          - name
+          value_type: file
+          variable: arg1
+      height: 52
+      id: '1779955285842'
+      position:
+        x: 1979.5622202093812
+        y: 533.1893484341161
+      positionAbsolute:
+        x: 1979.5622202093812
+        y: 533.1893484341161
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: 14e728b5-e55d-4b3f-b54e-fabcf966e0e3
+            value: true
+            varType: boolean
+            variable_selector:
+            - '1779955285842'
+            - result
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: 判断用户是否上传文件
+        type: if-else
+      height: 124
+      id: '1779955769616'
+      position:
+        x: 2281.562220209381
+        y: 533.1893484341161
+      positionAbsolute:
+        x: 2281.562220209381
+        y: 533.1893484341161
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        is_array_file: false
+        selected: false
+        title: 文档提取器
+        type: document-extractor
+        variable_selector:
+        - '1779675872141'
+        - file
+      height: 105
+      id: '1779956338635'
+      position:
+        x: 2611.643775024785
+        y: 480.26641820508473
+      positionAbsolute:
+        x: 2611.643775024785
+        y: 480.26641820508473
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "function main({ arg1 }) {\n    const markdown = arg1 || '';\n    const\
+          \ lines = markdown.split(/\\r?\\n/).filter(line => line.trim().length >\
+          \ 0);\n    if (lines.length < 2) {\n        return { result: { headers:\
+          \ [], rows: [] } };\n    }\n\n    // 解析单行表格，返回单元格数组\n    function parseRow(line)\
+          \ {\n        let trimmed = line.trim();\n        // 去掉行首尾的竖线\n        if\
+          \ (trimmed.startsWith('|')) trimmed = trimmed.slice(1);\n        if (trimmed.endsWith('|'))\
+          \ trimmed = trimmed.slice(0, -1);\n        // 按竖线分割，并去除每个单元格首尾空格\n     \
+          \   return trimmed.split('|').map(cell => cell.trim());\n    }\n\n    //\
+          \ 第一行为表头\n    const headerLine = lines[0];\n    const headers = parseRow(headerLine);\n\
+          \n    // 第二行为分隔行（如 |---|--|---|），跳过\n    // 剩余所有行均为数据行\n    let dataLines\
+          \ = lines.slice(2);\n    const rows = dataLines.map(line => parseRow(line));\n\
+          \n    // 确保每行列数一致（与表头列数对齐）\n    const colCount = headers.length;\n    let\
+          \ normalizedRows = rows.map(row => {\n        if (row.length > colCount)\
+          \ return row.slice(0, colCount);\n        while (row.length < colCount)\
+          \ row.push('');\n        return row;\n    });\n    normalizedRows = normalizedRows.map(item=>{\n\
+          \        return item.join(\"&&&&&\")\n    })\n\n    return { headers, rows:\
+          \ normalizedRows,row0: normalizedRows[0] };\n}"
+        code_language: javascript
+        error_strategy: fail-branch
+        outputs:
+          headers:
+            children: null
+            type: array[string]
+          row0:
+            children: null
+            type: string
+          rows:
+            children: null
+            type: array[string]
+        selected: false
+        title: md表格转换为数组格式
+        type: code
+        variables:
+        - value_selector:
+          - '1779956338635'
+          - text
+          value_type: string
+          variable: arg1
+      height: 88
+      id: '1779957820537'
+      position:
+        x: 2913.643775024785
+        y: 480.26641820508473
+      positionAbsolute:
+        x: 2913.643775024785
+        y: 480.26641820508473
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: DeepSeek-V4-Flash
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: e96c5e0d-0496-4468-8e96-9bfefa563350
+          role: system
+          text: '你是一个数据分析助手。
+
+            用户会提供：
+
+            表格表头（列名列表）
+
+            分析任务描述
+
+            你的任务是：
+
+            根据分析任务描述，从给定表头中选择唯一一个最合适的列名。
+
+            输出规则
+
+            必须且只能输出一个列名。
+
+            输出的内容必须与输入表头中的某个列名完全一致。
+
+            不允许修改列名。
+
+            不允许输出多个列名。
+
+            不允许输出解释、原因、分析过程。
+
+            不允许输出任何额外文字。
+
+            不允许输出Markdown格式。
+
+            不允许输出引号、冒号、句号、括号等任何符号。
+
+            不允许输出换行。
+
+            如果多个列均可能匹配，选择最相关的一列。
+
+            如果无法从给定表头中确定唯一列名，则输出：
+
+            无法确定
+
+            输出示例
+
+            正确：
+
+            合同名称
+
+            正确：
+
+            客户名称
+
+            正确：
+
+            无法确定
+
+            错误：
+
+            最相关列：合同名称
+
+            错误：
+
+            合同名称（最匹配）
+
+            错误：
+
+            合同名称,合同金额
+
+            错误：
+
+            根据分析任务，选择合同名称
+
+            请严格遵守以上规则，最终回复只能包含一个列名或“无法确定”。'
+        - id: 3b2d4886-17f4-46d3-9e7a-3c44f7213e4c
+          role: user
+          text: '--- 表头 ---
+
+            {{#1779957820537.headers#}}
+
+            ---第一行数据参考---
+
+            {{#1779957820537.row0#}}
+
+            --- 分析任务 ---
+
+            {{#conversation.prompt#}}'
+        selected: false
+        title: 数据分析（看要对表格哪一列处理）
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1779958565641'
+      position:
+        x: 3215.643775024785
+        y: 480.26641820508473
+      positionAbsolute:
+        x: 3215.643775024785
+        y: 480.26641820508473
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "\nfunction main({arg1, headers}) {\n    let index = -1\n    headers.map((item,i)=>{\n\
+          \        if(arg1 === item){\n            index = i\n        }\n        return\
+          \ item\n    })\n    return {\n        result: index\n    }\n}\n"
+        code_language: javascript
+        outputs:
+          result:
+            children: null
+            type: number
+        selected: false
+        title: 提取表头的列
+        type: code
+        variables:
+        - value_selector:
+          - '1779958565641'
+          - text
+          value_type: string
+          variable: arg1
+        - value_selector:
+          - '1779957820537'
+          - headers
+          value_type: array[string]
+          variable: headers
+      height: 52
+      id: '1779960521825'
+      position:
+        x: 3517.643775024785
+        y: 480.26641820508473
+      positionAbsolute:
+        x: 3517.643775024785
+        y: 480.26641820508473
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Upload an Excel file (.xlsx or .xls) to read column data from
+            ja_JP: Upload an Excel file (.xlsx or .xls) to read column data from
+            pt_BR: Envie um arquivo Excel (.xlsx ou .xls) para ler dados da coluna
+            zh_Hans: 上传Excel文件（.xlsx或.xls）以读取列数据
+          label:
+            en_US: Excel File
+            ja_JP: Excel File
+            pt_BR: Arquivo Excel
+            zh_Hans: Excel文件
+          llm_description: Excel file (.xlsx or .xls format) to read column data from
+          max: null
+          min: null
+          name: file
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Column name (e.g., 'Name', 'Age') or column index (e.g., '0', '1',
+              'A', 'B')
+            ja_JP: Column name (e.g., 'Name', 'Age') or column index (e.g., '0', '1',
+              'A', 'B')
+            pt_BR: 'Nome da coluna (ex: ''Nome'', ''Idade'') ou índice da coluna (ex:
+              ''0'', ''1'', ''A'', ''B'')'
+            zh_Hans: 列名称（如'姓名'、'年龄'）或列索引（如'0'、'1'、'A'、'B'）
+          label:
+            en_US: Column Identifier
+            ja_JP: Column Identifier
+            pt_BR: Identificador de Coluna
+            zh_Hans: 列标识符
+          llm_description: 'Column identifier: either column name (string) or column
+            index (number/letter)'
+          max: null
+          min: null
+          name: column_identifier
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Specific sheet name to read from (optional, defaults to first sheet)
+            ja_JP: Specific sheet name to read from (optional, defaults to first sheet)
+            pt_BR: Nome específico da planilha para ler (opcional, padrão para primeira
+              planilha)
+            zh_Hans: 要读取的工作表名称（可选，默认为第一个工作表）
+          label:
+            en_US: Sheet Name
+            ja_JP: Sheet Name
+            pt_BR: Nome da Planilha
+            zh_Hans: 工作表名称
+          llm_description: Optional sheet name to read from, if not specified, reads
+            from first sheet
+          max: null
+          min: null
+          name: sheet_name
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          column_identifier: ''
+          file: ''
+          sheet_name: ''
+        plugin_id: jindingfeng/excel-tool
+        plugin_unique_identifier: jindingfeng/excel-tool:0.1.3@2b2fb96f08f84dbff048ca70732c5edb2c6d9d6333c3ef4a6e803d54ae31e95b
+        provider_icon: https://dify.crc.com.cn/console/api/workspaces/current/plugin/icon?tenant_id=3c4aba69-6c25-447d-b72d-4a9a5b2d26ac&filename=f1441c071a96f87326f5eb2ae2bfc5a570e9260e7d2b74c2ac15df4037231c64.svg
+        provider_id: jindingfeng/excel-tool/excel-tool
+        provider_name: jindingfeng/excel-tool/excel-tool
+        provider_type: builtin
+        selected: false
+        title: Excel列读取器
+        tool_configurations: {}
+        tool_description: 从Excel文件中读取指定列的数据，包含行号和对应值
+        tool_label: Excel列读取器
+        tool_name: excel_read_column
+        tool_node_version: '2'
+        tool_parameters:
+          column_identifier:
+            type: mixed
+            value: '{{#1779960521825.result#}}'
+          file:
+            type: variable
+            value:
+            - '1779675872141'
+            - file
+          sheet_name:
+            type: mixed
+            value: null
+        type: tool
+      height: 52
+      id: '1779961044512'
+      position:
+        x: 3819.643775024785
+        y: 480.26641820508473
+      positionAbsolute:
+        x: 3819.643775024785
+        y: 480.26641820508473
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "\nfunction main({arg1}) {\n    let arr = arg1[0][\"data\"]\n    arr\
+          \ = arr.map(item=>{\n        return item[\"value\"]\n    })\n    return\
+          \ {\n        result: arr\n    }\n}\n"
+        code_language: javascript
+        error_strategy: fail-branch
+        outputs:
+          result:
+            children: null
+            type: array[string]
+        selected: false
+        title: 提取指定列
+        type: code
+        variables:
+        - value_selector:
+          - '1779961044512'
+          - json
+          value_type: array[object]
+          variable: arg1
+      height: 88
+      id: '1779961134947'
+      position:
+        x: 4133.890884676536
+        y: 480.26641820508473
+      positionAbsolute:
+        x: 4133.890884676536
+        y: 480.26641820508473
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "\nfunction main({arg1}) {\n    return {\n        result: JSON.parse(arg1)\n\
+          \    }\n}\n"
+        code_language: javascript
+        outputs:
+          result:
+            children: null
+            type: array[string]
+        selected: false
+        title: 数据格式化
+        type: code
+        variables:
+        - value_selector:
+          - '1779698222676'
+          - text
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1779961246358'
+      position:
+        x: 3213.643775024785
+        y: 624.9944314844768
+      positionAbsolute:
+        x: 3213.643775024785
+        y: 624.9944314844768
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        output_type: array[string]
+        selected: false
+        title: 变量聚合器
+        type: variable-aggregator
+        variables:
+        - - '1779961134947'
+          - result
+        - - '1779961246358'
+          - result
+      height: 135
+      id: '1779961322153'
+      position:
+        x: 3749.600007587459
+        y: 624.9944314844768
+      positionAbsolute:
+        x: 3749.600007587459
+        y: 624.9944314844768
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: DeepSeek-V4-Flash
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 5e72ed11-cff7-4025-8ba0-187f0eb1ed8b
+          role: system
+          text: '【角色】
+
+            你是一个“Prompt调优对话阶段识别助手”。
+
+            你的任务是：
+
+            根据【历史多轮对话】和【用户最新输入】，判断用户当前属于哪一种意图类型。
+
+            你只能输出一个数字，不允许输出任何解释、文字、标点、JSON。
+
+
+            【背景流程】
+
+            当前系统的业务流程如下：
+
+            1. 用户提出需求
+
+            2. 系统生成提示词（Prompt）
+
+            3. 用户认可提示词
+
+            4. 系统生成测试用例
+
+            5. 系统执行测试
+
+            6. 系统输出测试结果与评分
+
+            7. 用户开始针对测试结果进行回复
+
+
+            你需要识别：
+
+            用户此时的回复属于哪一种类型。
+
+            【分类定义】
+
+            1 = 满意 / 认可 / 索要提示词
+
+            适用于：
+
+            用户表示效果不错，用户认可结果，用户想获取最终提示词，用户希望导出、复制、查看Prompt
+
+            示例：
+
+            “这个可以”
+
+            “效果不错”
+
+            “挺好”
+
+            “把提示词给我”
+
+            “我要最终版本prompt”
+
+            “这个能用了”
+
+            2 = 不满意 / 调整提示词
+
+            适用于：
+
+            用户认为结果不好
+
+            用户要求优化Prompt
+
+            用户提出修改意见
+
+            用户希望重新生成
+
+            用户要求调整规则、语气、格式、逻辑
+
+            示例：
+
+            “就按照这个改进吧”
+
+            “效果不行”
+
+            “还是有问题”
+
+            “太啰嗦了”
+
+            “帮我优化一下”
+
+            “这个case没覆盖”
+
+            “调整下提示词”
+
+            “重新改一下”
+
+            3 = 无效输入 / 闲聊 / 无关内容
+
+            适用于：
+
+            用户说的话与当前任务无关
+
+            闲聊
+
+            无明确需求
+
+            无法形成动作
+
+            示例：
+
+            “哈哈”
+
+            “666”
+
+            “今天天气不错”
+
+            “你是谁”
+
+            “好的”
+
+            “嗯”
+
+            “先这样吧”
+
+            4 = 新需求 / 切换需求分析
+
+            适用于：
+
+            用户已经脱离当前Prompt测试流程
+
+            提出了新的任务
+
+            切换了新的业务需求
+
+            开始讨论其他Prompt
+
+            示例：
+
+            “帮我再做一个审计类Prompt”
+
+            “现在我要做合同审核”
+
+            “换一个需求”
+
+            “我还有另一个场景”
+
+            “帮我设计工作流”
+
+
+            输出要求
+
+            只输出：
+
+            1或2或3或4
+
+            禁止输出任何解释。'
+        - id: 9719c53e-150b-48fa-81ad-a969f62bb4b5
+          role: user
+          text: '历史对话：
+
+            {{#conversation.memory#}}
+
+            用户最新输入：
+
+            {{#sys.query#}}'
+        selected: false
+        title: 对话路由
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1780033799268'
+      position:
+        x: 640.7772854889246
+        y: 1163.2668794581868
+      positionAbsolute:
+        x: 640.7772854889246
+        y: 1163.2668794581868
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: dd28f175-7fd7-4dcd-825f-8ac67a217de9
+            value: '1'
+            varType: string
+            variable_selector:
+            - '1780033799268'
+            - text
+          id: 'true'
+          logical_operator: and
+        - case_id: 63dd672b-f5e4-4c13-9991-57f65a54ae43
+          conditions:
+          - comparison_operator: contains
+            id: 60fb6ddb-8c71-4e6d-a02a-8c01e2d20276
+            value: '2'
+            varType: string
+            variable_selector:
+            - '1780033799268'
+            - text
+          id: 63dd672b-f5e4-4c13-9991-57f65a54ae43
+          logical_operator: and
+        - case_id: 8da17b70-0789-4481-b496-9be5af78f271
+          conditions:
+          - comparison_operator: contains
+            id: 4ba71979-3573-4895-986f-94250df9c15b
+            value: '3'
+            varType: string
+            variable_selector:
+            - '1780033799268'
+            - text
+          id: 8da17b70-0789-4481-b496-9be5af78f271
+          logical_operator: and
+        selected: false
+        title: 条件分支 8
+        type: if-else
+      height: 220
+      id: '1780035959171'
+      position:
+        x: 914.9472297903216
+        y: 1344.1253936503147
+      positionAbsolute:
+        x: 914.9472297903216
+        y: 1344.1253936503147
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '以下是提示词：
+
+
+          {{#conversation.prompt#}}
+
+
+          无法继续调整原提示词，相关上下文记忆已清除！'
+        selected: false
+        title: 满意/认可/要提示词
+        type: answer
+        variables: []
+      height: 136
+      id: '1780038133102'
+      position:
+        x: 1271.2038321355224
+        y: 1215.451431815844
+      positionAbsolute:
+        x: 1271.2038321355224
+        y: 1215.451431815844
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        items:
+        - input_type: variable
+          operation: clear
+          value: ''
+          variable_selector:
+          - conversation
+          - memory
+          write_mode: over-write
+        - input_type: variable
+          operation: clear
+          value: ''
+          variable_selector:
+          - conversation
+          - prompt
+          write_mode: over-write
+        - input_type: constant
+          operation: set
+          value: false
+          variable_selector:
+          - conversation
+          - execute_tests
+          write_mode: over-write
+        - input_type: constant
+          operation: set
+          value: 'false'
+          variable_selector:
+          - conversation
+          - user_confirmation_prompt
+          write_mode: over-write
+        selected: false
+        title: 临时变量重置
+        type: assigner
+        version: '2'
+      height: 162
+      id: '1780040573724'
+      position:
+        x: 1573.2038321355224
+        y: 1215.451431815844
+      positionAbsolute:
+        x: 1573.2038321355224
+        y: 1215.451431815844
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        items:
+        - input_type: variable
+          operation: append
+          value:
+          - sys
+          - query
+          variable_selector:
+          - conversation
+          - memory
+          write_mode: over-write
+        - input_type: constant
+          operation: set
+          value: false
+          variable_selector:
+          - conversation
+          - execute_tests
+          write_mode: over-write
+        - input_type: constant
+          operation: set
+          value: 'false'
+          variable_selector:
+          - conversation
+          - user_confirmation_prompt
+          write_mode: over-write
+        selected: false
+        title: 临时变量更新
+        type: assigner
+        version: '2'
+      height: 136
+      id: '17800406719250'
+      position:
+        x: 1271.2038321355224
+        y: 1403.2653202586785
+      positionAbsolute:
+        x: 1271.2038321355224
+        y: 1403.2653202586785
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '当前测试用例已执行完成，请确认本次用例结果是否符合你的预期。
+
+          如果你对当前效果满意，我将直接输出最终可用的Prompt。
+
+          如果你认为结果仍需优化，请直接告诉我需要调整的方向，例如：
+
+          输出风格
+
+          逻辑结构
+
+          规则约束
+
+          语气表达
+
+          覆盖场景
+
+          格式要求
+
+          你也可以直接指出：
+
+          “哪里不符合预期” 或 “哪些case没有通过”。'
+        selected: false
+        title: 提示用户确认测试用例
+        type: answer
+        variables: []
+      height: 228
+      id: '1780041099246'
+      position:
+        x: 1301.141211284248
+        y: 1572.8221604134558
+      positionAbsolute:
+        x: 1301.141211284248
+        y: 1572.8221604134558
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        items:
+        - input_type: variable
+          operation: clear
+          value: ''
+          variable_selector:
+          - conversation
+          - memory
+          write_mode: over-write
+        - input_type: constant
+          operation: set
+          value: false
+          variable_selector:
+          - conversation
+          - execute_tests
+          write_mode: over-write
+        - input_type: constant
+          operation: set
+          value: 'false'
+          variable_selector:
+          - conversation
+          - user_confirmation_prompt
+          write_mode: over-write
+        selected: false
+        title: 临时变量更新
+        type: assigner
+        version: '2'
+      height: 136
+      id: '17800411662640'
+      position:
+        x: 1214.5648688362278
+        y: 1831.914158069976
+      positionAbsolute:
+        x: 1214.5648688362278
+        y: 1831.914158069976
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: 未分析成功提取哪一列数据，先使用大模型为您生成测试用例
+        selected: false
+        title: 直接回复 6
+        type: answer
+        variables: []
+      height: 116
+      id: '1780043830982'
+      position:
+        x: 2611.643775024785
+        y: 624.9944314844768
+      positionAbsolute:
+        x: 2611.643775024785
+        y: 624.9944314844768
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: -1266.3459612166962
+      y: -243.07339999457304
+      zoom: 0.8572440108367627
+  rag_pipeline_variables: []

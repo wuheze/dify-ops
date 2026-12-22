@@ -1,0 +1,568 @@
+app:
+  description: 审计发现描述（必填）审计发现领域（可选）党委汇报口径（可选）国资监督重点领域（可选）=一级标签+二级标签
+  icon: one
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 一级标签&&二级标签输出
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+      id: 1745459401702-source-1745459538313-target
+      source: '1745459401702'
+      sourceHandle: source
+      target: '1745459538313'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: template-transform
+        targetType: end
+      id: 1746781336555-source-1746781459657-target
+      source: '1746781336555'
+      sourceHandle: source
+      target: '1746781459657'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1783926070951-source-1783927383147-target
+      source: '1783926070951'
+      sourceHandle: source
+      target: '1783927383147'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: template-transform
+      id: 1783927383147-true-1746781336555-target
+      selected: false
+      source: '1783927383147'
+      sourceHandle: 'true'
+      target: '1746781336555'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1783927383147-false-17467801271620-target
+      source: '1783927383147'
+      sourceHandle: 'false'
+      target: '17467801271620'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1745459538313-source-1783926070951-target
+      source: '1745459538313'
+      sourceHandle: source
+      target: '1783926070951'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 17467801271620-source-1783932232980-target
+      source: '17467801271620'
+      sourceHandle: source
+      target: '1783932232980'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1783932232980-source-1746781435435-target
+      source: '1783932232980'
+      sourceHandle: source
+      target: '1746781435435'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - label: 审计发现描述（具体事项）
+          max_length: 480000000
+          options: []
+          required: true
+          type: paragraph
+          variable: arg1
+        - label: 审计发现领域
+          max_length: 4800000
+          options: []
+          required: false
+          type: paragraph
+          variable: arg2
+        - label: 党委汇报口径
+          max_length: 4800000
+          options: []
+          required: false
+          type: paragraph
+          variable: arg3
+        - label: 国资监督重点领域
+          max_length: 4800000
+          options: []
+          required: false
+          type: paragraph
+          variable: arg4
+      height: 186
+      id: '1745459401702'
+      position:
+        x: -629.3580589326757
+        y: 239.7477635062544
+      positionAbsolute:
+        x: -629.3580589326757
+        y: 239.7477635062544
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: fa637530-6b5a-4471-b935-d26385f3f67a
+          role: system
+          text: You are a helpful assistant
+        - id: 4b3746c0-4e46-4415-898b-4d85cb4d0412
+          role: user
+          text: "一级标签：\n### 数据内容：\n审计发现描述：{{#1745459401702.arg1#}}\n集团管理领域口径：{{#1745459401702.arg2#}}\n\
+            集团党委汇报口径：{{#1745459401702.arg3#}}\n国资委内审工作报告口径：{{#1745459401702.arg4#}}\n\
+            \n### 请根据数据内容中{{#1745459401702.arg2#}}、{{#1745459401702.arg3#}}以及{{#1745459401702.arg4#}}，参照审计发现描述，将其归类到以下最匹配的标签中（每个标签需结合业务场景和关键词综合判断）：\n\
+            \n#### 金融管控： \n【分类标准】 根据金融业务类型及风险领域划分，涵盖信托、基金、银行、资管、融资租赁、保险经纪等机构开展主营金融业务过程中存在的经营管理、风险控制及合规管理问题，包括金融资产投资、资产包处置、债权投资、流动性风险管理、监管合规管理、风险项目管理等方面的问题。\
+            \ \n【关键词指引】 华润银行、华润资产、华润资本、华润信托、华润融资租赁、华润保险经纪等金融板块公司在开展金融业务时出现的相关问题。 金融业务类型包括但不限于：\
+            \ 贷款、债权、债权投资、不良资产、资产包、抵押物、抵押权、担保、金融投资、基金、私募基金、信托计划、融资租赁、保险经纪、资产估值、资产处置、诉讼追偿、风险分类、合作方风险管理、投后管理、收益回收、本金回收、风险项目管理、流动性风险管理、监管备案、金融机构资质管理等。\n\
+            \ 【优先判定】 若问题发生于银行、信托、资管、基金、融资租赁、资产管理等金融机构主营业务过程中，涉及金融业务经营、监管要求、风险管理、内部控制等内容，即使出现资金管理、人员管理、制度建设、组织管理等表述，也应优先归类为“金融管控”。\
+            \ 特别是出现以下情形时，应优先归类为“金融管控”： - 金融机构流动性风险、信用风险、市场风险等风险管理机制不到位； - 金融业务风险预警、风险识别、风险处置机制未有效执行；\
+            \ - 私募基金、资管计划等金融产品未按监管要求完成备案、人员配置、信息披露等事项； - 金融机构高级管理人员、基金从业人员等任职资格不符合监管要求；\
+            \ - 金融业务违反监管政策、行业规范或业务管理要求； - 金融资产投资、债权、不良资产、资产包项目管理不到位，导致风险扩大。\n\n####\
+            \ 销售管理：\n【分类标准】  \n涵盖销售业务全流程中的合规性、规范性和有效性风险，包括销售政策执行、客户管理、渠道管理、经销商管理、销售费用真实性、销售履约及市场运营管理等方面存在的问题。\n\
+            【关键词指引】  \n聚焦销售政策执行偏差、客户管理漏洞、渠道管理不到位、经销商管理缺失、销售人员违规操作、销售费用虚报、促销费用真实性不足、销售合同履约缺陷、销售返利异常、商品销售跟踪不足、库存消化不及时等问题。\n\
+            【优先判定】  \n- 若问题责任主体为销售部门、销售人员或渠道管理部门，即使涉及存货损失、报废损失、财务影响等结果，应优先归类为“销售管理”。\
+            \  \n- 若存货积压、过期、报废等问题主要由销售预测不足、渠道管理不到位、客户需求跟踪不足、商品消化不及时导致，应归类为“销售管理”。\
+            \  \n\n#### 财务管理：\n【分类标准】\n问题核心围绕企业财务管理职责和财务运行机制，包括财务核算、资金管理、预算管理、成本费用管理、税务管理、资产及债权管理、财务监督等方面存在的问题。\n\
+            【关键词指引】\n财务制度、财务审核、会计核算、资金管理、预算执行、成本费用、付款审核、费用支出、税务处理、资产核算、往来款、债权管理、财务监督、财务报告等。\n\
+            【优先判定】\n判断是否属于“财务管理”时，应以**问题产生原因和审计评价对象**为准，而非以是否涉及金额、资金、费用、付款等表面特征判断。\n\
+            若审计评价对象是财务部门或财务管理机制，主要表现为：\n- 财务审核、复核、监督不到位；\n- 财务制度未执行；\n- 会计核算或账务处理错误；\n\
+            - 资金、费用、预算、税务管理不到位；\n- 财务信息不真实、不准确；\n\n应归类为“财务管理”。\n【边界原则】\n“资金损失、经济损失、费用金额、资产减值”等属于问题结果，不作为分类依据；应根据导致问题发生的管理环节确定分类。\n\
+            \n#### 资金管理： \n【分类标准】 问题核心围绕企业资金管理活动本身，包括资金账户管理、资金收付、资金回收、资金存放、资金集中管理、资金调拨、资金审批、资金安全、资金监控及资金风险控制等方面存在的问题。\n\
+            \ 【关键词指引】 聚焦\"资金账户、银行账户、第三方账户、账户管理、账户权限、资金收付、收付款管理、资金审批、资金支付、付款控制、资金回笼、款项回收、应收款回收、租金收取、资金占用、资金沉淀、资金安全、资金监控、交易流水、账户信息、资金风险\"\
+            等核心问题。 \n【优先判定】 若问题主要涉及企业资金账户管理、资金收付款管理、资金回收管理、账户安全控制、资金流转监控等资金管理机制，即使涉及业务合同、租赁、销售、第三方平台等业务场景，也应优先归类为\"\
+            资金管理\"。\n\n#### 采购管理：\n【分类标准】\n指在采购活动中因制度缺陷、执行偏差或人为舞弊导致的违规、低效或利益输送风险，涵盖货物采购、服务采购、工程采购等采购全过程管理，包括采购计划、供应商管理、招标投标、评审定标、合同签订、履约验收、价格控制等方面的问题。\n\
+            【关键词指引】\n聚焦采购计划与预算失控、供应商管理漏洞、采购程序违规、招标投标违规、资格审查不到位、评标定标不规范、围标串标、供应商准入不合规、合同执行与验收缺陷、价格与成本异常等核心问题。\n\
+            【优先判定】\n若问题核心发生在采购活动、招标投标流程、供应商选择、评审定标、合同采购执行等环节，即使采购对象为工程项目、设备、施工服务或EPC项目，也应优先归类为“采购管理”。\n\
+            特别是出现以下情形时，应优先归类为“采购管理”：\n- 招标文件编制、资格审查、投标单位准入不符合规定；\n- 前期设计、咨询单位违规参与投标；\n\
+            - 评标、定标规则设置不合理或执行不到位；\n- 招标评审不充分、专家评审不到位、违规改变评审标准；\n- 供应商选择、采购程序、合同价格存在违规或不合理情况。\n\
+            【边界判断】\n若问题核心是工程项目建设过程中的质量、安全、进度、施工组织、工程变更、竣工验收等，应归入“工程管理”。\n若问题核心是工程项目招标采购、供应商选择、招投标程序、评审定标等，应归入“采购管理”。\n\
+            \n#### 公司治理：\n【分类标准】识别问题涉及公司治理体系运行及决策机制执行情况，包括党委、董事会、经理层等治理主体履职，以及“三重一大”、授权管理、议事规则等治理机制执行过程中存在的问题。\n\
+            【关键词指引】聚焦\"董事会/党委会议事规则\"\"三重一大\"等高频管理场景。\n【二级分类】党委前置程序执行、三重一大决策机制、董事会履职规范性、授权管理、管理层任职资格、其他方面\n\
+            \n#### 投资并购管理：\n【分类标准】\n问题核心围绕企业股权投资、固定资产投资、产业投资、战略投资、并购重组及非金融主营投资项目的全生命周期管理，包括投资方向选择、投资机会判断、项目立项、投资决策、可行性研究、尽职调查、风险评估、投资估算、投资预算、项目实施、投资变更、投后管理及投资效益评价等。\n\
+            【优先判定】\n若问题涉及重大投资项目的立项、决策、论证、建设实施、投资资金投入及投资收益评价，即使涉及环保政策、土地、产能指标、工程建设、设备采购、党委会决策等其他业务内容，只要审计评价对象是投资项目本身，应优先归类为“投资并购管理”。\n\
+            特别是出现以下情形时，应优先归类为“投资并购管理”：\n- 投资项目未经充分论证或风险评估即决策实施；\n- 投资项目违反政策要求、规划要求或建设条件，导致项目无法实施；\n\
+            - 投资项目可研分析不足、市场判断失误、投资方向选择不当；\n- 投资项目投入资金、购买资源指标、取得资产后无法使用或形成损失；\n- 投资项目实施过程中发生重大投资调整、投资超支、投资收益未达预期。\n\
+            【关键词指引】\n投资协议/尽调可研/投后管理/股权合作/风险评估/投资布局/投资区域/投资方向/投资节奏/投资策略/投资项目/项目投资/投资规模/投资决策/投资时机/项目论证/项目储备/项目退出/项目终止/停缓建/投产项目/投后效益/投资收益/投资回报/投资亏损/投资损失/市场风险评估/行业研究/市场研判/可行性研究/实施路径/资源配置/投资组合/投资计划/投资预算/项目预算/投资估算/项目概算/总投资/投资控制/投资调整/投资追加/投资超支/投资变更/项目实施/建设投资/重大项目/项目立项/政策风险/建设条件/项目审批/产能指标/产能置换\n\
+            \n#### 工程管理：\n【分类标准】聚焦涵盖工程全生命周期风险点。\n【关键词指引】工程管理中招投标管理违规、合同管理缺陷、造价控制失效、进度管理失控、质量管理失职、签证变更黑洞、竣工验收缺陷、结算支付异常、分包管理漏洞等工程管理问题。审计发现问题明确属于工程管理过程中的问题\n\
+            \n#### 金融衍生业务：\n【分类标准】根据金融衍生工具业务类型及风险管理领域划分，涵盖企业开展套期保值、外汇避险、大宗商品风险管理及其他金融衍生品交易过程中存在的合规性、真实性、有效性及风险控制问题。\n\
+            【关键词指引】聚焦\"套期保值、期货、期权、远期、掉期、互换、金融衍生品、衍生工具、外汇衍生品、汇率避险、利率避险、商品套保、大宗商品、风险对冲、保证金、盯市、交易授权、风险敞口、衍生品估值、套期关系、会计处理、风险管理制度\"\
+            等核心问题。\n\n#### 境外YJ管理：\n【分类标准】根据境外佣金业务及佣金支付管理领域划分，涵盖境外代理、经纪、渠道合作等业务中佣金计提、支付、审批、真实性、合规性及风险管控等方面存在的问题。\n\
+            【关键词指引】聚焦\"境外佣金、海外佣金、代理佣金、经纪佣金、渠道佣金、市场开发费、返佣、佣金支付、佣金计提、佣金结算、佣金比例、佣金合同、佣金审批、佣金真实性、佣金合规、代理商、经销商、渠道商、第三方服务机构、受益人识别、反商业贿赂、反洗钱、税务合规、跨境支付、外汇支付、支付凭证、商业实质\"\
+            等核心问题。\n\n#### 廉洁从业：\n【分类标准】根据廉洁从业管理及党风廉政建设要求划分，涵盖党员干部、管理人员及员工在履职过程中违反廉洁纪律、职业道德及廉洁从业规定等方面存在的问题。\n\
+            【关键词指引】聚焦\"利益输送、关联交易、关联经销商、关联客户、关联供应商、关联方、关联关系隐瞒、违规引入关联方、违规指定合作方、违规指定供应商、违规指定经销商、低价销售、高价采购、价格优惠、价格倾斜、异常折扣、违规返利、违规让利、商业贿赂、收受回扣、利益交换、利用职务便利谋利、违规审批、违规决策、违规干预经营活动、吃拿卡要、违规兼职取酬、违规经商办企业、廉洁从业\"\
+            等核心问题。\n\n#### 审计整改： \n【优先判定】 \n若问题涉及既往审计发现问题、审计指出问题、审计发现重大问题、审计整改情况报告、审计整改要求落实情况，或评价整改措施执行效果、整改闭环情况、举一反三机制建立情况，即使涉及党委、董事会、经理层审议、决策、议事程序等公司治理场景，也应优先归类为\"\
+            审计整改\"。 特别是出现以下情形时，应优先归类为\"审计整改\"： - 涉及审议审计发现问题、审计整改情况、审计整改报告、审计重要事项清单等事项；\
+            \ - 党委、董事会或经营层未按要求审议审计发现重大问题及整改情况； - 已被审计发现或通报的问题，在整改期后仍重复发生； - 整改措施未有效执行，导致同类问题再次发生；\
+            \ - 未开展举一反一、系统整改、制度完善、责任落实； - 整改销号后仍存在类似违规问题。\n【分类标准】 根据审计整改工作的全过程管理划分，涵盖审计发现问题整改责任落实、整改措施制定与执行、整改验收、整改闭环、重复发生问题治理及长效机制建设等方面存在的问题。\
+            \ \n【关键词指引】 聚焦\"审计结果通报、审计报告下发、整改反馈、整改通知、整改督办、整改跟踪、整改落实不到位、整改执行不到位、整改要求未落实、整改责任传导、整改信息传达、整改销号、整改闭环、举一反三、同类问题重复发生、整改后仍发生、整改期后再次发生、整改效果不佳、长效机制未建立\"\
+            等核心问题。\n\n#### 生产运营管理：\n【分类标准】根据企业生产经营及运营管理领域划分，涵盖生产组织、运营管理、安全生产、质量管理、设备管理、供应链运营、仓储物流及生产效率等方面存在的问题。\n\
+            【关键词指引】聚焦\"生产计划、生产组织、生产调度、产能利用、生产效率、停工停产、设备运行、设备维护、设备检修、设备闲置、设备故障、备品备件、质量管理、产品质量、质量缺陷、安全生产、安全隐患、事故管理、仓储管理、库存管理、物流配送、供应链运营、物资周转、能源管理、节能降耗、运营效率、成本管控、生产指标、经营指标、生产异常、运营异常\"\
+            等核心问题。\n\n#### 数智化管理：\n【分类标准】根据企业数字化、智能化建设及信息化管理领域划分，涵盖数字化转型、信息系统建设与运维、数据治理、网络安全、人工智能应用及数智化管理体系等方面存在的问题。\n\
+            【关键词指引】聚焦\"数字化转型、数智化建设、信息化建设、信息系统、业务系统、ERP、SAP、CRM、MES、OA、数据治理、主数据、数据质量、数据标准、数据共享、数据资产、数据安全、网络安全、信息安全、系统权限、账号管理、系统运维、系统开发、系统升级、系统集成、数据接口、人工智能、AI、大模型、智能审计、智能风控、算法应用、自动化、RPA、数字平台、数据分析、信息化项目、数智化平台\"\
+            等核心问题。\n\n#### 违反中央八项规定精神：\n【分类标准】根据中央八项规定及其实施细则精神划分，涵盖违反中央八项规定精神及相关纪律要求，在公务活动、公务接待、公务用车、会议培训、差旅、公款消费、津补贴发放等方面存在的问题。\n\
+            【关键词指引】聚焦\"违规吃喝、违规宴请、公款吃喝、公款旅游、公车私用、超标准公务接待、违规发放津贴补贴、违规发放奖金福利、违规收送礼品礼金、违规操办婚丧喜庆、公务接待、公务用车、办公用房、公务差旅、培训费、会议费、违规报销、借培训名义旅游、借会议名义旅游、超标准住宿、超标准用餐、形式主义、官僚主义、铺张浪费、违反中央八项规定精神\"\
+            等核心问题。\n\n#### 战略管理：\n【分类标准】问题核心围绕企业中长期发展战略、战略规划、产业布局、重大改革部署、战略资源配置及战略目标落实等战略层面事项，不包括生产经营过程中围绕成本、效率、能耗、人员配置、运营优化等日常经营管理问题。\n\
+            【关键词指引】聚焦\"战略规划、发展规划、战略目标、战略执行、战略落地、战略实施、战略评估、战略调整、战略协同、资源配置、产业布局、业务布局、主营业务、核心竞争力、高质量发展、改革发展、重大专项、重大项目、重大决策、重点任务、年度重点工作、经营战略、投资战略、创新战略、转型升级、科技创新、新兴产业、战略性新兴产业、国企改革、对标一流、价值创造、发展方向、规划执行\"\
+            等核心问题。\n\n#### 其他方面：\n无法归类到上述标签的问题。\n\n### 只返回标签，无需其他说明 只返回标签\n### 无需子标签的输出"
+        selected: false
+        title: 一级标签推理
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 88
+      id: '1745459538313'
+      position:
+        x: -292.3299971254039
+        y: 260.7477635062544
+      positionAbsolute:
+        x: -292.3299971254039
+        y: 260.7477635062544
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: df840c76-43cd-4342-a416-592567117e52
+          role: system
+          text: You are a helpful assistant
+        - id: 76a8ec1b-8b55-4918-aa3f-c04ca8415141
+          role: user
+          text: '内容：{{#1745459401702.arg1#}}
+
+            二级标签：{{#1783926070951.result#}}
+
+
+            ### 只返回与之匹配的二级标签，无需其他说明 只返回二级标签
+
+
+            ### 请严格按照{{#1783926070951.result#}}{{#1783926070951.len#}}选一进行打标签，标签不能超出上述标签范围。
+
+            ###输出格式：字符串形式（示例：xxx）
+
+            ### 只允许{{#1783926070951.len#}}选一'
+        selected: false
+        title: 二级标签推理
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 88
+      id: '17467801271620'
+      position:
+        x: 885.9776968554128
+        y: 260.7477635062544
+      positionAbsolute:
+        x: 885.9776968554128
+        y: 260.7477635062544
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        selected: false
+        template: '[其他关注事项]'
+        title: 模板转换 11
+        type: template-transform
+        variables: []
+      height: 52
+      id: '1746781336555'
+      position:
+        x: 885.9776968554128
+        y: 145.20398745193188
+      positionAbsolute:
+        x: 885.9776968554128
+        y: 145.20398745193188
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1783932232980'
+          - result
+          value_type: string
+          variable: result
+        selected: false
+        title: 结束 8
+        type: end
+      height: 88
+      id: '1746781435435'
+      position:
+        x: 1545.4571843109795
+        y: 260.7477635062544
+      positionAbsolute:
+        x: 1545.4571843109795
+        y: 260.7477635062544
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1746781336555'
+          - output
+          variable: result
+        selected: false
+        title: 结束 11
+        type: end
+      height: 88
+      id: '1746781459657'
+      position:
+        x: 1187.977696855413
+        y: 145.20398745193188
+      positionAbsolute:
+        x: 1187.977696855413
+        y: 145.20398745193188
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "function main({arg1,miaoshu}) {\n    const map = {\n        \n    \
+          \    \"财务管理\": [\"会计政策执行一致性\", \"资产减值计提规范\", \"关联交易定价调整\", \"税务筹划合规性\",\
+          \ \"费用报销真实性核查\", \"报表合并范围准确性\",\"其他方面\"],\n        \"采购管理\": [\"采购需求合理性审查\"\
+          , \"供应商准入与评价\", \"招标投标合规性\", \"合同履约过程监控\", \"采购价格异常监控\", \"采购验收与退货管理\",\
+          \ \"采购程序\", \"其他方面\"],\n        \"工程管理\": [\"工程量清单编制审核\", \"工程变更签证管理\",\
+          \ \"甲供材损耗监控\", \"隐蔽工程验收追溯\", \"工程进度款支付审批\", \"竣工决算审计管理\",\"工程造价\",\"工程结算\"\
+          , \"其他方面\"],\n        \"公司治理\": [\"党委前置程序执行\", \"三重一大决策机制\", \"董事会履职规范性\"\
+          , \"授权管理\", \"管理层任职资格\", \"其他方面\"],\n        \"金融管控\": [\"表外业务穿透管理\",\"\
+          投后管理\",\"投资决策\",\"资产五级分类管理\",\"金融衍生品风控\",\"审前调查\",\"机制体制建设\",\"其他方面\"],\n\
+          \        \"资金管理\": [\"账户管理方面\", \"收付款管理方面\", \"资金基础规范管控方面\", \"资金规划与理财投资方面\"\
+          , \"资金拆借与担保方面\", \"其他方面\"],\n        \"金融衍生业务\": [\"套期保值业务管理\", \"金融衍生品交易审批\"\
+          , \"交易授权与权限管理\", \"风险敞口监测\", \"保证金及资金管理\", \"衍生品估值与会计核算\", \"套期有效性管理\",\
+          \ \"风险管理制度建设\", \"其他方面\"],\n        \"境外YJ管理\": [\"佣金支付真实性管理\", \"佣金审批管理\"\
+          , \"佣金合同管理\", \"佣金计提与结算管理\", \"代理商及第三方管理\", \"税务与外汇合规管理\", \"反商业贿赂及反洗钱管理\"\
+          , \"其他方面\"],\n        \"廉洁从业\": [\"廉洁从业制度执行\", \"利益冲突管理\", \"商业贿赂风险防控\"\
+          , \"关联交易监督\", \"履职行为规范\", \"廉洁风险防控体系建设\", \"其他方面\"],\n        \"审计整改\":\
+          \ [\"整改责任落实不到位\", \"审计整改不到位\",  \"整改标准不统一\",\"其他方面\"],\n        \"生产运营管理\"\
+          : [\"生产计划与组织管理\", \"生产运行管理\", \"设备运行与维护管理\", \"安全生产管理\", \"质量管理\", \"仓储物流管理\"\
+          , \"供应链运营管理\", \"运营效率管理\", \"其他方面\"],\n        \"数智化管理\": [\"数字化规划与建设\"\
+          , \"信息系统建设与运维\", \"数据治理\", \"网络与信息安全\", \"系统权限管理\", \"人工智能应用管理\", \"数智化项目管理\"\
+          , \"其他方面\"],\n        \"投资并购管理\": [\"可研报告真实性验证\", \"资产评估定价规范\", \"业绩对赌执行监控\"\
+          , \"投后整合风险管控\", \"境外投资特殊风险\", \"投资再决策\", \"其他方面\"],\n        \"违反中央八项规定精神\"\
+          : [\"公务接待管理\", \"公务用车管理\", \"公务差旅管理\", \"会议培训管理\", \"津贴补贴及福利管理\", \"礼品礼金管理\"\
+          , \"作风建设管理\", \"其他方面\"],\n        \"销售管理\": [\"客户信用风险管理\", \"销售定价审批机制\"\
+          , \"销售费用管理\", \"应收账款动态监控\", \"销售返利与佣金管理\", \"授信管理\", \"其他方面\"],\n      \
+          \  \"战略管理\": [\"战略规划制定\", \"战略执行与落实\", \"战略资源配置\", \"战略协同管理\", \"重大决策部署落实\"\
+          , \"战略评估与优化\", \"战略风险管理\", \"其他方面\"],\n        \n        \"其他方面\": []\n\
+          \    };\n    let yijibiaoqian = arg1\n    if(miaoshu.includes('需关注')){\n\
+          \        yijibiaoqian = '其他关注事项'\n    }\n    const auditRectifyRegex = /审计.{0,100}?指出/;\n\
+          \n    if (auditRectifyRegex.test(miaoshu)) {\n        yijibiaoqian = '审计整改';\n\
+          \    }\n    let res = map[yijibiaoqian] || []\n    let len = res.length\n\
+          \    return {\n        result:res,\n        len,\n        yijibiaoqian \n\
+          \    };\n}"
+        code_language: javascript
+        outputs:
+          len:
+            children: null
+            type: number
+          result:
+            children: null
+            type: array[string]
+          yijibiaoqian:
+            children: null
+            type: string
+        selected: true
+        title: 代码执行
+        type: code
+        variables:
+        - value_selector:
+          - '1745459538313'
+          - text
+          value_type: string
+          variable: arg1
+        - value_selector:
+          - '1745459401702'
+          - arg1
+          value_type: string
+          variable: miaoshu
+      height: 52
+      id: '1783926070951'
+      position:
+        x: 111.6505339181607
+        y: 260.7477635062544
+      positionAbsolute:
+        x: 111.6505339181607
+        y: 260.7477635062544
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: 303a55d2-38f1-4244-9835-13097357e4f3
+            value: 其他关注事项
+            varType: string
+            variable_selector:
+            - '1783926070951'
+            - yijibiaoqian
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: 条件分支
+        type: if-else
+      height: 148
+      id: '1783927383147'
+      position:
+        x: 478.67104744000267
+        y: 260.7477635062544
+      positionAbsolute:
+        x: 478.67104744000267
+        y: 260.7477635062544
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "\nfunction main({arg1, arg2}) {\n    let one = arg1\n    let two =\
+          \ arg2.replace(/^\\[\"(.*)\"\\]$/, \"$1\")\n    return {\n        result:\
+          \ \"[\"+one+\",\"+two+\"]\"\n    }\n}\n"
+        code_language: javascript
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行 2
+        type: code
+        variables:
+        - value_selector:
+          - '1783926070951'
+          - yijibiaoqian
+          value_type: string
+          variable: arg1
+        - value_selector:
+          - '17467801271620'
+          - text
+          value_type: string
+          variable: arg2
+      height: 52
+      id: '1783932232980'
+      position:
+        x: 1204.0120237795547
+        y: 285.4159587741647
+      positionAbsolute:
+        x: 1204.0120237795547
+        y: 285.4159587741647
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: 127.90222716958033
+      y: 59.922530248748615
+      zoom: 0.8107605677184261
+  rag_pipeline_variables: []

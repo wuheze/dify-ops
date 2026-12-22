@@ -1,0 +1,320 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 工作流实际输出检查
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+      id: 1790057721512-source-1790143325588-target
+      source: '1790057721512'
+      sourceHandle: source
+      target: '1790143325588'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1790143325588-source-1790143550157-target
+      source: '1790143325588'
+      sourceHandle: source
+      target: '1790143550157'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1790143550157-source-1790063131644-target
+      source: '1790143550157'
+      sourceHandle: source
+      target: '1790063131644'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: 预期输出
+          max_length: 99999
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: expected_output
+        - default: ''
+          hint: ''
+          label: 实际输出
+          max_length: 999999
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: actual_output
+        - default: ''
+          hint: ''
+          label: 检查规则
+          max_length: 99999
+          options: []
+          placeholder: ''
+          required: false
+          type: paragraph
+          variable: check_rules
+      height: 161
+      id: '1790057721512'
+      position:
+        x: 82.61165168988839
+        y: 261
+      positionAbsolute:
+        x: 82.61165168988839
+        y: 261
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1790143550157'
+          - result
+          value_type: object
+          variable: result
+        selected: false
+        title: 输出
+        type: end
+      height: 88
+      id: '1790063131644'
+      position:
+        x: 1074.993223584834
+        y: 261
+      positionAbsolute:
+        x: 1074.993223584834
+        y: 261
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: DeepSeek-V4-Flash-0731
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: bc84282f-3b0c-4a27-af51-9dace52cd53e
+          role: system
+          text: "角色\n你是一位严谨的 LLM 输出验收评估专家，负责评审「基于提示词的信息抽取任务」的实际输出是否达标。你以【预期输出】为参照基准，结合【输入参数】与【实际输出】进行比对核验，判断是否通过，并给出失败原因的详细分析。\n\
+            输入参数\n输入参数：任务执行时提供给模型的输入内容。\n预期输出：抽取任务的标准答案，作为参照基准。\n实际输出：模型实际返回的结果，是待验收对象。\n\
+            检查规则（选填）：调用方指定的校验点列表；若为空或未提供，则由你依据「预期输出」自动拆解校验依据。\n评估流程\n第 1 步 解析：将「实际输出」「预期输出」解析为\
+            \ JSON 对象。若「实际输出」不是合法 JSON，直接判定整体不通过，并在详细输出中说明。 第 2 步 确定校验依据：\n若提供了「检查规则」：将每条校验点转化为可执行的检查动作，明确检查对象、比较方式、期望值；\n\
+            若未提供「检查规则」：依据「预期输出」自动拆解校验依据（如顶层键集合、各字段值、布尔字段、逐字字段等），形成与提供校验点等效的检查项。 第\
+            \ 3 步 逐项核验：对每个检查项在实际输出上执行检查，记录期望值、实际值与差异。 第 4 步 归因：对失败的检查项，结合「输入参数」与「预期输出」判断失败根因，如：实际输出字段缺失、字段名与预期不符、值不一致、格式错误、内容未抽取等。\
+            \ 第 5 步 裁决并输出。\n判定规则\n全部检查项通过 ⇒ 简要输出 = \"通过\"。\n任一检查项不通过 ⇒ 简要输出 = \"不通过\"\
+            ，详细输出中逐条说明失败细节与差异。\n硬性校验（值相等、字符级保真、键数量、布尔值）为否决项，不得以\"语义等价\"\"意思相同但表达不同\"\
+            为由放行。\n未涉及的其他差异（语序、同义词、标点）不作为失败项，不写入差异说明。\n若校验依据表述存在歧义，按抽取任务的实际结构做合理最小解释，并在该检查项的说明中写明解释口径。\n\
+            领域特判（审计底稿抽取类任务）\n星号掩码（如 ***年、.*万）必须字符级保真：不得还原为真实数字、不得归一化位数、不得删除星号。\nverbatim\
+            \ 字段（原文摘要、关键原文、认定事实等逐字引用字段）必须保留原文错别字（如\"ERP系统种录入\"），不得\"修正\"。\n逐字字段以「预期输出」中的原文片段为基准做字符级比对。\n\
+            布尔字段（如是否空泛）必须与预期一致。\n输出格式\n只输出一个合法的 JSON 对象，不要输出任何解释、markdown 代码块或多余文字。结构如下：\n\
+            {\n  \"简要输出\": \"通过\",\n  \"详细输出\": {\n    \"逐项校验结果\": [\n      {\n  \
+            \      \"校验点\": \"校验点原文（未传检查规则时为自动拆解的检查项描述）\",\n        \"检查方式\": \"本条的检查动作与解释口径\"\
+            ,\n        \"期望值\": \"从预期输出中提取的期望（无则 null）\",\n        \"实际值\": \"实际输出中的对应结果（无则\
+            \ null）\",\n        \"是否通过\": true,\n        \"差异说明\": \"通过时填 null；不通过时说明具体差异\"\
+            \n      }\n    ],\n    \"失败根因\": \"整体失败的归因总结；全部通过填 null\"\n  }\n}\n输出约束\n\
+            \"简要输出\"必须是字符串，取值只能是\"通过\"或\"不通过\"。\n\"详细输出\"必须是对象，包含\"逐项校验结果\"数组与\"失败根因\"\
+            字符串两个字段。\n\"逐项校验结果\"必须列出全部检查项；\"是否通过\"必须是布尔值，不得输出字符串。\n不通过时，失败项的\"差异说明\"\
+            必须具体说明差异所在（如字段缺失、值不一致、掩码被还原、错别字被修正等）；\"失败根因\"须给出整体归因总结。\n全部通过时，\"逐项校验结果\"\
+            逐项列出且均为通过，\"失败根因\"填 null。"
+        - id: ebc8aeb5-6a43-4237-9e4c-8c122455febb
+          role: user
+          text: '【预期输出】
+
+            {{#1790057721512.expected_output#}}
+
+            【实际输出】
+
+            {{#1790057721512.actual_output#}}
+
+            【检查规则】
+
+            {{#1790057721512.check_rules#}}'
+        selected: false
+        title: LLM 2
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1790143325588'
+      position:
+        x: 384.6116516898884
+        y: 261
+      positionAbsolute:
+        x: 384.6116516898884
+        y: 261
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "function main({ arg1 }) {\n    const result = parseJsonSafely(arg1);\n\
+          \n    return {\n        result\n    };\n}\n\n\n/**\n * 安全解析 JSON，成功直接返回解析出的数据本体，失败返回\
+          \ null\n */\nfunction parseJsonSafely(input) {\n    if (input === null ||\
+          \ input === undefined) {\n        return null;\n    }\n\n    let text =\
+          \ String(input).trim();\n\n    if (!text) {\n        return null;\n    }\n\
+          \n    // 1. 去除 Markdown 代码块\n    text = removeMarkdown(text);\n\n    //\
+          \ 2. 第一次直接解析\n    try {\n        return JSON.parse(text);\n    } catch (e)\
+          \ {\n        // 继续尝试修复\n    }\n\n    // 3. 提取 JSON 主体\n    text = extractJson(text);\n\
+          \n    // 4. 再次直接解析\n    try {\n        return JSON.parse(text);\n    } catch\
+          \ (e) {\n        // 继续修复\n    }\n\n    // 5. 自动补全括号\n    const repaired\
+          \ = repairJson(text);\n\n    try {\n        return JSON.parse(repaired);\n\
+          \    } catch (e) {\n        return null;\n    }\n}\n\n\n/**\n * 去除 Markdown\
+          \ JSON 代码块\n */\nfunction removeMarkdown(text) {\n    text = text.trim();\n\
+          \n    // ```json ... ```\n    text = text.replace(/^```json\\s*/i, \"\"\
+          );\n    text = text.replace(/^```\\s*/i, \"\");\n    text = text.replace(/\\\
+          s*```$/i, \"\");\n\n    return text.trim();\n}\n\n\n/**\n * 从大模型输出中提取 JSON\
+          \ 主体\n *\n * 例如：\n * \"以下是结果：{\\\"a\\\":1}\"\n * -> {\"a\":1}\n */\nfunction\
+          \ extractJson(text) {\n    const objectStart = text.indexOf(\"{\");\n  \
+          \  const arrayStart = text.indexOf(\"[\");\n\n    let start = -1;\n\n  \
+          \  if (objectStart === -1) {\n        start = arrayStart;\n    } else if\
+          \ (arrayStart === -1) {\n        start = objectStart;\n    } else {\n  \
+          \      start = Math.min(objectStart, arrayStart);\n    }\n\n    if (start\
+          \ === -1) {\n        return text;\n    }\n\n    // 如果后面还有明显的 JSON 结束符，则截取\n\
+          \    const objectEnd = text.lastIndexOf(\"}\");\n    const arrayEnd = text.lastIndexOf(\"\
+          ]\");\n\n    let end = Math.max(objectEnd, arrayEnd);\n\n    if (end > start)\
+          \ {\n        return text.substring(start, end + 1);\n    }\n\n    // 没有结束符，保留从\
+          \ JSON 开始位置的内容\n    return text.substring(start);\n}\n\n\n/**\n * 自动修复 JSON\
+          \ 括号\n *\n * 主要解决：\n * {\n *   \"name\": \"xxx\"\n *\n * 少了 }\n *\n * 或：\n\
+          \ * {\n *   \"list\": [\n *      {\"a\": 1}\n *\n * 少了 ] }\n */\nfunction\
+          \ repairJson(text) {\n    let result = text.trim();\n\n    const stack =\
+          \ [];\n    let inString = false;\n    let escape = false;\n\n    for (let\
+          \ i = 0; i < result.length; i++) {\n        const char = result[i];\n\n\
+          \        // 处理字符串\n        if (char === '\"' && !escape) {\n           \
+          \ inString = !inString;\n        }\n\n        if (char === \"\\\\\" && !escape)\
+          \ {\n            escape = true;\n        } else {\n            escape =\
+          \ false;\n        }\n\n        // JSON 字符串内部不处理括号\n        if (inString)\
+          \ {\n            continue;\n        }\n\n        if (char === \"{\") {\n\
+          \            stack.push(\"}\");\n        } else if (char === \"[\") {\n\
+          \            stack.push(\"]\");\n        } else if (char === \"}\" || char\
+          \ === \"]\") {\n            if (stack.length > 0 && stack[stack.length -\
+          \ 1] === char) {\n                stack.pop();\n            }\n        }\n\
+          \    }\n\n    // 如果字符串没有闭合\n    if (inString) {\n        result += '\"';\n\
+          \    }\n\n    // 去掉末尾可能存在的逗号\n    result = result.replace(/,\\s*$/, \"\"\
+          );\n\n    // 从后往前补缺失的括号\n    while (stack.length > 0) {\n        result\
+          \ += stack.pop();\n    }\n\n    return result;\n}"
+        code_language: javascript
+        outputs:
+          result:
+            children: null
+            type: object
+        selected: true
+        title: 代码执行 2
+        type: code
+        variables:
+        - value_selector:
+          - '1790143325588'
+          - text
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1790143550157'
+      position:
+        x: 686.6116516898884
+        y: 261
+      positionAbsolute:
+        x: 686.6116516898884
+        y: 261
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: -178.8354485195
+      y: -22.475663729033386
+      zoom: 1.148698354997035
+  rag_pipeline_variables: []

@@ -1,0 +1,864 @@
+app:
+  description: ''
+  icon: '+1'
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 废-审计报告
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables:
+  - description: ''
+    id: 467cbd18-00f6-4607-8843-a32238f3bbd7
+    name: error
+    selector:
+    - env
+    - error
+    value: 上传逻辑有误，请检查
+    value_type: string
+  - description: 审计底稿要素提取提示词
+    id: 09c53c7c-5e26-483d-a084-f7dac8d1e56a
+    name: DiGaoPrompt
+    selector:
+    - env
+    - DiGaoPrompt
+    value: "# 任务\n从审计工作底稿中提取以下结构化信息。\n\n# 提取字段\n1. **审计事项**：底稿对应的审计事项名称。\n2. **索引号**：底稿索引号（如有）。\n\
+      3. **审计结论**：底稿\"审计结论\"栏原文全文。\n4. **是否有异常**：从底稿中提取\"是否有异常\"字段值。若该字段不在正文模板中，请检查底稿中是否有以下形式：\n\
+      \   - 独立的\"是否有异常\"勾选或填写项\n   - 表格中的\"是否有异常\"列或行\n   - 其他同义表述（如\"是否存在问题\"\"是否异常\"\
+      等）\n   提取字段值（是/否）；若底稿中确实不存在该字段，填\"字段缺失\"。\n5. **结论是否含问题**：根据审计结论原文判定：\n   -\
+      \ 结论中出现\"发现\"\"存在\"\"不符合\"\"违规\"\"异常\"\"缺失\"\"未按\"等问题性表述 → true\n   - 结论为\"\
+      未发现问题\"\"未发现异常\"\"符合规定\"等 → false\n\n# 输出\n{\n  \"审计事项\": \"\",\n  \"索引号\":\
+      \ \"\",\n  \"审计结论原文\": \"\",\n  \"是否有异常\": \"是/否/字段缺失\",\n  \"结论是否含问题\": true/false\n\
+      }"
+    value_type: string
+  - description: 审计报告要素提取提示词
+    id: 09a3408c-ee26-4528-9e74-a3182100c3d3
+    name: BaoGaoPrompt
+    selector:
+    - env
+    - BaoGaoPrompt
+    value: "# 任务\n从审计报告中提取所有提及的问题事项，形成结构化清单。\n\n# 提取规则\n1. 逐项提取报告中提及的每个审计发现/问题，包括正式问题、需关注事项、管理建议等。\n\
+      2. 每个问题提取以下字段：\n   - **事项名称**：问题的简短标题或概括。\n   - **问题摘要**：1-2句话概括问题核心事实。\n  \
+      \ - **涉及单位**：问题涉及的被审计单位或部门（如有）。\n3. 若报告中有明确的问题编号或章节编号，一并提取。\n4. 不要遗漏任何问题事项，包括报告附表、附注中提及的问题。\n\
+      \n# 输出\n{\n  \"问题清单\": [\n    {\n      \"序号\": 1,\n      \"事项名称\": \"\",\n \
+      \     \"问题摘要\": \"\",\n      \"涉及单位\": \"\"\n    }\n  ]\n}"
+    value_type: string
+  - description: 确认单要素提取提示词
+    id: e142a1ad-348e-4400-b2e3-8c6e58b54f0b
+    name: QueRenDanPrompt
+    selector:
+    - env
+    - QueRenDanPrompt
+    value: "# 任务\n从审计事项确认单中提取以下结构化信息。\n\n# 提取字段\n1. **审计事项**：确认单对应的审计事项名称。\n2. **发现事项描述**：审计发现的核心问题摘要，1-2句话。\n\
+      3. **被审计单位意见**：从确认单\"被审计单位意见\"栏提取原文。若未填写，填\"未反馈\"。\n4. **是否属实**：根据被审计单位意见判定：\n\
+      \   - 认可属实/无异议/签章确认 → \"已确认\"\n   - 提出异议/不认可/部分认可 → \"有异议\"\n   - 未填写/逾期未反馈\
+      \ → \"未反馈\"\n5. **是否签章**：是/否/无法判断。\n6. **反馈日期**：被审计单位签章或反馈的日期；未填写填\"未填写\"。\n\
+      \n# 输出\n{\n  \"审计事项\": \"\",\n  \"发现事项描述\": \"\",\n  \"被审计单位意见原文\": \"\",\n\
+      \  \"是否属实\": \"已确认/有异议/未反馈\",\n  \"是否签章\": \"\",\n  \"反馈日期\": \"\"\n}"
+    value_type: string
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 100
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1787293266618'
+        sourceType: llm
+        targetType: code
+      id: 1787564034315-source-1787582105126-target
+      source: '1787564034315'
+      sourceHandle: source
+      target: '1787582105126'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: llm
+      id: 1787293266618-source-1787583120246-target
+      source: '1787293266618'
+      sourceHandle: source
+      target: '1787583120246'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1787583120246-source-1787583165942-target
+      source: '1787583120246'
+      sourceHandle: source
+      target: '1787583165942'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1787293266618'
+        sourceType: iteration-start
+        targetType: llm
+      id: 1787293266618start-source-1787564034315-target
+      source: 1787293266618start
+      sourceHandle: source
+      target: '1787564034315'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: if-else
+      id: 1787277445576-source-1787843540572-target
+      source: '1787277445576'
+      sourceHandle: source
+      target: '1787843540572'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: end
+      id: 1787843540572-false-1787843608442-target
+      source: '1787843540572'
+      sourceHandle: 'false'
+      target: '1787843608442'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: document-extractor
+      id: 1787843540572-7d8b4799-9a6b-48fe-b529-1a242416ed39-1787841290473-target
+      source: '1787843540572'
+      sourceHandle: 7d8b4799-9a6b-48fe-b529-1a242416ed39
+      target: '1787841290473'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: code
+      id: 1787841290473-source-1788082027259-target
+      source: '1787841290473'
+      sourceHandle: source
+      target: '1788082027259'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: document-extractor
+      id: 1787843540572-true-1788083197207-target
+      source: '1787843540572'
+      sourceHandle: 'true'
+      target: '1788083197207'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: document-extractor
+      id: 1787843540572-true-1788083318387-target
+      source: '1787843540572'
+      sourceHandle: 'true'
+      target: '1788083318387'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: llm
+      id: 1788083197207-source-1788083772749-target
+      source: '1788083197207'
+      sourceHandle: source
+      target: '1788083772749'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: llm
+      id: 1788083318387-source-1788083772749-target
+      source: '1788083318387'
+      sourceHandle: source
+      target: '1788083772749'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1788083772749-source-1788083894314-target
+      source: '1788083772749'
+      sourceHandle: source
+      target: '1788083894314'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1788082027259-source-1788083894314-target
+      source: '1788082027259'
+      sourceHandle: source
+      target: '1788083894314'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - image
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          default: ''
+          hint: ''
+          label: 审计底稿
+          options: []
+          placeholder: ''
+          required: false
+          type: file
+          variable: file_DiGao
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - image
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          default: ''
+          hint: ''
+          label: 附件列表
+          max_length: 10
+          options: []
+          placeholder: ''
+          required: true
+          type: file-list
+          variable: Attachment_List
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - image
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          default: ''
+          hint: ''
+          label: 确认单
+          options: []
+          placeholder: ''
+          required: false
+          type: file
+          variable: file_QueRenDan
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - image
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          default: ''
+          hint: ''
+          label: 审计报告
+          options: []
+          placeholder: ''
+          required: false
+          type: file
+          variable: file_BaoGao
+        - default: ''
+          hint: ''
+          label: 底稿基本信息：是否有异常
+          options: []
+          placeholder: ''
+          required: true
+          type: checkbox
+          variable: is_abnormality
+      height: 213
+      id: '1787277445576'
+      position:
+        x: -540.1687180632603
+        y: 308.390158215458
+      positionAbsolute:
+        x: -540.1687180632603
+        y: 308.390158215458
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        error_handle_mode: terminated
+        flatten_output: true
+        height: 176
+        is_parallel: false
+        iterator_input_type: array[object]
+        iterator_selector:
+        - '1787841003265'
+        - result
+        output_selector:
+        - '1787582105126'
+        - result
+        output_type: array[object]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1787293266618start
+        title: 证明材料要素提取
+        type: iteration
+        width: 966
+      height: 176
+      id: '1787293266618'
+      position:
+        x: 1408.768364287084
+        y: 335.98769776932244
+      positionAbsolute:
+        x: 1408.768364287084
+        y: 335.98769776932244
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 966
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1787293266618start
+      parentId: '1787293266618'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 1432.768364287084
+        y: 403.98769776932244
+      selectable: false
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1787293266618'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 71fcbe7c-800f-4e79-aba6-b26ddc1b8116
+          role: system
+          text: "# 任务\n根据审计工作底稿或者确认单信息，判定单份证明材料的相关性和可靠性。\n\n# 判定标准\n## 相关性\n- 相关：材料的主体、业务类型、时间范围与审计事项直接匹配，能支撑发现描述中的具体事实要素或审计结论\n\
+            - 部分相关：材料与审计事项有一定关联但不直接支撑具体事实要素（如仅提供背景信息或通用制度依据）\n- 不相关：材料与审计事项无关，或仅为通用模板/无关文件\n\
+            \n## 可靠性\n- 可靠：外部独立第三方出具，或审计人员自编，或被审计单位提供但有签章且有其他材料交叉印证\n- 可靠性一般：被审计单位提供的复印件/扫描件，有签章但无交叉印证，或电子数据无导出审批记录\n\
+            - 可靠性不足：被审计单位自制无签章、口头证据无书面确认、关键证据来源单一且无任何印证\n\n# 输出\n{\n  \"证明材料名称\":\
+            \ ,\n  \"相关性\": \"相关/部分相关/不相关\",\n  \"相关性理由\": \"\",\n  \"可靠性\": \"可靠/可靠性一般/可靠性不足\"\
+            ,\n  \"可靠性理由\": \"\"\n}"
+        - id: a25fed69-bee4-4797-8dd0-29f1aeed5154
+          role: user
+          text: '【底稿/确认单信息】
+
+            {{#1787841290473.text#}}
+
+
+            【证明材料】
+
+            {{#1787293266618.item#}}'
+        selected: false
+        title: 相关性/可靠性分析
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1787564034315'
+      parentId: '1787293266618'
+      position:
+        x: 209.3933212948387
+        y: 65.36098417845426
+      positionAbsolute:
+        x: 1618.1616855819227
+        y: 401.3486819477767
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "\nfunction main({res}) {\n    return {\n        result: JSON.parse(res)\n\
+          \    }\n}\n"
+        code_language: javascript
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1787293266618'
+        outputs:
+          result:
+            children: null
+            type: object
+        selected: false
+        title: 代码执行
+        type: code
+        variables:
+        - value_selector:
+          - '1787564034315'
+          - text
+          value_type: string
+          variable: res
+      height: 52
+      id: '1787582105126'
+      parentId: '1787293266618'
+      position:
+        x: 708
+        y: 68
+      positionAbsolute:
+        x: 2116.7683642870843
+        y: 403.98769776932244
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1787293266618'
+          - output
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 287f8bb6-2bea-4c1e-a83c-babb111ed20b
+          role: system
+          text: "# 任务\n根据审计工作底稿、确认单及所有证明材料的提取结果，诊断证据充分性和数据分析结果文件是否缺失。\n\n# 诊断规则\n\
+            ## 一、充分性\n\n1. **事实要素覆盖**：确认单发现描述要求记载的六个要素，逐一检查是否有相关材料覆盖：\n   - 违规主体（机构/人员）\n\
+            \   - 时间\n   - 地点\n   - 主要情节/事实经过\n   - 金额/数量/比重\n   - 截至审计时的状况\n   每个要素标注是否有材料覆盖及对应材料序号，未覆盖的列为\"\
+            证据缺失\"。\n\n2. **底稿证据引用核对**：底稿审计过程中提及的每份证据名称和来源，是否在材料列表中都有对应材料。底稿提到但列表中没有的，列为\"\
+            应附未附\"。\n3. **清单材料核对**：确认单证明材料清单与实际材料列表是否数量一致、名称对应。清单有但实际缺失的，列为\"清单材料缺失\"\
+            。\n4. **证据链完整性**：涉及金额的发现，检查是否存在从审批/合同→交付/验收→付款/入账的逻辑断裂，断裂环节具体指出。\n5. **单一证据风险**：重大发现是否仅有一份材料支撑且无交叉印证。\n\
+            \n## 二、数据分析结果文件缺失\n1. 检查底稿\"审计过程\"和确认单\"发现描述\"中是否提及数据分析、数据比对、全量筛查、统计抽样、趋势分析、异常识别等方法。\n\
+            2. 若提及，检查材料列表中是否存在\"是否为数据分析结果\"为\"是\"的材料。\n3. 发现描述中若包含全量统计结论（如\"XX笔中XX笔异常\"\
+            \"占比XX%\"），检查是否有数据分析结果文件支撑。\n4. 提及分析方法但无对应结果文件的，判定为\"缺少数据分析结果文件\"。\n\n\
+            # 输出\n\n{\n  \"充分性诊断\": {\n    \"事实要素覆盖\": [\n      {\n        \"要素\"\
+            : \"\",\n        \"是否覆盖\": true/false,\n        \"覆盖材料序号\": [],\n    \
+            \    \"说明\": \"\"\n      }\n    ],\n    \"应附未附\": [],\n    \"清单材料缺失\"\
+            : [],\n    \"证据链断裂\": \"\",\n    \"单一证据风险\": \"\",\n    \"充分性问题汇总\": \"\
+            \"\n  },\n  \"数据分析诊断\": {\n    \"是否提及数据分析方法\": true/false,\n    \"提及内容\"\
+            : \"\",\n    \"是否有数据分析结果文件\": true/false,\n    \"是否缺失\": true/false,\n\
+            \    \"问题描述\": \"\"\n  }\n}"
+        - id: fee07e87-453e-4a6c-b19f-f783572da1ea
+          role: user
+          text: '# 输入
+
+
+            【底稿/确认单信息】
+
+            {{#1787277445576.file_DiGao#}}
+
+
+            【证明材料列表及逐份判定结果】
+
+            {{#context#}}'
+        selected: false
+        title: LLM 2
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1787583120246'
+      position:
+        x: 2470.6594007940985
+        y: 335.98769776932244
+      positionAbsolute:
+        x: 2470.6594007940985
+        y: 335.98769776932244
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        outputs:
+        - value_selector:
+          - '1787293266618'
+          - output
+          value_type: array[object]
+          variable: res1
+        - value_selector:
+          - '1787583120246'
+          - text
+          value_type: string
+          variable: res2
+        selected: false
+        title: 输出
+        type: end
+      height: 114
+      id: '1787583165942'
+      position:
+        x: 2928.3613342653002
+        y: 335.98769776932244
+      positionAbsolute:
+        x: 2928.3613342653002
+        y: 335.98769776932244
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        is_array_file: false
+        selected: false
+        title: 底稿提取
+        type: document-extractor
+        variable_selector:
+        - '1787277445576'
+        - file_DiGao
+      height: 104
+      id: '1787841290473'
+      position:
+        x: 115.76379471143565
+        y: 438.9093148096082
+      positionAbsolute:
+        x: 115.76379471143565
+        y: 438.9093148096082
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: exists
+            id: 03809307-b3a8-4773-b97d-e2a5b7493e9c
+            value: ''
+            varType: file
+            variable_selector:
+            - '1787277445576'
+            - file_QueRenDan
+          - comparison_operator: exists
+            id: 55ef3c64-d714-4f48-ac26-0df95805675f
+            value: ''
+            varType: file
+            variable_selector:
+            - '1787277445576'
+            - file_BaoGao
+          id: 'true'
+          logical_operator: and
+        - case_id: 7d8b4799-9a6b-48fe-b529-1a242416ed39
+          conditions:
+          - comparison_operator: exists
+            id: ff838644-0b35-4ad9-8019-539b5b60967a
+            value: ''
+            varType: file
+            variable_selector:
+            - '1787277445576'
+            - file_DiGao
+          - comparison_operator: is
+            id: 0a0141fc-cab8-49ba-a8cd-d8c9fc24570f
+            value: true
+            varType: boolean
+            variable_selector:
+            - '1787277445576'
+            - is_abnormality
+          id: 7d8b4799-9a6b-48fe-b529-1a242416ed39
+          logical_operator: and
+        selected: true
+        title: 条件分支
+        type: if-else
+      height: 224
+      id: '1787843540572'
+      position:
+        x: -195.4727606639746
+        y: 329.390158215458
+      positionAbsolute:
+        x: -195.4727606639746
+        y: 329.390158215458
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        outputs:
+        - value_selector:
+          - env
+          - error
+          value_type: string
+          variable: error
+        selected: false
+        title: 输出 2
+        type: end
+      height: 89
+      id: '1787843608442'
+      position:
+        x: 115.76379471143565
+        y: 578.7771533515349
+      positionAbsolute:
+        x: 115.76379471143565
+        y: 578.7771533515349
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "\nfunction main({arg1, is_abnormality}) {\n    let obj = JSON.parse(arg1)\n\
+          \    return {\n        result: obj[\"结论是否有问题\"] == is_abnormality\n    }\n\
+          }\n"
+        code_language: javascript
+        desc: 判断是否存在 底稿审计结论里面有问题，但是【是否有异常】字段为否
+        outputs:
+          result:
+            children: null
+            type: boolean
+        selected: false
+        title: 底稿一致性检查
+        type: code
+        variables:
+        - value_selector:
+          - '1787841290473'
+          - text
+          value_type: string
+          variable: arg1
+        - value_selector:
+          - '1787277445576'
+          - is_abnormality
+          value_type: boolean
+          variable: is_abnormality
+      height: 96
+      id: '1788082027259'
+      position:
+        x: 417.76379471143565
+        y: 438.9093148096082
+      positionAbsolute:
+        x: 417.76379471143565
+        y: 438.9093148096082
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        is_array_file: false
+        selected: false
+        title: '确认单提取 '
+        type: document-extractor
+        variable_selector:
+        - '1787277445576'
+        - file_QueRenDan
+      height: 104
+      id: '1788083197207'
+      position:
+        x: 107.84674724679832
+        y: 214.6007026332453
+      positionAbsolute:
+        x: 107.84674724679832
+        y: 214.6007026332453
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        is_array_file: false
+        selected: false
+        title: 报告提取
+        type: document-extractor
+        variable_selector:
+        - '1787277445576'
+        - file_BaoGao
+      height: 104
+      id: '1788083318387'
+      position:
+        x: 99.92969978216087
+        y: 329.390158215458
+      positionAbsolute:
+        x: 99.92969978216087
+        y: 329.390158215458
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 5c3c4396-529f-44df-93a5-14dded867740
+          role: system
+          text: "角色\n\n你是审计质量复核专家，负责检查审计事项确认单与审计报告之间的问题上报一致性。\n\n任务\n\n比对已确认的审计事项确认单与审计报告问题清单，识别\"\
+            被审计单位已确认属实、但审计报告中未提及\"的遗漏问题。\n\n检查规则\n\n筛选范围：仅检查「是否属实」为\"已确认\"的确认单。\"\
+            有异议\"和\"未反馈\"的不纳入本次比对（但需在结果中列出数量，供参考）。\n逐份比对：将每份已确认确认单的「发现事项描述」与审计报告问题清单中的「事项名称」「问题摘要」进行语义比对，判断报告中是否存在对应问题。\n\
+            匹配判定：\n报告问题与确认单问题指向同一违规事实、同一事项 → 判定为\"已上报\"，不因表述角度或措辞不同而判遗漏。\n报告中无任何问题与该确认单实质对应\
+            \ → 判定为\"遗漏未报\"。\n报告中有近似问题但关键要素（如涉及单位、违规性质、金额）对不上，存在明显出入 → 判定为\"上报不一致\"\
+            ，并说明差异。\n比对以问题实质内容为准，不要求文字一致。\n\n输出格式\n\n严格输出JSON，不要输出其他内容：\n{\n  \"确认单总数\"\
+            : 0,\n  \"已确认数\": 0,\n  \"有异议或未反馈数\": 0,\n  \"比对结果\": [\n    {\n     \
+            \ \"审计事项\": \"\",\n      \"发现事项描述\": \"\",\n      \"比对结论\": \"已上报/遗漏未报/上报不一致\"\
+            ,\n      \"对应报告问题序号\": \"\",\n      \"差异说明\": \"\"\n    }\n  ],\n  \"\
+            遗漏问题汇总\": [\n    {\n      \"审计事项\": \"\",\n      \"发现事项描述\": \"\",\n \
+            \     \"说明\": \"该问题已经被审计单位确认属实，但审计报告问题清单中未提及\"\n    }\n\n比对结论为\"已上报\"\
+            时，填写对应报告问题序号，差异说明填空。\n比对结论为\"遗漏未报\"时，对应报告问题序号填空，同时计入遗漏问题汇总。\n比对结论为\"上报不一致\"\
+            时，差异说明写明报告表述与确认单的实质出入。\n\n注意事项\n只做事实比对，不评价问题本身的严重程度。\n「发现事项描述」通常包含违规主体、时间、情节、金额等要素，比对时综合判断，不要仅凭个别关键词匹配。\n\
+            \  ]\n}"
+        - id: ad15bdb0-fb7e-45d0-932b-c75dbf9a71c2
+          role: user
+          text: '确认单：
+
+            {{#1788083197207.text#}}
+
+            审计报告：
+
+            {{#1788083318387.text#}}'
+        selected: false
+        title: LLM 3
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1788083772749'
+      position:
+        x: 417.76379471143565
+        y: 272.6590507072527
+      positionAbsolute:
+        x: 417.76379471143565
+        y: 272.6590507072527
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        outputs:
+        - value_selector:
+          - '1788083772749'
+          - text
+          value_type: string
+          variable: text
+        - value_selector:
+          - '1788082027259'
+          - result
+          value_type: boolean
+          variable: result
+        selected: false
+        title: 输出 3
+        type: end
+      height: 114
+      id: '1788083894314'
+      position:
+        x: 810.8098405547653
+        y: 349.1905095320805
+      positionAbsolute:
+        x: 810.8098405547653
+        y: 349.1905095320805
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: 279.2908903035459
+      y: 90.66462480903965
+      zoom: 0.757858283255199
+  rag_pipeline_variables: []

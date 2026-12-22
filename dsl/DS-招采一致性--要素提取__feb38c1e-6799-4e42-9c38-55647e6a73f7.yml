@@ -1,0 +1,445 @@
+app:
+  description: 招采一致性--要素提取
+  icon: a
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: DS-招采一致性--要素提取
+  use_icon_as_answer_icon: false
+dependencies: []
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables:
+  - description: ''
+    id: 8a5422dc-4f9b-434e-b219-51e5926fc67a
+    name: error1
+    selector:
+    - env
+    - error1
+    value: 请输入两份文件
+    value_type: string
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: iteration
+      id: 1763452629331-source-1775027295570-target
+      source: '1763452629331'
+      sourceHandle: source
+      target: '1775027295570'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: code
+      id: 1775027295570-source-17750292276110-target
+      source: '1775027295570'
+      sourceHandle: source
+      target: '17750292276110'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 17750292276110-source-1773218661359-target
+      source: '17750292276110'
+      sourceHandle: source
+      target: '1773218661359'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1775027295570'
+        sourceType: iteration-start
+        targetType: tool
+      id: 1775027295570start-source-1779761808589-target
+      source: 1775027295570start
+      sourceHandle: source
+      target: '1779761808589'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          label: 文件列表
+          max_length: 10
+          options: []
+          required: false
+          type: file-list
+          variable: fileList
+        - label: logId
+          max_length: 256
+          options: []
+          required: false
+          type: text-input
+          variable: logId
+        - default: ''
+          hide: true
+          hint: ''
+          label: meta
+          options: []
+          placeholder: ''
+          required: false
+          type: paragraph
+          variable: meta
+      height: 160
+      id: '1763452629331'
+      position:
+        x: -748.4278613142102
+        y: 410.3771150244039
+      positionAbsolute:
+        x: -748.4278613142102
+        y: 410.3771150244039
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '17750292276110'
+          - result
+          value_type: array[string]
+          variable: result
+        selected: false
+        title: 结束 3
+        type: end
+      height: 88
+      id: '1773218661359'
+      position:
+        x: 366.8845768131496
+        y: 431.3771150244039
+      positionAbsolute:
+        x: 366.8845768131496
+        y: 431.3771150244039
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        error_handle_mode: terminated
+        is_parallel: false
+        iterator_input_type: array[file]
+        iterator_selector:
+        - '1763452629331'
+        - fileList
+        output_selector:
+        - '1779761808589'
+        - text
+        output_type: array[string]
+        parallel_nums: 6
+        selected: false
+        start_node_id: 1775027295570start
+        title: 要素提取
+        type: iteration
+        width: 386
+      height: 146
+      id: '1775027295570'
+      position:
+        x: -451.87577132183355
+        y: 431.3771150244039
+      positionAbsolute:
+        x: -451.87577132183355
+        y: 431.3771150244039
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 386
+      zIndex: 0
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1775027295570start
+      parentId: '1775027295570'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: -427.87577132183355
+        y: 499.3771150244039
+      selectable: false
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1001
+    - data:
+        code: "\nfunction main({arg1}) {\n    let result = arg1.map((item)=>{\n  \
+          \      return JSON.parse(item)[\"result\"]\n        }\n    )\n    result\
+          \ = transformToNestedObject(result)\n    return {\n        result\n    }\n\
+          }\nfunction transformToNestedObject(arr) {\n  return arr.reduce((acc, item)\
+          \ => {\n    const source = item.source;\n    \n    if (!acc[source]) {\n\
+          \      acc[source] = [];\n    }\n    \n    // 将每个字段转成 {key, value, source}\
+          \ 格式\n    for (const [key, value] of Object.entries(item)) {\n      acc[source].push({\n\
+          \        key,\n        value,\n        source\n      });\n    }\n    \n\
+          \    return acc;\n  }, {});\n}"
+        code_language: javascript
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: object
+        selected: false
+        title: 格式化
+        type: code
+        variables:
+        - value_selector:
+          - '1775027295570'
+          - output
+          value_type: array[string]
+          variable: arg1
+      height: 52
+      id: '17750292276110'
+      position:
+        x: 27.249864563863753
+        y: 431.3771150244039
+      positionAbsolute:
+        x: 27.249864563863753
+        y: 431.3771150244039
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1775027295570'
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: file
+            ja_JP: file
+            pt_BR: file
+            zh_Hans: file
+          llm_description: ''
+          max: null
+          min: null
+          name: file
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        - auto_generate: null
+          default: RULE
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: 类型
+            ja_JP: 类型
+            pt_BR: 类型
+            zh_Hans: 类型
+          llm_description: ''
+          max: null
+          min: null
+          name: type
+          options:
+          - icon: null
+            label:
+              en_US: RULE
+              ja_JP: RULE
+              pt_BR: RULE
+              zh_Hans: RULE
+            value: RULE
+          - icon: null
+            label:
+              en_US: 招采一致性
+              ja_JP: 招采一致性
+              pt_BR: 招采一致性
+              zh_Hans: 招采一致性
+            value: 招采一致性
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: logId
+            ja_JP: logId
+            pt_BR: logId
+            zh_Hans: logId
+          llm_description: ''
+          max: null
+          min: null
+          name: logId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          file: ''
+          logId: ''
+          type: ''
+        plugin_id: null
+        plugin_unique_identifier: null
+        provider_icon:
+          background: '#FFEAD5'
+          content: 🤖
+        provider_id: 29c4df74-a3df-4abf-973b-d6ae8285dda8
+        provider_name: DS-要素提取
+        provider_type: workflow
+        selected: true
+        title: DS-要素提取
+        tool_configurations: {}
+        tool_description: ''
+        tool_label: DS-要素提取
+        tool_name: ds_yaosutiqu
+        tool_node_version: '2'
+        tool_parameters:
+          file:
+            type: variable
+            value:
+            - '1775027295570'
+            - item
+          logId:
+            type: mixed
+            value: '{{#1763452629331.logId#}}'
+          meta:
+            type: mixed
+            value: '{{#1763452629331.meta#}}'
+          type:
+            type: constant
+            value: 招采一致性
+        type: tool
+      height: 52
+      id: '1779761808589'
+      parentId: '1775027295570'
+      position:
+        x: 128
+        y: 68
+      positionAbsolute:
+        x: -323.87577132183355
+        y: 499.3771150244039
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    viewport:
+      x: 107.04134591885406
+      y: -88.85966275148894
+      zoom: 1.0472941313675372
+  rag_pipeline_variables: []

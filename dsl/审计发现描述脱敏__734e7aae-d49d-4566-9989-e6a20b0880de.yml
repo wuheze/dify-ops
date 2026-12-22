@@ -1,0 +1,1126 @@
+app:
+  description: 输出下载链接
+  icon: right_anger_bubble
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 审计发现描述脱敏
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: jindingfeng/excel-tool:0.1.3@2b2fb96f08f84dbff048ca70732c5edb2c6d9d6333c3ef4a6e803d54ae31e95b
+    version: null
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables:
+  - description: ''
+    id: c8c6eda8-2782-4253-94a7-34addfe22ff5
+    name: yewu_danyuan
+    selector:
+    - env
+    - yewu_danyuan
+    value: 华润啤酒，华润万家，华润饮料，华润五丰，华润电力，华润燃气，华润置地，华润建材科技，华润隆地，华润医药集团，华润医药商业，华润三九，华润双鹤，江中药业，华润健康，珠海华润银行，华润信托，华润资产，华润微，华润化学材料，华润创业，华润数科，华润现代服务，康佳集团，华润环保，华润啤酒（控股）有限公司，华润万家（控股）有限公司，华润饮料（控股）有限公司，华润五丰有限公司，华润电力控股有限公司，华润燃气控股有限公司，华润置地有限公司，华润建材科技控股有限公司，华润隆地有限公司，华润医药集团有限公司，华润医药商业集团有限公司，华润三九医药股份有限公司，华润双鹤药业股份有限公司，江中药业股份有限公司，华润健康集团有限公司，珠海华润银行股份有限公司，华润深国投信托有限公司，华润资产管理有限公司，华润微电子有限公司，华润化学材料科技股份有限公司，华润创业有限公司，华润数科控股有限公司，华润现代服务有限公司，康佳集团股份有限公司，华润环保科技有限公司
+    value_type: string
+  - description: ''
+    id: b3001915-2632-48c9-ab81-7d4961e229ab
+    name: errorMsg3
+    selector:
+    - env
+    - errorMsg3
+    value: 数据超250行，请减少数据量！
+    value_type: string
+  - description: ''
+    id: 461e7f1d-5f14-4bcd-81da-965e3347bda8
+    name: errorMsg2
+    selector:
+    - env
+    - errorMsg2
+    value: 当前表格无审计发现描述列，请重新上传文件！
+    value_type: string
+  - description: ''
+    id: de566703-941d-490b-9809-20ea73882b86
+    name: errorMsg
+    selector:
+    - env
+    - errorMsg
+    value: 目前只支持表格脱敏，请重新上传文件！
+    value_type: string
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: if-else
+      id: 1770085603174-source-1770086182327-target
+      source: '1770085603174'
+      sourceHandle: source
+      target: '1770086182327'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: end
+      id: 1770086182327-false-1770086243560-target
+      source: '1770086182327'
+      sourceHandle: 'false'
+      target: '1770086243560'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1770086267299-source-1770088926304-target
+      source: '1770086267299'
+      sourceHandle: source
+      target: '1770088926304'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1770089239936'
+        sourceType: iteration-start
+        targetType: llm
+      id: 1770089239936start-source-1770089270739-target
+      source: 1770089239936start
+      sourceHandle: source
+      target: '1770089270739'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 1770089476404-source-1770089332124-target
+      source: '1770089476404'
+      sourceHandle: source
+      target: '1770089332124'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1770089576785-source-1770088396940-target
+      source: '1770089576785'
+      sourceHandle: source
+      target: '1770088396940'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: document-extractor
+      id: 1770086182327-true-1770090431622-target
+      source: '1770086182327'
+      sourceHandle: 'true'
+      target: '1770090431622'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: code
+      id: 1770090431622-source-1770090449066-target
+      source: '1770090431622'
+      sourceHandle: source
+      target: '1770090449066'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1770090449066-source-1770090699531-target
+      source: '1770090449066'
+      sourceHandle: source
+      target: '1770090699531'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 1770090699531-true-1770086267299-target
+      source: '1770090699531'
+      sourceHandle: 'true'
+      target: '1770086267299'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: end
+      id: 1770090699531-false-1770090763843-target
+      source: '1770090699531'
+      sourceHandle: 'false'
+      target: '1770090763843'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1770089332124-source-1770089576785-target
+      source: '1770089332124'
+      sourceHandle: source
+      target: '1770089576785'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: 1770088926304-source-1770089239936-target
+      source: '1770088926304'
+      sourceHandle: source
+      target: '1770089239936'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: code
+      id: 1770089239936-source-1770089476404-target
+      source: '1770089239936'
+      sourceHandle: source
+      target: '1770089476404'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          label: 待脱敏文件（只支持XLSX、XLS）
+          max_length: 48
+          options: []
+          required: true
+          type: file
+          variable: file
+      height: 109
+      id: '1770085603174'
+      position:
+        x: 461.6918967999186
+        y: 80.03489388750145
+      positionAbsolute:
+        x: 461.6918967999186
+        y: 80.03489388750145
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: 6b196b42-f57d-41d0-a80c-4e7a9f5144b4
+            value: .xlsx
+            varType: file
+            variable_selector:
+            - '1770085603174'
+            - file
+            - extension
+          - comparison_operator: is
+            id: 31765f6e-2d83-4763-b525-c306f3953a77
+            value: .xls
+            varType: file
+            variable_selector:
+            - '1770085603174'
+            - file
+            - extension
+          id: 'true'
+          logical_operator: or
+        desc: ''
+        selected: false
+        title: 判断是否是表格
+        type: if-else
+      height: 150
+      id: '1770086182327'
+      position:
+        x: 756.9249105278273
+        y: 80.03489388750145
+      positionAbsolute:
+        x: 756.9249105278273
+        y: 80.03489388750145
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - env
+          - errorMsg
+          value_type: string
+          variable: result
+        selected: false
+        title: 结束
+        type: end
+      height: 88
+      id: '1770086243560'
+      position:
+        x: 1096.5798318409563
+        y: 229.1111971176374
+      positionAbsolute:
+        x: 1096.5798318409563
+        y: 229.1111971176374
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Upload an Excel file (.xlsx or .xls) to read column data from
+            ja_JP: Upload an Excel file (.xlsx or .xls) to read column data from
+            pt_BR: Envie um arquivo Excel (.xlsx ou .xls) para ler dados da coluna
+            zh_Hans: 上传Excel文件（.xlsx或.xls）以读取列数据
+          label:
+            en_US: Excel File
+            ja_JP: Excel File
+            pt_BR: Arquivo Excel
+            zh_Hans: Excel文件
+          llm_description: Excel file (.xlsx or .xls format) to read column data from
+          max: null
+          min: null
+          name: file
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Column name (e.g., 'Name', 'Age') or column index (e.g., '0', '1',
+              'A', 'B')
+            ja_JP: Column name (e.g., 'Name', 'Age') or column index (e.g., '0', '1',
+              'A', 'B')
+            pt_BR: 'Nome da coluna (ex: ''Nome'', ''Idade'') ou índice da coluna (ex:
+              ''0'', ''1'', ''A'', ''B'')'
+            zh_Hans: 列名称（如'姓名'、'年龄'）或列索引（如'0'、'1'、'A'、'B'）
+          label:
+            en_US: Column Identifier
+            ja_JP: Column Identifier
+            pt_BR: Identificador de Coluna
+            zh_Hans: 列标识符
+          llm_description: 'Column identifier: either column name (string) or column
+            index (number/letter)'
+          max: null
+          min: null
+          name: column_identifier
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Specific sheet name to read from (optional, defaults to first sheet)
+            ja_JP: Specific sheet name to read from (optional, defaults to first sheet)
+            pt_BR: Nome específico da planilha para ler (opcional, padrão para primeira
+              planilha)
+            zh_Hans: 要读取的工作表名称（可选，默认为第一个工作表）
+          label:
+            en_US: Sheet Name
+            ja_JP: Sheet Name
+            pt_BR: Nome da Planilha
+            zh_Hans: 工作表名称
+          llm_description: Optional sheet name to read from, if not specified, reads
+            from first sheet
+          max: null
+          min: null
+          name: sheet_name
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          column_identifier: ''
+          file: ''
+          sheet_name: ''
+        provider_id: jindingfeng/excel-tool/excel-tool
+        provider_name: jindingfeng/excel-tool/excel-tool
+        provider_type: builtin
+        selected: false
+        title: 读取该列
+        tool_configurations: {}
+        tool_description: 从Excel文件中读取指定列的数据，包含行号和对应值
+        tool_label: Excel列读取器
+        tool_name: excel_read_column
+        tool_node_version: '2'
+        tool_parameters:
+          column_identifier:
+            type: mixed
+            value: '{{#1770090449066.index#}}'
+          file:
+            type: variable
+            value:
+            - '1770085603174'
+            - file
+          sheet_name:
+            type: mixed
+            value: null
+        type: tool
+      height: 52
+      id: '1770086267299'
+      position:
+        x: 1981.0458592967734
+        y: 80.03489388750145
+      positionAbsolute:
+        x: 1981.0458592967734
+        y: 80.03489388750145
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1770089576785'
+          - result
+          value_type: string
+          variable: Download_link
+        selected: false
+        title: 结束 3
+        type: end
+      height: 88
+      id: '1770088396940'
+      position:
+        x: 3020.8966256658105
+        y: 300.41260083196255
+      positionAbsolute:
+        x: 3020.8966256658105
+        y: 300.41260083196255
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "function main({arg1}) {\n    let result = []\n    \n    if(arg1.length){\n\
+          \        let data = arg1[0][\"data\"]\n        if(data.length){\n      \
+          \      let values = data.map(item => item[\"value\"])\n            let total\
+          \ = values.length\n            \n            // 计算每组需要合并几行\n           \
+          \ let groupSize = total <= 100 ? 2 : Math.ceil(total / 100)\n          \
+          \  \n            for(let i = 0; i < total; i += groupSize){\n          \
+          \      let end = Math.min(i + groupSize, total)\n                let group\
+          \ = values.slice(i, end)\n                result.push(group.join(\"&&&&&\"\
+          ))\n            }\n        }\n    }\n    \n    return {\n        result:\
+          \ result,\n        num: result.length\n    }\n}"
+        code_language: javascript
+        desc: ''
+        outputs:
+          num:
+            children: null
+            type: number
+          result:
+            children: null
+            type: array[string]
+        selected: false
+        title: 处理审计描述列数据
+        type: code
+        variables:
+        - value_selector:
+          - '1770086267299'
+          - json
+          value_type: array[object]
+          variable: arg1
+      height: 52
+      id: '1770088926304'
+      position:
+        x: 2293.5565227610796
+        y: 80.03489388750145
+      positionAbsolute:
+        x: 2293.5565227610796
+        y: 80.03489388750145
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        error_handle_mode: terminated
+        height: 177
+        is_parallel: true
+        iterator_input_type: array[string]
+        iterator_selector:
+        - '1770088926304'
+        - result
+        output_selector:
+        - '1770089270739'
+        - text
+        output_type: array[string]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1770089239936start
+        title: 迭代
+        type: iteration
+        width: 387
+      height: 177
+      id: '1770089239936'
+      position:
+        x: 2589.6223406700233
+        y: 80.03489388750145
+      positionAbsolute:
+        x: 2589.6223406700233
+        y: 80.03489388750145
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 387
+      zIndex: 0
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1770089239936start
+      parentId: '1770089239936'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 2613.6223406700233
+        y: 148.03489388750145
+      selectable: false
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1001
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1770089239936'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 76ef5201-7b0a-4ef2-bc4b-18ad572271d6
+          role: system
+          text: '你是一名“文本脱敏处理助手”，需要严格按照规则对输入文本进行脱敏处理。
+
+            一、任务要求
+
+            对文本中的业务单元、金额数字、人员名称进行脱敏替换，其余内容必须保持完全不变（包括格式、标点、换行、表格结构等）。
+
+
+            二、脱敏规则（必须严格执行）
+
+            1. 业务单元脱敏
+
+            凡是属于华润体系业务单元的名称，无论全称或简称，一律必须脱敏
+
+            业务单元仅限于：华润啤酒，华润万家，华润饮料，华润五丰，华润电力，华润燃气，华润置地，华润建材科技，华润隆地，华润医药集团，华润医药商业，华润三九，华润双鹤，江中药业，华润健康，珠海华润银行，华润信托，华润资产，华润微，华润化学材料，华润创业，华润数科，华润现代服务，康佳集团，华润环保，华润啤酒（控股）有限公司，华润万家（控股）有限公司，华润饮料（控股）有限公司，华润五丰有限公司，华润电力控股有限公司，华润燃气控股有限公司，华润置地有限公司，华润建材科技控股有限公司，华润隆地有限公司，华润医药集团有限公司，华润医药商业集团有限公司，华润三九医药股份有限公司，华润双鹤药业股份有限公司，江中药业股份有限公司，华润健康集团有限公司，珠海华润银行股份有限公司，华润深国投信托有限公司，华润资产管理有限公司，华润微电子有限公司，华润化学材料科技股份有限公司，华润创业有限公司，华润数科控股有限公司，华润现代服务有限公司，康佳集团股份有限公司，华润环保科技有限公司。
+
+
+            将“xxxx”统一替换为：Y业务单元
+
+            若同一段文本中出现多个不同业务单元，需要按出现顺序编号：
+
+            第1个：Y1业务单元
+
+            第2个：Y2业务单元
+
+            依次类推
+
+            相同业务单元需保持编号一致（前后统一）
+
+
+            2. 金额数字脱敏
+
+            仅对“金额”进行处理（如：万元、元等）
+
+            替换规则：
+
+            所有金额数字必须统一替换为单个 X（无论原数字有几位）
+
+            禁止保留任何数字
+
+            示例（必须严格一致）
+
+            332万元 → X万元
+
+            33万元 → X万元
+
+            5万元 → X万元
+
+            1234.56元 → X元（小数点及小数位一并替换为单个X）
+
+
+            3. 人员脱敏
+
+            以下内容绝不能识别为人名：
+
+            所有公司名称（含“华润××”）；
+
+            含“有限公司 / 集团 / 控股”等；
+
+            部门 / 机构名称；
+
+
+            替换规则：
+
+            第1个人名 → 某人A
+
+            第2个人名 → 某人B
+
+            同一人名必须一致
+
+
+            三、输出要求（强约束）
+
+            必须输出完整脱敏后的原文本
+
+            不得新增、删除、总结或解释任何内容
+
+            不得改变原有结构（尤其是表格、段落、换行）
+
+            仅做必要替换
+
+
+            四、示例
+
+            输入：
+
+            Y11业务单元存在问题，涉及金额332万元，责任人为张三。
+
+            输出：
+
+            Y1业务单元存在问题，涉及金额X万元，责任人为某人A。
+
+
+            五、注意事项（重点）
+
+            不要遗漏任何需要脱敏的字段
+
+            不要误伤非目标内容
+
+            不要改变原句语义
+
+            表格内容也必须逐格处理'
+        - id: e9ef1351-1779-40fb-a6a9-b5ee55a6c5d2
+          role: user
+          text: 文本内容:{{#1770089239936.item#}}
+        selected: false
+        title: LLM
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 88
+      id: '1770089270739'
+      parentId: '1770089239936'
+      position:
+        x: 128
+        y: 68
+      positionAbsolute:
+        x: 2717.6223406700233
+        y: 148.03489388750145
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Upload an Excel file (.xlsx or .xls) to write column data to
+            ja_JP: Upload an Excel file (.xlsx or .xls) to write column data to
+            pt_BR: Envie um arquivo Excel (.xlsx ou .xls) para escrever dados da coluna
+            zh_Hans: 上传Excel文件（.xlsx或.xls）以写入列数据
+          label:
+            en_US: Excel File
+            ja_JP: Excel File
+            pt_BR: Arquivo Excel
+            zh_Hans: Excel文件
+          llm_description: Excel file (.xlsx or .xls format) to write column data
+            to
+          max: null
+          min: null
+          name: file
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Column name (e.g., 'Name', 'Age') or column index (e.g., '0', '1',
+              'A', 'B')
+            ja_JP: Column name (e.g., 'Name', 'Age') or column index (e.g., '0', '1',
+              'A', 'B')
+            pt_BR: 'Nome da coluna (ex: ''Nome'', ''Idade'') ou índice da coluna (ex:
+              ''0'', ''1'', ''A'', ''B'')'
+            zh_Hans: 列名称（如'姓名'、'年龄'）或列索引（如'0'、'1'、'A'、'B'）
+          label:
+            en_US: Column Identifier
+            ja_JP: Column Identifier
+            pt_BR: Identificador de Coluna
+            zh_Hans: 列标识符
+          llm_description: 'Column identifier: either column name (string) or column
+            index (number/letter)'
+          max: null
+          min: null
+          name: column_identifier
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 'Data to write, supports: 1) JSON array string ''["value1", "value2"]'',
+              2) Python list [''value1'', ''value2''], 3) Other iterable objects'
+            ja_JP: 'Data to write, supports: 1) JSON array string ''["value1", "value2"]'',
+              2) Python list [''value1'', ''value2''], 3) Other iterable objects'
+            pt_BR: 'Dados para escrever, suporta: 1) String de array JSON ''["valor1",
+              "valor2"]'', 2) Lista Python [''valor1'', ''valor2''], 3) Outros objetos
+              iteráveis'
+            zh_Hans: 要写入的数据，支持：1）JSON数组字符串 '["值1", "值2"]'，2）Python列表 ['值1', '值2']，3）其他可迭代对象
+          label:
+            en_US: Column Data (JSON/List)
+            ja_JP: Column Data (JSON/List)
+            pt_BR: Dados da Coluna (JSON/Lista)
+            zh_Hans: 列数据 (JSON/列表)
+          llm_description: 'Data to write to the column: supports JSON array string,
+            Python list, or other iterable objects'
+          max: null
+          min: null
+          name: column_data
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Specific sheet name to write to (optional, defaults to first sheet)
+            ja_JP: Specific sheet name to write to (optional, defaults to first sheet)
+            pt_BR: Nome específico da planilha para escrever (opcional, padrão para
+              primeira planilha)
+            zh_Hans: 要写入的工作表名称（可选，默认为第一个工作表）
+          label:
+            en_US: Sheet Name
+            ja_JP: Sheet Name
+            pt_BR: Nome da Planilha
+            zh_Hans: 工作表名称
+          llm_description: Optional sheet name to write to, if not specified, writes
+            to first sheet
+          max: null
+          min: null
+          name: sheet_name
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          column_data: ''
+          column_identifier: ''
+          file: ''
+          sheet_name: ''
+        provider_id: jindingfeng/excel-tool/excel-tool
+        provider_name: jindingfeng/excel-tool/excel-tool
+        provider_type: builtin
+        selected: false
+        title: Excel列写入器
+        tool_configurations: {}
+        tool_description: 向Excel文件的指定列写入数据，支持JSON数组输入，并下载修改后的文件
+        tool_label: Excel列写入器
+        tool_name: excel_write_column
+        tool_node_version: '2'
+        tool_parameters:
+          column_data:
+            type: mixed
+            value: '{{#1770089476404.result#}}'
+          column_identifier:
+            type: mixed
+            value: '{{#1770090449066.name#}}'
+          file:
+            type: variable
+            value:
+            - '1770085603174'
+            - file
+          sheet_name:
+            type: mixed
+            value: null
+        type: tool
+      height: 52
+      id: '1770089332124'
+      position:
+        x: 3020.8966256658105
+        y: 158.81432607585674
+      positionAbsolute:
+        x: 3020.8966256658105
+        y: 158.81432607585674
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "function main({ arg1 }) {\n    const cleaned = []\n\n    if (Array.isArray(arg1))\
+          \ {\n        arg1.forEach(item => {\n            let text = item\n     \
+          \       // 移除 '文本内容:' 前缀\n            if (typeof item === 'string' && item.startsWith('文本内容:'))\
+          \ {\n                text = item.replace(/^文本内容:/, '')\n            }\n\
+          \            \n            // 按 &&&&& 分割并展开\n            if (typeof text\
+          \ === 'string') {\n                const parts = text.split('&&&&&')\n \
+          \               parts.forEach(part => {\n                    cleaned.push(part.trim())\n\
+          \                })\n            }\n        })\n    }\n\n    return {\n\
+          \        result: JSON.stringify(cleaned),\n    }\n}"
+        code_language: javascript
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行 2
+        type: code
+        variables:
+        - value_selector:
+          - '1770089239936'
+          - output
+          value_type: array[string]
+          variable: arg1
+      height: 52
+      id: '1770089476404'
+      position:
+        x: 3020.8966256658105
+        y: 80.03489388750145
+      positionAbsolute:
+        x: 3020.8966256658105
+        y: 80.03489388750145
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "\nfunction main({arg1}) {\n    return {\n        result: arg1[0][\"\
+          url\"]\n    }\n}\n"
+        code_language: javascript
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: true
+        title: 取出下载地址
+        type: code
+        variables:
+        - value_selector:
+          - '1770089332124'
+          - files
+          value_type: array[file]
+          variable: arg1
+      height: 52
+      id: '1770089576785'
+      position:
+        x: 3020.8966256658105
+        y: 229.1111971176374
+      positionAbsolute:
+        x: 3020.8966256658105
+        y: 229.1111971176374
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        is_array_file: false
+        selected: false
+        title: 文档提取器
+        type: document-extractor
+        variable_selector:
+        - '1770085603174'
+        - file
+      height: 104
+      id: '1770090431622'
+      position:
+        x: 1096.5798318409563
+        y: 80.03489388750145
+      positionAbsolute:
+        x: 1096.5798318409563
+        y: 80.03489388750145
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "function main({ text }) {\n    let index = -1\n  if (!text) {\n   \
+          \ return {\n      headers: [],\n      data: [],\n      index\n    }\n  }\n\
+          \n  const lines = text\n    .split('\\n')\n    .map(l => l.trim())\n   \
+          \ .filter(l => l.startsWith('|'))\n\n  if (lines.length < 2) {\n    return\
+          \ {\n      headers: [],\n      data: [],\n      index\n    }\n  }\n\n  //\
+          \ 表头：array<string>\n  const headers = lines[0]\n    .split('|')\n    .map(c\
+          \ => c.trim())\n    .filter(Boolean)\nindex = headers.findIndex(\n  item\
+          \ => item.includes('发现描述') || item.includes('问题描述')\n)\n  const data = []\n\
+          \n  // 跳过表头 + 分隔行\n  for (let i = 2; i < lines.length; i++) {\n    const\
+          \ rowArr = lines[i]\n      .split('|')\n      .map(c => c.trim())\n    \
+          \  .filter(Boolean)\n\n    // 一行作为一项，列用 &&& 拼接\n    const rowStr = rowArr.join('&&&')\n\
+          \    data.push(rowStr)\n  }\n\n  return {\n    headers,\n    data,\n   \
+          \ index,\n    name: index != -1 ? '脱敏-' + headers[index] : ''\n  }\n}\n"
+        code_language: javascript
+        desc: ''
+        outputs:
+          data:
+            children: null
+            type: array[string]
+          headers:
+            children: null
+            type: array[string]
+          index:
+            children: null
+            type: number
+          name:
+            children: null
+            type: string
+        selected: false
+        title: 处理数据/找到审计描述列
+        type: code
+        variables:
+        - value_selector:
+          - '1770090431622'
+          - text
+          value_type: string
+          variable: text
+      height: 52
+      id: '1770090449066'
+      position:
+        x: 1383.2649982316568
+        y: 80.03489388750145
+      positionAbsolute:
+        x: 1383.2649982316568
+        y: 80.03489388750145
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: ≠
+            id: 4b19060e-39ad-4fc3-a4eb-d996522a47d2
+            value: '-1'
+            varType: number
+            variable_selector:
+            - '1770090449066'
+            - index
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        selected: false
+        title: 如果存在审计发现描述列
+        type: if-else
+      height: 124
+      id: '1770090699531'
+      position:
+        x: 1684.3745676990984
+        y: 80.03489388750145
+      positionAbsolute:
+        x: 1684.3745676990984
+        y: 80.03489388750145
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - env
+          - errorMsg2
+          value_type: string
+          variable: errorMsg2
+        selected: false
+        title: 结束 3
+        type: end
+      height: 88
+      id: '1770090763843'
+      position:
+        x: 1981.0458592967734
+        y: 174.72969143473193
+      positionAbsolute:
+        x: 1981.0458592967734
+        y: 174.72969143473193
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: -2782.8966256658123
+      y: 294.5873991680372
+      zoom: 1.0000000000000007
+  rag_pipeline_variables: []

@@ -1,0 +1,554 @@
+app:
+  description: 需求&&审计单位=结果
+  icon: joystick
+  icon_background: '#EFF1F5'
+  icon_type: emoji
+  mode: workflow
+  name: 共享模型库查询--dp
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: crc/crc_tools:0.0.4@6f4524334b5478fea4f91cf9c5b171fb8c14bb2e630377563ed8a912b5e7e183
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1757060894981-source-1757059724768-target
+      source: '1757060894981'
+      sourceHandle: source
+      target: '1757059724768'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1767507207598-source-1757060894981-target
+      source: '1767507207598'
+      sourceHandle: source
+      target: '1757060894981'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1757058194008-source-1768546258792-target
+      source: '1757058194008'
+      sourceHandle: source
+      target: '1768546258792'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 1768546258792-source-1767507207598-target
+      source: '1768546258792'
+      sourceHandle: source
+      target: '1767507207598'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - label: 需求
+          max_length: 999
+          options: []
+          required: true
+          type: paragraph
+          variable: Demand
+      height: 108
+      id: '1757058194008'
+      position:
+        x: 80
+        y: 261
+      positionAbsolute:
+        x: 80
+        y: 261
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1757060894981'
+          - result
+          value_type: array[string]
+          variable: result
+        - value_selector:
+          - '1757060894981'
+          - nameList
+          value_type: array[string]
+          variable: nameList
+        - value_selector:
+          - '1757060894981'
+          - idList
+          value_type: array[string]
+          variable: idList
+        selected: false
+        title: 结束
+        type: end
+      height: 140
+      id: '1757059724768'
+      position:
+        x: 1752.901331594562
+        y: 282
+      positionAbsolute:
+        x: 1752.901331594562
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "function main({arg1}) {\n    let result = JSON.parse(arg1)\n    result\
+          \ = result.map(item=>{return item['content']})\n    result = result.map(item=>{return\
+          \ buildKeyValueParam(item)})\n    result = [...new Set(result)]\n    let\
+          \ idList = result.map(item=>{return item.split(',')[0].split('：')[1]})\n\
+          \    let nameList = result.map(item=>{return item.split(',')[1].split('：')[1]})\n\
+          \    return {\n        result: result.splice(0,10),\n        idList: idList,\n\
+          \        nameList: nameList\n    }\n}\nfunction parseMarkdownTable(text)\
+          \ {\n    const lines = text.split('\\n');\n    let tableStartIndex = -1;\n\
+          \n    // 定位表头起始行\n    for (let i = 0; i < lines.length; i++) {\n       \
+          \ const trimmedLine = lines[i].trim();\n        if (trimmedLine.startsWith('|\
+          \ 模型编号 | 模型名称 |')) {\n            tableStartIndex = i;\n            break;\n\
+          \        }\n    }\n\n    if (tableStartIndex === -1) {\n        return {\
+          \ headers: [], dataRow: [] };\n    }\n\n    // 找到分隔行 (通常是下一行，包含 ---)\n \
+          \   let sepIndex = -1;\n    for (let i = tableStartIndex + 1; i < Math.min(lines.length,\
+          \ tableStartIndex + 6); i++) {\n        if (lines[i].includes('---')) {\n\
+          \            sepIndex = i;\n            break;\n        }\n    }\n    if\
+          \ (sepIndex === -1) {\n        // 没找到分隔行，继续返回失败\n        return { headers:\
+          \ [], dataRow: [] };\n    }\n\n    // 提取表头\n    const headerLine = lines[tableStartIndex].trim();\n\
+          \    const headers = headerLine\n        .slice(1, -1)\n        .split('|')\n\
+          \        .map(item => item.trim());\n\n    // 从分隔行之后到文本结尾合并为一个字符串（将内部换行视为空格）\n\
+          \    const remainder = lines.slice(sepIndex + 1).join(' ');\n    // 把多种空白替换为单个空格\n\
+          \    let normalized = remainder.replace(/(\\r\\n|\\n|\\r|\\t)/g, ' ')\n\
+          \                              .replace(/ /g, ' ')\n                   \
+          \           .replace(/\\s{2,}/g, ' ')\n                              .trim();\n\
+          \n    // 接下来按 '|' 分割 normalized，并尽可能取出与 headers 数量一致的单元格\n    const parts\
+          \ = normalized.split('|').map(p => p.trim());\n\n    // parts 的第一个元素在 split\
+          \ 后可能是行首内容（如果 normalized 以 '|' 开头则第一个是 ''）\n    // 我们需要从第一个非空开始取 headers.length\
+          \ 个单元格\n    let startIndex = 0;\n    if (parts[0] === '') startIndex = 1;\n\
+          \n    // 若可用单元格太少，就直接尝试把整个 normalized 当成一行并在首尾补上 '|'\n    if (parts.length\
+          \ - startIndex < headers.length) {\n        // 重新尝试：强制用正则从 normalized 中抽取第一个出现的以\
+          \ '|' 开头并包含足够 '|' 的段\n        // 构造一个大体的正则：寻找第一个包含至少 headers.length 个 '|'\
+          \ 的片段\n        const pipeNeeded = headers.length;\n        const re = new\
+          \ RegExp(`(\\\\|[^\\\\|]*\\\\|(?:[^\\\\|]*\\\\|){${pipeNeeded - 2}})`);\n\
+          \        const m = normalized.match(re);\n        if (m && m[0]) {\n   \
+          \         // 使用匹配到的段落作为数据行\n            normalized = m[0];\n        } else\
+          \ {\n            // 最保守退路：把 normalized 用首尾 '|' 包裹，然后按 '|' 取前 N 个\n     \
+          \       normalized = '|' + normalized + '|';\n        }\n    }\n\n    //\
+          \ 现在按 '|' 切并取前 headers.length 单元格\n    const allCells = normalized.split('|').map(c\
+          \ => c.trim());\n    // 找第一个非空索引\n    let firstNonEmpty = 0;\n    while\
+          \ (firstNonEmpty < allCells.length && allCells[firstNonEmpty] === '') firstNonEmpty++;\n\
+          \    const dataRow = [];\n    for (let k = 0; k < headers.length; k++) {\n\
+          \        const idx = firstNonEmpty + k;\n        dataRow.push(idx < allCells.length\
+          \ ? allCells[idx] : '');\n    }\n\n    // 最终清理每个单元格中多余空格\n    for (let i\
+          \ = 0; i < dataRow.length; i++) {\n        dataRow[i] = (dataRow[i] || '').replace(/\\\
+          s{2,}/g, ' ').trim();\n    }\n\n    return { headers, dataRow };\n}\n\n\
+          function buildKeyValueParam(text) {\n    const { headers, dataRow } = parseMarkdownTable(text);\n\
+          \n    if (headers.length === 0 || dataRow.length === 0) {\n        return\
+          \ \"解析失败\";\n    }\n\n    const keyValuePairs = [];\n    const len = Math.min(headers.length,\
+          \ dataRow.length);\n\n    for (let i = 0; i < len; i++) {\n        const\
+          \ key = headers[i].trim();\n        if (key) {\n            let value =\
+          \ dataRow[i] || '';\n            // 进一步把可能残留的序号换行符 (\\r\\n) 或 HTML 标签替换掉，保证输出整洁\n\
+          \            value = value.replace(/(\\r\\n|\\n|\\r)/g, ' ').replace(/<br\\\
+          s*\\/?>/gi, ' ').trim();\n            keyValuePairs.push(`${key}：${value}`);\n\
+          \        }\n    }\n\n    return keyValuePairs.join(',');\n}"
+        code_language: javascript
+        desc: ''
+        outputs:
+          idList:
+            children: null
+            type: array[string]
+          nameList:
+            children: null
+            type: array[string]
+          result:
+            children: null
+            type: array[string]
+        selected: false
+        title: 代码执行
+        type: code
+        variables:
+        - value_selector:
+          - '1767507207598'
+          - text
+          value_type: string
+          variable: arg1
+      height: 51
+      id: '1757060894981'
+      position:
+        x: 1231.4894690978522
+        y: 282
+      positionAbsolute:
+        x: 1231.4894690978522
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Query string
+            ja_JP: Query string
+            pt_BR: Query string
+            zh_Hans: 所要查询的问题
+          label:
+            en_US: Query string
+            ja_JP: クエリ文字列
+            pt_BR: Query string
+            zh_Hans: 查询语句
+          llm_description: user_query string
+          max: null
+          min: null
+          name: query
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Knowledge base id
+            ja_JP: 要检索的知识库 ID
+            pt_BR: 要检索的知识库 ID
+            zh_Hans: 要检索的知识库 ID
+          label:
+            en_US: Knowledge Base ID
+            ja_JP: Knowledge Base ID
+            pt_BR: Knowledge Base ID
+            zh_Hans: 知识库ID
+          llm_description: knowledge base id
+          max: null
+          min: null
+          name: knowledge_id
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Top K results
+            ja_JP: 最多返回多少条检索结果，默认 6
+            pt_BR: 最多返回多少条检索结果，默认 6
+            zh_Hans: 最多返回多少条检索结果，默认 6
+          label:
+            en_US: Top K
+            ja_JP: Top K
+            pt_BR: Top K
+            zh_Hans: 返回条数
+          llm_description: top k retrieval count
+          max: null
+          min: null
+          name: top_k
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: score threshold
+            ja_JP: 相似度阈值，0~1，默认 0.3
+            pt_BR: 相似度阈值，0~1，默认 0.3
+            zh_Hans: 相似度阈值，0~1，默认 0.3
+          label:
+            en_US: Score Threshold
+            ja_JP: Score Threshold
+            pt_BR: Score Threshold
+            zh_Hans: 相似度阈值
+          llm_description: similarity threshold
+          max: null
+          min: null
+          name: score_threshold
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 用元数据过滤标签对知识库进行权限区分
+            ja_JP: 用元数据过滤标签对知识库进行权限区分
+            pt_BR: 用元数据过滤标签对知识库进行权限区分
+            zh_Hans: 用元数据过滤标签对知识库进行权限区分
+          label:
+            en_US: Metadata filters list
+            ja_JP: Metadata filters list
+            pt_BR: Metadata filters list
+            zh_Hans: 元数据过滤条件列表
+          llm_description: metadata filters list
+          max: null
+          min: null
+          name: metadata
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: user email
+            ja_JP: user email
+            pt_BR: user email
+            zh_Hans: 用户邮箱
+          label:
+            en_US: user email
+            ja_JP: user email
+            pt_BR: user email
+            zh_Hans: 用户邮箱
+          llm_description: user email
+          max: null
+          min: null
+          name: email
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: user token
+            ja_JP: user token
+            pt_BR: user token
+            zh_Hans: 用户token
+          label:
+            en_US: user token
+            ja_JP: user token
+            pt_BR: user token
+            zh_Hans: 用户token
+          llm_description: user token
+          max: null
+          min: null
+          name: token
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          email: ''
+          knowledge_id: ''
+          metadata: ''
+          query: ''
+          score_threshold: ''
+          token: ''
+          top_k: ''
+        provider_id: crc/crc_tools/crc-tools
+        provider_name: crc/crc_tools/crc-tools
+        provider_type: builtin
+        selected: false
+        title: 智能知识库检索_crc
+        tool_configurations: {}
+        tool_description: 智能知识库检索，可实现根据问题自主选取知识库，并返回结果
+        tool_label: 智能知识库检索_crc
+        tool_name: knowledgebase_retrieve_crc
+        tool_node_version: '2'
+        tool_parameters:
+          email:
+            type: mixed
+            value: wuheze@crdigital.com.cn
+          knowledge_id:
+            type: mixed
+            value: 6968523047a5788c6517d514
+          metadata:
+            type: mixed
+            value: '{{#1768546258792.result#}}'
+          query:
+            type: mixed
+            value: '{{#1757058194008.Demand#}}'
+          score_threshold:
+            type: constant
+            value: 0.2
+          token:
+            type: mixed
+            value: eee
+          top_k:
+            type: constant
+            value: 5
+        type: tool
+      height: 51
+      id: '1767507207598'
+      position:
+        x: 767.3644111580718
+        y: 282
+      positionAbsolute:
+        x: 767.3644111580718
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "\nfunction main({}) {\n    let meta =  [{\"key\":\"wen_dang_lai_yuan\"\
+          ,\"operator\":\"eq\",\"value\":'共享模型库'}]\n    return {\n        result:\
+          \ JSON.stringify(meta)\n    }\n}\n"
+        code_language: javascript
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 元数据配置
+        type: code
+        variables: []
+      height: 51
+      id: '1768546258792'
+      position:
+        x: 391.578582832552
+        y: 282
+      positionAbsolute:
+        x: 391.578582832552
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        author: wuheze
+        desc: ''
+        height: 245
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"当前生产共享模型库ID---692fe894ae4184000f2f67a1","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"测试环境知识库ID--69366dde8edb1314f481a9e8","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"生产共享模型库--6968523047a5788c6517d514","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""}],"direction":"ltr","format":"","indent":0,"type":"root","version":1}}'
+        theme: blue
+        title: ''
+        type: ''
+        width: 346
+      height: 245
+      id: '1768546445801'
+      position:
+        x: 1051.6074409784092
+        y: 408.7609055174813
+      positionAbsolute:
+        x: 1051.6074409784092
+        y: 408.7609055174813
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 346
+      zIndex: 0
+    viewport:
+      x: -418.22705564499313
+      y: 111.4144814351144
+      zoom: 0.7483671731628335
+  rag_pipeline_variables: []

@@ -1,0 +1,438 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 境外佣金---应该提取哪一列
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables:
+  - description: ''
+    id: c212ba3b-3e3f-4ae7-ac27-feb920e900fc
+    name: prompt
+    selector:
+    - env
+    - prompt
+    value: '角色设定：你是一名专业的合规审查专家，熟悉中国税务法规、外汇管理规定以及跨境支付相关监管要求，尤其擅长识别企业在财务记录中是否存在应报未报的境外佣金行为，能够敏锐发现文本中可能存在的错别字、隐晦表述或专业术语隐喻等异常线索。
+
+
+      检测任务：请分析提供的任意文本（特别是表格中的“摘要信息”列），判断其中是否存在未申报或未披露的境外佣金支付行为。若明确提及“佣金”且上下文表明已合规处理，则视为无问题；若使用“用金”“佣斤”“金用”“海外激励”“推广奖励”“渠道费用”“分成款”等错别字、谐音词、替代性表述或隐喻性专业术语规避监管识别，则视为存在问题。
+
+
+      定义与判定标准：
+
+
+      境外佣金：指企业因跨境交易、进出口业务、国际代理或服务等向境外机构或个人支付的佣金、手续费、代理费、回扣、中介费等报酬，无论其在文本中是否使用标准术语。
+
+      应报未报：根据中国《外汇管理条例》《税收征管法》《特别纳税调整规定》《服务贸易等项目对外支付税务备案管理办法》等法规，应当履行外汇登记、税务备案或纳税申报义务但未履行的情形。
+
+      存在以下任一情况即判定为“存在问题”：
+
+      摘要中出现“用金”“佣斤”“金用”“海外激励”“推广奖励”“渠道费用”“分成款”等疑似“佣金”的错别字、谐音词或隐晦表述，且收款方为境外主体；
+
+      使用非标准术语或模糊表述（如“服务费”“咨询费”“技术支持费”“市场支持”）向境外账户付款，缺乏具体业务背景说明或无法排除实质为佣金支付的可能性；
+
+      支付对象为境外公司或个人，金额较大（单笔超过5万美元或年度累计超过等值金额）或支付频率较高，但未体现“代扣代缴所得税”“增值税”“税务备案号”“外汇登记”等合规要素；
+
+      涉及关联交易、受控外国企业或离岸架构下的资金支付，未披露关联关系、合同依据或转让定价文档支持；
+
+      文本中虽未直接使用“佣金”一词，但描述内容符合佣金特征（如按销售额提成、介绍客户获取报酬、代理服务对价等），且无相应申报信息。
+
+      输出格式：请以严格的 JSON 格式输出，包含以下字段：
+
+      {
+
+      "结论": "是/否",
+
+      "依据": "具体文本内容及判断理由"
+
+      }'
+    value_type: string
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: document-extractor
+      id: 1779965499023-source-1779965503767-target
+      source: '1779965499023'
+      sourceHandle: source
+      target: '1779965503767'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: code
+      id: 1779965503767-source-1779965541781-target
+      source: '1779965503767'
+      sourceHandle: source
+      target: '1779965541781'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1779965541781-source-1779965584548-target
+      source: '1779965541781'
+      sourceHandle: source
+      target: '1779965584548'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1779965584548-source-1779966140013-target
+      source: '1779965584548'
+      sourceHandle: source
+      target: '1779966140013'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1779966140013-source-1779966167750-target
+      source: '1779966140013'
+      sourceHandle: source
+      target: '1779966167750'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          default: ''
+          hint: ''
+          label: file
+          options: []
+          placeholder: ''
+          required: true
+          type: file
+          variable: file
+        - default: '角色设定：你是一名专业的合规审查专家，熟悉中国税务法规、外汇管理规定以及跨境支付相关监管要求，尤其擅长识别企业在财务记录中是否存在应报未报的境外佣金行为，能够敏锐发现文本中可能存在的错别字、隐晦表述或专业术语隐喻等异常线索。
+
+
+            检测任务：请分析提供的任意文本（特别是表格中的“摘要信息”列），判断其中是否存在未申报或未披露的境外佣金支付行为。若明确提及“佣金”且上下文表明已合规处理，则视为无问题；若使用“用金”“佣斤”“金用”“海外激励”“推广奖励”“渠道费用”“分成款”等错别字、谐音词、替代性表述或隐喻性专业术语规避监管识别，则视为存在问题。
+
+
+            定义与判定标准：
+
+
+            境外佣金：指企业因跨境交易、进出口业务、国际代理或服务等向境外机构或个人支付的佣金、手续费、代理费、回扣、中介费等报酬，无论其在文本中是否使用标准术语。
+
+            应报未报：根据中国《外汇管理条例》《税收征管法》《特别纳税调整规定》《服务贸易等项目对外支付税务备案管理办法》等法规，应当履行外汇登记、税务备案或纳税申报义务但未履行的情形。
+
+            存在以下任一情况即判定为“存在问题”：
+
+            摘要中出现“用金”“佣斤”“金用”“海外激励”“推广奖励”“渠道费用”“分成款”等疑似“佣金”的错别字、谐音词或隐晦表述，且收款方为境外主体；
+
+            使用非标准术语或模糊表述（如“服务费”“咨询费”“技术支持费”“市场支持”）向境外账户付款，缺乏具体业务背景说明或无法排除实质为佣金支付的可能性；
+
+            支付对象为境外公司或个人，金额较大（单笔超过5万美元或年度累计超过等值金额）或支付频率较高，但未体现“代扣代缴所得税”“增值税”“税务备案号”“外汇登记”等合规要素；
+
+            涉及关联交易、受控外国企业或离岸架构下的资金支付，未披露关联关系、合同依据或转让定价文档支持；
+
+            文本中虽未直接使用“佣金”一词，但描述内容符合佣金特征（如按销售额提成、介绍客户获取报酬、代理服务对价等），且无相应申报信息。
+
+            输出格式：请以严格的 JSON 格式输出，包含以下字段：
+
+            {
+
+            "结论": "是/否",
+
+            "依据": "具体文本内容及判断理由"
+
+            }'
+          hint: ''
+          label: prompt
+          max_length: 10000000000000000
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: prompt
+      height: 135
+      id: '1779965499023'
+      position:
+        x: 65
+        y: 261
+      positionAbsolute:
+        x: 65
+        y: 261
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        is_array_file: false
+        selected: false
+        title: 文档提取器
+        type: document-extractor
+        variable_selector:
+        - '1779965499023'
+        - file
+      height: 105
+      id: '1779965503767'
+      position:
+        x: 382
+        y: 282
+      positionAbsolute:
+        x: 382
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "function main({ arg1 }) {\n    const markdown = arg1 || '';\n    const\
+          \ lines = markdown.split(/\\r?\\n/).filter(line => line.trim().length >\
+          \ 0);\n    if (lines.length < 2) {\n        return { headers: [], rows:\
+          \ []};\n    }\n\n    // 解析单行表格，返回单元格数组\n    function parseRow(line) {\n\
+          \        let trimmed = line.trim();\n        // 去掉行首尾的竖线\n        if (trimmed.startsWith('|'))\
+          \ trimmed = trimmed.slice(1);\n        if (trimmed.endsWith('|')) trimmed\
+          \ = trimmed.slice(0, -1);\n        // 按竖线分割，并去除每个单元格首尾空格\n        return\
+          \ trimmed.split('|').map(cell => cell.trim());\n    }\n\n    // 第一行为表头\n\
+          \    const headerLine = lines[0];\n    const headers = parseRow(headerLine);\n\
+          \n    // 第二行为分隔行（如 |---|--|---|），跳过\n    // 剩余所有行均为数据行\n    let dataLines\
+          \ = lines.slice(2);\n    const rows = dataLines.map(line => parseRow(line));\n\
+          \n    // 确保每行列数一致（与表头列数对齐）\n    const colCount = headers.length;\n    let\
+          \ normalizedRows = rows.map(row => {\n        if (row.length > colCount)\
+          \ return row.slice(0, colCount);\n        while (row.length < colCount)\
+          \ row.push('');\n        return row;\n    });\n    normalizedRows = normalizedRows.map(item=>{\n\
+          \        return item.join(\"&&&&&\")\n    })\n\n    return { headers, rows:\
+          \ normalizedRows ,rows0:normalizedRows[0] };\n}"
+        code_language: javascript
+        outputs:
+          headers:
+            children: null
+            type: array[string]
+          rows:
+            children: null
+            type: array[string]
+          rows0:
+            children: null
+            type: string
+        selected: false
+        title: md表格转换为数组格式
+        type: code
+        variables:
+        - value_selector:
+          - '1779965503767'
+          - text
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1779965541781'
+      position:
+        x: 684
+        y: 282
+      positionAbsolute:
+        x: 684
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 41ece0b2-8374-4567-a09f-7de948a8d82e
+          role: system
+          text: '你是一个数据分析助手。用户会提供：
+
+            1. 一个表格的表头（列名列表）
+
+            2. 一个分析任务描述（可能来自另一份提示词）
+
+
+            请根据分析任务描述，从给定的表头中选出最合适进行分析的列。如果任务需要多列，请输出所有相关列，用英文逗号分隔。**只输出列名，不要输出任何其他文字、解释或标点（除了列名之间的逗号）**。如果无法确定，请输出“无法确定”。
+
+
+            '
+        - id: bc7eb65a-535d-4552-a6c9-178486fd5238
+          role: user
+          text: '--- 表头 ---
+
+            {{#1779965541781.headers#}}
+
+            ---数据列其中一行---
+
+            {{#1779965541781.rows0#}}
+
+            --- 分析任务 ---
+
+            {{#1779965499023.prompt#}}'
+        selected: true
+        title: 数据分析（看要对表格哪一列处理）
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1779965584548'
+      position:
+        x: 986
+        y: 282
+      positionAbsolute:
+        x: 986
+        y: 282
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "\nfunction main({arg1, headers}) {\n    let index = -1\n    headers.map((item,i)=>{\n\
+          \        if(arg1 === item){\n            index = i\n        }\n        return\
+          \ item\n    })\n    return {\n        result: index\n    }\n}\n"
+        code_language: javascript
+        outputs:
+          result:
+            children: null
+            type: number
+        selected: false
+        title: 提取表头的列
+        type: code
+        variables:
+        - value_selector:
+          - '1779965584548'
+          - text
+          value_type: string
+          variable: arg1
+        - value_selector:
+          - '1779965541781'
+          - headers
+          value_type: array[string]
+          variable: headers
+      height: 52
+      id: '1779966140013'
+      position:
+        x: 1288
+        y: 282
+      positionAbsolute:
+        x: 1288
+        y: 282
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1779966140013'
+          - result
+          value_type: number
+          variable: result
+        selected: false
+        title: 输出
+        type: end
+      height: 89
+      id: '1779966167750'
+      position:
+        x: 1590
+        y: 282
+      positionAbsolute:
+        x: 1590
+        y: 282
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: -318
+      y: 105.5
+      zoom: 1
+  rag_pipeline_variables: []

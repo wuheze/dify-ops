@@ -1,0 +1,541 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: advanced-chat
+  name: 测试skill
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: lfenghx/skill_agent:0.0.3@faa24604d1d36cbc6f60dec81eda58564cf79d86dae1472097636ae4b9f017fb
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 100
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: answer
+      id: 1779795602333-source-answer-target
+      selected: false
+      source: '1779795602333'
+      sourceHandle: source
+      target: answer
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 1779795746717-true-1779795602333-target
+      selected: false
+      source: '1779795746717'
+      sourceHandle: 'true'
+      target: '1779795602333'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 1779795746717-false-1779789799898-target
+      selected: false
+      source: '1779795746717'
+      sourceHandle: 'false'
+      target: '1779789799898'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: answer
+      id: 1779789799898-source-1779795787251-target
+      selected: false
+      source: '1779789799898'
+      sourceHandle: source
+      target: '1779795787251'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: if-else
+      id: 1779788490374-source-1779795746717-target
+      source: '1779788490374'
+      sourceHandle: source
+      target: '1779795746717'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - allowed_file_extensions:
+          - .zip
+          - .doc
+          allowed_file_types:
+          - custom
+          allowed_file_upload_methods:
+          - local_file
+          default: []
+          hint: ''
+          label: file
+          max_length: 5
+          options: []
+          placeholder: ''
+          required: false
+          type: file-list
+          variable: file
+        - default: 智能体
+          hint: ''
+          label: type
+          options:
+          - 技能管理
+          - 智能体
+          placeholder: ''
+          required: true
+          type: select
+          variable: type
+      height: 134
+      id: '1779788490374'
+      position:
+        x: 194
+        y: 277
+      positionAbsolute:
+        x: 194
+        y: 277
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#1779795602333.text#}}'
+        selected: false
+        title: 直接回复
+        type: answer
+        variables: []
+      height: 102
+      id: answer
+      position:
+        x: 1188
+        y: 303
+      positionAbsolute:
+        x: 1188
+        y: 303
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: please input your question
+            ja_JP: クエリ文字列は、Skill_Agent に対して実行するタスクを指定する必要があります。
+            pt_BR: please input your question
+            zh_Hans: 请输入你想问的问题
+          label:
+            en_US: Query string
+            ja_JP: クエリ文字列
+            pt_BR: Query string
+            zh_Hans: 查询语句
+          llm_description: please input your question
+          max: null
+          min: null
+          name: query
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Upload file(s) for the agent to process.
+            ja_JP: エージェントが処理するファイルをアップロードします
+            pt_BR: Upload file(s) for the agent to process.
+            zh_Hans: 上传文件，供 Agent 按技能说明书处理
+          label:
+            en_US: Files
+            ja_JP: ファイル
+            pt_BR: Files
+            zh_Hans: 上传文件
+          llm_description: Upload file(s) for the agent to process.
+          max: null
+          min: null
+          name: files
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: files
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: Select an LLM to run this tool.
+            ja_JP: このツールを実行する LLM を選択します
+            pt_BR: Select an LLM to run this tool.
+            zh_Hans: 选择用于运行本工具的大模型
+          label:
+            en_US: Model
+            ja_JP: モデル
+            pt_BR: Model
+            zh_Hans: 大模型
+          llm_description: Select an LLM to run this tool.
+          max: null
+          min: null
+          name: model
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: llm
+          template: null
+          type: model-selector
+        - auto_generate: null
+          default: 15
+          form: form
+          human_description:
+            en_US: Max reasoning/tool steps inside one call.
+            ja_JP: 1回の呼び出し内での最大ステップ数
+            pt_BR: Max reasoning/tool steps inside one call.
+            zh_Hans: 单次调用内部最多执行多少轮“思考/调用技能”
+          label:
+            en_US: Max steps
+            ja_JP: 最大ステップ
+            pt_BR: Max steps
+            zh_Hans: 执行轮数
+          llm_description: Max reasoning/tool steps inside one call.
+          max: null
+          min: null
+          name: max_steps
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: 12
+          form: form
+          human_description:
+            en_US: How many recent turns to keep during the run.
+            ja_JP: 実行中に保持する直近ターン数
+            pt_BR: How many recent turns to keep during the run.
+            zh_Hans: 单次调用内部保留最近多少轮上下文
+          label:
+            en_US: Memory turns
+            ja_JP: メモリターン
+            pt_BR: Memory turns
+            zh_Hans: 单轮窗口
+          llm_description: How many recent turns to keep during the run.
+          max: null
+          min: null
+          name: memory_turns
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: 3
+          form: form
+          human_description:
+            en_US: How many previous runs to inject as raw transcript.
+            ja_JP: 以前の実行から挿入する原文のターン数
+            pt_BR: How many previous runs to inject as raw transcript.
+            zh_Hans: 跨回合注入最近多少轮原文对话（0 表示不注入）
+          label:
+            en_US: History turns
+            ja_JP: 履歴ターン
+            pt_BR: History turns
+            zh_Hans: 记忆窗口
+          llm_description: Inject previous turns as raw transcript for continuity.
+          max: null
+          min: null
+          name: history_turns
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: number
+        params:
+          files: ''
+          history_turns: ''
+          max_steps: ''
+          memory_turns: ''
+          model: ''
+          query: ''
+        plugin_id: lfenghx/skill_agent
+        plugin_unique_identifier: lfenghx/skill_agent:0.0.3@faa24604d1d36cbc6f60dec81eda58564cf79d86dae1472097636ae4b9f017fb
+        provider_icon: https://dify.crc.com.cn/console/api/workspaces/current/plugin/icon?tenant_id=3c4aba69-6c25-447d-b72d-4a9a5b2d26ac&filename=93e635e707d0f9631baf46e983129f60beaf841f07fe3fdea136ba8dd553b645.svg
+        provider_id: lfenghx/skill_agent/skill_agent
+        provider_name: lfenghx/skill_agent/skill_agent
+        provider_type: builtin
+        selected: false
+        title: Skill_Agent
+        tool_configurations:
+          history_turns:
+            type: constant
+            value: 6
+          max_steps:
+            type: constant
+            value: 15
+          memory_turns:
+            type: constant
+            value: 12
+          model:
+            type: constant
+            value:
+              completion_params: {}
+              mode: chat
+              model: Qwen3-235B-Dify
+              model_type: llm
+              provider: langgenius/openai_api_compatible/openai_api_compatible
+        tool_description: 可基于Skill渐进式披露模式执行任务的Agent插件
+        tool_label: Skill_Agent
+        tool_name: skill_agent
+        tool_node_version: '2'
+        tool_parameters:
+          files:
+            type: variable
+            value:
+            - sys
+            - files
+          query:
+            type: mixed
+            value: '{{#sys.query#}}'
+        type: tool
+      height: 165
+      id: '1779789799898'
+      position:
+        x: 788
+        y: 412
+      positionAbsolute:
+        x: 788
+        y: 412
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 'supported commands: add, delete, list, download'
+            ja_JP: ローカルのスキルパッケージを管理（追加/削除/表示/ダウンロード）
+            pt_BR: Gerenciar pacotes de habilidades locais (adicionar/remover/visualizar/baixar).
+            zh_Hans: 支持：查看技能、新增技能、删除技能N、下载技能N
+          label:
+            en_US: Command
+            ja_JP: コマンド
+            pt_BR: Command
+            zh_Hans: 命令
+          llm_description: 'supported commands: add, delete, list, download'
+          max: null
+          min: null
+          name: command
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: Zip package(s) for add command.
+            ja_JP: 新增技能 用の zip
+            pt_BR: Zip package(s) for add command.
+            zh_Hans: 新增技能时上传 zip 压缩包
+          label:
+            en_US: Zip files
+            ja_JP: Zipファイル
+            pt_BR: Zip files
+            zh_Hans: Zip压缩包
+          llm_description: Zip package(s) for add command
+          max: null
+          min: null
+          name: files
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: files
+        params:
+          command: ''
+          files: ''
+        plugin_id: lfenghx/skill_agent
+        plugin_unique_identifier: lfenghx/skill_agent:0.0.3@faa24604d1d36cbc6f60dec81eda58564cf79d86dae1472097636ae4b9f017fb
+        provider_icon: https://dify.crc.com.cn/console/api/workspaces/current/plugin/icon?tenant_id=3c4aba69-6c25-447d-b72d-4a9a5b2d26ac&filename=93e635e707d0f9631baf46e983129f60beaf841f07fe3fdea136ba8dd553b645.svg
+        provider_id: lfenghx/skill_agent/skill_agent
+        provider_name: lfenghx/skill_agent/skill_agent
+        provider_type: builtin
+        selected: false
+        title: 技能管理
+        tool_configurations:
+          files:
+            type: variable
+            value:
+            - '1779788490374'
+            - file
+        tool_description: 管理本地 skills 技能包：新增/删除/查看/下载
+        tool_label: 技能管理
+        tool_name: tm
+        tool_node_version: '2'
+        tool_parameters:
+          command:
+            type: mixed
+            value: '{{#sys.query#}}'
+        type: tool
+      height: 87
+      id: '1779795602333'
+      position:
+        x: 793
+        y: 298
+      positionAbsolute:
+        x: 793
+        y: 298
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: be509996-a450-4e3e-9706-fc636f3849cd
+            value: 技能管理
+            varType: string
+            variable_selector:
+            - '1779788490374'
+            - type
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: 条件分支
+        type: if-else
+      height: 123
+      id: '1779795746717'
+      position:
+        x: 493
+        y: 298
+      positionAbsolute:
+        x: 493
+        y: 298
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        answer: '{{#1779789799898.text#}}'
+        selected: false
+        title: 直接回复 2
+        type: answer
+        variables: []
+      height: 102
+      id: '1779795787251'
+      position:
+        x: 1090
+        y: 412
+      positionAbsolute:
+        x: 1090
+        y: 412
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    viewport:
+      x: -559.0877592150471
+      y: -195.27215676379683
+      zoom: 0.9999999999999999
+  rag_pipeline_variables: []

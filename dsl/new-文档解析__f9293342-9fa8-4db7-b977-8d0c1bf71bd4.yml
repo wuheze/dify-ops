@@ -1,0 +1,3509 @@
+app:
+  description: ''
+  icon: grinning
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: new-文档解析
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: kalochin/pdf_process:1.0.0@052e5c10b080c86e949055c64575647737c2e14947b0b1bc87a44d1c6ed0f1de
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/dify_extractor:0.1.3@65ab4ec9066f182ec91a686ba4caabcbe81165bdd29ae1db321db0a12864dd3b
+    version: null
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: sawyer-shi/file_converter:0.0.2@2268454bf73a9aadbdb2c7576e1197ba1d479da1ce1950b48dafd3365d2f9615
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: shamspias/pdf2image:0.0.1@b85607f4b2905940b7e3efcc35bc7cc54a647d6acc8235cae6fa541abd812e3f
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 1782215644389-c018d4c2-d7d0-4f37-9c09-4bbe33c28294-1782215660321-target
+      selected: false
+      source: '1782215644389'
+      sourceHandle: c018d4c2-d7d0-4f37-9c09-4bbe33c28294
+      target: '1782215660321'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 1782215644389-true-1782215636879-target
+      selected: false
+      source: '1782215644389'
+      sourceHandle: 'true'
+      target: '1782215636879'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: document-extractor
+      id: 1782215644389-false-1782216735188-target
+      selected: false
+      source: '1782215644389'
+      sourceHandle: 'false'
+      target: '1782216735188'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: variable-aggregator
+      id: 1782215636879-source-1782216952201-target
+      selected: false
+      source: '1782215636879'
+      sourceHandle: source
+      target: '1782216952201'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: variable-aggregator
+      id: 1782215660321-source-1782216952201-target
+      selected: false
+      source: '1782215660321'
+      sourceHandle: source
+      target: '1782216952201'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: code
+      id: 1782216952201-source-1782289545182-target
+      selected: false
+      source: '1782216952201'
+      sourceHandle: source
+      target: '1782289545182'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1782215494253-source-1782292266991-target
+      selected: false
+      source: '1782215494253'
+      sourceHandle: source
+      target: '1782292266991'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: document-extractor
+      id: 1782291852896-source-1782293000817-target
+      selected: false
+      source: '1782291852896'
+      sourceHandle: source
+      target: '1782293000817'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1782295409911-source-1782295537914-target
+      selected: false
+      source: '1782295409911'
+      sourceHandle: source
+      target: '1782295537914'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1782295537914-true-1769586163175-target
+      selected: false
+      source: '1782295537914'
+      sourceHandle: 'true'
+      target: '1769586163175'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1782289545182-source-1782215494253-target
+      selected: false
+      source: '1782289545182'
+      sourceHandle: source
+      target: '1782215494253'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: tool
+      id: 1782299292056-source-1782352161562-target
+      selected: false
+      source: '1782299292056'
+      sourceHandle: source
+      target: '1782352161562'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: iteration
+      id: 1782352161562-source-1782381360338-target
+      selected: false
+      source: '1782352161562'
+      sourceHandle: source
+      target: '1782381360338'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1782381360338'
+        sourceType: iteration-start
+        targetType: llm
+      id: 1782381360338start-source-1782381398773-target
+      selected: false
+      source: 1782381360338start
+      sourceHandle: source
+      target: '1782381398773'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: tool
+      id: 1782381360338-source-1782291852896-target
+      selected: false
+      source: '1782381360338'
+      sourceHandle: source
+      target: '1782291852896'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: code
+      id: 1782293000817-source-1782381809935-target
+      selected: false
+      source: '1782293000817'
+      sourceHandle: source
+      target: '1782381809935'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1782292266991-source-1782383013386-target
+      selected: false
+      source: '1782292266991'
+      sourceHandle: source
+      target: '1782383013386'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 1782383013386-true-1782299292056-target
+      selected: false
+      source: '1782383013386'
+      sourceHandle: 'true'
+      target: '1782299292056'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: if-else
+      id: 1782295537914-false-1782215644389-target
+      selected: false
+      source: '1782295537914'
+      sourceHandle: 'false'
+      target: '1782215644389'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 1782215644389-25e06230-cef6-418d-be8d-69de482a6b8e-1782976304601-target
+      selected: false
+      source: '1782215644389'
+      sourceHandle: 25e06230-cef6-418d-be8d-69de482a6b8e
+      target: '1782976304601'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1782976316120'
+        sourceType: iteration-start
+        targetType: tool
+      id: 1782976316120start-source-1782976655710-target
+      selected: false
+      source: 1782976316120start
+      sourceHandle: source
+      target: '1782976655710'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1782976316120'
+        sourceType: code
+        targetType: code
+      id: 1782976666528-source-1782976716739-target
+      selected: false
+      source: '1782976666528'
+      sourceHandle: source
+      target: '1782976716739'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: document-extractor
+      id: 1782299292056-fail-branch-1782383044282-target
+      selected: false
+      source: '1782299292056'
+      sourceHandle: fail-branch
+      target: '1782383044282'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1782976316120'
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1782976716739-source-1784014774759-target
+      selected: false
+      source: '1782976716739'
+      sourceHandle: source
+      target: '1784014774759'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1782976316120'
+        sourceType: tool
+        targetType: if-else
+      id: 1782976655710-source-1784015458475-target
+      selected: false
+      source: '1782976655710'
+      sourceHandle: source
+      target: '1784015458475'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1782976316120'
+        sourceType: if-else
+        targetType: document-extractor
+      id: 1784015458475-true-1784014753037-target
+      selected: false
+      source: '1784015458475'
+      sourceHandle: 'true'
+      target: '1784014753037'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1782976316120'
+        sourceType: if-else
+        targetType: code
+      id: 1784015458475-false-1782976666528-target
+      selected: false
+      source: '1784015458475'
+      sourceHandle: 'false'
+      target: '1782976666528'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1769585126445-source-1782295409911-target
+      selected: false
+      source: '1769585126445'
+      sourceHandle: source
+      target: '1782295409911'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1782976316120'
+        sourceType: code
+        targetType: document-extractor
+      id: 1782976716739-fail-branch-1791769731274-target
+      selected: false
+      source: '1782976716739'
+      sourceHandle: fail-branch
+      target: '1791769731274'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1782976316120'
+        sourceType: document-extractor
+        targetType: variable-aggregator
+      id: 1791769731274-source-1784014774759-target
+      selected: false
+      source: '1791769731274'
+      sourceHandle: source
+      target: '1784014774759'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: variable-aggregator
+      id: 1782216735188-source-1791769781108-target
+      selected: false
+      source: '1782216735188'
+      sourceHandle: source
+      target: '1791769781108'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: code
+      id: 1782976316120-source-1791769821018-target
+      selected: false
+      source: '1782976316120'
+      sourceHandle: source
+      target: '1791769821018'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1791769821018-source-1791769781108-target
+      selected: false
+      source: '1791769821018'
+      sourceHandle: source
+      target: '1791769781108'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: variable-aggregator
+      id: 1769586163175-source-1791769781108-target
+      selected: false
+      source: '1769586163175'
+      sourceHandle: source
+      target: '1791769781108'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1782381809935-source-1791769781108-target
+      selected: false
+      source: '1782381809935'
+      sourceHandle: source
+      target: '1791769781108'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: end
+      id: 1791769781108-source-1782381995610-target
+      selected: false
+      source: '1791769781108'
+      sourceHandle: source
+      target: '1782381995610'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 1782215644389-7bf3d2de-3766-42e1-9719-3e11e695a603-1791789767201-target
+      selected: false
+      source: '1782215644389'
+      sourceHandle: 7bf3d2de-3766-42e1-9719-3e11e695a603
+      target: '1791789767201'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: variable-aggregator
+      id: 1791789767201-source-1791769781108-target
+      selected: false
+      source: '1791789767201'
+      sourceHandle: source
+      target: '1791769781108'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: tool
+      id: 1769586163175-source-1792572767647-target
+      selected: false
+      source: '1769586163175'
+      sourceHandle: source
+      target: '1792572767647'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1782381360338'
+        sourceType: llm
+        targetType: tool
+      id: 1782381398773-source-1792572871383-target
+      selected: false
+      source: '1782381398773'
+      sourceHandle: source
+      target: '1792572871383'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: document-extractor
+      id: 1782976304601-fail-branch-1782216735188-target
+      selected: false
+      source: '1782976304601'
+      sourceHandle: fail-branch
+      target: '1782216735188'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: document-extractor
+      id: 1782215636879-fail-branch-1782216735188-target
+      selected: false
+      source: '1782215636879'
+      sourceHandle: fail-branch
+      target: '1782216735188'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: document-extractor
+      id: 1782215660321-fail-branch-1782216735188-target
+      selected: false
+      source: '1782215660321'
+      sourceHandle: fail-branch
+      target: '1782216735188'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1782976316120'
+        sourceType: document-extractor
+        targetType: code
+      id: 1784014753037-source-1793675127435-target
+      selected: false
+      source: '1784014753037'
+      sourceHandle: source
+      target: '1793675127435'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1782976316120'
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1793675127435-source-1784014774759-target
+      selected: false
+      source: '1793675127435'
+      sourceHandle: source
+      target: '1784014774759'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: if-else
+      id: 1782383013386-false-1793758892309-target
+      selected: false
+      source: '1782383013386'
+      sourceHandle: 'false'
+      target: '1793758892309'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: document-extractor
+      id: 1793758892309-false-1782383044282-target
+      selected: false
+      source: '1793758892309'
+      sourceHandle: 'false'
+      target: '1782383044282'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1782976316120'
+        sourceType: code
+        targetType: document-extractor
+      id: 1782976666528-fail-branch-1791769731274-target
+      selected: false
+      source: '1782976666528'
+      sourceHandle: fail-branch
+      target: '1791769731274'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: document-extractor
+      id: 1782215494253-fail-branch-1782216735188-target
+      selected: false
+      source: '1782215494253'
+      sourceHandle: fail-branch
+      target: '1782216735188'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: if-else
+      id: 1782976304601-source-1794798695379-target
+      selected: false
+      source: '1782976304601'
+      sourceHandle: source
+      target: '1794798695379'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: iteration
+      id: 1794798695379-false-1782976316120-target
+      selected: false
+      source: '1794798695379'
+      sourceHandle: 'false'
+      target: '1782976316120'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: document-extractor
+      id: 1794798695379-true-1782216735188-target
+      selected: false
+      source: '1794798695379'
+      sourceHandle: 'true'
+      target: '1782216735188'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1782976316120'
+        sourceType: tool
+        targetType: document-extractor
+      id: 1782976655710-fail-branch-1784014753037-target
+      selected: false
+      source: '1782976655710'
+      sourceHandle: fail-branch
+      target: '1784014753037'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1782289545182-fail-branch-1793758892309-target
+      selected: false
+      source: '1782289545182'
+      sourceHandle: fail-branch
+      target: '1793758892309'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 1793758892309-true-1795421782940-target
+      selected: false
+      source: '1793758892309'
+      sourceHandle: 'true'
+      target: '1795421782940'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: code
+      id: 1782383044282-source-1791769919672-target
+      source: '1782383044282'
+      sourceHandle: source
+      target: '1791769919672'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1791769919672-source-1793759142289-target
+      source: '1791769919672'
+      sourceHandle: source
+      target: '1793759142289'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: variable-aggregator
+      id: 1795421782940-source-1793759142289-target
+      source: '1795421782940'
+      sourceHandle: source
+      target: '1793759142289'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: variable-aggregator
+      id: 1793759142289-source-1791769781108-target
+      source: '1793759142289'
+      sourceHandle: source
+      target: '1791769781108'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - image
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          default:
+          - base64Url: ''
+            id: 47f8a4e4-1233-49cc-8fdb-2474d5dc8def
+            name: 关键词生成助手.pdf
+            originalFile: {}
+            progress: 100
+            size: 40978
+            supportFileType: document
+            transferMethod: local_file
+            type: application/pdf
+            uploadedId: 5f277815-7620-4c41-bb93-88d8cd53e88c
+          label: 文件
+          max_length: 1
+          options: []
+          required: true
+          type: file-list
+          variable: file
+        - default: ''
+          hide: true
+          hint: ''
+          label: meta
+          options: []
+          placeholder: ''
+          required: false
+          type: paragraph
+          variable: meta
+      height: 135
+      id: '1769585126445'
+      position:
+        x: -242.76205217661118
+        y: 533.6744936310977
+      positionAbsolute:
+        x: -242.76205217661118
+        y: 533.6744936310977
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            enable_thinking: true
+            temperature: 0.1
+          mode: chat
+          name: Qwen3.6-35B
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 9c60b102-5fe9-42bb-8dca-3d0aff615e9b
+          role: system
+          text: '提取图片内容，无需额外说明，无需你的理解。
+
+            如果图片里面没有字，无需描述图片，直接输出空'
+        reasoning_format: separated
+        selected: false
+        title: 图片识别
+        type: llm
+        variables: []
+        vision:
+          configs:
+            detail: high
+            variable_selector:
+            - '1769585126445'
+            - file
+          enabled: true
+      height: 88
+      id: '1769586163175'
+      position:
+        x: 645.1222956105418
+        y: 527.5201872114034
+      positionAbsolute:
+        x: 645.1222956105418
+        y: 527.5201872114034
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import pdfplumber\nimport urllib.request\nimport ssl\nimport io\nfrom\
+          \ collections import Counter\n\nimport logging\n\nlogging.getLogger(\"pdfminer\"\
+          ).setLevel(logging.CRITICAL)\nlogging.getLogger(\"pdfminer\").disabled =\
+          \ True\n# ==========================\n# 下载PDF\n# ==========================\n\
+          def download_file(file_url):\n    ssl_context = ssl.create_default_context()\n\
+          \    ssl_context.check_hostname = False\n    ssl_context.verify_mode = ssl.CERT_NONE\n\
+          \n    req = urllib.request.Request(\n        file_url,\n        headers={\"\
+          User-Agent\": \"Mozilla/5.0\"}\n    )\n\n    with urllib.request.urlopen(req,\
+          \ timeout=60, context=ssl_context) as response:\n        return response.read()\n\
+          \n\n# ==========================\n# 图片指纹\n# ==========================\n\
+          def get_image_fingerprint(img):\n    width = round(img[\"x1\"] - img[\"\
+          x0\"], 1)\n    height = round(img[\"y1\"] - img[\"y0\"], 1)\n\n    return\
+          \ (\n        round(img[\"x0\"], 1),\n        round(img[\"y0\"], 1),\n  \
+          \      width,\n        height\n    )\n\n\n# ==========================\n\
+          # 主程序\n# ==========================\ndef main(file_url: str):\n\n    result\
+          \ = {\n        \"success\": True,\n        \"total_pages\": 0,\n       \
+          \ \"ocr_pages\": [],\n        \"normal_pages\": [],\n        \"page_details\"\
+          : [],\n        \"logs\": []\n    }\n\n    try:\n\n        pdf_bytes = download_file(file_url)\n\
+          \n        result[\"logs\"].append(f\"下载成功：{len(pdf_bytes)} bytes\")\n\n\
+          \        pdf = pdfplumber.open(io.BytesIO(pdf_bytes))\n\n        total_pages\
+          \ = len(pdf.pages)\n        result[\"total_pages\"] = total_pages\n\n  \
+          \      result[\"logs\"].append(f\"PDF共 {total_pages} 页\")\n\n        page_infos\
+          \ = []\n        all_small_image_fp = []\n\n        # ==========================================\n\
+          \        # 第一遍：收集信息\n        # ==========================================\n\
+          \        for idx, page in enumerate(pdf.pages):\n\n            page_no =\
+          \ idx + 1\n\n            page_width = page.width\n            page_height\
+          \ = page.height\n            page_area = page_width * page_height\n\n  \
+          \          text = page.extract_text() or \"\"\n            text_length =\
+          \ len(text.strip())\n\n            images = []\n\n            for img in\
+          \ page.images:\n\n                width = img[\"x1\"] - img[\"x0\"]\n  \
+          \              height = img[\"y1\"] - img[\"y0\"]\n\n                area\
+          \ = width * height\n                ratio = area / page_area if page_area\
+          \ else 0\n\n                fp = get_image_fingerprint(img)\n\n        \
+          \        images.append({\n                    \"fp\": fp,\n            \
+          \        \"ratio\": ratio\n                })\n\n                # 只有小图片参与水印统计\n\
+          \                if ratio < 0.03:\n                    all_small_image_fp.append(fp)\n\
+          \n            page_infos.append({\n                \"page\": page_no,\n\
+          \                \"text_length\": text_length,\n                \"images\"\
+          : images\n            })\n\n        # ==========================================\n\
+          \        # 统计水印\n        # ==========================================\n\
+          \        fp_counter = Counter(all_small_image_fp)\n\n        watermark_fps\
+          \ = {\n            fp\n            for fp, cnt in fp_counter.items()\n \
+          \           if cnt >= max(2, int(total_pages * 0.8))\n        }\n\n    \
+          \    result[\"logs\"].append(\n            f\"识别到疑似水印 {len(watermark_fps)}\
+          \ 种\"\n        )\n\n        # ==========================================\n\
+          \        # 第二遍：判断OCR\n        # ==========================================\n\
+          \        for page in page_infos:\n\n            page_no = page[\"page\"\
+          ]\n            text_length = page[\"text_length\"]\n            images =\
+          \ page[\"images\"]\n\n            need_ocr = False\n            reasons\
+          \ = []\n\n            # -------------------------\n            # 有足够文字\n\
+          \            # -------------------------\n            if text_length >=\
+          \ 30:\n\n                need_ocr = False\n                reasons.append(f\"\
+          可提取文字{text_length}字\")\n\n            else:\n\n                has_large_image\
+          \ = False\n                content_images = 0\n                watermark_images\
+          \ = 0\n\n                for img in images:\n\n                    # 整页图片\n\
+          \                    if img[\"ratio\"] > 0.8:\n                        has_large_image\
+          \ = True\n                        break\n\n                    if img[\"\
+          fp\"] in watermark_fps:\n                        watermark_images += 1\n\
+          \                    else:\n                        content_images += 1\n\
+          \n                if has_large_image:\n                    need_ocr = True\n\
+          \                    reasons.append(\"存在整页图片\")\n\n                elif\
+          \ content_images > 0:\n                    need_ocr = True\n           \
+          \         reasons.append(f\"存在{content_images}张正文图片\")\n\n             \
+          \   else:\n                    need_ocr = False\n\n                    if\
+          \ watermark_images:\n                        reasons.append(f\"仅存在{watermark_images}张疑似水印图片\"\
+          )\n                    else:\n                        reasons.append(\"\
+          无图片且文字较少\")\n\n            detail = {\n                \"page\": page_no,\n\
+          \                \"need_ocr\": need_ocr,\n                \"text_length\"\
+          : text_length,\n                \"image_count\": len(images),\n        \
+          \        \"reasons\": reasons\n            }\n\n            result[\"page_details\"\
+          ].append(detail)\n\n            if need_ocr:\n                result[\"\
+          ocr_pages\"].append(page_no)\n            else:\n                result[\"\
+          normal_pages\"].append(page_no)\n\n            result[\"logs\"].append(\n\
+          \                f\"第{page_no}页 \"\n                f\"| text={text_length}\
+          \ \"\n                f\"| images={len(images)} \"\n                f\"\
+          | OCR={need_ocr} \"\n                f\"| {'; '.join(reasons)}\"\n     \
+          \       )\n\n        pdf.close()\n\n        result[\"ocr_page_count\"] =\
+          \ len(result[\"ocr_pages\"])\n        result[\"ocr_ratio\"] = round(\n \
+          \           len(result[\"ocr_pages\"]) / max(total_pages, 1),\n        \
+          \    4\n        )\n\n        return {\n            \"result\": result\n\
+          \        }\n\n    except Exception as e:\n\n        return {\n         \
+          \   \"result\": {\n                \"success\": False,\n               \
+          \ \"error\": str(e),\n                \"logs\": result[\"logs\"]\n     \
+          \       }\n        }"
+        code_language: python3
+        error_strategy: fail-branch
+        outputs:
+          result:
+            children: null
+            type: object
+        selected: false
+        title: 检测文件是否有图片
+        type: code
+        variables:
+        - value_selector:
+          - '1782289545182'
+          - result
+          value_type: string
+          variable: file_url
+      height: 88
+      id: '1782215494253'
+      position:
+        x: 1614.952150620551
+        y: 775.6066535182845
+      positionAbsolute:
+        x: 1614.952150620551
+        y: 775.6066535182845
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        error_strategy: fail-branch
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: Select the Word document (.docx) you want to convert to PDF.
+            ja_JP: Select the Word document (.docx) you want to convert to PDF.
+            pt_BR: Select the Word document (.docx) you want to convert to PDF.
+            zh_Hans: 选择您想要转换为PDF的Word文档（.docx）。
+          label:
+            en_US: Word Document
+            ja_JP: Word Document
+            pt_BR: Word Document
+            zh_Hans: Word文档
+          llm_description: The Word document file to be converted to PDF
+          max: null
+          min: null
+          name: input_file
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        params:
+          input_file: ''
+        plugin_id: sawyer-shi/file_converter
+        plugin_unique_identifier: sawyer-shi/file_converter:0.0.2@2268454bf73a9aadbdb2c7576e1197ba1d479da1ce1950b48dafd3365d2f9615
+        provider_icon: https://dify.crc.com.cn/console/api/workspaces/current/plugin/icon?tenant_id=3c4aba69-6c25-447d-b72d-4a9a5b2d26ac&filename=fb5a389786bd45e35ebd0ecca2c79c1beb90a965e191ba6bf8554ef219f47270.png
+        provider_id: sawyer-shi/file_converter/file_converter
+        provider_name: sawyer-shi/file_converter/file_converter
+        provider_type: builtin
+        selected: false
+        title: Word转PDF转换器
+        tool_configurations:
+          input_file:
+            type: variable
+            value:
+            - '1769585126445'
+            - file
+        tool_description: 将Word文档（.docx）转换为PDF格式。
+        tool_label: Word转PDF转换器
+        tool_name: word_2_pdf
+        tool_node_version: '2'
+        tool_parameters: {}
+        type: tool
+      height: 124
+      id: '1782215636879'
+      position:
+        x: 957.3218760314658
+        y: 603.839001976313
+      positionAbsolute:
+        x: 957.3218760314658
+        y: 603.839001976313
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: 0cf5c38e-f154-4782-baaf-1c4a4d24569f
+            value: docx
+            varType: string
+            variable_selector:
+            - '1782295409911'
+            - type
+          id: 'true'
+          logical_operator: and
+        - case_id: c018d4c2-d7d0-4f37-9c09-4bbe33c28294
+          conditions:
+          - comparison_operator: contains
+            id: 00a3b437-50b7-45b3-9472-33527d5e59d7
+            value: pptx
+            varType: string
+            variable_selector:
+            - '1782295409911'
+            - type
+          id: c018d4c2-d7d0-4f37-9c09-4bbe33c28294
+          logical_operator: and
+        - case_id: 7bf3d2de-3766-42e1-9719-3e11e695a603
+          conditions:
+          - comparison_operator: contains
+            id: e29d3c26-8caf-4922-9442-485fe0eba51c
+            sub_variable_condition:
+              case_id: 2a8a6dfb-0692-4644-ae65-7536766d8e08
+              conditions:
+              - comparison_operator: contains
+                id: 95bd6d15-f246-4e54-a0d0-5f9923e9a284
+                key: extension
+                value: pdf
+                varType: string
+              logical_operator: and
+            value: pdf
+            varType: string
+            variable_selector:
+            - '1782295409911'
+            - type
+          id: 7bf3d2de-3766-42e1-9719-3e11e695a603
+          logical_operator: and
+        - case_id: 25e06230-cef6-418d-be8d-69de482a6b8e
+          conditions:
+          - comparison_operator: contains
+            id: 5c3d74de-0396-4a51-89d2-75f75d8d122b
+            value: xl
+            varType: string
+            variable_selector:
+            - '1782295409911'
+            - type
+          id: 25e06230-cef6-418d-be8d-69de482a6b8e
+          logical_operator: and
+        selected: false
+        title: 1 docx 2 pptx 3 xlsx 4 pdf
+        type: if-else
+      height: 292
+      id: '1782215644389'
+      position:
+        x: 645.1222956105418
+        y: 688.4965756556195
+      positionAbsolute:
+        x: 645.1222956105418
+        y: 688.4965756556195
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        error_strategy: fail-branch
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: Select the PowerPoint presentation you want to convert to PDF.
+            ja_JP: Select the PowerPoint presentation you want to convert to PDF.
+            pt_BR: Select the PowerPoint presentation you want to convert to PDF.
+            zh_Hans: 选择您想要转换为PDF的PowerPoint演示文稿。
+          label:
+            en_US: PowerPoint Presentation
+            ja_JP: PowerPoint Presentation
+            pt_BR: PowerPoint Presentation
+            zh_Hans: PowerPoint演示文稿
+          llm_description: The PowerPoint presentation file to be converted to PDF
+          max: null
+          min: null
+          name: input_file
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        params:
+          input_file: ''
+        plugin_id: sawyer-shi/file_converter
+        plugin_unique_identifier: sawyer-shi/file_converter:0.0.2@2268454bf73a9aadbdb2c7576e1197ba1d479da1ce1950b48dafd3365d2f9615
+        provider_icon: https://dify.crc.com.cn/console/api/workspaces/current/plugin/icon?tenant_id=3c4aba69-6c25-447d-b72d-4a9a5b2d26ac&filename=fb5a389786bd45e35ebd0ecca2c79c1beb90a965e191ba6bf8554ef219f47270.png
+        provider_id: sawyer-shi/file_converter/file_converter
+        provider_name: sawyer-shi/file_converter/file_converter
+        provider_type: builtin
+        selected: false
+        title: PPT转PDF转换器
+        tool_configurations:
+          input_file:
+            type: variable
+            value:
+            - '1769585126445'
+            - file
+        tool_description: 将PowerPoint演示文稿（.pptx）转换为PDF格式。
+        tool_label: PPT转PDF转换器
+        tool_name: ppt_2_pdf
+        tool_node_version: '2'
+        tool_parameters: {}
+        type: tool
+      height: 124
+      id: '1782215660321'
+      position:
+        x: 952.8430857649237
+        y: 723.091424954969
+      positionAbsolute:
+        x: 952.8430857649237
+        y: 723.091424954969
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        is_array_file: false
+        selected: false
+        title: 文档提取器
+        type: document-extractor
+        variable_selector:
+        - '1769585126445'
+        - file
+      height: 104
+      id: '1782216735188'
+      position:
+        x: 894.9726602697365
+        y: 1608.983114438669
+      positionAbsolute:
+        x: 894.9726602697365
+        y: 1608.983114438669
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        output_type: array[file]
+        selected: false
+        title: 聚合文件
+        type: variable-aggregator
+        variables:
+        - - '1782215636879'
+          - files
+        - - '1782215660321'
+          - files
+      height: 134
+      id: '1782216952201'
+      position:
+        x: 1319.9849338816907
+        y: 705.1183585661669
+      positionAbsolute:
+        x: 1319.9849338816907
+        y: 705.1183585661669
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "\nfunction main({fileList}) {\n    return {\n        result: fileList[0][\"\
+          url\"]\n    }\n}\n"
+        code_language: javascript
+        error_strategy: fail-branch
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 文件url提取
+        type: code
+        variables:
+        - value_selector:
+          - '1782216952201'
+          - output
+          value_type: array[file]
+          variable: fileList
+      height: 88
+      id: '1782289545182'
+      position:
+        x: 1614.952150620551
+        y: 679.7440849250471
+      positionAbsolute:
+        x: 1614.952150620551
+        y: 679.7440849250471
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: PDF file content to split into individual pages
+            ja_JP: PDF file content to split into individual pages
+            pt_BR: PDF file content to split into individual pages
+            zh_Hans: 要分割成单独页面的PDF文件内容
+          label:
+            en_US: PDF Content
+            ja_JP: PDF Content
+            pt_BR: PDF Content
+            zh_Hans: PDF 内容
+          llm_description: PDF file content in base64 encoded format or as a file
+            object
+          max: null
+          min: null
+          name: pdf_content
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        params:
+          pdf_content: ''
+        plugin_id: kalochin/pdf_process
+        plugin_unique_identifier: kalochin/pdf_process:1.0.0@052e5c10b080c86e949055c64575647737c2e14947b0b1bc87a44d1c6ed0f1de
+        provider_icon: https://dify.crc.com.cn/console/api/workspaces/current/plugin/icon?tenant_id=3c4aba69-6c25-447d-b72d-4a9a5b2d26ac&filename=5d93e448e2a5ceca3b5e805eea91c7605ac2cd40a718f32bcf8a54666a800e84.svg
+        provider_id: kalochin/pdf_process/pdf_process
+        provider_name: kalochin/pdf_process/pdf_process
+        provider_type: builtin
+        selected: false
+        title: PDF 分割器
+        tool_configurations: {}
+        tool_description: 一个将PDF文件分割成单独页面的工具
+        tool_label: PDF 分割器
+        tool_name: pdf_splitter
+        tool_node_version: '2'
+        tool_parameters:
+          pdf_content:
+            type: variable
+            value:
+            - '1782216952201'
+            - output
+        type: tool
+      height: 52
+      id: '1782291852896'
+      position:
+        x: 3642.7091895578587
+        y: 627.138090777696
+      positionAbsolute:
+        x: 3642.7091895578587
+        y: 627.138090777696
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "function main({arg1}) {\n  let pages = arg1.ocr_pages;\n  let count\
+          \ = arg1.ocr_page_count || 0\n  \n  if (!pages || pages.length === 0) {\n\
+          \    return { result: [], res1: '',count };\n  }\n  \n  let result = [];\n\
+          \  let start = pages[0];\n  let end = pages[0];\n  \n  for (let i = 1; i\
+          \ <= pages.length; i++) {\n    let cur = pages[i];\n    let needNew = cur\
+          \ !== end + 1;\n    let overFlow = end - start + 1 >= 5;\n    \n    if (needNew\
+          \ || overFlow) {\n      result.push(start === end ? `${start}` : `${start}-${end}`);\n\
+          \      start = cur;\n    }\n    end = cur;\n  }\n  \n  return {\n    result:\
+          \ pages,\n    res1: result.join(','),\n    count:count\n  };\n}"
+        code_language: javascript
+        outputs:
+          count:
+            children: null
+            type: number
+          res1:
+            children: null
+            type: string
+          result:
+            children: null
+            type: array[number]
+        selected: false
+        title: 需要OCR的页码
+        type: code
+        variables:
+        - value_selector:
+          - '1782215494253'
+          - result
+          value_type: object
+          variable: arg1
+      height: 52
+      id: '1782292266991'
+      position:
+        x: 1614.952150620551
+        y: 896.0360164446699
+      positionAbsolute:
+        x: 1614.952150620551
+        y: 896.0360164446699
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        is_array_file: true
+        selected: false
+        title: 文档提取器 6
+        type: document-extractor
+        variable_selector:
+        - '1782291852896'
+        - files
+      height: 104
+      id: '1782293000817'
+      position:
+        x: 3642.7091895578587
+        y: 705.1183585661669
+      positionAbsolute:
+        x: 3642.7091895578587
+        y: 705.1183585661669
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "\nfunction main({file}) {\n    return {\n        type: file[0][\"extension\"\
+          ],\n        url: file[0][\"url\"]\n    }\n}\n"
+        code_language: javascript
+        outputs:
+          type:
+            children: null
+            type: string
+          url:
+            children: null
+            type: string
+        selected: false
+        title: 文件url和type
+        type: code
+        variables:
+        - value_selector:
+          - '1769585126445'
+          - file
+          value_type: array[file]
+          variable: file
+      height: 52
+      id: '1782295409911'
+      position:
+        x: 51.195838547255704
+        y: 554.6744936310977
+      positionAbsolute:
+        x: 51.195838547255704
+        y: 554.6744936310977
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: 4190bf5b-3f55-4911-ad74-b282f6d16b4b
+            sub_variable_condition:
+              case_id: 23898d1c-16e0-4055-9d0c-948ca5ddc271
+              conditions:
+              - comparison_operator: in
+                id: 69da20c0-80e0-431a-a3f9-2beece9a3d9b
+                key: type
+                value:
+                - image
+                varType: string
+              logical_operator: and
+            value: ''
+            varType: array[file]
+            variable_selector:
+            - '1769585126445'
+            - file
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: 条件分支 9
+        type: if-else
+      height: 148
+      id: '1782295537914'
+      position:
+        x: 344.0518782031772
+        y: 554.6744936310977
+      positionAbsolute:
+        x: 344.0518782031772
+        y: 554.6744936310977
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        error_strategy: fail-branch
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: PDF file content
+            ja_JP: PDF file content
+            pt_BR: PDF file content
+            zh_Hans: PDF 文件内容
+          label:
+            en_US: PDF Content
+            ja_JP: PDF Content
+            pt_BR: PDF Content
+            zh_Hans: PDF 内容
+          llm_description: PDF file content in base64 encoded format or as a File
+            object
+          max: null
+          min: null
+          name: pdf_content
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: Fixed Pages to include (e.g., "1-3", "1,2,3", "1,3-5"). Leave empty
+              if not using fixed pages.
+            ja_JP: Fixed Pages to include (e.g., "1-3", "1,2,3", "1,3-5"). Leave empty
+              if not using fixed pages.
+            pt_BR: Fixed Pages to include (e.g., "1-3", "1,2,3", "1,3-5"). Leave empty
+              if not using fixed pages.
+            zh_Hans: 要包含的固定页码（例如："1-3", "1,2,3", "1,3-5"）。如果不使用固定页可留空。
+          label:
+            en_US: Fixed Pages
+            ja_JP: Fixed Pages
+            pt_BR: Fixed Pages
+            zh_Hans: 固定页码
+          llm_description: 'A string specifying the fixed page numbers or ranges (1-indexed).
+            Examples: "1-3", "5", "1,3,5-7". Optional.'
+          max: null
+          min: null
+          name: fixed_pages
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: '1'
+          form: llm
+          human_description:
+            en_US: Dynamic Pages to extract (e.g., "1-3", "1,2,3", "1,3-5").
+            ja_JP: Dynamic Pages to extract (e.g., "1-3", "1,2,3", "1,3-5").
+            pt_BR: Dynamic Pages to extract (e.g., "1-3", "1,2,3", "1,3-5").
+            zh_Hans: 要提取的动态页码（例如："1-3", "1,2,3", "1,3-5"）。
+          label:
+            en_US: Dynamic Pages
+            ja_JP: Dynamic Pages
+            pt_BR: Dynamic Pages
+            zh_Hans: 动态页码
+          llm_description: 'A string specifying the dynamic page numbers or ranges
+            to extract (1-indexed). Examples: "1-3", "5", "1,3,5-7". Required.'
+          max: null
+          min: null
+          name: dynamic_pages
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          dynamic_pages: ''
+          fixed_pages: ''
+          pdf_content: ''
+        plugin_id: kalochin/pdf_process
+        plugin_unique_identifier: kalochin/pdf_process:1.0.0@052e5c10b080c86e949055c64575647737c2e14947b0b1bc87a44d1c6ed0f1de
+        provider_icon: https://dify.crc.com.cn/console/api/workspaces/current/plugin/icon?tenant_id=3c4aba69-6c25-447d-b72d-4a9a5b2d26ac&filename=5d93e448e2a5ceca3b5e805eea91c7605ac2cd40a718f32bcf8a54666a800e84.svg
+        provider_id: kalochin/pdf_process/pdf_process
+        provider_name: kalochin/pdf_process/pdf_process
+        provider_type: builtin
+        selected: false
+        title: PDF 多页提取器
+        tool_configurations: {}
+        tool_description: 一个提取 PDF 多页的工具，可选择固定页，支持灵活的页码指定方式
+        tool_label: PDF 多页提取器
+        tool_name: pdf_multi_pages_extractor
+        tool_node_version: '2'
+        tool_parameters:
+          dynamic_pages:
+            type: mixed
+            value: '{{#1782292266991.res1#}}'
+          fixed_pages:
+            type: mixed
+            value: ''
+          pdf_content:
+            type: variable
+            value:
+            - '1782216952201'
+            - output
+        type: tool
+      height: 88
+      id: '1782299292056'
+      position:
+        x: 2204.9617824396987
+        y: 705.1183585661669
+      positionAbsolute:
+        x: 2204.9617824396987
+        y: 705.1183585661669
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Upload PDF files to convert to images
+            ja_JP: Upload PDF files to convert to images
+            pt_BR: Carregar arquivos PDF para converter em imagens
+            zh_Hans: 上传要转换为图片的PDF文件
+          label:
+            en_US: PDF Files
+            ja_JP: PDF Files
+            pt_BR: Arquivos PDF
+            zh_Hans: PDF文件
+          llm_description: ''
+          max: null
+          min: null
+          name: files
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: files
+        - auto_generate: null
+          default: png
+          form: form
+          human_description:
+            en_US: Output image format (PNG for quality, JPEG for smaller size)
+            ja_JP: Output image format (PNG for quality, JPEG for smaller size)
+            pt_BR: Formato de saída da imagem (PNG para qualidade, JPEG para tamanho
+              menor)
+            zh_Hans: 输出图片格式（PNG质量更好，JPEG文件更小）
+          label:
+            en_US: Image Format
+            ja_JP: Image Format
+            pt_BR: Formato da Imagem
+            zh_Hans: 图片格式
+          llm_description: ''
+          max: null
+          min: null
+          name: image_format
+          options:
+          - icon: ''
+            label:
+              en_US: PNG
+              ja_JP: PNG
+              pt_BR: PNG
+              zh_Hans: PNG
+            value: png
+          - icon: ''
+            label:
+              en_US: JPEG
+              ja_JP: JPEG
+              pt_BR: JPEG
+              zh_Hans: JPEG
+            value: jpeg
+          - icon: ''
+            label:
+              en_US: JPG
+              ja_JP: JPG
+              pt_BR: JPG
+              zh_Hans: JPG
+            value: jpg
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: 150
+          form: form
+          human_description:
+            en_US: Image resolution in dots per inch
+            ja_JP: Image resolution in dots per inch
+            pt_BR: Resolução da imagem em pontos por polegada
+            zh_Hans: 图片分辨率（每英寸点数）
+          label:
+            en_US: Resolution (DPI)
+            ja_JP: Resolution (DPI)
+            pt_BR: Resolução (DPI)
+            zh_Hans: 分辨率 (DPI)
+          llm_description: ''
+          max: null
+          min: null
+          name: dpi
+          options:
+          - icon: ''
+            label:
+              en_US: 72 DPI (Screen)
+              ja_JP: 72 DPI (Screen)
+              pt_BR: 72 DPI (Screen)
+              zh_Hans: 72 DPI (屏幕)
+            value: '72'
+          - icon: ''
+            label:
+              en_US: 150 DPI (Standard)
+              ja_JP: 150 DPI (Standard)
+              pt_BR: 150 DPI (Standard)
+              zh_Hans: 150 DPI (标准)
+            value: '150'
+          - icon: ''
+            label:
+              en_US: 300 DPI (High Quality)
+              ja_JP: 300 DPI (High Quality)
+              pt_BR: 300 DPI (High Quality)
+              zh_Hans: 300 DPI (高质量)
+            value: '300'
+          - icon: ''
+            label:
+              en_US: 600 DPI (Print Quality)
+              ja_JP: 600 DPI (Print Quality)
+              pt_BR: 600 DPI (Print Quality)
+              zh_Hans: 600 DPI (印刷质量)
+            value: '600'
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: 95
+          form: form
+          human_description:
+            en_US: JPEG compression quality (1-100, only for JPEG format)
+            ja_JP: JPEG compression quality (1-100, only for JPEG format)
+            pt_BR: Qualidade de compressão JPEG (1-100, apenas para formato JPEG)
+            zh_Hans: JPEG压缩质量（1-100，仅适用于JPEG格式）
+          label:
+            en_US: JPEG Quality
+            ja_JP: JPEG Quality
+            pt_BR: Qualidade JPEG
+            zh_Hans: JPEG质量
+          llm_description: ''
+          max: 100
+          min: 1
+          name: quality
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: true
+          form: form
+          human_description:
+            en_US: Create separate image for each page
+            ja_JP: Create separate image for each page
+            pt_BR: Criar imagem separada para cada página
+            zh_Hans: 为每一页创建单独的图片
+          label:
+            en_US: Split Pages
+            ja_JP: Split Pages
+            pt_BR: Dividir Páginas
+            zh_Hans: 分割页面
+          llm_description: ''
+          max: null
+          min: null
+          name: split_pages
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        - auto_generate: null
+          default: false
+          form: form
+          human_description:
+            en_US: Include alpha channel for transparency (PNG only)
+            ja_JP: Include alpha channel for transparency (PNG only)
+            pt_BR: Incluir canal alfa para transparência (apenas PNG)
+            zh_Hans: 包含透明通道（仅适用于PNG）
+          label:
+            en_US: Transparency (PNG only)
+            ja_JP: Transparency (PNG only)
+            pt_BR: Transparência (apenas PNG)
+            zh_Hans: 透明度（仅PNG）
+          llm_description: ''
+          max: null
+          min: null
+          name: alpha_channel
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        params:
+          alpha_channel: ''
+          dpi: ''
+          files: ''
+          image_format: ''
+          quality: ''
+          split_pages: ''
+        plugin_id: shamspias/pdf2image
+        plugin_unique_identifier: shamspias/pdf2image:0.0.1@b85607f4b2905940b7e3efcc35bc7cc54a647d6acc8235cae6fa541abd812e3f
+        provider_icon: https://dify.crc.com.cn/console/api/workspaces/current/plugin/icon?tenant_id=3c4aba69-6c25-447d-b72d-4a9a5b2d26ac&filename=de3f5807caa515535e810af415ef2ef8d000783484781baf8d5b86265a182b27.png
+        provider_id: shamspias/pdf2image/pdf2image
+        provider_name: shamspias/pdf2image/pdf2image
+        provider_type: builtin
+        selected: false
+        title: PDF转图片
+        tool_configurations:
+          alpha_channel:
+            type: constant
+            value: false
+          dpi:
+            type: constant
+            value: 150
+          image_format:
+            type: constant
+            value: png
+          quality:
+            type: constant
+            value: 95
+          split_pages:
+            type: constant
+            value: true
+        tool_description: 将PDF页面转换为高质量图片，支持自定义格式和分辨率
+        tool_label: PDF转图片
+        tool_name: pdf2image
+        tool_node_version: '2'
+        tool_parameters:
+          files:
+            type: variable
+            value:
+            - '1782299292056'
+            - files
+        type: tool
+      height: 192
+      id: '1782352161562'
+      position:
+        x: 2564.4006572233093
+        y: 705.1183585661669
+      positionAbsolute:
+        x: 2564.4006572233093
+        y: 705.1183585661669
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        error_handle_mode: terminated
+        flatten_output: true
+        height: 176
+        is_parallel: false
+        iterator_input_type: array[file]
+        iterator_selector:
+        - '1782352161562'
+        - files
+        output_selector:
+        - '1782381398773'
+        - text
+        output_type: array[string]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1782381360338start
+        title: OCR
+        type: iteration
+        width: 688
+      height: 176
+      id: '1782381360338'
+      position:
+        x: 2881.256150983543
+        y: 705.1183585661669
+      positionAbsolute:
+        x: 2881.256150983543
+        y: 705.1183585661669
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 688
+      zIndex: 0
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1782381360338start
+      parentId: '1782381360338'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 2905.256150983543
+        y: 773.1183585661669
+      selectable: false
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1001
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1782381360338'
+        model:
+          completion_params:
+            enable_thinking: false
+            temperature: 0.1
+          mode: chat
+          name: Qwen3.6-35B
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 671dd6c6-3dd9-4ae4-a2ff-9eca83598f61
+          role: system
+          text: '你是一个精准的OCR文字识别工具。请仔细识别图片中的所有文字内容，并按以下规则输出：
+
+
+            1. 完整转录图片中所有可见的文字，包括标题、正文、标签、按钮文字等，不要遗漏任何字符
+
+            2. 保持原文的换行和排版结构
+
+            3. 如有多列文字，按从左到右、从上到下的顺序输出
+
+            4. 如果图片中没有可识别的文字，直接输出"无"
+
+            5. 不要对文字进行解释、总结或添加任何你自己的理解，只做纯文字提取'
+        selected: false
+        title: 大模型OCR
+        type: llm
+        vision:
+          configs:
+            detail: high
+            variable_selector:
+            - '1782381360338'
+            - item
+          enabled: true
+      height: 88
+      id: '1782381398773'
+      parentId: '1782381360338'
+      position:
+        x: 128
+        y: 68
+      positionAbsolute:
+        x: 3009.256150983543
+        y: 773.1183585661669
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        code: "function main({textArr, ocrArr, ocrList}) {\n  let newTextArr = [...textArr];\n\
+          \  \n  ocrList.forEach((page, i) => {\n    let idx = page - 1;  // 页码转索引\n\
+          \    if (idx >= 0 && idx < newTextArr.length && i < ocrArr.length) {\n \
+          \     newTextArr[idx] = ocrArr[i];\n    }\n  });\n  \n  return { textArr:\
+          \ newTextArr,text:JSON.stringify(newTextArr) };\n}"
+        code_language: javascript
+        outputs:
+          text:
+            children: null
+            type: string
+          textArr:
+            children: null
+            type: array[string]
+        selected: false
+        title: 代码执行 11
+        type: code
+        variables:
+        - value_selector:
+          - '1782293000817'
+          - text
+          value_type: array[string]
+          variable: textArr
+        - value_selector:
+          - '1782381360338'
+          - output
+          value_type: array[string]
+          variable: ocrArr
+        - value_selector:
+          - '1782292266991'
+          - result
+          value_type: array[number]
+          variable: ocrList
+      height: 52
+      id: '1782381809935'
+      position:
+        x: 3950.3663367286276
+        y: 705.1183585661669
+      positionAbsolute:
+        x: 3950.3663367286276
+        y: 705.1183585661669
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1791769781108'
+          - output
+          value_type: string
+          variable: result
+        selected: false
+        title: 输出 14
+        type: end
+      height: 88
+      id: '1782381995610'
+      position:
+        x: 4269.182880178194
+        y: 1529.346491242473
+      positionAbsolute:
+        x: 4269.182880178194
+        y: 1529.346491242473
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: '>'
+            id: b7aa89bc-851f-4d71-8973-0cc0e81d5e99
+            value: '0'
+            varType: number
+            variable_selector:
+            - '1782292266991'
+            - count
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: 如果有需要OCR，走后续流程
+        type: if-else
+      height: 124
+      id: '1782383013386'
+      position:
+        x: 1925.3275122544692
+        y: 815.2073776583679
+      positionAbsolute:
+        x: 1925.3275122544692
+        y: 815.2073776583679
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        is_array_file: true
+        selected: false
+        title: 文档提取器 6
+        type: document-extractor
+        variable_selector:
+        - '1769585126445'
+        - file
+      height: 104
+      id: '1782383044282'
+      position:
+        x: 2564.4006572233093
+        y: 1020.8722999810017
+      positionAbsolute:
+        x: 2564.4006572233093
+        y: 1020.8722999810017
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        error_strategy: fail-branch
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Upload the Excel file you want to convert to CSV format
+            ja_JP: Upload the Excel file you want to convert to CSV format
+            pt_BR: Upload the Excel file you want to convert to CSV format
+            zh_Hans: 上传您想要转换为CSV格式的Excel文件
+          label:
+            en_US: Input Excel File
+            ja_JP: Input Excel File
+            pt_BR: Input Excel File
+            zh_Hans: 输入Excel文件
+          llm_description: ''
+          max: null
+          min: null
+          name: input_file
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        params:
+          input_file: ''
+        plugin_id: sawyer-shi/file_converter
+        plugin_unique_identifier: sawyer-shi/file_converter:0.0.2@2268454bf73a9aadbdb2c7576e1197ba1d479da1ce1950b48dafd3365d2f9615
+        provider_icon: https://dify.crc.com.cn/console/api/workspaces/current/plugin/icon?tenant_id=3c4aba69-6c25-447d-b72d-4a9a5b2d26ac&filename=fb5a389786bd45e35ebd0ecca2c79c1beb90a965e191ba6bf8554ef219f47270.png
+        provider_id: sawyer-shi/file_converter/file_converter
+        provider_name: sawyer-shi/file_converter/file_converter
+        provider_type: builtin
+        retry_config:
+          max_retries: 3
+          retry_enabled: false
+          retry_interval: 1000
+        selected: false
+        title: Excel转CSV转换器
+        tool_configurations: {}
+        tool_description: 将Excel (.xlsx, .xls) 文件转换为CSV格式。每个工作表将转换为单独的CSV文件。
+        tool_label: Excel转CSV转换器
+        tool_name: excel_2_csv
+        tool_node_version: '2'
+        tool_parameters:
+          input_file:
+            type: variable
+            value:
+            - '1769585126445'
+            - file
+        type: tool
+      height: 88
+      id: '1782976304601'
+      position:
+        x: 938.5009507922005
+        y: 947.738811646099
+      positionAbsolute:
+        x: 938.5009507922005
+        y: 947.738811646099
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        error_handle_mode: continue-on-error
+        flatten_output: true
+        height: 313
+        is_parallel: false
+        iterator_input_type: array[file]
+        iterator_selector:
+        - '1782976304601'
+        - files
+        output_selector:
+        - '1784014774759'
+        - output
+        output_type: array[string]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1782976316120start
+        title: 迭代 2
+        type: iteration
+        width: 1892
+      height: 313
+      id: '1782976316120'
+      position:
+        x: 1275.8021026851693
+        y: 1141.5403355689152
+      positionAbsolute:
+        x: 1275.8021026851693
+        y: 1141.5403355689152
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 1892
+      zIndex: 0
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1782976316120start
+      parentId: '1782976316120'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 1299.8021026851693
+        y: 1209.5403355689152
+      selectable: false
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1001
+    - data:
+        error_strategy: fail-branch
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1782976316120'
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Upload the CSV file you want to convert to Excel format
+            ja_JP: Upload the CSV file you want to convert to Excel format
+            pt_BR: Upload the CSV file you want to convert to Excel format
+            zh_Hans: 上传您想要转换为Excel格式的CSV文件
+          label:
+            en_US: Input CSV File
+            ja_JP: Input CSV File
+            pt_BR: Input CSV File
+            zh_Hans: 输入CSV文件
+          llm_description: ''
+          max: null
+          min: null
+          name: input_file
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        params:
+          input_file: ''
+        plugin_id: sawyer-shi/file_converter
+        plugin_unique_identifier: sawyer-shi/file_converter:0.0.2@2268454bf73a9aadbdb2c7576e1197ba1d479da1ce1950b48dafd3365d2f9615
+        provider_icon: https://dify.crc.com.cn/console/api/workspaces/current/plugin/icon?tenant_id=3c4aba69-6c25-447d-b72d-4a9a5b2d26ac&filename=fb5a389786bd45e35ebd0ecca2c79c1beb90a965e191ba6bf8554ef219f47270.png
+        provider_id: sawyer-shi/file_converter/file_converter
+        provider_name: sawyer-shi/file_converter/file_converter
+        provider_type: builtin
+        selected: false
+        title: CSV转Excel转换器
+        tool_configurations: {}
+        tool_description: 将CSV文件转换为Excel (.xlsx) 格式，支持自动调整列宽和多编码格式。
+        tool_label: CSV转Excel转换器
+        tool_name: csv_2_excel
+        tool_node_version: '2'
+        tool_parameters:
+          input_file:
+            type: variable
+            value:
+            - '1782976316120'
+            - item
+        type: tool
+      height: 88
+      id: '1782976655710'
+      parentId: '1782976316120'
+      position:
+        x: 128
+        y: 68
+      positionAbsolute:
+        x: 1403.8021026851693
+        y: 1209.5403355689152
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        code: "\nfunction main({arg1}) {\n    return {\n        result: arg1[0][\"\
+          url\"]\n    }\n}\n"
+        code_language: javascript
+        error_strategy: fail-branch
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1782976316120'
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行 6
+        type: code
+        variables:
+        - value_selector:
+          - '1782976655710'
+          - files
+          value_type: array[file]
+          variable: arg1
+      height: 88
+      id: '1782976666528'
+      parentId: '1782976316120'
+      position:
+        x: 730
+        y: 69.40175818873081
+      positionAbsolute:
+        x: 2005.8021026851693
+        y: 1210.942093757646
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        code: "import io\nimport ssl\nimport urllib.request\nimport pandas as pd\n\
+          import numpy as np\nimport json\n\nMAX_OUTPUT_CHARS = 400000\n\ndef _format_value(v):\n\
+          \    if pd.isna(v):\n        return \"\"\n    if isinstance(v, (pd.Timestamp,\
+          \ np.datetime64)):\n        return str(v)\n    if isinstance(v, float) and\
+          \ np.isinf(v):\n        return str(v)\n    return str(v)\n\ndef _sheet_result(df,\
+          \ max_rows=None, max_cols=None):\n    \"\"\"DataFrame 转为 title + 二维数组。\"\
+          \"\"\n    df = df.dropna(how=\"all\")\n    if df.empty:\n        return\
+          \ {\"title\": [], \"data\": []}\n    if max_cols:\n        df = df.iloc[:,\
+          \ :max_cols]\n    if max_rows:\n        df = df.iloc[:max_rows, :]\n   \
+          \ title = df.columns.tolist()\n    data = [\n        [_format_value(v) for\
+          \ v in row]\n        for row in df.itertuples(index=False, name=None)\n\
+          \    ]\n    return {\"title\": title, \"data\": data}\n\ndef _read_file(file_url:\
+          \ str):\n    \"\"\"读取文件，返回 {sheet_name: DataFrame}\"\"\"\n    req = urllib.request.Request(file_url,\
+          \ headers={\"User-Agent\": \"Mozilla/5.0\"})\n    with urllib.request.urlopen(req,\
+          \ timeout=60, context=ssl._create_unverified_context()) as resp:\n     \
+          \   bio = io.BytesIO(resp.read())\n    url = file_url.lower()\n    if url.endswith(\"\
+          .csv\"):\n        return {\"sheet1\": pd.read_csv(bio)}\n    elif url.endswith(\"\
+          .tsv\"):\n        return {\"sheet1\": pd.read_csv(bio, sep=\"\\t\")}\n \
+          \   else:\n        excel = pd.ExcelFile(bio)\n        return {sheet: pd.read_excel(excel,\
+          \ sheet_name=sheet) for sheet in excel.sheet_names}\n\ndef main(file_url:\
+          \ str, max_rows: int = None, max_cols: int = None) -> dict:\n    if not\
+          \ file_url or not file_url.strip():\n        return {\"result\": json.dumps({\"\
+          error\": \"URL为空\"}, ensure_ascii=False)}\n    try:\n        dataframes\
+          \ = _read_file(file_url)\n    except Exception as e:\n        return {\"\
+          result\": json.dumps({\"error\": f\"读取文件失败: {str(e)}\"}, ensure_ascii=False)}\n\
+          \n    # 初始限制（用户传入或 None）\n    rows_limit = max_rows\n    cols_limit = max_cols\n\
+          \n    # 如果用户未指定限制，先设为 None（表示不截断），后续按需调整\n    while True:\n        result\
+          \ = {}\n        for sheet, df in dataframes.items():\n            result[sheet]\
+          \ = _sheet_result(df, rows_limit, cols_limit)\n        json_str = json.dumps(result,\
+          \ ensure_ascii=False, default=str)\n        if len(json_str) <= MAX_OUTPUT_CHARS:\n\
+          \            return {\"result\": json_str}\n\n        # 超长，需要进一步截断\n   \
+          \     # 优先减少行数\n        if rows_limit is None or rows_limit > 10:\n    \
+          \        if rows_limit is None:\n                # 取所有 sheet 的最大行数作为参考\n\
+          \                max_row_count = max(len(df) for df in dataframes.values())\
+          \ if dataframes else 0\n                rows_limit = max(1, max_row_count)\
+          \  # 至少1行\n            else:\n                rows_limit = max(1, rows_limit\
+          \ // 2)  # 减半，至少1行\n            continue\n\n        # 行数已很少（≤10），减少列数\n\
+          \        if cols_limit is None or cols_limit > 3:\n            if cols_limit\
+          \ is None:\n                max_col_count = max(len(df.columns) for df in\
+          \ dataframes.values()) if dataframes else 0\n                cols_limit\
+          \ = max(1, max_col_count)\n            else:\n                cols_limit\
+          \ = max(1, cols_limit // 2)\n            continue\n\n        # 行列都极少仍超长（可能单个单元格内容巨大），返回错误\n\
+          \        return {\n            \"result\": json.dumps(\n               \
+          \ {\"error\": \"数据过大，即使截断后仍超过长度限制，请检查原始数据\"},\n                ensure_ascii=False\n\
+          \            )\n        }"
+        code_language: python3
+        error_strategy: fail-branch
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1782976316120'
+        outputs:
+          result:
+            children: null
+            type: string
+        retry_config:
+          max_retries: 3
+          retry_enabled: false
+          retry_interval: 1000
+        selected: false
+        title: 代码执行 7
+        type: code
+        variables:
+        - value_selector:
+          - '1782976666528'
+          - result
+          value_type: string
+          variable: file_url
+      height: 88
+      id: '1782976716739'
+      parentId: '1782976316120'
+      position:
+        x: 1032
+        y: 68
+      positionAbsolute:
+        x: 2307.8021026851693
+        y: 1209.5403355689152
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        is_array_file: true
+        iteration_id: '1782976316120'
+        selected: false
+        title: 文档提取器 4
+        type: document-extractor
+        variable_selector:
+        - '1769585126445'
+        - file
+      height: 104
+      id: '1784014753037'
+      parentId: '1782976316120'
+      position:
+        x: 743.4059532606393
+        y: 159
+      positionAbsolute:
+        x: 2019.2080559458086
+        y: 1300.5403355689152
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1782976316120'
+        output_type: string
+        selected: false
+        title: 变量聚合器 2
+        type: variable-aggregator
+        variables:
+        - - '1793675127435'
+          - result
+        - - '1782976716739'
+          - result
+        - - '1791769731274'
+          - text
+      height: 160
+      id: '1784014774759'
+      parentId: '1782976316120'
+      position:
+        x: 1634
+        y: 104.26774473957676
+      positionAbsolute:
+        x: 2909.8021026851693
+        y: 1245.808080308492
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: af7db745-4567-4024-9962-3766d6200a6a
+            value: 'Conversion Failed: CSV file is empty'
+            varType: string
+            variable_selector:
+            - '1782976655710'
+            - text
+          id: 'true'
+          logical_operator: and
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1782976316120'
+        selected: false
+        title: 条件分支 4
+        type: if-else
+      height: 148
+      id: '1784015458475'
+      parentId: '1782976316120'
+      position:
+        x: 430
+        y: 68
+      positionAbsolute:
+        x: 1705.8021026851693
+        y: 1209.5403355689152
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        is_array_file: false
+        iteration_id: '1782976316120'
+        selected: false
+        title: 文档提取器 5
+        type: document-extractor
+        variable_selector:
+        - '1782976316120'
+        - item
+      height: 104
+      id: '1791769731274'
+      parentId: '1782976316120'
+      position:
+        x: 1328.543450286523
+        y: 102.07530648613101
+      positionAbsolute:
+        x: 2604.345552971692
+        y: 1243.6156420550462
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        output_type: string
+        selected: false
+        title: 解析结果汇总
+        type: variable-aggregator
+        variables:
+        - - '1782216735188'
+          - text
+        - - '1791769821018'
+          - result
+        - - '1793759142289'
+          - output
+        - - '1769586163175'
+          - text
+        - - '1782381809935'
+          - text
+        - - '1791789767201'
+          - text
+      height: 238
+      id: '1791769781108'
+      position:
+        x: 3923.3941836442614
+        y: 1529.346491242473
+      positionAbsolute:
+        x: 3923.3941836442614
+        y: 1529.346491242473
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "function main({ arg1 }) {\n    const str = JSON.stringify(arg1);\n\
+          \    if (str.length <= 400000) return { result: str };\n\n    // 尽量在字符边界处截断，避免切断多字节字符\n\
+          \    let cut = str.slice(0, 400000);\n    // 避免截断到代理对（emoji 等）的一半\n    const\
+          \ last = cut.charCodeAt(cut.length - 1);\n    if (last >= 0xD800 && last\
+          \ <= 0xDBFF) cut = cut.slice(0, -1);\n\n    return { result: cut };\n}\n"
+        code_language: javascript
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 转换为字符串形式
+        type: code
+        variables:
+        - value_selector:
+          - '1782976316120'
+          - output
+          value_type: array[string]
+          variable: arg1
+      height: 52
+      id: '1791769821018'
+      position:
+        x: 3277.0564016865637
+        y: 1153.0731719659855
+      positionAbsolute:
+        x: 3277.0564016865637
+        y: 1153.0731719659855
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "function main({arg1}) {\n    const MAX_LENGTH = 390000;\n    let text\
+          \ = JSON.stringify(arg1);\n\n    // 先按 UTF-16 长度粗判：不超过上限则一定不超（省掉 Array.from\
+          \ 的开销）\n    if (typeof text === \"string\" && text.length > MAX_LENGTH)\
+          \ {\n        // 超过上限再按码点精确判断，防止把 emoji / 生僻字截成半个\n        const chars =\
+          \ Array.from(text);\n        if (chars.length > MAX_LENGTH) {\n        \
+          \    text = chars.slice(0, MAX_LENGTH).join(\"\");\n        }\n    }\n\n\
+          \    return {\n        result: text\n    }\n}"
+        code_language: javascript
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 转换为字符串形式1
+        type: code
+        variables:
+        - value_selector:
+          - '1782383044282'
+          - text
+          value_type: array[string]
+          variable: arg1
+      height: 52
+      id: '1791769919672'
+      position:
+        x: 2839.1585034013883
+        y: 1028.3014471896
+      positionAbsolute:
+        x: 2839.1585034013883
+        y: 1028.3014471896
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: file
+            ja_JP: file
+            pt_BR: file
+            zh_Hans: file
+          input_schema: null
+          label:
+            en_US: 文件
+            ja_JP: 文件
+            pt_BR: 文件
+            zh_Hans: 文件
+          llm_description: file
+          max: null
+          min: null
+          multiple: false
+          name: file
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        - auto_generate: null
+          default: OTHER
+          form: llm
+          human_description:
+            en_US: RULE、OTHER、AuditRectification
+            ja_JP: RULE、OTHER、AuditRectification
+            pt_BR: RULE、OTHER、AuditRectification
+            zh_Hans: RULE、OTHER、AuditRectification
+          input_schema: null
+          label:
+            en_US: 类型
+            ja_JP: 类型
+            pt_BR: 类型
+            zh_Hans: 类型
+          llm_description: RULE、OTHER、AuditRectification
+          max: null
+          min: null
+          multiple: false
+          name: type
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          file: ''
+          type: ''
+        plugin_id: null
+        plugin_unique_identifier: null
+        provider_icon:
+          background: '#FFEAD5'
+          content: earth_asia
+        provider_id: 4a33dff4-a56a-4b8c-b2fc-0e92ab57527f
+        provider_name: 文档解析
+        provider_show_name: 文档解析
+        provider_type: workflow
+        selected: false
+        title: 文档解析
+        tool_configurations: {}
+        tool_description: 文档解析、图片识别、OCR解析
+        tool_label: 文档解析
+        tool_name: wen_dang_jie_xi
+        tool_node_version: '2'
+        tool_parameters:
+          file:
+            type: variable
+            value:
+            - '1769585126445'
+            - file
+          meta:
+            type: mixed
+            value: '{{#1769585126445.meta#}}'
+          type:
+            type: mixed
+            value: OTHER
+        type: tool
+      height: 52
+      id: '1791789767201'
+      position:
+        x: 946.1695053436804
+        y: 852.7675665399897
+      positionAbsolute:
+        x: 946.1695053436804
+        y: 852.7675665399897
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        default_value:
+        - key: text
+          type: string
+          value: ’‘
+        - key: json
+          type: array[object]
+          value: '[]'
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 大模型返回信息
+            ja_JP: 大模型返回信息
+            pt_BR: 大模型返回信息
+            zh_Hans: 大模型返回信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: LLM_msg
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: object
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 元信息
+            ja_JP: 元信息
+            pt_BR: 元信息
+            zh_Hans: 元信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: meta
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowId
+            ja_JP: workflowId
+            pt_BR: workflowId
+            zh_Hans: workflowId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowRunId
+            ja_JP: workflowRunId
+            pt_BR: workflowRunId
+            zh_Hans: workflowRunId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowRunId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 模型名称
+            ja_JP: 模型名称
+            pt_BR: 模型名称
+            zh_Hans: 模型名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: modelName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 节点名称
+            ja_JP: 节点名称
+            pt_BR: 节点名称
+            zh_Hans: 节点名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: nodeName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          LLM_msg: ''
+          meta: ''
+          modelName: ''
+          nodeName: ''
+          workflowId: ''
+          workflowRunId: ''
+        plugin_id: null
+        plugin_unique_identifier: null
+        provider_icon:
+          background: '#FFEAD5'
+          content: 🤖
+        provider_id: a4235fc4-cc0f-4048-b334-e5b1573beb66
+        provider_name: FlowToken
+        provider_show_name: FlowToken
+        provider_type: workflow
+        selected: false
+        title: FlowToken
+        tool_configurations: {}
+        tool_description: ''
+        tool_label: FlowToken
+        tool_name: FlowToken
+        tool_node_version: '2'
+        tool_parameters:
+          LLM_msg:
+            type: variable
+            value:
+            - '1769586163175'
+            - usage
+          meta:
+            type: mixed
+            value: '{{#1769585126445.meta#}}'
+          modelName:
+            type: mixed
+            value: Qwen3.6-35B
+          nodeName:
+            type: mixed
+            value: 图片识别
+          workflowId:
+            type: mixed
+            value: '{{#sys.workflow_id#}}'
+          workflowRunId:
+            type: mixed
+            value: '{{#sys.workflow_run_id#}}'
+        type: tool
+      height: 88
+      id: '1792572767647'
+      position:
+        x: 946.1695053436804
+        y: 429.4352884240227
+      positionAbsolute:
+        x: 946.1695053436804
+        y: 429.4352884240227
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        default_value:
+        - key: text
+          type: string
+          value: ''''''
+        - key: json
+          type: array[object]
+          value: '[]'
+        error_strategy: default-value
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1782381360338'
+        paramSchemas:
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 大模型返回信息
+            ja_JP: 大模型返回信息
+            pt_BR: 大模型返回信息
+            zh_Hans: 大模型返回信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: LLM_msg
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: object
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 元信息
+            ja_JP: 元信息
+            pt_BR: 元信息
+            zh_Hans: 元信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: meta
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowId
+            ja_JP: workflowId
+            pt_BR: workflowId
+            zh_Hans: workflowId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowRunId
+            ja_JP: workflowRunId
+            pt_BR: workflowRunId
+            zh_Hans: workflowRunId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowRunId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 模型名称
+            ja_JP: 模型名称
+            pt_BR: 模型名称
+            zh_Hans: 模型名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: modelName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 节点名称
+            ja_JP: 节点名称
+            pt_BR: 节点名称
+            zh_Hans: 节点名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: nodeName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          LLM_msg: ''
+          meta: ''
+          modelName: ''
+          nodeName: ''
+          workflowId: ''
+          workflowRunId: ''
+        plugin_id: null
+        plugin_unique_identifier: null
+        provider_icon:
+          background: '#FFEAD5'
+          content: 🤖
+        provider_id: a4235fc4-cc0f-4048-b334-e5b1573beb66
+        provider_name: FlowToken
+        provider_show_name: FlowToken
+        provider_type: workflow
+        selected: false
+        title: FlowToken
+        tool_configurations: {}
+        tool_description: ''
+        tool_label: FlowToken
+        tool_name: FlowToken
+        tool_node_version: '2'
+        tool_parameters:
+          LLM_msg:
+            type: variable
+            value:
+            - '1782381398773'
+            - usage
+          meta:
+            type: mixed
+            value: '{{#1769585126445.meta#}}'
+          modelName:
+            type: mixed
+            value: Qwen3.6-35B
+          nodeName:
+            type: mixed
+            value: 图像识别
+          workflowId:
+            type: mixed
+            value: '{{#sys.workflow_id#}}'
+          workflowRunId:
+            type: mixed
+            value: '{{#sys.workflow_run_id#}}'
+        type: tool
+      height: 88
+      id: '1792572871383'
+      parentId: '1782381360338'
+      position:
+        x: 430
+        y: 68
+      positionAbsolute:
+        x: 3311.256150983543
+        y: 773.1183585661669
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        code: "function main({arg1}) {\n    let text = (arg1 && arg1.length) ? arg1[0]\
+          \ : \"\";\n    const MAX_LEN = 390000;\n    if (text && text.length > MAX_LEN)\
+          \ {\n        text = text.slice(0, MAX_LEN);\n    }\n    return { result:\
+          \ text };\n}"
+        code_language: javascript
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1782976316120'
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行 10
+        type: code
+        variables:
+        - value_selector:
+          - '1784014753037'
+          - text
+          value_type: array[string]
+          variable: arg1
+      height: 52
+      id: '1793675127435'
+      parentId: '1782976316120'
+      position:
+        x: 1021.5190718390809
+        y: 187.36567168810075
+      positionAbsolute:
+        x: 2297.32117452425
+        y: 1328.906007257016
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: 883e9f2f-c9c8-40fc-ba7d-35a339f94728
+            value: pptx
+            varType: string
+            variable_selector:
+            - '1782295409911'
+            - type
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: 条件分支 5
+        type: if-else
+      height: 124
+      id: '1793758892309'
+      position:
+        x: 2244.6569455790977
+        y: 896.0360164446699
+      positionAbsolute:
+        x: 2244.6569455790977
+        y: 896.0360164446699
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        output_type: string
+        selected: false
+        title: 变量聚合器 4
+        type: variable-aggregator
+        variables:
+        - - '1791769919672'
+          - result
+        - - '1795421782940'
+          - text
+      height: 134
+      id: '1793759142289'
+      position:
+        x: 3259.3085563036625
+        y: 958.3992086731621
+      positionAbsolute:
+        x: 3259.3085563036625
+        y: 958.3992086731621
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: 7bebe387-e87a-4bff-a446-c4d656b9e4ec
+            value: Error
+            varType: string
+            variable_selector:
+            - '1782976304601'
+            - text
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: 条件分支 6
+        type: if-else
+      height: 124
+      id: '1794798695379'
+      position:
+        x: 938.5009507922005
+        y: 1062.1041004371566
+      positionAbsolute:
+        x: 938.5009507922005
+        y: 1062.1041004371566
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: the file to parse (supports pdf, xls, xlsx, md, markdown, mdx,
+              htm, html, pptx, docx, csv, json, yaml, yml, and plain text)
+            ja_JP: the file to parse (supports pdf, xls, xlsx, md, markdown, mdx,
+              htm, html, pptx, docx, csv, json, yaml, yml, and plain text)
+            pt_BR: o arquivo a ser analisado (suporta pdf, xls, xlsx, md, markdown,
+              mdx, htm, html, pptx, docx, csv, json, yaml, yml e texto simples)
+            zh_Hans: 用于解析的文件 (支持 pdf, xls, xlsx, md, markdown, mdx, htm, html, pptx,
+              docx, csv, json, yaml, yml 和纯文本)
+          input_schema: null
+          label:
+            en_US: file
+            ja_JP: file
+            pt_BR: file
+            zh_Hans: file
+          llm_description: the file to parse (supports PDF, Office, Markdown, HTML,
+            CSV, JSON, YAML, and plain text files)
+          max: null
+          min: null
+          multiple: false
+          name: file
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        params:
+          file: ''
+        plugin_id: langgenius/dify_extractor
+        plugin_unique_identifier: langgenius/dify_extractor:0.1.3@65ab4ec9066f182ec91a686ba4caabcbe81165bdd29ae1db321db0a12864dd3b
+        provider_icon: https://dify.crc.com.cn/console/api/workspaces/current/plugin/icon?tenant_id=3c4aba69-6c25-447d-b72d-4a9a5b2d26ac&filename=a10ee26de31bd328c588591709d598f35cc5c64f2141f9d751529befdabf35a8.svg
+        provider_id: langgenius/dify_extractor/dify_extractor
+        provider_name: langgenius/dify_extractor/dify_extractor
+        provider_show_name: Dify文本提取器
+        provider_type: builtin
+        selected: false
+        title: Dify文本提取器
+        tool_configurations: {}
+        tool_description: Dify Extractor
+        tool_label: Dify文本提取器
+        tool_name: dify_extractor
+        tool_node_version: '2'
+        tool_parameters:
+          file:
+            type: variable
+            value:
+            - '1769585126445'
+            - file
+        type: tool
+      height: 52
+      id: '1795421782940'
+      position:
+        x: 2611.724371769889
+        y: 925.5635945857258
+      positionAbsolute:
+        x: 2611.724371769889
+        y: 925.5635945857258
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: -123.53744655858168
+      y: -191.90118087472416
+      zoom: 0.5916695311911813
+  rag_pipeline_variables: []

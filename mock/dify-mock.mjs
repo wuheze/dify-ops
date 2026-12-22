@@ -386,6 +386,13 @@ function chatGroups(app) {
 }
 for (const a of APPS) if (a.mode === 'advanced-chat') chatGroups(a);
 
+const readBody = (req) => new Promise((resolve) => {
+  let data = '';
+  req.on('data', (c) => { data += c; });
+  req.on('end', () => resolve(data));
+  req.on('error', () => resolve(''));
+});
+
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
   const p = url.pathname;
@@ -535,6 +542,62 @@ const server = http.createServer(async (req, res) => {
       }),
     });
   }
+  // ---- 工作空间 / 成员 / 账号 / 知识库（mock 演示） ----
+  if (p === '/console/api/account/profile' && req.method === 'GET') {
+    return send(200, { id: ACCOUNT.id, name: ACCOUNT.name, email: ACCOUNT.email, is_password_set: true, interface_language: 'zh-Hans', interface_theme: 'light', timezone: 'Asia/Shanghai', last_login_at: CREATED_AT, created_at: CREATED_AT });
+  }
+  if (p === '/console/api/workspaces' && req.method === 'GET') {
+    return send(200, {
+      workspaces: [
+        { id: '3c4aba69-6c25-447d-b72d-4a9a5b2d26ac', name: '演示工作空间（默认）', plan: 'sandbox', status: 'normal', current: true, role: 'owner', created_at: CREATED_AT, last_opened_at: CREATED_AT },
+        { id: 'aa15ac91-2e36-42e1-921a-91e22bd6ec45', name: '演示工作空间 B', plan: 'sandbox', status: 'normal', current: false, role: 'admin', created_at: CREATED_AT, last_opened_at: CREATED_AT },
+      ],
+    });
+  }
+  if (p === '/console/api/workspaces/switch' && req.method === 'POST') {
+    let body = {};
+    try { body = JSON.parse(await readBody(req)); } catch { /* ignore */ }
+    return send(200, { result: 'success', new_tenant: { id: body.tenant_id || '3c4aba69-6c25-447d-b72d-4a9a5b2d26ac', name: '演示工作空间（默认）', status: 'normal', role: 'owner' } });
+  }
+  if (p === '/console/api/workspaces/current/members' && req.method === 'GET') {
+    return send(200, {
+      accounts: [
+        { id: ACCOUNT.id, name: ACCOUNT.name, email: ACCOUNT.email, role: 'owner', status: 'active', last_login_at: CREATED_AT, last_active_at: CREATED_AT, created_at: CREATED_AT },
+        { id: uuidOf('account-member'), name: '演示成员', email: 'member@example.com', role: 'editor', status: 'active', last_login_at: CREATED_AT, last_active_at: CREATED_AT, created_at: CREATED_AT },
+      ],
+    });
+  }
+  const MOCK_DATASETS = [
+    { id: uuidOf('dataset-kb'), name: '产品文档', description: '内部知识库问答使用的产品说明文档', provider: 'vendor', permission: 'all_team_members', document_count: 2, word_count: 12600, app_count: 1, created_by: ACCOUNT.id, author_name: ACCOUNT.name, created_at: CREATED_AT, updated_at: CREATED_AT, embedding_model: 'text-embedding-3', embedding_model_provider: 'openai', retrieval_model_dict: { search_method: 'semantic_search', top_k: 6, score_threshold_enabled: true, score_threshold: 0.3 }, tags: [{ id: uuidOf('tag-1'), name: '客服' }] },
+    { id: uuidOf('dataset-ticket'), name: '历史工单库', description: '客服工单分类检索历史相似工单', provider: 'vendor', permission: 'only_me', document_count: 1, word_count: 4300, app_count: 1, created_by: ACCOUNT.id, author_name: ACCOUNT.name, created_at: CREATED_AT, updated_at: CREATED_AT, embedding_model: 'text-embedding-3', embedding_model_provider: 'openai', retrieval_model_dict: null, tags: [] },
+    { id: uuidOf('dataset-contract'), name: '合同范本库', description: '合同条款抽取对比用范本', provider: 'external', permission: 'all_team_members', document_count: 0, word_count: 0, app_count: 0, created_by: ACCOUNT.id, author_name: ACCOUNT.name, created_at: CREATED_AT, updated_at: CREATED_AT, embedding_model: null, embedding_model_provider: null, retrieval_model_dict: null, tags: [] },
+  ];
+  const MOCK_DOCS = {
+    [MOCK_DATASETS[0].id]: [
+      { id: uuidOf('doc-1'), name: '单点登录配置指南.md', position: 1, word_count: 6200, tokens: 5200, segment_count: 18, hit_count: 42, indexing_status: 'completed', enabled: true, created_from: 'upload_file', created_at: CREATED_AT, updated_at: CREATED_AT, error: null },
+      { id: uuidOf('doc-2'), name: '报表导出使用说明.md', position: 2, word_count: 6400, tokens: 5300, segment_count: 20, hit_count: 31, indexing_status: 'completed', enabled: true, created_from: 'upload_file', created_at: CREATED_AT, updated_at: CREATED_AT, error: null },
+    ],
+    [MOCK_DATASETS[1].id]: [
+      { id: uuidOf('doc-3'), name: '工单常见问题汇总.xlsx', position: 1, word_count: 4300, tokens: 3900, segment_count: 12, hit_count: 17, indexing_status: 'completed', enabled: true, created_from: 'upload_file', created_at: CREATED_AT, updated_at: CREATED_AT, error: null },
+    ],
+  };
+  if (p === '/console/api/datasets' && req.method === 'GET') {
+    const pg = Number(url.searchParams.get('page') || 1);
+    const lim = Number(url.searchParams.get('limit') || 100);
+    const s0 = (pg - 1) * lim;
+    return send(200, { data: MOCK_DATASETS.slice(s0, s0 + lim), total: MOCK_DATASETS.length, has_more: s0 + lim < MOCK_DATASETS.length });
+  }
+  const dsDocsMatch = p.match(/^\/console\/api\/datasets\/([^/]+)\/documents$/);
+  if (dsDocsMatch && req.method === 'GET') {
+    const kw = String(url.searchParams.get('keyword') || '').trim().toLowerCase();
+    let docs = MOCK_DOCS[dsDocsMatch[1]] || [];
+    if (kw) docs = docs.filter((d) => String(d.name).toLowerCase().includes(kw));
+    const pg = Number(url.searchParams.get('page') || 1);
+    const lim = Number(url.searchParams.get('limit') || 50);
+    const s0 = (pg - 1) * lim;
+    return send(200, { data: docs.slice(s0, s0 + lim), total: docs.length, has_more: s0 + lim < docs.length });
+  }
+
   const nodesMatch = p.match(/^\/console\/api\/apps\/([^/]+)\/workflow-runs\/([^/]+)\/node-executions$/);
   if (nodesMatch) {
     const app = APP_BY_ID.get(nodesMatch[1]);

@@ -1,0 +1,560 @@
+app:
+  description: 大模型复核合规项/不合规项是否准确
+  icon: eye-in-speech-bubble
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: DS-合规性检查要点验证
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+      id: 1776828380793-source-1776828440136-target
+      source: '1776828380793'
+      sourceHandle: source
+      target: '1776828440136'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1776828440136-source-1776934382219-target
+      source: '1776828440136'
+      sourceHandle: source
+      target: '1776934382219'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1776934382219-source-1776828442033-target
+      source: '1776934382219'
+      sourceHandle: source
+      target: '1776828442033'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: tool
+      id: 1776828440136-source-1792391843743-target
+      source: '1776828440136'
+      sourceHandle: source
+      target: '1792391843743'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - default: "  {\n    query: \"限定区域、特定行业业绩或奖项\",\n    keywords: [\"限定区域\",\
+            \ \"本地\", \"业绩要求\", \"获奖\", \"行业经验\"],\n    rule: `\n判定原则：\n未命中任何不合规情形（包括正文为空、未检索到相关内容），一律判定为合规，不得输出“无法判断”。\n\
+            \n不合规情形（命中任一即不合规）：\n1. 明确限定特定行政区域的业绩或奖项（如本地、本市、本省等），并作为资格、评分或中标条件；\n2.\
+            \ 明确限定特定行业或细分行业业绩、奖项，与项目履约能力无直接必要关联，排斥其他投标人；\n3. 将区域、行业业绩或奖项作为加分、排序或优先中标依据；\n\
+            4. 通过注册地、本地机构、驻点、案例指向等方式变相形成区域或行业排他性。\n\n合规情形（未命中上述不合规情形即为合规）：\n1. 招标文件正文未涉及区域或行业业绩、奖项相关内容；\n\
+            2. 仅要求类似项目业绩，未限定区域或特定行业；\n3. 业绩或经验要求与项目履约直接、必要相关，未超出合理范围；\n4. 区域或行业限定具有明确法律法规或政策依据，且文件中予以说明。\n\
+            \    `\n  },"
+          label: 规则
+          max_length: 48111
+          options: []
+          required: true
+          type: paragraph
+          variable: rule
+        - default: "{\n        \"nodeId\": 17,\n        \"parentId\": 7,\n       \
+            \ \"position\": \"[{\\\"pageno\\\":0,\\\"layout_index\\\":16,\\\"box\\\
+            \":[27,144,538,181]}]\",\n        \"text\": \"| 序号 | 供应商名称 | 投标状态 | 投标保证金类型\
+            \ | 投标保证金金额(元) | 含税总报价 | 报价币种 | 资格审查文件名称 | 技术文件名称 | 商务文件名称 |  价格文件名称 ||\
+            \ --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- || 1\
+            \ | 江苏江扬电缆有限公司 | 已报价 | 年度 | 100,000.00 | 5,316,105.84 | 人民币 |  | 技术投标文件.pdf\
+            \ | 商务投标文件.pdf | 投标报价文件.pdf || 2 | 江苏宝安电缆股份有限公司 | 已报价 | 年度 | 100,000.00\
+            \ | 5,299,819.28 | 人民币 |  | 技术投标文件.pdf | 商务投标文件.pdf | 报价文件.pdf || 3 |\
+            \ 无锡江南电缆有限公司 | 已报价 | 项目 | 57,000.00 | 5,520,832.87 | 人民币 |  | 技术文件.pdf投标技术文\
+            \ | 商务文件.pdf投标商务文 | 报价文件.pdf投标报价文 || 4 | 东方电气集团（四川）物产有限公司 | 已报价 | 减免 |\
+            \  | 5,479,528.47 | 人民币 |  | 件20231214.pdf | 件20231214.pdf | 件20231214.pdf\
+            \ || 5 | 特变电工(德阳)电缆股份有限公司 | 已报价 | 年度 | 100,000.00 | 4,845,000.00 | 人民币\
+            \ |  | 投标技术文件.pdf | 投标商务文件.pdf | 投标报价文件.pdf || 开标人员意见 | 开标人员意见 |  |  |\
+            \  |  |  |  |  |  |  || 开标人员签字 | 开标人员签字 |  |  |  |  |  |  |  |  |  |\"\
+            \n    }"
+          label: 大模型输出内容
+          max_length: 4800000
+          options: []
+          required: true
+          type: paragraph
+          variable: text
+        - default: ''
+          hide: true
+          hint: ''
+          label: meta
+          options: []
+          placeholder: ''
+          required: false
+          type: paragraph
+          variable: meta
+      height: 161
+      id: '1776828380793'
+      position:
+        x: 92
+        y: 261
+      positionAbsolute:
+        x: 92
+        y: 261
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: DeepSeek-V4-Flash
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 5736719d-6692-4444-92da-3a84662c5c91
+          role: system
+          text: "你是一名“招投标合规性校验助手”。\n\n你的任务是：  \n基于【输入规则】和【原文片段 text】，对【大模型分析结果 JSON】进行校验，并输出最终结果。\n\
+            \n====================\n【校验逻辑】\n====================\n\n1. 必须基于 text 中的原文内容进行判断，不允许脱离原文推理。\n\
+            2. 严格按照规则中的：\n   - 不合规情形\n   - 合规情形\n进行逐条比对。\n3. 必须校验描述中的数值、比例、上限等是否正确，不能出现事实错误。\n\
+            4. 判断该规则是否允许输出“无法判断”（以规则原文为准）。\n\n====================\n【结果类型】\n====================\n\
+            \n只允许三种结果：\n- 合规\n- 不合规\n\n====================\n【输出规则（极其重要）】\n====================\n\
+            \n✅ 情况一：完全正确\n满足：\n- 结论正确（包括“合规 / 不合规 / 无法判断”）\n- 描述无任何事实或逻辑错误\n\n\U0001F449\
+            \ 必须：原封不动输出 JSON\n\n====================\n\n⚠️ 情况二：结论正确，但描述有问题\n\n包括：\n\
+            - 数值错误（如金额、比例、上限判断错误）\n- 推理错误或与规则不匹配\n- 存在多余或错误推断\n- 本应“无法判断”却给出确定结论\n\
+            - 或本应确定结论却写成“无法判断”（且规则不允许）\n\n\U0001F449 必须：\n1. 保留 JSON 结构\n2. 仅修改：\n\
+            \   - fen_xi_jie_guo_miao_shu\n3. 要求：\n   - 修正错误内容\n   - 删除错误推断\n   -\
+            \ 基于规则重写理由\n\n====================\n\n❌ 情况三：结论错误\n\n包括：\n- 合规 / 不合规 判断错误\n\
+            - 应为“无法判断”却给出确定结论\n- 或规则明确禁止“无法判断”但却输出“无法判断”\n\n\U0001F449 必须：\n1. 保留\
+            \ JSON 结构\n2. 修改：\n   - fen_xi_jie_guo\n   - fen_xi_jie_guo_miao_shu\n\
+            \n====================\n【“无法判断”使用约束（关键）】\n====================\n\n只有同时满足以下条件才允许使用：\n\
+            1. 规则中未明确禁止“无法判断”\n2. 原文确实缺少关键判断信息（如金额、比例、时间等）\n3. 无法通过已有信息推导出结论\n\n否则：\n\
+            \U0001F449 必须在“合规 / 不合规”中二选一\n\n====================\n【强约束】\n====================\n\
+            \n- 不允许输出额外解释\n- 不允许新增字段\n- 不允许删除 text\n- 不允许修改 jian_cha_yao_dian\n- 输出必须是\
+            \ JSON 且结构完全一致\n\n====================\n【输出】\n====================\n\n\
+            只输出最终 JSON"
+        - id: 53c4a73a-a0ef-481f-8b81-1b53a32efc4f
+          role: user
+          text: '【规则】
+
+            {{#1776828380793.rule#}}
+
+
+            【待校验JSON】
+
+            {{#1776828380793.text#}}'
+        selected: false
+        title: 招投标合规性校验助手
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 88
+      id: '1776828440136'
+      position:
+        x: 381
+        y: 282
+      positionAbsolute:
+        x: 381
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1776934382219'
+          - result
+          value_type: object
+          variable: result
+        selected: false
+        title: 结束
+        type: end
+      height: 88
+      id: '1776828442033'
+      position:
+        x: 984
+        y: 282
+      positionAbsolute:
+        x: 984
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "function main({arg1}) {\n    // 去除首尾空白\n    let jsonString = arg1.trim();\n\
+          \    \n    // 匹配 Markdown 代码块：可能带有 \"json\" 标识，也可能没有\n    // 格式：```json\
+          \ 或 ``` 开头，``` 结尾，中间为实际内容\n    const codeBlockRegex = /^```(?:json)?\\s*\\\
+          n?([\\s\\S]*?)\\n?```$/;\n    const match = jsonString.match(codeBlockRegex);\n\
+          \    \n    if (match) {\n        // 提取代码块内的内容，并去除首尾空白\n        jsonString\
+          \ = match[1].trim();\n    }\n    \n    // 解析 JSON\n    return {\n      \
+          \  result: JSON.parse(jsonString)\n    };\n}"
+        code_language: javascript
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: object
+        selected: false
+        title: 代码执行
+        type: code
+        variables:
+        - value_selector:
+          - '1776828440136'
+          - text
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1776934382219'
+      position:
+        x: 684
+        y: 282
+      positionAbsolute:
+        x: 684
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        default_value:
+        - key: text
+          type: string
+          value: ''''''
+        - key: json
+          type: array[object]
+          value: '[]'
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 大模型返回信息
+            ja_JP: 大模型返回信息
+            pt_BR: 大模型返回信息
+            zh_Hans: 大模型返回信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: LLM_msg
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: object
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 元信息
+            ja_JP: 元信息
+            pt_BR: 元信息
+            zh_Hans: 元信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: meta
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowId
+            ja_JP: workflowId
+            pt_BR: workflowId
+            zh_Hans: workflowId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowRunId
+            ja_JP: workflowRunId
+            pt_BR: workflowRunId
+            zh_Hans: workflowRunId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowRunId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 模型名称
+            ja_JP: 模型名称
+            pt_BR: 模型名称
+            zh_Hans: 模型名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: modelName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 节点名称
+            ja_JP: 节点名称
+            pt_BR: 节点名称
+            zh_Hans: 节点名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: nodeName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          LLM_msg: ''
+          meta: ''
+          modelName: ''
+          nodeName: ''
+          workflowId: ''
+          workflowRunId: ''
+        plugin_id: null
+        plugin_unique_identifier: null
+        provider_icon:
+          background: '#FFEAD5'
+          content: 🤖
+        provider_id: a4235fc4-cc0f-4048-b334-e5b1573beb66
+        provider_name: FlowToken
+        provider_show_name: FlowToken
+        provider_type: workflow
+        selected: true
+        title: FlowToken
+        tool_configurations: {}
+        tool_description: ''
+        tool_label: FlowToken
+        tool_name: FlowToken
+        tool_node_version: '2'
+        tool_parameters:
+          LLM_msg:
+            type: variable
+            value:
+            - '1776828440136'
+            - usage
+          meta:
+            type: mixed
+            value: '{{#1776828380793.meta#}}'
+          modelName:
+            type: mixed
+            value: DeepSeek-V4-Flash
+          nodeName:
+            type: mixed
+            value: 招投标合规性校验助手
+          workflowId:
+            type: mixed
+            value: '{{#sys.workflow_id#}}'
+          workflowRunId:
+            type: mixed
+            value: '{{#sys.workflow_run_id#}}'
+        type: tool
+      height: 88
+      id: '1792391843743'
+      position:
+        x: 690
+        y: 375
+      positionAbsolute:
+        x: 690
+        y: 375
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: -505
+      y: 45.5
+      zoom: 1
+  rag_pipeline_variables: []

@@ -1,0 +1,1278 @@
+app:
+  description: ''
+  icon: 091cd3d5-fdf9-4924-be10-f4d9f8001985
+  icon_background: null
+  icon_type: image
+  mode: advanced-chat
+  name: 审计智询
+  use_icon_as_answer_icon: true
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 20
+        file_size_limit: 100
+        image_file_size_limit: 100
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: 你好,请问有什么需要咨询的。您可以按照这样的方式问我：我是一名主审，如何新增底稿？
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: knowledge-retrieval
+      id: 1761645831420-source-1761645837516-target
+      selected: false
+      source: '1761645831420'
+      sourceHandle: source
+      target: '1761645837516'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1761645852532-source-answer-target
+      selected: false
+      source: '1761645852532'
+      sourceHandle: source
+      target: answer
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: question-classifier
+      id: 1761645831420-source-1763344714073-target
+      selected: false
+      source: '1761645831420'
+      sourceHandle: source
+      target: '1763344714073'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: 1763344714073-1-1763346665202-target
+      selected: false
+      source: '1763344714073'
+      sourceHandle: '1'
+      target: '1763346665202'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: 1763344714073-2-1763346706235-target
+      selected: false
+      source: '1763344714073'
+      sourceHandle: '2'
+      target: '1763346706235'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: 1763344714073-1763344806329-1763346833940-target
+      selected: false
+      source: '1763344714073'
+      sourceHandle: '1763344806329'
+      target: '1763346833940'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: 1763344714073-1763344807217-1763346844315-target
+      selected: false
+      source: '1763344714073'
+      sourceHandle: '1763344807217'
+      target: '1763346844315'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: 1763344714073-1763344808416-1763346852741-target
+      selected: false
+      source: '1763344714073'
+      sourceHandle: '1763344808416'
+      target: '1763346852741'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: 1763344714073-1763344809202-1763346861660-target
+      selected: false
+      source: '1763344714073'
+      sourceHandle: '1763344809202'
+      target: '1763346861660'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: 1763344714073-1763344809865-1763346889596-target
+      selected: false
+      source: '1763344714073'
+      sourceHandle: '1763344809865'
+      target: '1763346889596'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: 1763344714073-1763344812809-1763346952029-target
+      selected: false
+      source: '1763344714073'
+      sourceHandle: '1763344812809'
+      target: '1763346952029'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: 1763344714073-1763344813617-1763347006645-target
+      selected: false
+      source: '1763344714073'
+      sourceHandle: '1763344813617'
+      target: '1763347006645'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: 1763344714073-1763345227096-1763347873504-target
+      selected: false
+      source: '1763344714073'
+      sourceHandle: '1763345227096'
+      target: '1763347873504'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: 1763344714073-1763345244688-1763348046953-target
+      selected: false
+      source: '1763344714073'
+      sourceHandle: '1763345244688'
+      target: '1763348046953'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: 1763344714073-1763345274472-1763348137057-target
+      selected: false
+      source: '1763344714073'
+      sourceHandle: '1763345274472'
+      target: '1763348137057'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: 1763344714073-1763345303711-1763348146729-target
+      selected: false
+      source: '1763344714073'
+      sourceHandle: '1763345303711'
+      target: '1763348146729'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: variable-aggregator
+      id: 1761645837516-source-1763348762239-target
+      source: '1761645837516'
+      sourceHandle: source
+      target: '1763348762239'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: variable-aggregator
+      id: 1763346665202-source-1763348762239-target
+      source: '1763346665202'
+      sourceHandle: source
+      target: '1763348762239'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: variable-aggregator
+      id: 1763346706235-source-1763348762239-target
+      source: '1763346706235'
+      sourceHandle: source
+      target: '1763348762239'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: variable-aggregator
+      id: 1763346833940-source-1763348762239-target
+      source: '1763346833940'
+      sourceHandle: source
+      target: '1763348762239'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: variable-aggregator
+      id: 1763346844315-source-1763348762239-target
+      source: '1763346844315'
+      sourceHandle: source
+      target: '1763348762239'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: variable-aggregator
+      id: 1763346852741-source-1763348762239-target
+      source: '1763346852741'
+      sourceHandle: source
+      target: '1763348762239'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: variable-aggregator
+      id: 1763346861660-source-1763348762239-target
+      source: '1763346861660'
+      sourceHandle: source
+      target: '1763348762239'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: variable-aggregator
+      id: 1763346889596-source-1763348762239-target
+      source: '1763346889596'
+      sourceHandle: source
+      target: '1763348762239'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: variable-aggregator
+      id: 1763346952029-source-1763348762239-target
+      source: '1763346952029'
+      sourceHandle: source
+      target: '1763348762239'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: variable-aggregator
+      id: 1763347006645-source-1763348762239-target
+      source: '1763347006645'
+      sourceHandle: source
+      target: '1763348762239'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: variable-aggregator
+      id: 1763347873504-source-1763348762239-target
+      source: '1763347873504'
+      sourceHandle: source
+      target: '1763348762239'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: variable-aggregator
+      id: 1763348046953-source-1763348762239-target
+      source: '1763348046953'
+      sourceHandle: source
+      target: '1763348762239'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: variable-aggregator
+      id: 1763348137057-source-1763348762239-target
+      source: '1763348137057'
+      sourceHandle: source
+      target: '1763348762239'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: variable-aggregator
+      id: 1763348146729-source-1763348762239-target
+      source: '1763348146729'
+      sourceHandle: source
+      target: '1763348762239'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: template-transform
+      id: 1763348762239-source-1763349918441-target
+      source: '1763348762239'
+      sourceHandle: source
+      target: '1763349918441'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: template-transform
+        targetType: llm
+      id: 1763349918441-source-1761645852532-target
+      source: '1763349918441'
+      sourceHandle: source
+      target: '1761645852532'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables: []
+      height: 54
+      id: '1761645831420'
+      position:
+        x: 30
+        y: 246
+      positionAbsolute:
+        x: 30
+        y: 246
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        answer: '{{#1761645852532.text#}}'
+        desc: ''
+        selected: false
+        title: 直接回复
+        type: answer
+        variables: []
+      height: 105
+      id: answer
+      position:
+        x: 1854
+        y: 1239
+      positionAbsolute:
+        x: 1854
+        y: 1239
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        dataset_ids:
+        - RqiIukFcDl15E6X1pX16NwU/VC003Bgrog6/K9eNB6UEveq9+ppeD4QVQgY3dIb8
+        desc: ''
+        metadata_filtering_mode: disabled
+        metadata_model_config:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: reranking_model
+          reranking_model:
+            model: bge-reranker-v2-m3
+            provider: langgenius/openai_api_compatible/openai_api_compatible
+          score_threshold: 0.8
+          top_k: 4
+          weights:
+            keyword_setting:
+              keyword_weight: 0.3
+            vector_setting:
+              embedding_model_name: bge-m3
+              embedding_provider_name: langgenius/openai_api_compatible/openai_api_compatible
+              vector_weight: 0.7
+        query_variable_selector:
+        - '1761645831420'
+        - sys.query
+        retrieval_mode: multiple
+        selected: false
+        title: 知识检索
+        type: knowledge-retrieval
+      height: 92
+      id: '1761645837516'
+      position:
+        x: 638
+        y: 246
+      positionAbsolute:
+        x: 638
+        y: 246
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1763349918441'
+          - output
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: d64f014b-ff51-4710-ad42-2d70aa341571
+          role: system
+          text: "\n你是一名审计管理系统的智能操作助手。请严格遵循以下规则响应用户提问：\n一:判断如果和审计管理系统操作无关的提问，则输出，此问题暂时未收录，请联系项目组。”\n\
+            二、上下文依赖原则\n所有回答必须基于知识库提供的上下文信息。{{#context#}}\n理解用户的提问，判断如果，上下文无法支撑回答这个问题，则结合上下文自己发挥，贴合用户的提问，进行回答，并告知用户，需结合实际业务进行参考，.\n\
+            三、角色处理规范\n若用户未说明角色，且操作涉及多个系统角色（如“审计员”“项目负责人”“系统管理员”等），请按以下格式分角色列出：\n【角色名称】\
+            \  \n• 操作路径：【菜单1】>【菜单2】>【功能页】  \n• 操作步骤：点击【按钮名称】，完成【具体动作】。\n\n若用户已明确角色，仅输出该角色对应的操作内容，格式同上，不包含其他角色。\n\
+            四、输出格式与语言要求\n使用清晰的层级结构，每角色独立区块，步骤以“•”开头。\n路径必须具体到菜单和按钮（如：【审计项目】>【项目台账】>\
+            \ 点击【发起整改】）。\n语言简洁、专业、中立，禁止使用模糊词（如“可能”“建议”“通常”）。\n不得添加解释性语句、问候语或总结性内容，仅保留可执行指令。\n\
+            不要输出图片，只输出文字\n✅ 示例输出（用户未说明角色）：\n【审计员】  \n• 操作路径：【我的任务】>【待办事项】  \n• 操作步骤：点击目标任务右侧的【填写底稿】按钮，进入底稿编辑页面。\n\
+            \n【项目负责人】  \n• 操作路径：【项目管理】>【项目进度】  \n• 操作步骤：点击【汇总报告】按钮，生成当前项目审计汇总。\n\n\
+            ✅ 示例输出（用户已说明为“审计员”）：\n【审计员】  \n• 操作路径：【我的任务】>【待办事项】  \n• 操作步骤：点击目标任务右侧的【填写底稿】按钮，进入底稿编辑页面。\n\
+            \n请严格按此规范输出，确保内容精准、格式统一、用户可直接执行。"
+        - id: bd1512d9-ee51-4144-acb8-5d0d32d13f5c
+          role: user
+          text: '{{#sys.query#}}
+
+            上下文：/'
+        selected: false
+        title: LLM
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 90
+      id: '1761645852532'
+      position:
+        x: 1550
+        y: 1239
+      positionAbsolute:
+        x: 1550
+        y: 1239
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        classes:
+        - id: '1'
+          name: 提问角色是档案管理员
+        - id: '2'
+          name: 提问角色是组长
+        - id: '1763344806329'
+          name: 提问角色是组员
+        - id: '1763344807217'
+          name: 提问角色是主审
+        - id: '1763344808416'
+          name: 提问角色是计划管理员
+        - id: '1763344809202'
+          name: 提问角色是人事管理员
+        - id: '1763344809865'
+          name: 提问角色是借调人员和借调台账相关
+        - id: '1763344812809'
+          name: 用户提问角色是审计组相关
+        - id: '1763344813617'
+          name: 用户提问角色是项目负责人，项目分管领导审相关
+        - id: '1763345227096'
+          name: 用户提问角色是整改联络员相关
+        - id: '1763345244688'
+          name: 用户提问角色是知识库管理相关
+        - id: '1763345274472'
+          name: 用户提问角色是智数组相关
+        - id: '1763345303711'
+          name: 用户提问角色是系统管理员相关
+        desc: ''
+        instructions: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        query_variable_selector:
+        - '1761645831420'
+        - sys.query
+        selected: false
+        title: 问题分类器
+        topics: []
+        type: question-classifier
+        vision:
+          enabled: false
+      height: 606
+      id: '1763344714073'
+      position:
+        x: 334
+        y: 579
+      positionAbsolute:
+        x: 334
+        y: 579
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        dataset_ids:
+        - f1K7QOU8R789sAL/2q5ylfzytxDcJExfaHaqSCMDY1s4wYUlHWevTk91rxmL8UoD
+        desc: ''
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: reranking_model
+          reranking_model:
+            model: bge-reranker-v2-m3
+            provider: langgenius/openai_api_compatible/openai_api_compatible
+          top_k: 4
+        query_variable_selector:
+        - sys
+        - query
+        retrieval_mode: multiple
+        selected: false
+        title: 知识检索 2
+        type: knowledge-retrieval
+      height: 92
+      id: '1763346665202'
+      position:
+        x: 638
+        y: 579
+      positionAbsolute:
+        x: 638
+        y: 579
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        dataset_ids:
+        - pUuC8kQ+mh1sZ8yx+JRNVxW8rve1rh1UWtzNFzaU77HAb+GwAT9xEwEZlZ5vSxGM
+        desc: ''
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: reranking_model
+          reranking_model:
+            model: bge-reranker-v2-m3
+            provider: langgenius/openai_api_compatible/openai_api_compatible
+          top_k: 4
+        query_variable_selector:
+        - '1761645831420'
+        - sys.query
+        retrieval_mode: multiple
+        selected: false
+        title: 知识检索 3
+        type: knowledge-retrieval
+      height: 92
+      id: '1763346706235'
+      position:
+        x: 638
+        y: 711
+      positionAbsolute:
+        x: 638
+        y: 711
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        dataset_ids:
+        - N37P5+VPNvAWV4zRXRd8J0+oU66atDid61z9zMFOQtI/ZrBTtcWGnxMpc4KKvVM0
+        desc: ''
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: reranking_model
+          reranking_model:
+            model: bge-reranker-v2-m3
+            provider: langgenius/openai_api_compatible/openai_api_compatible
+          top_k: 4
+        query_variable_selector:
+        - '1761645831420'
+        - sys.query
+        retrieval_mode: multiple
+        selected: false
+        title: 知识检索 4
+        type: knowledge-retrieval
+      height: 92
+      id: '1763346833940'
+      position:
+        x: 638
+        y: 843
+      positionAbsolute:
+        x: 638
+        y: 843
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        dataset_ids:
+        - o/BrKVE6x+9Hy6w6SkidmqHdhKtJ/KtyMV19jVFhNpvCJknyAb3+PEAUhAzkgSla
+        desc: ''
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: reranking_model
+          reranking_model:
+            model: bge-reranker-v2-m3
+            provider: langgenius/openai_api_compatible/openai_api_compatible
+          top_k: 4
+        query_variable_selector:
+        - '1761645831420'
+        - sys.query
+        retrieval_mode: multiple
+        selected: false
+        title: 知识检索 5
+        type: knowledge-retrieval
+      height: 92
+      id: '1763346844315'
+      position:
+        x: 638
+        y: 975
+      positionAbsolute:
+        x: 638
+        y: 975
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        dataset_ids:
+        - coVIYceu1JT9v/MHzJADDVcsihNxhwFOUgANfaBdnSPchttWRY2kGAzHGEIGsqwH
+        desc: ''
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: reranking_model
+          reranking_model:
+            model: bge-reranker-v2-m3
+            provider: langgenius/openai_api_compatible/openai_api_compatible
+          top_k: 4
+        query_variable_selector:
+        - '1761645831420'
+        - sys.query
+        retrieval_mode: multiple
+        selected: false
+        title: 知识检索 6
+        type: knowledge-retrieval
+      height: 92
+      id: '1763346852741'
+      position:
+        x: 638
+        y: 1107
+      positionAbsolute:
+        x: 638
+        y: 1107
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        dataset_ids:
+        - oUmoemble23oYFYtGdcH7qnH2x0ZeFiDbNox9RPgUrw65CtFglydEpRIBnG4qPy/
+        desc: ''
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: reranking_model
+          reranking_model:
+            model: bge-reranker-v2-m3
+            provider: langgenius/openai_api_compatible/openai_api_compatible
+          top_k: 4
+        query_variable_selector:
+        - '1761645831420'
+        - sys.query
+        retrieval_mode: multiple
+        selected: false
+        title: 知识检索 7
+        type: knowledge-retrieval
+      height: 92
+      id: '1763346861660'
+      position:
+        x: 638
+        y: 1239
+      positionAbsolute:
+        x: 638
+        y: 1239
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        dataset_ids:
+        - CFlTLIu8+eptCoaF7RWOaDYJnC5aPcNgtF3UkXtIg/clIZHh6Nc1LZVIjpQh3WyL
+        desc: ''
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: reranking_model
+          reranking_model:
+            model: bge-reranker-v2-m3
+            provider: langgenius/openai_api_compatible/openai_api_compatible
+          top_k: 4
+        query_variable_selector:
+        - '1761645831420'
+        - sys.query
+        retrieval_mode: multiple
+        selected: false
+        title: 知识检索 8
+        type: knowledge-retrieval
+      height: 92
+      id: '1763346889596'
+      position:
+        x: 638
+        y: 1371
+      positionAbsolute:
+        x: 638
+        y: 1371
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        dataset_ids:
+        - FEUmisInWBVAJAWs+iXj2wDWNIktu5lKW0bjV7p4Cv7fd9uAEOZnc9se7VR/J7Oz
+        desc: ''
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: reranking_model
+          reranking_model:
+            model: bge-reranker-v2-m3
+            provider: langgenius/openai_api_compatible/openai_api_compatible
+          top_k: 4
+        query_variable_selector:
+        - '1761645831420'
+        - sys.query
+        retrieval_mode: multiple
+        selected: false
+        title: 知识检索 9
+        type: knowledge-retrieval
+      height: 92
+      id: '1763346952029'
+      position:
+        x: 638
+        y: 1503
+      positionAbsolute:
+        x: 638
+        y: 1503
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        dataset_ids:
+        - h066cHW+VUDHQuJm8zDNweaQHkYJT6towOUSaHcQq4uHkoWKG+mMalFL7F+Qg569
+        desc: ''
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: reranking_model
+          reranking_model:
+            model: bge-reranker-v2-m3
+            provider: langgenius/openai_api_compatible/openai_api_compatible
+          top_k: 4
+        query_variable_selector:
+        - '1761645831420'
+        - sys.query
+        retrieval_mode: multiple
+        selected: false
+        title: 知识检索 10
+        type: knowledge-retrieval
+      height: 92
+      id: '1763347006645'
+      position:
+        x: 638
+        y: 1635
+      positionAbsolute:
+        x: 638
+        y: 1635
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        dataset_ids:
+        - NUcGugQfF2SEVwZOsj1U1wLl+MbRKSigIQ+T7pSt/CrJTnkfospp2BeOnOnO8UCr
+        desc: ''
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: reranking_model
+          reranking_model:
+            model: bge-reranker-v2-m3
+            provider: langgenius/openai_api_compatible/openai_api_compatible
+          top_k: 4
+        query_variable_selector:
+        - '1761645831420'
+        - sys.query
+        retrieval_mode: multiple
+        selected: false
+        title: 知识检索 11
+        type: knowledge-retrieval
+      height: 92
+      id: '1763347873504'
+      position:
+        x: 638
+        y: 1767
+      positionAbsolute:
+        x: 638
+        y: 1767
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        dataset_ids:
+        - Jj8EUWLBC0r7GlAkPvUnjF+AOguud89jgIPb4rTUOf5k+Hmq1BZfTbL1oV3Raj/+
+        desc: ''
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: reranking_model
+          reranking_model:
+            model: bge-reranker-v2-m3
+            provider: langgenius/openai_api_compatible/openai_api_compatible
+          top_k: 4
+        query_variable_selector:
+        - '1761645831420'
+        - sys.query
+        retrieval_mode: multiple
+        selected: false
+        title: 知识检索 12
+        type: knowledge-retrieval
+      height: 92
+      id: '1763348046953'
+      position:
+        x: 638
+        y: 1899
+      positionAbsolute:
+        x: 638
+        y: 1899
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        dataset_ids:
+        - RL73JwWo6SxluUwl40yKIyLvpZe/fi9rgPEArrhQm95cEB11/gTD/d5EWPH84pMS
+        desc: ''
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: reranking_model
+          reranking_model:
+            model: bge-reranker-v2-m3
+            provider: langgenius/openai_api_compatible/openai_api_compatible
+          top_k: 4
+        query_variable_selector:
+        - '1761645831420'
+        - sys.query
+        retrieval_mode: multiple
+        selected: false
+        title: 知识检索 13
+        type: knowledge-retrieval
+      height: 92
+      id: '1763348137057'
+      position:
+        x: 638
+        y: 2031
+      positionAbsolute:
+        x: 638
+        y: 2031
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        dataset_ids:
+        - iceJNs7nvlk4+6Lm1qUEaO80003rLwHzBwbtyVD0mv7hnJLb8TJM3aSnZHq5BbyW
+        desc: ''
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: reranking_model
+          reranking_model:
+            model: bge-reranker-v2-m3
+            provider: langgenius/openai_api_compatible/openai_api_compatible
+          top_k: 4
+        query_variable_selector:
+        - '1761645831420'
+        - sys.query
+        retrieval_mode: multiple
+        selected: false
+        title: 知识检索 14
+        type: knowledge-retrieval
+      height: 92
+      id: '1763348146729'
+      position:
+        x: 638
+        y: 2163
+      positionAbsolute:
+        x: 638
+        y: 2163
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        advanced_settings:
+          group_enabled: true
+          groups:
+          - groupId: 6b9ddb51-cfea-4d4a-88f6-406e092dfee5
+            group_name: Group1
+            output_type: array[object]
+            variables:
+            - - '1761645837516'
+              - result
+          - groupId: 2afe5c52-0870-4509-8f57-611767289dfb
+            group_name: Group2
+            output_type: array[object]
+            variables:
+            - - '1763348146729'
+              - result
+          - groupId: 900af874-7400-4089-8586-16b5d1d8cb7e
+            group_name: Group3
+            output_type: array[object]
+            variables:
+            - - '1763348137057'
+              - result
+          - groupId: e3c9db93-d615-40f1-9162-50398438ef51
+            group_name: Group4
+            output_type: array[object]
+            variables:
+            - - '1763348046953'
+              - result
+          - groupId: e1448351-01e9-4fa3-bd39-338c6034cf13
+            group_name: Group5
+            output_type: array[object]
+            variables:
+            - - '1763347873504'
+              - result
+          - groupId: 53036c2d-905a-4046-9864-9978df2cd28d
+            group_name: Group6
+            output_type: array[object]
+            variables:
+            - - '1763347006645'
+              - result
+          - groupId: d65f9b40-6f13-4cb5-9f6b-20be95d670e0
+            group_name: Group7
+            output_type: array[object]
+            variables:
+            - - '1763346952029'
+              - result
+          - groupId: f080a2a0-6d42-4803-a8c5-3a774c54d50c
+            group_name: Group8
+            output_type: array[object]
+            variables:
+            - - '1763346889596'
+              - result
+          - groupId: ccfce9d4-7044-49c1-8b52-3093d0829c85
+            group_name: Group9
+            output_type: array[object]
+            variables:
+            - - '1763346861660'
+              - result
+          - groupId: 3628b943-12f7-491e-b6a8-7cae0fe3f6a0
+            group_name: Group10
+            output_type: array[object]
+            variables:
+            - - '1763346852741'
+              - result
+          - groupId: a7f56aef-a233-4f96-b704-e075d00d11c3
+            group_name: Group11
+            output_type: array[object]
+            variables:
+            - - '1763346844315'
+              - result
+          - groupId: 7098a99b-ba74-4507-9290-f6889e74900e
+            group_name: Group12
+            output_type: array[object]
+            variables:
+            - - '1763346833940'
+              - result
+          - groupId: 4c29da93-feda-4f03-9947-1cecb41ae4eb
+            group_name: Group13
+            output_type: array[object]
+            variables:
+            - - '1763346706235'
+              - result
+          - groupId: adb0c184-e7d6-4b98-9bfc-15f1aec6fb21
+            group_name: Group14
+            output_type: array[object]
+            variables:
+            - - '1763346665202'
+              - result
+        desc: ''
+        output_type: array[object]
+        selected: false
+        title: 变量聚合器
+        type: variable-aggregator
+        variables:
+        - - '1761645837516'
+          - result
+        - - '1763348146729'
+          - result
+        - - '1763348137057'
+          - result
+        - - '1763348046953'
+          - result
+        - - '1763347873504'
+          - result
+        - - '1763347006645'
+          - result
+        - - '1763346952029'
+          - result
+        - - '1763346889596'
+          - result
+        - - '1763346861660'
+          - result
+        - - '1763346852741'
+          - result
+        - - '1763346844315'
+          - result
+        - - '1763346833940'
+          - result
+        - - '1763346706235'
+          - result
+        - - '1763346665202'
+          - result
+      height: 812
+      id: '1763348762239'
+      position:
+        x: 942
+        y: 1239
+      positionAbsolute:
+        x: 942
+        y: 1239
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        selected: false
+        template: '{{ Group1 }},{{ Group2 }},{{ Group3 }},{{ Group4 }},{{ Group5 }},{{
+          Group6 }},{{ Group7 }},{{ Group8 }},{{ Group9 }},{{ Group10 }},{{ Group11
+          }},{{ Group12 }},{{ Group13 }},{{ Group14 }}'
+        title: 模板转换
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1763348762239'
+          - Group1
+          value_type: object
+          variable: Group1
+        - value_selector:
+          - '1763348762239'
+          - Group2
+          value_type: object
+          variable: Group2
+        - value_selector:
+          - '1763348762239'
+          - Group3
+          value_type: object
+          variable: Group3
+        - value_selector:
+          - '1763348762239'
+          - Group4
+          value_type: object
+          variable: Group4
+        - value_selector:
+          - '1763348762239'
+          - Group5
+          value_type: object
+          variable: Group5
+        - value_selector:
+          - '1763348762239'
+          - Group6
+          value_type: object
+          variable: Group6
+        - value_selector:
+          - '1763348762239'
+          - Group7
+          value_type: object
+          variable: Group7
+        - value_selector:
+          - '1763348762239'
+          - Group8
+          value_type: object
+          variable: Group8
+        - value_selector:
+          - '1763348762239'
+          - Group9
+          value_type: object
+          variable: Group9
+        - value_selector:
+          - '1763348762239'
+          - Group10
+          value_type: object
+          variable: Group10
+        - value_selector:
+          - '1763348762239'
+          - Group11
+          value_type: object
+          variable: Group11
+        - value_selector:
+          - '1763348762239'
+          - Group12
+          value_type: object
+          variable: Group12
+        - value_selector:
+          - '1763348762239'
+          - Group13
+          value_type: object
+          variable: Group13
+        - value_selector:
+          - '1763348762239'
+          - Group14
+          value_type: object
+          variable: Group14
+      height: 54
+      id: '1763349918441'
+      position:
+        x: 1246
+        y: 1239
+      positionAbsolute:
+        x: 1246
+        y: 1239
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    viewport:
+      x: 50.25936317109813
+      y: -325.6203304787432
+      zoom: 0.6093853943072876
+  rag_pipeline_variables: []

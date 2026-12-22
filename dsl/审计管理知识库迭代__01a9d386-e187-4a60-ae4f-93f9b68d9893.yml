@@ -1,0 +1,270 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 审计管理知识库迭代
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: http-request
+      id: 1762853806217-source-1762854140585-target
+      selected: false
+      source: '1762853806217'
+      sourceHandle: source
+      target: '1762854140585'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: parameter-extractor
+      id: 1762854140585-source-1763363825149-target
+      source: '1762854140585'
+      sourceHandle: source
+      target: '1763363825149'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: parameter-extractor
+        targetType: end
+      id: 1763363825149-source-1762854145505-target
+      source: '1763363825149'
+      sourceHandle: source
+      target: '1762854145505'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - default: 操作咨询
+          label: 操作类型
+          max_length: 48
+          options:
+          - 操作咨询
+          - 误操作
+          - 常见答疑
+          required: true
+          type: select
+          variable: opt_type
+        - default: 年度计划
+          label: 所属模块
+          max_length: 48
+          options:
+          - 年度计划
+          - 整改
+          - 审计作业
+          required: true
+          type: select
+          variable: module
+        - label: 问题描述
+          max_length: 256
+          options: []
+          required: true
+          type: text-input
+          variable: question_des
+        - label: 问题答案
+          max_length: 1024
+          options: []
+          required: true
+          type: paragraph
+          variable: ans
+      height: 186
+      id: '1762853806217'
+      position:
+        x: 80
+        y: 282
+      positionAbsolute:
+        x: 80
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data: []
+          type: none
+        desc: ''
+        headers: ''
+        method: get
+        params: 'opt_type:{{#1762853806217.opt_type#}}
+
+          module:{{#1762853806217.module#}}
+
+          question_des:{{#1762853806217.question_des#}}
+
+          ans:{{#1762853806217.ans#}}'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: HTTP 请求
+        type: http-request
+        url: https://ams-sit.crc.com.cn/go/sql/addKnowledge
+        variables: []
+      height: 137
+      id: '1762854140585'
+      position:
+        x: 602.9236636196802
+        y: 282
+      positionAbsolute:
+        x: 602.9236636196802
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1763363825149'
+          - success
+          value_type: string
+          variable: body
+        selected: false
+        title: 结束
+        type: end
+      height: 88
+      id: '1762854145505'
+      position:
+        x: 1310.6914259748664
+        y: 327.0186763604982
+      positionAbsolute:
+        x: 1310.6914259748664
+        y: 327.0186763604982
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        parameters:
+        - description: http请求返回体中的成功标志
+          name: success
+          required: false
+          type: string
+        query:
+        - '1762854140585'
+        - body
+        reasoning_mode: prompt
+        selected: true
+        title: 参数提取器
+        type: parameter-extractor
+        variables: []
+        vision:
+          enabled: false
+      height: 88
+      id: '1763363825149'
+      position:
+        x: 1010.6914259748664
+        y: 327.0186763604982
+      positionAbsolute:
+        x: 1010.6914259748664
+        y: 327.0186763604982
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: 162.93538002077776
+      y: -24.512820199761904
+      zoom: 0.7578582832551995
+  rag_pipeline_variables: []

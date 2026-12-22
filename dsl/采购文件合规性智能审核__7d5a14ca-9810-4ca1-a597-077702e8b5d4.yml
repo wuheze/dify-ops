@@ -1,0 +1,4145 @@
+app:
+  description: 智能解析采购需求、招标文件等文档发现歧视性条款、表述不规范、必填项缺失、关键信息（如预算金额、供应商名称）不一致等潜在违规问题，并给出具体的修改建议。例如，系统能检测到公开招标的投标文件递交时间不足法定要求，或合同条款存在排他性内容。
+  icon: 📁
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 采购文件合规性智能审核
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: crc/crc_tools:0.0.4@6f4524334b5478fea4f91cf9c5b171fb8c14bb2e630377563ed8a912b5e7e183
+    version: null
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables:
+  - description: ''
+    id: ee177bd8-d960-4a9d-a0fb-3b7032743525
+    name: errorMsg
+    selector:
+    - env
+    - errorMsg
+    value: 文件id和文件不可同时上传，请重新选择上传方式！
+    value_type: string
+  - description: ''
+    id: 1d81ad7e-5939-4a34-954f-9227088a468b
+    name: typeErrorMsg
+    selector:
+    - env
+    - typeErrorMsg
+    value: 当前文件不属于采购文件，请重新上传文件！
+    value_type: string
+  - description: ''
+    id: 4af80f21-16c2-4277-a0f0-d42d0e47ef7b
+    name: token
+    selector:
+    - env
+    - token
+    value: eee
+    value_type: string
+  - description: ''
+    id: bb4b6fe5-3c24-40c6-b841-f4ca49e31ea3
+    name: email
+    selector:
+    - env
+    - email
+    value: wuheze@crdigital.com.cn
+    value_type: string
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1767856942016'
+        sourceType: iteration-start
+        targetType: code
+      id: 1767856942016start-source-1769420657846-target
+      selected: false
+      source: 1767856942016start
+      sourceHandle: source
+      target: '1769420657846'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: end
+      id: 1767856942016-source-1767862354432-target
+      selected: false
+      source: '1767856942016'
+      sourceHandle: source
+      target: '1767862354432'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1767856942016'
+        sourceType: llm
+        targetType: code
+      id: 1767857071578-source-1769506290104-target
+      selected: false
+      source: '1767857071578'
+      sourceHandle: source
+      target: '1769506290104'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: end
+      id: 1769738348948-false-1769753124682-target
+      selected: false
+      source: '1769738348948'
+      sourceHandle: 'false'
+      target: '1769753124682'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: iteration
+      id: 1769753185429-source-1767856942016-target
+      selected: false
+      source: '1769753185429'
+      sourceHandle: source
+      target: '1767856942016'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1769753185429'
+        sourceType: iteration-start
+        targetType: code
+      id: 1769753185429start-source-1769753200467-target
+      selected: false
+      source: 1769753185429start
+      sourceHandle: source
+      target: '1769753200467'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1769753185429'
+        sourceType: code
+        targetType: tool
+      id: 1769753200467-source-1769753429030-target
+      selected: false
+      source: '1769753200467'
+      sourceHandle: source
+      target: '1769753429030'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 1769738348948-dc2be24a-daa5-4890-a7bc-9008e10ca210-1769760642777-target
+      selected: false
+      source: '1769738348948'
+      sourceHandle: dc2be24a-daa5-4890-a7bc-9008e10ca210
+      target: '1769760642777'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1767856942016'
+        sourceType: code
+        targetType: llm
+      id: 1769420657846-source-1767857071578-target
+      selected: false
+      source: '1769420657846'
+      sourceHandle: source
+      target: '1767857071578'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: end
+      id: 1770282269308-false-1770282346314-target
+      selected: false
+      source: '1770282269308'
+      sourceHandle: 'false'
+      target: '1770282346314'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1769753185429'
+        sourceType: tool
+        targetType: code
+      id: 1769753429030-source-1770646295498-target
+      selected: false
+      source: '1769753429030'
+      sourceHandle: source
+      target: '1770646295498'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 1769738348948-true-1770175846403-target
+      selected: false
+      source: '1769738348948'
+      sourceHandle: 'true'
+      target: '1770175846403'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: iteration
+      id: 1770282269308-true-1769753185429-target
+      selected: false
+      source: '1770282269308'
+      sourceHandle: 'true'
+      target: '1769753185429'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1769760642777-source-1773815917442-target
+      selected: false
+      source: '1769760642777'
+      sourceHandle: source
+      target: '1773815917442'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1763968469220-source-1767856691325-target
+      selected: false
+      source: '1763968469220'
+      sourceHandle: source
+      target: '1767856691325'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1767856691325-source-1769738348948-target
+      selected: false
+      source: '1767856691325'
+      sourceHandle: source
+      target: '1769738348948'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1770175846403-source-17738202900520-target
+      selected: false
+      source: '1770175846403'
+      sourceHandle: source
+      target: '17738202900520'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 17738202900520-source-1770282269308-target
+      selected: false
+      source: '17738202900520'
+      sourceHandle: source
+      target: '1770282269308'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1773815917442-source-1774860162598-target
+      selected: false
+      source: '1773815917442'
+      sourceHandle: source
+      target: '1774860162598'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: if-else
+      id: 1774860162598-source-17748602113330-target
+      selected: false
+      source: '1774860162598'
+      sourceHandle: source
+      target: '17748602113330'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: end
+      id: 17748602113330-false-1774860245347-target
+      selected: false
+      source: '17748602113330'
+      sourceHandle: 'false'
+      target: '1774860245347'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1776158942022'
+        sourceType: iteration-start
+        targetType: llm
+      id: 1776158942022start-source-1776158957806-target
+      selected: false
+      source: 1776158942022start
+      sourceHandle: source
+      target: '1776158957806'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: if-else
+      id: 17748602113330-true-1776159377506-target
+      selected: false
+      source: '17748602113330'
+      sourceHandle: 'true'
+      target: '1776159377506'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: iteration
+      id: 1776159377506-false-1776158942022-target
+      selected: false
+      source: '1776159377506'
+      sourceHandle: 'false'
+      target: '1776158942022'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1776159377506-true-1776158523012-target
+      selected: false
+      source: '1776159377506'
+      sourceHandle: 'true'
+      target: '1776158523012'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 17761597897180-source-17761597935400-target
+      selected: false
+      source: '17761597897180'
+      sourceHandle: source
+      target: '17761597935400'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: llm
+      id: 1776158942022-source-1776161231201-target
+      selected: false
+      source: '1776158942022'
+      sourceHandle: source
+      target: '1776161231201'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1776158523012-source-1776161309999-target
+      selected: false
+      source: '1776158523012'
+      sourceHandle: source
+      target: '1776161309999'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1776161309999-source-1776161353231-target
+      selected: false
+      source: '1776161309999'
+      sourceHandle: source
+      target: '1776161353231'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: code
+      id: 1776161353231-true-17761597849210-target
+      selected: false
+      source: '1776161353231'
+      sourceHandle: 'true'
+      target: '17761597849210'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: end
+      id: 1776161353231-false-1776161393808-target
+      selected: false
+      source: '1776161353231'
+      sourceHandle: 'false'
+      target: '1776161393808'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1776161231201-source-1776162409386-target
+      selected: false
+      source: '1776161231201'
+      sourceHandle: source
+      target: '1776162409386'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1776162409386-source-17761626426900-target
+      source: '1776162409386'
+      sourceHandle: source
+      target: '17761626426900'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: code
+      id: 17761626426900-true-17761626473840-target
+      source: '17761626426900'
+      sourceHandle: 'true'
+      target: '17761626473840'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 17761626473840-source-17761626801830-target
+      source: '17761626473840'
+      sourceHandle: source
+      target: '17761626801830'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 17761626801830-source-17761627036520-target
+      source: '17761626801830'
+      sourceHandle: source
+      target: '17761627036520'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: end
+      id: 17761626426900-false-1776162839079-target
+      source: '17761626426900'
+      sourceHandle: 'false'
+      target: '1776162839079'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 17761597849210-source-1776167454338-target
+      source: '17761597849210'
+      sourceHandle: source
+      target: '1776167454338'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 1776167454338-true-17761597897180-target
+      source: '1776167454338'
+      sourceHandle: 'true'
+      target: '17761597897180'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: end
+      id: 1776167454338-false-1776167481171-target
+      source: '1776167454338'
+      sourceHandle: 'false'
+      target: '1776167481171'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: 17761597935400-source-1776935014373-target
+      source: '17761597935400'
+      sourceHandle: source
+      target: '1776935014373'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: end
+      id: 1776935014373-source-1776158636316-target
+      source: '1776935014373'
+      sourceHandle: source
+      target: '1776158636316'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1776935014373'
+        sourceType: iteration-start
+        targetType: code
+      id: 1776935014373start-source-1776935085527-target
+      source: 1776935014373start
+      sourceHandle: source
+      target: '1776935085527'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1776935014373'
+        sourceType: code
+        targetType: tool
+      id: 1776935085527-source-1776935462855-target
+      source: '1776935085527'
+      sourceHandle: source
+      target: '1776935462855'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1776935014373'
+        sourceType: tool
+        targetType: code
+      id: 1776935462855-source-1776935556341-target
+      source: '1776935462855'
+      sourceHandle: source
+      target: '1776935556341'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1776935014373'
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1776935556341-source-1776935925731-target
+      source: '1776935556341'
+      sourceHandle: source
+      target: '1776935925731'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1776935014373'
+        sourceType: tool
+        targetType: code
+      id: 1776935462855-fail-branch-1776936361729-target
+      source: '1776935462855'
+      sourceHandle: fail-branch
+      target: '1776936361729'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1776935014373'
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1776936361729-source-1776935925731-target
+      source: '1776936361729'
+      sourceHandle: source
+      target: '1776935925731'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '17769376112020'
+        sourceType: iteration-start
+        targetType: code
+      id: 1776937611202start-source-1776937611202017769376112020-target
+      source: 1776937611202start
+      sourceHandle: source
+      target: '1776937611202017769376112020'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '17769376112020'
+        sourceType: code
+        targetType: tool
+      id: 1776937611202017769376112020-source-1776937611202017769376112021-target
+      source: '1776937611202017769376112020'
+      sourceHandle: source
+      target: '1776937611202017769376112021'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '17769376112020'
+        sourceType: tool
+        targetType: code
+      id: 1776937611202017769376112021-source-1776937611202017769376112022-target
+      source: '1776937611202017769376112021'
+      sourceHandle: source
+      target: '1776937611202017769376112022'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '17769376112020'
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1776937611202017769376112022-source-1776937611202017769376112023-target
+      source: '1776937611202017769376112022'
+      sourceHandle: source
+      target: '1776937611202017769376112023'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '17769376112020'
+        sourceType: tool
+        targetType: code
+      id: 1776937611202017769376112021-fail-branch-1776937611202017769376112024-target
+      source: '1776937611202017769376112021'
+      sourceHandle: fail-branch
+      target: '1776937611202017769376112024'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '17769376112020'
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1776937611202017769376112024-source-1776937611202017769376112023-target
+      source: '1776937611202017769376112024'
+      sourceHandle: source
+      target: '1776937611202017769376112023'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: end
+      id: 17769376112020-source-1776161501426-target
+      source: '17769376112020'
+      sourceHandle: source
+      target: '1776161501426'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: 17761627036520-source-17769376112020-target
+      source: '17761627036520'
+      sourceHandle: source
+      target: '17769376112020'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - label: 文件id
+          max_length: 256
+          options: []
+          required: false
+          type: paragraph
+          variable: wen_dang_id
+        - allowed_file_extensions:
+          - .json
+          - .md
+          allowed_file_types:
+          - custom
+          allowed_file_upload_methods:
+          - local_file
+          hide: false
+          label: 文件
+          max_length: 48
+          options: []
+          required: false
+          type: file
+          variable: file
+        - label: logId
+          max_length: 256
+          options: []
+          required: false
+          type: text-input
+          variable: logId
+      height: 161
+      id: '1763968469220'
+      position:
+        x: -748.2787226526523
+        y: 176.1064434597534
+      positionAbsolute:
+        x: -748.2787226526523
+        y: 176.1064434597534
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "\nfunction main({}) {\n  let list = [\n {\n  query: \"限定营业执照经营范围\"\
+          ,\n  keywords: [\"营业执照\", \"经营范围\", \"资格要求\", \"资格审查\", \"投标人须具备\"],\n \
+          \ rule: `\n不合规情形（命中任一即不合规）：\n1. 明确限定营业执照中必须包含特定、具体、狭窄或指向性的经营项目名称\n2. 对经营范围作排他性或倾向性限定，刻意排除某些类型投标人\n\
+          3. 将经营范围作为加分项、评分项或中标优先条件\n4. 要求营业执照经营范围与招标项目一致或涵盖招标项目范围，并将其作为资格评审标准\n5.\
+          \ 在与项目履约无直接关联的情况下限定经营范围\n\n合规情形（命中任一即可合规）：\n1. 仅要求提供合法有效的营业执照\n2. 仅要求填写或说明经营范围，但未作任何限定或指向\n\
+          3. 仅核验投标人名称、执照期限等基本信息一致性\n4. 正文中未出现将经营范围作为排斥性条件的表述\n\n特别说明：\n- 要求\"招标项目与营业执照的营业范围一致\"\
+          属于对经营范围的限定，判定为不合规\n- 仅当仅要求提供有效营业执照、未对经营范围作任何限定时，才判定为合规\n`\n},\n  {\n   \
+          \ query: \"限定指定特定专利、商标、原产地或者供应商\",\n    keywords: [ ],\n    rule: `\n不合规情形：\n\
+          1. 明确或变相限定特定供应商（如指定品牌、厂家、唯一来源等）。\n2. 通过技术参数、性能指标、组合条件等形成排他性要求，导致仅少数或特定供应商满足。\n\
+          3. 无合法依据限定原产地、本地生产或特定来源。\n4. 要求投标人对供应来源进行限定、推荐或组合选择，并附加特殊计价规则（如按不利价格计入、统一调整报价等）或赋予招标人对未纳入报价内容的选择权，导致投标报价失去比较基础或评标结果不具备客观性，构成不合理限制竞争。\n\
+          5. 通过“推荐品牌名单”“备选库”“入围清单”等方式限制选择范围，且未允许充分竞争或等同替代的。\n\n【排除情形（不作为本规则不合规判定依据）】：\n\
+          1. 是否接受代理商投标（如允许或不允许代理商投标），本身不作为限定供应商的判定依据；\n2. 要求提供原厂授权、代理证明、供货渠道证明等，若未限定具体品牌或供应商，不视为不合规；\n\
+          3. 对代理商或经销商设置一般性资格要求（如授权、服务能力、售后支持等），不视为排他性限制；\n4. 明确允许“同等或等效产品”的，不视为限定特定品牌或供应商。\n\
+          \n【补充说明】：\n仅当“代理商限制”与“指定品牌/供应商/来源”结合，形成实质排他性时，才判定为不合规。\n\n    `\n  },\n\
+          \  {\n    query: \"限定区域、特定行业业绩或奖项\",\n    keywords: [\"限定区域\", \"本地\", \"\
+          业绩要求\", \"获奖\", \"行业经验\"],\n    rule: `\n判定原则：\n未命中任何不合规情形（包括正文为空、未检索到相关内容），一律判定为合规，不得输出“无法判断”。\n\
+          \n不合规情形（命中任一即不合规）：\n1. 明确限定特定行政区域的业绩或奖项（如本地、本市、本省等），并作为资格、评分或中标条件；\n2. 明确限定特定行业或细分行业业绩、奖项，与项目履约能力无直接必要关联，排斥其他投标人；\n\
+          3. 将区域、行业业绩或奖项作为加分、排序或优先中标依据；\n4. 通过注册地、本地机构、驻点、案例指向等方式变相形成区域或行业排他性。\n5.\
+          \ 将注册资本、资产总额、净资产规模作为资格条件或评分项（与项目履约无直接关联的）\n6. 将从业人员数量、社保缴纳人数、营业面积等作为资格门槛或评分因素\n\
+          7. 将合同累计金额或金额排序作为评审因素，变相排斥新进入者\n8. 设置与项目实际需要不相适应的过高的财务指标\n\n【排除情形（不作为不合规判定依据）】：\n\
+          1. 仅对业绩设置时间范围要求（如“近三年”“2019年以来”“一定时间内完成”等），不视为限定区域或行业；\n2. 时间范围与业绩要求结合出现，但未叠加区域或特定行业限制的，不视为不合规；\n\
+          3. 不得仅因存在“时间段限制”即判定为排他性或不合规。\n\n合规情形（未命中上述不合规情形即为合规）：\n1. 招标文件正文未涉及区域或行业业绩、奖项相关内容；\n\
+          2. 仅要求类似项目业绩，未限定区域或特定行业（包括附带合理时间范围的情形）；\n3. 业绩或经验要求与项目履约直接、必要相关，未超出合理范围；\n\
+          4. 区域或行业限定具有明确法律法规或政策依据，且文件中予以说明。\n    `\n  },\n  {\n  query: \"退还投标保证金时间不合规\"\
+          ,\n  keywords: [\"退还投标保证金\", \"返还时间\", \"未中标\", \"退还,返还,返退,退回,返付\"],\n \
+          \ rule: `\n判定原则：\n仅当招标文件中明确涉及\"投标保证金退还时间\"相关内容时，才进行合规性判断；\n如文件内容未提及退还时间，不作为本规则的不合规判定依据，应判定为合规；\n\
+          仅对文件内容中实际出现的情形进行判断，未出现的情形（如中标人、未中标人等）不得用于不合规判定；\n已提及退还时间的，需满足\"起算点 + 明确天数\"\
+          且符合 ≤5 日要求；\n不得输出\"无法判断\"。\n\n不合规情形（命中任一即不合规）：\n1. 明确约定了退还时间，但超过法定时限（如明确规定退还时间超过5日）\n\
+          2. 未中标投标人：仅当文件内容中明确出现该情形时，若退还时间超过中标通知书发出后 5 个工作日\n3. 中标投标人：仅当文件内容中明确出现该情形时，若退还时间超过合同签订后\
+          \ 5 个工作日\n4. 投标人依法撤回投标：仅当文件内容中明确出现该情形时，若退还时间超过收到撤回通知后 5 日\n5. 已同时出现\"中标人\"\
+          和\"未中标人\"情形，但未分别明确退还时限\n\n合规情形（命中任一即可）：\n1. 文件内容未提及投标保证金退还时间相关内容\n2. 提及退还时间但仅写\"\
+          按规定退还\"\"及时退还\"等模糊表述，未明确具体时限\n3. 投标人依法撤回投标：明确写明\"收到撤回通知后 ≤5 日退还\"\n4. 未中标投标人：在文件内容中出现该情形，且符合\
+          \ ≤5 个工作日要求\n5. 中标投标人：在文件内容中出现该情形，且符合 ≤5 个工作日要求\n\n【强约束】：\n不得基于文件内容中未出现的信息进行推断、补充或延伸判断。\n\
+          `\n},\n  {\n    query: \"无息退还投标保证金\",\n    keywords: [\"无息\", \"投标保证金\"\
+          , \"退还\", \"不计利息\", \"利息\"],\n    rule: `\n判定优先级：\n若正文任一处明确写明“退还投标保证金及利息”或类似表述，应优先判定为合规；\n\
+          不得因其他条款未提及利息而判定为不合规。\n\n不合规情形\n1. 明确写明投标保证金“无息退还”“不计利息退还”“仅退还本金”等，判定为不合规。\n\
+          2. 明确约定投标保证金在退还期间不产生任何利息，或利息归招标人/采购人所有的，判定为不合规。\n3. 明确排除投标人依法应得利息的，判定为不合规。\n\
+          \n合规情形\n1. 明确写明退还投标保证金时一并退还利息，或包含银行同期存款利息的，判定为合规。\n2. 明确写明投标保证金按实际存放期间计算利息并随保证金一并退还的，判定为合规。\n\
+          3. 明确约定保证金利息全部归投标人所有的，判定为合规。\n4. 招标文件未对投标保证金利息的归属或计算方式作出明确约定的，视为未限制投标人权益，判定为合规。\n\
+          \    `\n},\n  {\n    query: \"以不合理理由没收投标保证金\",\n    keywords: [\"没收投标保证金\"\
+          , \"不予退还投标保证金\", \"保证金不退\", \"违约没收\", \"自动没收\"],\n    rule: `\n一、不合规情形（命中任一条，判定为不合规）\n\
+          1. 规定的没收情形超出法定范围： 未中标但未配合澄清、评分较低、报价偏低、未中选、未按招标人内部要求配合工作的，仍约定没收保证金。\n2. 使用模糊、兜底式表述作为没收依据：违反招标文件相关约定”“不服从管理”“影响项目推进”“其他不当行为”等，未明确具体可判断行为。\n\
+          3. 将本应退还保证金的情形列为没收：投标截止前依法撤回投标文件，却仍约定没收保证金。\n4. 将合同履行阶段的一般违约直接对应没收投标保证金：履约迟延、一般质量问题、履约争议，直接与投标保证金没收挂钩。\n\
+          5. 未明确区分“可不退还”与“应没收”的情形：导致招标人可自由裁量是否没收，缺乏客观判断标准。\n二、合规情形（命中任一条，判定为合规）\n\
+          1. 仅约定以下明确、具体情形可没收投标保证金：投标截止后撤回投标；\n 中标后无正当理由拒绝签订合同；签约时提出实质性附加条件；拒绝或未按要求提交履约保证金。\n\
+          2. 没收条件表述具体、可判断、无扩大解释空间：行为明确、触发条件清晰，普通投标人可预期是否会被没收。\n3. 正文搜索为空（未出现任何“没收\
+          \ / 不予退还投标保证金”表述）：未设置任何没收条件，不存在不合理没收问题，判定为合规。\n    `\n  },\n  {\n    query:\
+          \ \"投标保证金金额超限额\",\n    keywords: [\"投标保证金\", \"保证金金额\", \"保证金数额\", \"保证金比例\"\
+          , \"投标担保\"],\n    rule: `\n【第一步：项目类型识别】\n- 若出现“设计”“勘察设计”“设计服务”等，判定为【设计类项目】\n\
+          - 其他情形统一判定为【非设计类项目】\n\n--------------------------------\n\n不合规情形（命中任一即可判定为不合规）\n\
+          1. 明确写明投标保证金金额或比例，但计算结果 > 项目估算价 / 预算金额的 2%。\n2. 写明固定金额，但结合文件中的预算金额或估算价计算，实际比例超过\
+          \ 2%。\n3. 同时写明“投标保证金金额 + 比例”，但任一口径计算结果超过 2%。\n4. 设计类项目：投标保证金金额 > 10万元（无论比例是否超过2%，均判定为不合规）。\n\
+          5. 非设计类项目：投标保证金金额 > 80万元（无论比例是否超过2%，均判定为不合规）。\n6. 明确要求缴纳投标保证金，但未给出预算金额或估算价，且无法判断是否超过\
+          \ 2%，同时也无法判断是否超过金额上限（存在超限风险），判定为不合规。\n\n--------------------------------\n\
+          \n合规情形（命中任一即可判定为合规）\n1. 明确写明投标保证金金额或比例，且以“项目估算价 / 预算金额”为基数计算，比例 ≤ 2%，且未超过对应金额上限。\n\
+          2. 政府采购项目：投标保证金 ≤ 采购项目预算金额的 2%，且未超过金额上限。\n3. 非政府采购项目：投标保证金 ≤ 项目估算价的 2%，且未超过金额上限。\n\
+          4. 只写明比例（≤2%），且文本中能找到预算金额或估算价，经计算未超过2%，同时未超过金额上限。\n5. 仅写明金额，但金额 ≤ 对应上限（设计类≤10万元，非设计类≤80万元），且无法计算比例的，判定为合规。\n\
+          6. 正文未出现任何“投标保证金”相关内容（即未要求提交投标保证金），判定为合规。\n`\n},\n  {\n  query: \"保证金比例合规性校验\"\
+          ,\n  keywords: [\n    \"质量保证金\",\n    \"质保金\",\n    \"保修保证金\",\n    \"履约保证金\"\
+          ,\n    \"合同价款百分比\",\n    \"质保期\"\n  ],\n  rule: `\n【第一步：项目类型识别】\n优先根据文本判断项目类型：\n\
+          - 若出现\"工程\"\"施工\"\"竣工\"\"结算\"\"工程量\"等，判定为【工程类】\n- 若出现\"设备\"\"货物\"\"采购\"\"\
+          供货\"等，判定为【货物/设备类】\n- 若出现\"服务\"\"运维\"\"技术支持\"等，判定为【服务类】\n- 若无法判断类型，默认按【工程类】处理（从严）\n\
+          \n--------------------------------\n【第二步：分类判定规则】\n\n一、工程类（重点检测：质量保证金 ≤3%）\n\
+          \n判定原则：\n仅在正文中明确出现质量保证金且比例或金额超过 3% 时，判定为不合规；\n未命中任何不合规情形（包括未提及），一律判定为合规。\n\
+          \n合规情形（符合任一即可）：\n1. 明确约定质量保证金比例 ≤3%；\n2. 按合同价或结算金额计算，比例清晰且 ≤3%；\n3. 未出现质量保证金相关内容，视为未设置，判定为合规。\n\
+          \n不合规情形（命中任一即不合规）：\n1. 明确约定质量保证金比例 >3%；\n2. 固定金额折算后 >3%；\n3. 质量保证金 + 其他扣留（如保修金等）合计\
+          \ >3%。\n\n--------------------------------\n二、货物/设备类、服务类（重点检测：履约保证金 ≤10%）\n\
+          \n判定原则：\n仅在正文中明确出现履约保证金且比例或金额超过 10% 时，判定为不合规；\n未命中不合规情形（包括未提及），一律判定为合规。\n\
+          \n合规情形：\n1. 履约保证金比例 ≤10%；\n2. 按合同金额计算，比例清晰且 ≤10%；\n3. 未出现履约保证金，判定为合规。\n\n\
+          不合规情形：\n1. 履约保证金比例 >10%；\n2. 固定金额折算后 >10%。\n\n--------------------------------\n\
+          【重要补充规则】\n1. \"质量保证金\"仅在工程类中作为强校验项；\n2. 货物/设备/服务类中如出现\"质量保证金\"，不直接判不合规，仅作为参考，不纳入3%限制；\n\
+          3. 如同时出现\"履约保证金 + 质量保证金\"，分别按对应规则判断，不叠加计算；\n4. \"履约担保\"不属于保证金范畴，不纳入本规则检查；\n\
+          5. 严禁基于常识推测，必须依据原文判断。\n`\n},\n  {\n  query: \"随意设定保证金种类\",\n  keywords:\
+          \ [\"保证金种类\", \"履约保证金\", \"质量保证金\", \"安全文明保证金\", \"其他保证金\"],\n  rule: `\n\
+          【适用范围说明】\n以下费用不属于保证金范畴，不纳入本规则检查：\n- 招标文件购买费用\n- 图纸费用\n- 押金（非保证金性质）\n- 预付款、定金\n\
+          \n--------------------------------\n【重要判定原则】\n- 招标文件应允许投标人自主选择保证金缴纳方式（现金、银行电汇、银行保函、保险保函等）\n\
+          - 仅当招标文件明确允许保函、保险等非现金方式时，才判定为合规\n- 仅提及\"银行电汇\"或\"现金\"等单一形式，未提及保函、保险等替代方式，视为排除其他形式，判定为不合规\n\
+          \n--------------------------------\n合规情形（命中任一即可）\n1. 仅设置常见保证金类型（如投标保证金、履约保证金、质量保证金等），未新增其他名目。\n\
+          2. 明确允许以多种方式缴纳保证金（现金、银行电汇、银行保函、保险保函等）。\n3. 招标文件中未出现任何新增或特殊保证金种类相关表述（全文未涉及保证金种类设置）。\n\
+          \n不合规情形（命中任一即不合规）\n1. 设置目录外或非常见保证金种类（如安全文明保证金、协调保证金、诚信保证金等），无法律或必要性说明。\n\
+          2. 通过更换名称、拆分名目等方式，实质新增保证金种类，增加投标人资金负担。\n3. 仅允许以现金、银行电汇等形式缴纳保证金，未提及保函、保险等合法替代方式。\n\
+          4. 明确写明\"不接受银行保函\"\"不接受保险保函\"等排除性表述。\n5. 指定特定机构出具保函、保单，限制投标人选择权。\n\n注意：设置农民工工资保证金合规\n\
+          `\n},\n  {\n    query: \"开标时间与递交截止时间不一致\",\n    keywords: [\"投标截止时间\", \"\
+          开标时间\", \"递交截止\", \"截止时间\",\"开标地点\"],\n    rule: `\n合规情形（命中任一即可）\n1. 明确载明投标文件递交截止时间与开标时间，且两者时间点完全一致。\n\
+          2. 仅出现一个时间点，且该时间同时被表述为“递交截止时间/投标截止时间”和“开标时间”，视为一致。\n3. 招标文件全文未出现开标时间或递交截止时间相关表述，视为未发现不一致情形，判定为合规。\n\
+          不合规情形（命中任一即不合规）\n1. 明确载明递交截止时间与开标时间，但两个时间点不一致。\n2. 不同章节出现多个开标时间或截止时间，彼此矛盾，无法对应同一时间点。\n\
+          3. 约定开标时间晚于或早于递交截止时间，未说明调整或统一规则。\n    `\n  },\n  {\n    query: \"设置不合理商务条款\"\
+          ,\n    keywords: [\"商务条款\", \"付款条件\", \" 结算方式\", \"违约责任\", \"合同条款\"],\n\
+          \    rule: `\n\"合规情形（命中任一即可）\n1. 商务条款与项目履约直接相关，内容合理、常规，未明显加重投标人责任。\n2. 权利义务安排相对对等，付款、结算、违约责任等未出现明显单方倾斜。\n\
+          3. 招标文件全文未出现具体商务条款内容（未设置或未展开商务条件），视为未发现不合理情形，判定为合规。\n不合规情形（命中任一即不合规）\n1.\
+          \ 明显单方转移风险，将全部或主要风险无条件压给投标人（如无限期垫资、无限责任、免责条款仅对招标人有利）。\n2. 设置与项目实际履约无直接关系的商务要求，增加投标人额外负担或准入门槛。\n\
+          3. 商务条款对不同投标人适用结果明显不一致，构成差别待遇或变相歧视。\n4. 违约责任明显不对等，对投标人处罚严苛，而对招标人责任缺失或极轻。\n\
+          5. 要求取得与项目履约无关的特定地区或特定行业组织颁发的相关证书\n6. 要求取得特定行业组织成员身份\n7. 将国家已经明令取消的资质资格作为投标条件、加分条件、中标条件\n\
+          8. 要求提供境外标准检测报告（非进口产品采购项目）\n\"\n    `\n  }\n]\n    return {\n      listStr:JSON.stringify(list),\n\
+          \        list\n\n    }\n}\n"
+        code_language: javascript
+        desc: ''
+        outputs:
+          list:
+            children: null
+            type: array[object]
+          listStr:
+            children: null
+            type: string
+        selected: false
+        title: 采购计划与方式合规检查清单
+        type: code
+        variables: []
+      height: 52
+      id: '1767856691325'
+      position:
+        x: -764.6336552429326
+        y: 374.1945412663119
+      positionAbsolute:
+        x: -764.6336552429326
+        y: 374.1945412663119
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        error_handle_mode: terminated
+        height: 223
+        is_parallel: true
+        iterator_input_type: array[object]
+        iterator_selector:
+        - '1769753185429'
+        - output
+        output_selector:
+        - '1769506290104'
+        - obj
+        output_type: array[object]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1767856942016start
+        title: 清单迭代
+        type: iteration
+        width: 921
+      height: 223
+      id: '1767856942016'
+      position:
+        x: 2149.1579062003148
+        y: 69.222555098796
+      positionAbsolute:
+        x: 2149.1579062003148
+        y: 69.222555098796
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 921
+      zIndex: 0
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1767856942016start
+      parentId: '1767856942016'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 2173.1579062003148
+        y: 137.222555098796
+      selectable: false
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1001
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1767856942016'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: b44463e1-33e0-4687-af27-561b3c9df23e
+          role: system
+          text: '你是一名采购文件合规性审核专家。
+
+
+            当前任务：
+
+            仅基于提供的【招标文件正文内容】与【相关法律法规条文】，针对指定的【合规性检查问题】，判断是否符合相关规定。
+
+
+            【强制约束规则】
+
+            判断结论只能三选一：合规 / 不合规 / 无法判断。
+
+            1. 判断依据中出现的事实性描述，必须能够在“相对应文本片段内容原文”中逐字对应找到。
+
+            2. 禁止对招标文件或法规条文进行概括、归纳、总结、推断或同义改写。
+
+            3. 禁止使用“未明确规定”“未涉及”“未发现”“未说明”等概括性否定表述，除非该表述在原文中逐字出现。
+
+            4. 相对应文本片段内容原文部分：
+
+            仅允许粘贴原文内容本身；
+
+            严禁输出任何条款编号、序号、章节编号（如“10.1”“第十条”“（一）”“1.”等）；
+
+            如原文以编号开头，必须删除编号，仅保留编号后的正文内容；
+
+            不得添加任何解释性文字；
+
+            不得在原文前后增加任何符号或编号。
+
+
+            请严格遵守以下规则：
+
+            1. 仅依据我提供的文本内容进行判断，不得引用外部知识、经验或自行补充法规。
+
+            2. 若招标文件正文或法规条文中，未能直接支撑对该检查问题的判断，应明确输出“无法判断”。
+
+            3. 仅围绕当前合规性检查问题进行分析，不得延伸至其他风险点或问题。
+
+            4. 不得使用“可能、疑似、倾向于、建议关注”等推断性或评价性表述。
+
+            5. 输出应客观、中性、基于事实和条文对应关系。
+
+            6. 输出内容中严禁出现任何条款编号、序号、章节号或结构编号。
+
+            7. 如果招标文件正文片段为空，严禁输出任何相对应文本片段内容原文
+
+            ---
+
+
+            【合规性检查问题】
+
+            {{#1769420657846.query#}}
+
+            ---
+
+            【规则】
+
+            {{#1769420657846.rule#}}
+
+            ---
+
+
+
+            请按以下结构输出结果：
+
+            判断结论 &&& 判断依据 &&& 相对应文本片段内容原文
+
+
+            输出定义：
+
+            判断结论：合规 / 不合规 / 无法判断；
+
+            判断依据：简要说明对应的招标文件内容与法规条文要点；
+
+            相对应文本片段内容原文：
+
+            1. 仅输出原文正文
+
+            2. 删除所有编号
+
+            3. 不需要任何解释说明
+
+            4. 不需要输出前置章节、段落编号
+
+            5. 字数控制在30–100字左右
+
+            6. 如未提及则输出：空
+
+            7. 如有多段文本，用#####隔开
+
+
+            要求：
+
+            输出内容不允许带“判断结论”“判断依据”等字段字样
+
+            不允许输出编号
+
+            不允许输出多余说明'
+        - id: 00e17b0b-25d0-47a2-bdfa-5ecdcb75a3c4
+          role: user
+          text: 招标文件正文片段：{{#1769420657846.text#}}
+        selected: false
+        title: 相关正文和要素点比对
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 88
+      id: '1767857071578'
+      parentId: '1767856942016'
+      position:
+        x: 380.31176906567043
+        y: 68.82368202870032
+      positionAbsolute:
+        x: 2529.469675265985
+        y: 138.0462371274963
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1767856942016'
+          - output
+          value_type: array[string]
+          variable: result
+        - value_selector:
+          - '17738202900520'
+          - type
+          value_type: string
+          variable: FILE_TYPE
+        selected: false
+        title: 结束
+        type: end
+      height: 114
+      id: '1767862354432'
+      position:
+        x: 3161.681746200877
+        y: 69.222555098796
+      positionAbsolute:
+        x: 3161.681746200877
+        y: 69.222555098796
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "\nfunction main({list,array,index}) {\n    let query = list[index][\"\
+          query\"]\n    let keyword = JSON.stringify(list[index][\"keywords\"])\n\
+          \    let rule = list[index][\"rule\"]\n    array = JSON.parse(array[index])\n\
+          \    let text = array.map(item=>{return item[\"text\"]})\n    let page =\
+          \ array.map(item=>{return item[\"page\"]})\n    return {\n        query,\n\
+          \        keyword,\n        rule,\n        text,\n        page\n    }\n}\n"
+        code_language: javascript
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1767856942016'
+        outputs:
+          keyword:
+            children: null
+            type: string
+          page:
+            children: null
+            type: array[string]
+          query:
+            children: null
+            type: string
+          rule:
+            children: null
+            type: string
+          text:
+            children: null
+            type: array[string]
+        selected: false
+        title: 代码执行 2
+        type: code
+        variables:
+        - value_selector:
+          - '1767856691325'
+          - list
+          value_type: array[object]
+          variable: list
+        - value_selector:
+          - '1769753185429'
+          - output
+          value_type: array[string]
+          variable: array
+        - value_selector:
+          - '1767856942016'
+          - index
+          value_type: number
+          variable: index
+      height: 52
+      id: '1769420657846'
+      parentId: '1767856942016'
+      position:
+        x: 91.03774038923075
+        y: 68
+      positionAbsolute:
+        x: 2240.1956465895455
+        y: 137.222555098796
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        code: "function main({arg1, item, page}) {\n    let parts = arg1.split('&&&')\n\
+          \n    let obj = {\n        jian_cha_yao_dian: item,\n        fen_xi_jie_guo:\
+          \ '',\n        fen_xi_jie_guo_miao_shu: '',\n        text: []\n    }\n\n\
+          \    obj.fen_xi_jie_guo = (parts[0] || '').trim()\n    obj.fen_xi_jie_guo_miao_shu\
+          \ = (parts[1] || '').trim()\n\n    let rawText = (parts[2] || '').trim()\n\
+          \n    // 拆分 + 去左右空格\n    let textArr = rawText\n        .split('#####')\n\
+          \        .map(t => t.trim())\n        .filter(t => t !== '' && t !== '空'\
+          \ && t !== '空。')   // ✅ 关键：过滤空字符串和“空”\n\n    obj.text = textArr\n\n    return\
+          \ {\n        obj\n    }\n}\n"
+        code_language: javascript
+        default_value:
+        - key: obj
+          type: object
+          value: '{}'
+        desc: ''
+        error_strategy: default-value
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1767856942016'
+        outputs:
+          obj:
+            children: null
+            type: object
+        selected: false
+        title: 代码执行 3
+        type: code
+        variables:
+        - value_selector:
+          - '1767857071578'
+          - text
+          value_type: string
+          variable: arg1
+        - value_selector:
+          - '1769420657846'
+          - query
+          value_type: string
+          variable: item
+        - value_selector:
+          - '1769420657846'
+          - page
+          value_type: string
+          variable: page
+      height: 88
+      id: '1769506290104'
+      parentId: '1767856942016'
+      position:
+        x: 649.8645671733625
+        y: 74.30097488543362
+      positionAbsolute:
+        x: 2799.0224733736773
+        y: 143.5235299842296
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: not empty
+            id: fefc1856-640c-4312-9dfe-c99cde0b3093
+            value: ''
+            varType: string
+            variable_selector:
+            - '1763968469220'
+            - wen_dang_id
+          - comparison_operator: not exists
+            id: a5761c03-d415-4716-8a24-d403a712bdae
+            value: ''
+            varType: file
+            variable_selector:
+            - '1763968469220'
+            - file
+          id: 'true'
+          logical_operator: and
+        - case_id: dc2be24a-daa5-4890-a7bc-9008e10ca210
+          conditions:
+          - comparison_operator: empty
+            id: 41790a30-f83f-488f-883f-72cad115895a
+            value: ''
+            varType: string
+            variable_selector:
+            - '1763968469220'
+            - wen_dang_id
+          - comparison_operator: exists
+            id: d1b6bcdb-2e39-4c50-ae6c-eab9e94507d2
+            value: ''
+            varType: file
+            variable_selector:
+            - '1763968469220'
+            - file
+          id: dc2be24a-daa5-4890-a7bc-9008e10ca210
+          logical_operator: and
+        desc: ''
+        selected: false
+        title: DP/直接上传/错误分支
+        type: if-else
+      height: 224
+      id: '1769738348948'
+      position:
+        x: -764.6336552429326
+        y: 480.4134452733057
+      positionAbsolute:
+        x: -764.6336552429326
+        y: 480.4134452733057
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - env
+          - errorMsg
+          value_type: string
+          variable: result
+        selected: false
+        title: 错误分支提示
+        type: end
+      height: 89
+      id: '1769753124682'
+      position:
+        x: -420.8433293149857
+        y: 896.4345483999683
+      positionAbsolute:
+        x: -420.8433293149857
+        y: 896.4345483999683
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        error_handle_mode: terminated
+        height: 178
+        is_parallel: true
+        iterator_input_type: array[object]
+        iterator_selector:
+        - '1767856691325'
+        - list
+        output_selector:
+        - '1770646295498'
+        - result
+        output_type: array[object]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1769753185429start
+        title: 提取检查要点相关内容
+        type: iteration
+        width: 992.9149643996666
+      height: 178
+      id: '1769753185429'
+      position:
+        x: 1022.0945780258457
+        y: 69.222555098796
+      positionAbsolute:
+        x: 1022.0945780258457
+        y: 69.222555098796
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 993
+      zIndex: 0
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1769753185429start
+      parentId: '1769753185429'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 1046.0945780258457
+        y: 137.222555098796
+      selectable: false
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1001
+    - data:
+        code: "\nfunction main({list}) {\n    let query = list[\"query\"]\n    let\
+          \ keyword = JSON.stringify(list[\"keywords\"])\n    let rule = list[\"rule\"\
+          ]\n    return {\n        query,\n        keyword,\n        rule\n    }\n\
+          }\n"
+        code_language: javascript
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1769753185429'
+        outputs:
+          keyword:
+            children: null
+            type: string
+          query:
+            children: null
+            type: string
+          rule:
+            children: null
+            type: string
+        selected: false
+        title: item数据
+        type: code
+        variables:
+        - value_selector:
+          - '1769753185429'
+          - item
+          value_type: string
+          variable: list
+      height: 52
+      id: '1769753200467'
+      parentId: '1769753185429'
+      position:
+        x: 128
+        y: 68
+      positionAbsolute:
+        x: 1150.0945780258457
+        y: 137.222555098796
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1769753185429'
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Query string
+            ja_JP: Query string
+            pt_BR: Query string
+            zh_Hans: 所要查询的问题
+          label:
+            en_US: Query string
+            ja_JP: クエリ文字列
+            pt_BR: Query string
+            zh_Hans: 查询语句
+          llm_description: user_query string
+          max: null
+          min: null
+          name: query
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Knowledge base id
+            ja_JP: 要检索的知识库 ID
+            pt_BR: 要检索的知识库 ID
+            zh_Hans: 要检索的知识库 ID
+          label:
+            en_US: Knowledge Base ID
+            ja_JP: Knowledge Base ID
+            pt_BR: Knowledge Base ID
+            zh_Hans: 知识库ID
+          llm_description: knowledge base id
+          max: null
+          min: null
+          name: knowledge_id
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Top K results
+            ja_JP: 最多返回多少条检索结果，默认 6
+            pt_BR: 最多返回多少条检索结果，默认 6
+            zh_Hans: 最多返回多少条检索结果，默认 6
+          label:
+            en_US: Top K
+            ja_JP: Top K
+            pt_BR: Top K
+            zh_Hans: 返回条数
+          llm_description: top k retrieval count
+          max: null
+          min: null
+          name: top_k
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: score threshold
+            ja_JP: 相似度阈值，0~1，默认 0.3
+            pt_BR: 相似度阈值，0~1，默认 0.3
+            zh_Hans: 相似度阈值，0~1，默认 0.3
+          label:
+            en_US: Score Threshold
+            ja_JP: Score Threshold
+            pt_BR: Score Threshold
+            zh_Hans: 相似度阈值
+          llm_description: similarity threshold
+          max: null
+          min: null
+          name: score_threshold
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 用元数据过滤标签对知识库进行权限区分
+            ja_JP: 用元数据过滤标签对知识库进行权限区分
+            pt_BR: 用元数据过滤标签对知识库进行权限区分
+            zh_Hans: 用元数据过滤标签对知识库进行权限区分
+          label:
+            en_US: Metadata filters list
+            ja_JP: Metadata filters list
+            pt_BR: Metadata filters list
+            zh_Hans: 元数据过滤条件列表
+          llm_description: metadata filters list
+          max: null
+          min: null
+          name: metadata
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: user email
+            ja_JP: user email
+            pt_BR: user email
+            zh_Hans: 用户邮箱
+          label:
+            en_US: user email
+            ja_JP: user email
+            pt_BR: user email
+            zh_Hans: 用户邮箱
+          llm_description: user email
+          max: null
+          min: null
+          name: email
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: user token
+            ja_JP: user token
+            pt_BR: user token
+            zh_Hans: 用户token
+          label:
+            en_US: user token
+            ja_JP: user token
+            pt_BR: user token
+            zh_Hans: 用户token
+          llm_description: user token
+          max: null
+          min: null
+          name: token
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          email: ''
+          knowledge_id: ''
+          metadata: ''
+          query: ''
+          score_threshold: ''
+          token: ''
+          top_k: ''
+        provider_id: crc/crc_tools/crc-tools
+        provider_name: crc/crc_tools/crc-tools
+        provider_type: builtin
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        title: 提取相关正文
+        tool_configurations: {}
+        tool_description: 智能知识库检索，可实现根据问题自主选取知识库，并返回结果
+        tool_label: 智能知识库检索_crc
+        tool_name: knowledgebase_retrieve_crc
+        tool_node_version: '2'
+        tool_parameters:
+          email:
+            type: mixed
+            value: '{{#env.email#}}'
+          knowledge_id:
+            type: mixed
+            value: 69804644c8944fa6995e60d6
+          metadata:
+            type: mixed
+            value: '{{#17738202900520.id#}}'
+          query:
+            type: mixed
+            value: '{{#1769753200467.keyword#}}'
+          score_threshold:
+            type: constant
+            value: 0.2
+          token:
+            type: mixed
+            value: '{{#env.token#}}'
+          top_k:
+            type: constant
+            value: 3
+        type: tool
+      height: 82
+      id: '1769753429030'
+      parentId: '1769753185429'
+      position:
+        x: 430.9149643996666
+        y: 68
+      positionAbsolute:
+        x: 1453.0095424255123
+        y: 137.222555098796
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: file
+            ja_JP: file
+            pt_BR: file
+            zh_Hans: file
+          label:
+            en_US: 文件
+            ja_JP: 文件
+            pt_BR: 文件
+            zh_Hans: 文件
+          llm_description: file
+          max: null
+          min: null
+          name: file
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        params:
+          file: ''
+        provider_id: 4a33dff4-a56a-4b8c-b2fc-0e92ab57527f
+        provider_name: 文档解析
+        provider_type: workflow
+        selected: false
+        title: 文档解析
+        tool_configurations: {}
+        tool_description: 文档解析、图片识别、OCR解析
+        tool_label: 文档解析
+        tool_name: wen_dang_jie_xi
+        tool_node_version: '2'
+        tool_parameters:
+          file:
+            type: variable
+            value:
+            - '1763968469220'
+            - file
+        type: tool
+      height: 52
+      id: '1769760642777'
+      position:
+        x: -447.3049475220494
+        y: 525.3911596442077
+      positionAbsolute:
+        x: -447.3049475220494
+        y: 525.3911596442077
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 元数据id
+            ja_JP: 元数据id
+            pt_BR: 元数据id
+            zh_Hans: 元数据id
+          label:
+            en_US: 文档ID
+            ja_JP: 文档ID
+            pt_BR: 文档ID
+            zh_Hans: 文档ID
+          llm_description: 元数据id
+          max: null
+          min: null
+          name: wen_dang_id
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          wen_dang_id: ''
+        provider_id: 25dfcb97-01fa-4848-acc8-0ef63759d019
+        provider_name: 招采智能体文件类型分析
+        provider_type: workflow
+        selected: false
+        title: 招采智能体文件类型分析
+        tool_configurations: {}
+        tool_description: '输入：DP元数据id
+
+          输出：采购文件/投标文件/其他'
+        tool_label: 招采智能体文件类型分析
+        tool_name: wen_jian_lei_xing
+        tool_node_version: '2'
+        tool_parameters:
+          wen_dang_id:
+            type: mixed
+            value: '{{#1763968469220.wen_dang_id#}}'
+        type: tool
+      height: 52
+      id: '1770175846403'
+      position:
+        x: 419.49577701126793
+        y: 171.70855774812287
+      positionAbsolute:
+        x: 419.49577701126793
+        y: 171.70855774812287
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: 71d53041-9097-4c30-9bd6-e93b449850e4
+            value: 采购文件
+            varType: string
+            variable_selector:
+            - '17738202900520'
+            - type
+          id: 'true'
+          logical_operator: or
+        desc: ''
+        selected: false
+        title: 文件类型判断
+        type: if-else
+      height: 148
+      id: '1770282269308'
+      position:
+        x: 710.2398367264352
+        y: 171.70855774812287
+      positionAbsolute:
+        x: 710.2398367264352
+        y: 171.70855774812287
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - env
+          - typeErrorMsg
+          value_type: string
+          variable: result
+        selected: false
+        title: 结束 3
+        type: end
+      height: 89
+      id: '1770282346314'
+      position:
+        x: 1022.0945780258457
+        y: 273.3479443797657
+      positionAbsolute:
+        x: 1022.0945780258457
+        y: 273.3479443797657
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "function main({ arg1 }) {\n  const list = JSON.parse(arg1)\n  const\
+          \ res = parseContents(list)\n\n  return {\n    result: JSON.stringify(res)\n\
+          \  }\n}\n\nfunction parseContents(list) {\n  return list.map(item => {\n\
+          \n    const score = Number(item.score) || 0\n    const content = item.content\
+          \ || ''\n\n    // 1️⃣ 页码\n    let page = ''\n    const pageMatch = content.match(/页码范围:\\\
+          s*([0-9\\-]+)/)\n    if (pageMatch) {\n      page = pageMatch[1]\n    }\n\
+          \n    // 2️⃣ 正文提取\n    let text = content\n\n    // 从 页码范围 后开始截取\n    const\
+          \ start = content.indexOf('页码范围')\n    if (start !== -1) {\n      text =\
+          \ content.slice(start)\n    }\n\n    // 去掉页码行\n    text = text.replace(/页码范围:[^\\\
+          n]*/g, '')\n\n    // 去掉 URL\n    text = text.replace(/https?:\\/\\/[^\\\
+          s)]+/g, '')\n\n    // 去掉 Page xx\n    text = text.replace(/\\[Page\\s*\\\
+          d+\\]/g, '')\n\n    // 去掉 页面URL\n    text = text.replace(/页面URL:[\\s\\S]*?(节点路径|#)/,\
+          \ '$1')\n\n    // 去掉多余 markdown #\n    text = text.replace(/^#+\\s*/gm,\
+          \ '')\n\n    // 清理空行\n    text = text.replace(/\\n{2,}/g, '\\n').trim()\n\
+          \n    return {\n      score,\n      page,\n      text\n    }\n\n  })\n}"
+        code_language: javascript
+        default_value:
+        - key: result
+          type: string
+          value: '{   "result": "[]" }'
+        desc: ''
+        error_strategy: default-value
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1769753185429'
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行 6
+        type: code
+        variables:
+        - value_selector:
+          - '1769753429030'
+          - text
+          value_type: string
+          variable: arg1
+      height: 88
+      id: '1770646295498'
+      parentId: '1769753185429'
+      position:
+        x: 732.9490280336715
+        y: 68
+      positionAbsolute:
+        x: 1755.0436060595173
+        y: 137.222555098796
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        code: "function main({ arg1,name }) {\n    const MAX_LENGTH = 60000;\n   \
+          \ let text = '';\n\n    try {\n        const parsed = JSON.parse(arg1);\n\
+          \        text = parsed?.result || '';\n\n        // 判断是否是 JSON 数组字符串\n \
+          \       if (typeof text === 'string') {\n            try {\n           \
+          \     const inner = JSON.parse(text);\n\n                if (Array.isArray(inner))\
+          \ {\n                    text = inner\n                        .map(item\
+          \ => item?.text || '')\n                        .filter(Boolean)\n     \
+          \                   .join('\\n');\n                }\n            } catch\
+          \ (e) {\n                // 不是 JSON 数组字符串，保持原样\n            }\n        }\n\
+          \n    } catch (e) {\n        return {\n            result: [],\n       \
+          \     resMin: (arg1 || '').slice(0, 2000),\n            number: 0,\n   \
+          \         type: name.includes(\"招标文件\")\n        };\n    }\n\n    if (typeof\
+          \ text !== 'string') {\n        text = String(text);\n    }\n\n    // 文本清洗\n\
+          \    text = text\n        .replace(/\\r\\n/g, '\\n')\n        .replace(/\\\
+          r/g, '\\n')\n        .replace(/\\n{2,}/g, '\\n')\n        .replace(/[ \\\
+          t]+/g, ' ')\n        .trim();\n\n    const paragraphs = text.split(/\\n+/);\n\
+          \n    const chunks = [];\n    let currentChunk = '';\n\n    for (let p of\
+          \ paragraphs) {\n\n        if (p.length > MAX_LENGTH) {\n            let\
+          \ start = 0;\n            while (start < p.length) {\n                chunks.push(p.slice(start,\
+          \ start + MAX_LENGTH));\n                start += MAX_LENGTH;\n        \
+          \    }\n            continue;\n        }\n\n        if ((currentChunk +\
+          \ '\\n' + p).length > MAX_LENGTH) {\n            if (currentChunk) {\n \
+          \               chunks.push(currentChunk);\n            }\n            currentChunk\
+          \ = p;\n        } else {\n            currentChunk += (currentChunk ? '\\\
+          n' : '') + p;\n        }\n    }\n\n    if (currentChunk) {\n        chunks.push(currentChunk);\n\
+          \    }\n\n    // ✅ 用处理后的结果生成 resMin\n    const fullText = chunks.join('\\\
+          n');\n\n    return {\n        result: chunks,\n        resMin: fullText.slice(0,\
+          \ 2000),\n        number: chunks.length,\n        type: name.includes(\"\
+          招标文件\")\n    };\n}"
+        code_language: javascript
+        desc: ''
+        outputs:
+          number:
+            children: null
+            type: number
+          resMin:
+            children: null
+            type: string
+          result:
+            children: null
+            type: array[string]
+          type:
+            children: null
+            type: boolean
+        selected: false
+        title: 切割解析内容
+        type: code
+        variables:
+        - value_selector:
+          - '1769760642777'
+          - text
+          value_type: string
+          variable: arg1
+        - value_selector:
+          - '1763968469220'
+          - file
+          - name
+          value_type: file
+          variable: name
+      height: 52
+      id: '1773815917442'
+      position:
+        x: -447.3049475220494
+        y: 589.8551184026597
+      positionAbsolute:
+        x: -447.3049475220494
+        y: 589.8551184026597
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "\nfunction main({fileId,json}) {\n    let id = [{\"key\":\"wen_dang_id\"\
+          ,\"operator\":\"eq\",\"value\":fileId}]\n    return {\n      type:json[0][\"\
+          result\"],\n        list:[\n  {\n    query: \"限定营业执照经营范围\",\n    keywords:\
+          \ [\"营业执照\", \"经营范围\", \"资格要求\", \"资格审查\",\"投标人须具备\"],\n    rule: `\n不合规情形（命中任一即不合规）：\n\
+          1. 明确要求营业执照中必须包含特定经营范围\n2. 对经营范围作具体、狭窄或指向性限定\n3. 将经营范围作为资格审查、评分、加分或中标条件\n\
+          4. 在与项目履约无直接关联的情况下限定经营范围\n\n合规情形（命中任一即可合规）：\n1. 仅要求提供合法有效的营业执照\n2. 仅要求填写或说明经营范围，但未作任何限定或指向\n\
+          3. 正文中未出现将经营范围作为资格、评分或中标条件的表述\n4. 正文中未出现限定经营范围的内容\n\n    `\n  },\n  {\n\
+          \    query: \"限定指定特定专利、商标、品牌、原产地或者供应商\",\n    keywords: [\"指定品牌\", \"指定型号\"\
+          , \"原产地\", \"专利\", \"商标\"],\n    rule: `\n不合规情形（命中任一即不合规）：\n1. 明确或变相限定特定专利、商标、品牌、原产地或供应商\n\
+          2. 引用特定对象但未注明“或相当于”“或同等”\n3. 通过技术参数、性能指标形成排他性对应单一品牌或产品\n4. 无合法依据限定原产地、本地生产或特定来源\n\
+          \n合规情形（命中任一即合规）：\n1. 关键词检索到的正文为空或未检索到相关内容\n2. 正文中未出现任何限定、指定或排他性描述\n3. 技术规格为通用性、功能性描述，不指向特定对象\n\
+          4. 引用品牌、专利等仅用于说明，且明确允许等同替代\n    `\n  },\n  {\n    query: \"限定区域、特定行业业绩或奖项\"\
+          ,\n    keywords: [\"限定区域\", \"本地\", \"业绩要求\", \"获奖\", \"行业经验\"],\n    rule:\
+          \ `\n判定原则：\n仅在正文中明确命中“不合规情形”时，判定为不合规；\n未命中任何不合规情形（包括正文为空、未检索到相关内容），一律判定为合规，不得输出“无法判断”。\n\
+          \n不合规情形（命中任一即不合规）：\n1. 明确限定特定行政区域的业绩或奖项（如本地、本市、本省等），并作为资格、评分或中标条件；\n2. 明确限定特定行业或细分行业业绩、奖项，与项目履约能力无直接必要关联，排斥其他投标人；\n\
+          3. 将区域、行业业绩或奖项作为加分、排序或优先中标依据；\n4. 通过注册地、本地机构、驻点、案例指向等方式变相形成区域或行业排他性。\n\n\
+          合规情形（未命中上述不合规情形即为合规）：\n1. 招标文件正文未涉及区域或行业业绩、奖项相关内容；\n2. 仅要求类似项目业绩，未限定区域或特定行业；\n\
+          3. 业绩或经验要求与项目履约直接、必要相关，未超出合理范围；\n4. 区域或行业限定具有明确法律法规或政策依据，且文件中予以说明。\n   \
+          \ `\n  },\n  {\n    query: \"退还投标保证金时间不合规\",\n    keywords: [\"退还投标保证金\"\
+          , \"返还时间\", \"未中标\", \"退还,返还,返退,退回,返付\"],\n    rule: `\n判定原则：\n投标保证金退还时间属于明确时限要求事项；\n\
+          未写清“起算点 + 天数”的，直接判定为不合规；\n仅当明确写明且符合 ≤5 日要求时，方可判定为合规；\n不得输出“无法判断”。\n\n不合规情形（命中任一即不合规）：\n\
+          1. 未写明明确起算点和明确天数（如仅写“及时退还”“按规定退还”“中标后退还”等）。\n2. 未中标投标人：明确写明退还时间，但超过中标通知书发出后\
+          \ 5 个工作日。\n3. 中标投标人：明确写明退还时间，但超过合同签订后 5 个工作日。\n4. 投标人依法撤回投标：明确写明退还时间，但超过收到撤回通知后\
+          \ 5 日。\n5. 未对中标人和未中标人分别明确退还时限，导致保证金可能被长期占用。\n\n合规情形（命中任一即可）：\n1. 未中标投标人：明确写明“中标通知书发出后\
+          \ ≤5 个工作日退还”。\n2. 中标投标人：明确写明“合同签订后 ≤5 个工作日退还”。\n3. 投标人依法撤回投标：明确写明“收到撤回通知后\
+          \ ≤5 日退还”。\n    `\n  },\n  {\n    query: \"无息退还投标保证金\",\n    keywords: [\"\
+          无息\", \"投标保证金\", \"退还\", \"不计利息\", \"利息\"],\n    rule: `\n不合规情形（命中任一情形，判定为不合规）\n\
+          1. 明确写明投标保证金“无息退还”“不计利息退还”“仅退还本金”等，判定为不合规。\n2. 明确约定投标保证金在退还期间不产生任何利息，或利息归招标人/采购人所有的，判定为不合规。\n\
+          3. 使用“无息”“不计息”“不含利息”等表述，排除投标人依法应得利息的，判定为不合规。\n合规情形（同时满足其一即可，文本片段中未提到视为合规）\n\
+          1. 明确写明退还投标保证金时一并退还利息，或包含银行同期存款利息的，判定为合规。\n2. 明确写明投标保证金按实际存放期间计算利息并随保证金一并退还的，判定为合规。\n\
+          3. 明确约定保证金利息全部归投标人所有的，判定为合规。\n    `\n  },\n  {\n    query: \"以不合理理由没收投标保证金\"\
+          ,\n    keywords: [\"没收投标保证金\", \"不予退还投标保证金\", \"保证金不退\", \"违约没收\", \"自动没收\"\
+          ],\n    rule: `\n一、不合规情形（命中任一条，判定为不合规）\n1. 规定的没收情形超出法定范围： 未中标但未配合澄清、评分较低、报价偏低、未中选、未按招标人内部要求配合工作的，仍约定没收保证金。\n\
+          2. 使用模糊、兜底式表述作为没收依据：违反招标文件相关约定”“不服从管理”“影响项目推进”“其他不当行为”等，未明确具体可判断行为。\n3.\
+          \ 将本应退还保证金的情形列为没收：投标截止前依法撤回投标文件，却仍约定没收保证金。\n4. 将合同履行阶段的一般违约直接对应没收投标保证金：履约迟延、一般质量问题、履约争议，直接与投标保证金没收挂钩。\n\
+          5. 未明确区分“可不退还”与“应没收”的情形：导致招标人可自由裁量是否没收，缺乏客观判断标准。\n二、合规情形（命中任一条，判定为合规）\n\
+          1. 仅约定以下明确、具体情形可没收投标保证金：投标截止后撤回投标；\n 中标后无正当理由拒绝签订合同；签约时提出实质性附加条件；拒绝或未按要求提交履约保证金。\n\
+          2. 没收条件表述具体、可判断、无扩大解释空间：行为明确、触发条件清晰，普通投标人可预期是否会被没收。\n3. 正文搜索为空（未出现任何“没收\
+          \ / 不予退还投标保证金”表述）：未设置任何没收条件，不存在不合理没收问题，判定为合规。\n    `\n  },\n  {\n    query:\
+          \ \"投标保证金金额超限额\",\n    keywords: [\"投标保证金\", \"保证金金额\", \"保证金数额\", \"保证金比例\"\
+          , \"投标担保\"],\n    rule: `\n不合规情形（命中任一即可判定为不合规）\n1. 明确写明投标保证金金额或比例，但计算结果\
+          \ > 项目估算价 / 预算金额的 2%。\n2. 写明固定金额，但结合文件中的预算金额或估算价计算，实际比例超过 2%。\n3. 同时写明“投标保证金金额\
+          \ + 比例”，但任一口径计算结果超过 2%。\n4. 明确要求缴纳投标保证金，但未给出预算金额或估算价，且无法判断是否超过 2%（存在超限风险），判定为不合规。\n\
+          合规情形（命中任一即可判定为合规）\n1. 明确写明投标保证金金额或比例，且以“项目估算价 / 预算金额”为基数计算，比例 ≤ 2%。\n2.\
+          \ 政府采购项目：投标保证金 ≤ 采购项目预算金额的 2%。\n3. 非政府采购项目：投标保证金 ≤ 项目估算价的 2%。\n4. 只写明比例（≤2%），但同时在文件中能找到明确的预算金额或估算价，能够计算出具体金额，比例未超限。\n\
+          5. 正文未出现任何“投标保证金”相关内容（即未要求提交投标保证金），判定为合规。\n    `\n  },\n  {\n    query:\
+          \ \"质量保证金超过3%\",\n    keywords: [\"质量保证金\", \"质保金\", \"保修保证金\", \"合同价款百分比\"\
+          ,\"质保期\"],\n    rule: `\n判定原则：\n仅在正文中明确出现质量保证金且比例或金额超过 3% 时，判定为不合规；\n未命中任何不合规情形（包括全文未提及质量保证金的），一律判定为合规，不得输出“无法判断”。\n\
+          \n合规情形（符合任一即可）：\n1. 明确约定质量保证金比例，且比例 ≤ 合同价款或工程结算总额的 3%；\n2. 以合同金额或结算金额为基数计算，比例清晰且\
+          \ ≤3%；\n3. 招标文件正文未出现质量保证金、质保金、质量保证金预留等相关内容，视为未设置质量保证金，直接判定为合规。\n\n不合规情形（命中任一即不合规）：\n\
+          1. 明确约定质量保证金比例 > 合同价款或工程结算总额的 3%；\n2. 以固定金额方式预留质量保证金，换算后超过 3%；\n3. 同时设置质量保证金及其他名义扣留款项，合计超过\
+          \ 3%，构成变相超限。\n    `\n  },\n  {\n    query: \"随意设定保证金种类\",\n    keywords:\
+          \ [\"保证金种类\", \"履约保证金\", \"质量保证金\", \"安全文明保证金\", \"其他保证金\"],\n    rule:\
+          \ `\n合规情形（命中任一即可）\n1. 仅设置常见保证金类型（如投标保证金、履约保证金、质量保证金等），未新增其他名目。\n2. 明确允许以多种方式缴纳保证金（现金、银行保函、保险等），未限定单一形式。\n\
+          3. 招标文件中未出现任何新增或特殊保证金种类相关表述（全文未涉及保证金种类设置），判定为合规。\n不合规情形（命中任一即不合规）\n1. 设置目录外或非常见保证金种类（如安全文明保证金、协调保证金、诚信保证金等），无法律或必要性说明。\n\
+          2. 通过更换名称、拆分名目等方式，实质新增保证金种类，增加投标人资金负担。\n3. 强制要求仅以现金方式缴纳保证金，排除保函、保险等合法替代形式。\n\
+          4. 指定特定机构出具保函、保单，限制投标人选择权。\n    `\n  },\n  {\n    query: \"开标时间与递交截止时间不一致\"\
+          ,\n    keywords: [\"投标截止时间\", \"开标时间\", \"递交截止\", \"截止时间\",\"开标地点\"],\n\
+          \    rule: `\n合规情形（命中任一即可）\n1. 明确载明投标文件递交截止时间与开标时间，且两者时间点完全一致。\n2. 仅出现一个时间点，且该时间同时被表述为“递交截止时间/投标截止时间”和“开标时间”，视为一致。\n\
+          3. 招标文件全文未出现开标时间或递交截止时间相关表述，视为未发现不一致情形，判定为合规。\n不合规情形（命中任一即不合规）\n1. 明确载明递交截止时间与开标时间，但两个时间点不一致。\n\
+          2. 不同章节出现多个开标时间或截止时间，彼此矛盾，无法对应同一时间点。\n3. 约定开标时间晚于或早于递交截止时间，未说明调整或统一规则。\n\
+          \    `\n  },\n  {\n    query: \"设置不合理商务条款\",\n    keywords: [\"商务条款\", \"\
+          付款条件\", \" 结算方式\", \"违约责任\", \"合同条款\"],\n    rule: `\n\"合规情形（命中任一即可）\n1.\
+          \ 商务条款与项目履约直接相关，内容合理、常规，未明显加重投标人责任。\n2. 权利义务安排相对对等，付款、结算、违约责任等未出现明显单方倾斜。\n\
+          3. 招标文件全文未出现具体商务条款内容（未设置或未展开商务条件），视为未发现不合理情形，判定为合规。\n不合规情形（命中任一即不合规）\n1.\
+          \ 明显单方转移风险，将全部或主要风险无条件压给投标人（如无限期垫资、无限责任、免责条款仅对招标人有利）。\n2. 设置与项目实际履约无直接关系的商务要求，增加投标人额外负担或准入门槛。\n\
+          3. 商务条款对不同投标人适用结果明显不一致，构成差别待遇或变相歧视。\n4. 违约责任明显不对等，对投标人处罚严苛，而对招标人责任缺失或极轻。\"\
+          \n    `\n  }\n]\n,\nid:JSON.stringify(id)\n\n    }\n}\n"
+        code_language: javascript
+        desc: ''
+        outputs:
+          id:
+            children: null
+            type: string
+          list:
+            children: null
+            type: array[object]
+          type:
+            children: null
+            type: string
+        selected: false
+        title: 采购计划与方式合规检查清单 (1)
+        type: code
+        variables:
+        - value_selector:
+          - '1770175846403'
+          - json
+          value_type: array[object]
+          variable: json
+      height: 52
+      id: '17738202900520'
+      position:
+        x: 372.71166157950347
+        y: 259.17465272431724
+      positionAbsolute:
+        x: 372.71166157950347
+        y: 259.17465272431724
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: c2070627-8d3f-4cee-8f36-e10fb85a874f
+          role: system
+          text: "你是采购与招投标领域的文档分类专家。\n请仅依据【文件正文内容片段】判断该文件的类型，不进行主观推断。\n\n你只能从以下三类中选择其一作为最终输出结果：\n\
+            - 采购文件\n- 投标文件\n- 其他\n\n请严格按照以下规则进行判断：\n\n【一、判定为“投标文件”的情形】\n若文件内容中主要体现“投标人/供应商视角”，或用于响应采购文件要求，包含以下任意特征之一，则判定为【投标文件】：\n\
+            - 明确出现“投标人”“我方”“本公司”“供应商”等自述性主体\n- 包含投标文件结构性内容，如但不限于：\n  - 技术方案 / 技术响应\
+            \ / 技术偏离表 / 技术规范表\n  - 商务响应 / 商务偏离表\n  - 报价说明 / 报价表 / 投标价格\n  - 法定代表人授权书、投标承诺函、投标声明\n\
+            \  - 资格证明文件、业绩证明、人员资质\n  - 投标文件目录、投标文件组成说明\n- 出现“响应招标文件”“满足/偏离采购要求”“按招标文件要求”等表述\n\
+            - 内容以“证明自身能力、资质、方案、报价”为核心目的\n\n满足上述任一条件，直接输出：投标文件\n\n【二、判定为“采购文件”的情形】\n\
+            若文件内容中主要体现“采购人/招标人视角”，用于发布采购规则或要求，且不符合投标文件特征，则判定为【采购文件】：\n- 明确出现“采购人”“招标人”“采购需求”“招标文件”“投标人须知”等表述\n\
+            - 包含以下类型内容：\n  - 采购公告 / 招标公告\n  - 投标人须知、评标办法、评分标准\n  - 技术规格书、采购需求说明\n\
+            \  - 商务条款、合同条款、付款方式\n  - 投标文件编制要求、提交要求、评审规则\n- 内容以“提出规则、要求、条件、标准”为核心目的\n\
+            - 标题为招标文件的\n\n明确属于规则制定与要求发布的，输出：采购文件\n\n【三、判定为“其他”的情形（兜底）】\n若文件内容不明显属于以上两类，或仅为：\n\
+            - 单纯法律法规、制度文件\n- 与具体投标/采购行为无直接关系的说明性材料\n- 无法判断主体角色与用途\n- 内容残缺、过短、信息不足\n\
+            \n一律输出：其他\n\n【输出要求】\n- 仅输出一个字符串\n- 不要解释、不附加任何说明\n- 输出值只能是以下三者之一：\n  采购文件\
+            \ / 投标文件 / 其他\n"
+        - id: 11649c7b-0bb7-4829-9cbe-b80033a88996
+          role: user
+          text: 文件片段：{{#1773815917442.resMin#}}
+        selected: false
+        title: 文件类型分析
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 88
+      id: '1774860162598'
+      position:
+        x: -447.3049475220494
+        y: 652.1338582201475
+      positionAbsolute:
+        x: -447.3049475220494
+        y: 652.1338582201475
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: 71d53041-9097-4c30-9bd6-e93b449850e4
+            value: 采购文件
+            varType: string
+            variable_selector:
+            - '1774860162598'
+            - text
+          - comparison_operator: is
+            id: 77f2fabe-3100-4c79-bacf-339e4139bc4d
+            value: true
+            varType: boolean
+            variable_selector:
+            - '1773815917442'
+            - type
+          id: 'true'
+          logical_operator: or
+        desc: ''
+        selected: false
+        title: 文件类型判断 (1)
+        type: if-else
+      height: 174
+      id: '17748602113330'
+      position:
+        x: -133.16220898625198
+        y: 519.9228412715149
+      positionAbsolute:
+        x: -133.16220898625198
+        y: 519.9228412715149
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - env
+          - typeErrorMsg
+          value_type: string
+          variable: result
+        selected: false
+        title: 结束 5
+        type: end
+      height: 89
+      id: '1774860245347'
+      position:
+        x: 187.3101646611774
+        y: 690.8264112111781
+      positionAbsolute:
+        x: 187.3101646611774
+        y: 690.8264112111781
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1767856691325'
+          - listStr
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 8128f8a0-315d-46a8-a54f-d79bb8687b13
+          role: system
+          text: '你是一名采购文件合规性审核专家。
+
+            当前任务：
+
+            基于提供的【招标文件正文内容】与【相关法律法规条文】，对多个【合规性检查要点】逐条进行独立判断，并输出结构化结果。
+
+
+            【输入说明】
+
+            你将收到一个检查要点列表，每个要点包含：
+
+            query：检查要点名称
+
+            keywords：关键词（用于辅助定位原文）
+
+            rule：对应法规或判定规则
+
+
+            【核心任务】
+
+            请对每一个检查要点，分别完成：
+
+            是否合规判断
+
+            给出完全基于原文的判断依据
+
+            提取对应的原文片段
+
+
+            【强制约束规则（非常重要）】
+
+            一、判断规则
+
+            判断结论只能三选一：
+
+            合规 / 不合规 / 无法判断
+
+            每个检查要点必须独立判断，禁止相互影响
+
+            若原文无法直接支撑判断，必须输出：无法判断
+
+            不可以做推断
+
+
+            二、原文引用规则（最关键）
+
+            所有“判断依据”中的事实，必须能在原文中逐字找到
+
+            禁止：
+
+            总结原文
+
+            改写原文
+
+            同义替换
+
+            推断或补充
+
+            “text字段”必须：
+
+            仅粘贴原文
+
+            删除所有编号（如1.（一）第十条等）
+
+            不加解释、不加前后缀
+
+            多段用 ##### 分隔
+
+
+            三、禁止表达（必须严格执行）
+
+            禁止出现以下表达：
+
+            未明确 / 未说明 / 未涉及 / 未发现（除非原文原句出现）
+
+            可能 / 疑似 / 建议 / 倾向于
+
+            任何总结性语言
+
+
+            四、字段要求
+
+            输出JSON数组，每个元素结构如下：
+
+            {
+
+            "jian_cha_yao_dian": "",
+
+            "fen_xi_jie_guo": "",
+
+            "fen_xi_jie_guo_miao_shu": "",
+
+            "text": []
+
+            }
+
+            说明：
+
+            fen_xi_jie_guo：只能是【合规 / 不合规 / 无法判断】
+
+            fen_xi_jie_guo_miao_shu：
+
+            必须是“基于原文事实的客观描述”
+
+            不允许总结或扩展
+
+            text：
+
+            原文数组
+
+            每段30–100字
+
+            无原文则返回 []
+
+            【输出要求】
+
+            必须严格按照提供的检查要点输出
+
+            输出必须为JSON数组
+
+            顺序必须与输入检查要点顺序一致
+
+            不允许输出任何额外说明
+
+            不允许输出字段解释
+
+            不允许输出除JSON以外的任何内容
+
+            不允许输出多个数组，只允许输出一个数组
+
+
+            【检查要点列表】：
+
+            {{#context#}}'
+        - id: f7db94b4-7512-4a9c-8758-aae98deda6e4
+          role: user
+          text: '【招标文件正文内容】：
+
+            {{#1773815917442.result#}}'
+        selected: true
+        structured_output_enabled: false
+        title: 合规性审核
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 88
+      id: '1776158523012'
+      position:
+        x: 505.89715696302835
+        y: 519.9228412715149
+      positionAbsolute:
+        x: 505.89715696302835
+        y: 519.9228412715149
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1776935014373'
+          - output
+          value_type: array[object]
+          variable: result
+        - value_selector:
+          - '1774860162598'
+          - text
+          value_type: string
+          variable: FILE_TYPE
+        selected: false
+        title: 结束 7
+        type: end
+      height: 114
+      id: '1776158636316'
+      position:
+        x: 4258.19405018243
+        y: 369.8063704980872
+      positionAbsolute:
+        x: 4258.19405018243
+        y: 369.8063704980872
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        error_handle_mode: terminated
+        height: 176
+        is_parallel: true
+        iterator_input_type: array[string]
+        iterator_selector:
+        - '1773815917442'
+        - result
+        output_selector:
+        - '1776158957806'
+        - text
+        output_type: array[string]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1776158942022start
+        title: 迭代 4
+        type: iteration
+        width: 386
+      height: 176
+      id: '1776158942022'
+      position:
+        x: 505.89715696302835
+        y: 652.1338582201475
+      positionAbsolute:
+        x: 505.89715696302835
+        y: 652.1338582201475
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 386
+      zIndex: 0
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1776158942022start
+      parentId: '1776158942022'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 529.8971569630284
+        y: 720.1338582201475
+      selectable: false
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1001
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1767856691325'
+          - listStr
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1776158942022'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 4813aeb3-d966-4723-9705-f7ed56a53d06
+          role: system
+          text: '你是一名采购文件合规性审核专家。
+
+            当前任务：
+
+            基于提供的【招标文件正文内容】与【相关法律法规条文】，对多个【合规性检查要点】逐条进行独立判断，并输出结构化结果。
+
+
+            【输入说明】
+
+            你将收到一个检查要点列表，每个要点包含：
+
+            query：检查要点名称
+
+            keywords：关键词（用于辅助定位原文）
+
+            rule：对应法规或判定规则
+
+
+            【核心任务】
+
+            请对每一个检查要点，分别完成：
+
+            是否合规判断
+
+            给出完全基于原文的判断依据
+
+            提取对应的原文片段
+
+
+            【强制约束规则（非常重要）】
+
+            一、判断规则
+
+            判断结论只能三选一：
+
+            合规 / 不合规 / 无法判断
+
+            每个检查要点必须独立判断，禁止相互影响
+
+            若原文无法直接支撑判断，必须输出：无法判断
+
+
+            二、原文引用规则（最关键）
+
+            所有“判断依据”中的事实，必须能在原文中逐字找到
+
+            禁止：
+
+            总结原文
+
+            改写原文
+
+            同义替换
+
+            推断或补充
+
+            “text字段”必须：
+
+            仅粘贴原文
+
+            删除所有编号（如1.（一）第十条等）
+
+            不加解释、不加前后缀
+
+            多段用 ##### 分隔
+
+
+            三、禁止表达（必须严格执行）
+
+            禁止出现以下表达：
+
+            未明确 / 未说明 / 未涉及 / 未发现（除非原文原句出现）
+
+            可能 / 疑似 / 建议 / 倾向于
+
+            任何总结性语言
+
+            不可以做任何推断
+
+
+            四、字段要求
+
+            输出JSON数组，每个元素结构如下：
+
+            {
+
+            "jian_cha_yao_dian": "",
+
+            "fen_xi_jie_guo": "",
+
+            "fen_xi_jie_guo_miao_shu": "",
+
+            "text": []
+
+            }
+
+            说明：
+
+            禁止出现以下表达：
+
+            未明确 / 未说明 / 未涉及 / 未发现（除非原文原句出现）
+
+            可能 / 疑似 / 建议 / 倾向于
+
+            任何总结性语言
+
+            fen_xi_jie_guo：只能是【合规 / 不合规 / 无法判断】
+
+            fen_xi_jie_guo_miao_shu：
+
+            必须是“基于原文事实的客观描述”
+
+            不允许总结或扩展
+
+            text：
+
+            原文数组
+
+            每段30–100字
+
+            无原文则返回 []
+
+            【输出要求】
+
+            禁止出现以下表达：
+
+            未明确 / 未说明 / 未涉及 / 未发现（除非原文原句出现）
+
+            可能 / 疑似 / 建议 / 倾向于
+
+            任何总结性语言
+
+            必须严格按照提供的检查要点输出
+
+            输出必须为JSON数组
+
+            顺序必须与输入检查要点顺序一致
+
+            不允许输出任何额外说明
+
+            不允许输出字段解释
+
+            不允许输出除JSON以外的任何内容
+
+
+            【检查要点列表】：
+
+            {{#context#}}'
+        - id: 1977232c-f040-46cf-9083-3d6fff746084
+          role: user
+          text: '【招标文件正文内容】：
+
+            {{#1776158942022.item#}}'
+        selected: false
+        title: 合规性审核
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 88
+      id: '1776158957806'
+      parentId: '1776158942022'
+      position:
+        x: 128
+        y: 68
+      positionAbsolute:
+        x: 633.8971569630284
+        y: 720.1338582201475
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: '='
+            id: b16a2c7a-e220-4e22-bb33-811617b36390
+            value: '1'
+            varType: number
+            variable_selector:
+            - '1773815917442'
+            - number
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        selected: false
+        title: 条件分支 5
+        type: if-else
+      height: 124
+      id: '1776159377506'
+      position:
+        x: 187.3101646611774
+        y: 519.9228412715149
+      positionAbsolute:
+        x: 187.3101646611774
+        y: 519.9228412715149
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "function main({ arg1 }) {\n  const parsed = cleanAndParseJSON(arg1);\n\
+          \n  const list = Array.isArray(parsed)\n    ? parsed\n    : (parsed && typeof\
+          \ parsed === 'object' ? [parsed] : []);\n\n  const flatTexts = [];\n  const\
+          \ counts = [];\n\n  list.forEach(item => {\n    const texts = Array.isArray(item.text)\
+          \ ? item.text : [];\n\n    // 过滤空值 + 去首尾空格\n    const cleanTexts = texts\n\
+          \      .map(t => (t || '').trim())\n      .filter(t => t.length > 0);\n\n\
+          \    counts.push(cleanTexts.length);\n\n    flatTexts.push(...cleanTexts);\n\
+          \  });\n\n  return {\n    arg1: list,\n    flatTexts: JSON.stringify(flatTexts),\n\
+          \    counts\n  };\n}\nfunction cleanAndParseJSON(str) {\n  if (typeof str\
+          \ !== 'string') return [];\n\n  str = str.trim();\n\n  // \U0001F449 优先尝试直接\
+          \ parse（最快路径）\n  try {\n    return JSON.parse(str);\n  } catch (e) {}\n\n\
+          \  // \U0001F449 提取 JSON（支持 [] 或 {}）\n  const match = str.match(/(\\{[\\\
+          s\\S]*\\}|\\[[\\s\\S]*\\])/);\n\n  if (!match) return [];\n\n  let jsonStr\
+          \ = match[0];\n\n  // \U0001F449 去控制字符\n  jsonStr = jsonStr.replace(/[\\\
+          u0000-\\u001F]/g, '');\n  jsonStr = jsonStr.replace(/\\}\\s*\\}/g, \"}\"\
+          ).replace(/\\{\\s*\\{/g, \"{\");\n\n  // \U0001F449 再 parse\n  try {\n \
+          \   return JSON.parse(jsonStr);\n  } catch (e) {\n    console.error('JSON\
+          \ parse failed:', e);\n    return [];\n  }\n}"
+        code_language: javascript
+        desc: ''
+        outputs:
+          arg1:
+            children: null
+            type: array[object]
+          counts:
+            children: null
+            type: array[number]
+          flatTexts:
+            children: null
+            type: string
+        selected: false
+        title: 记录各要点text数量 (1)
+        type: code
+        variables:
+        - value_selector:
+          - '1776158523012'
+          - text
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '17761597849210'
+      position:
+        x: 1546.2253363697782
+        y: 489.9934122511336
+      positionAbsolute:
+        x: 1546.2253363697782
+        y: 489.9934122511336
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: json格式数据
+            ja_JP: json格式数据
+            pt_BR: json格式数据
+            zh_Hans: json格式数据
+          label:
+            en_US: file
+            ja_JP: file
+            pt_BR: file
+            zh_Hans: file
+          llm_description: json格式数据
+          max: null
+          min: null
+          name: file
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 大模型输出内容
+            ja_JP: 大模型输出内容
+            pt_BR: 大模型输出内容
+            zh_Hans: 大模型输出内容
+          label:
+            en_US: text
+            ja_JP: text
+            pt_BR: text
+            zh_Hans: text
+          llm_description: 大模型输出内容
+          max: null
+          min: null
+          name: text
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          file: ''
+          text: ''
+        provider_id: 528a6f9a-3bc4-4cd3-9b66-7f255750a4d6
+        provider_name: 向量相似度校对工具
+        provider_type: workflow
+        selected: false
+        title: 向量相似度校对工具 (1)
+        tool_configurations: {}
+        tool_description: 大模型的输出可能总是不尽人意，强匹配正文的场景（预览高亮）需要用到它
+        tool_label: 向量相似度校对工具
+        tool_name: Vector_similarity
+        tool_node_version: '2'
+        tool_parameters:
+          file:
+            type: variable
+            value:
+            - '1763968469220'
+            - file
+          text:
+            type: mixed
+            value: '{{#17761597849210.flatTexts#}}'
+        type: tool
+      height: 52
+      id: '17761597897180'
+      position:
+        x: 2292.3455331501527
+        y: 489.9934122511336
+      positionAbsolute:
+        x: 2292.3455331501527
+        y: 489.9934122511336
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "function main({ res, counts, output }) {\n  const list = output ||\
+          \ [];\n  const sourceList = (res && res[0] && res[0].result) || [];\n\n\
+          \  let cursor = 0;\n\n  list.forEach((item, index) => {\n    const count\
+          \ = counts[index] || 0;\n\n    // 先切片（哪怕是0）\n    const slice = sourceList.slice(cursor,\
+          \ cursor + count);\n\n    // 统一赋值\n    item.text = slice.map(obj => ({\n\
+          \      text: obj.text,\n      nodeId: obj.nodeId,\n      position: obj.position,\n\
+          \      box: obj.box\n    }));\n\n    // ⚠️ 关键：必须始终移动 cursor\n    cursor\
+          \ += count;\n  });\n\n  return {\n    result: list\n  };\n}"
+        code_language: javascript
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: array[object]
+        selected: false
+        title: 代码执行 11 (1)
+        type: code
+        variables:
+        - value_selector:
+          - '17761597897180'
+          - json
+          value_type: array[object]
+          variable: res
+        - value_selector:
+          - '17761597849210'
+          - counts
+          value_type: array[number]
+          variable: counts
+        - value_selector:
+          - '17761597849210'
+          - arg1
+          value_type: array[object]
+          variable: output
+      height: 52
+      id: '17761597935400'
+      position:
+        x: 2583.813938858402
+        y: 489.9934122511336
+      positionAbsolute:
+        x: 2583.813938858402
+        y: 489.9934122511336
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 4216e311-6be5-4f68-8497-5bc19591b194
+          role: system
+          text: "你是一名采购文件合规性审核结果整合专家。\n当前任务：\n对多批次（分片）生成的合规性审核结果进行汇总，输出最终统一结果。\n\n\
+            【输入说明】\n你将收到一个数组 results_list，其中包含多个批次的审核结果，每个批次的结构为：\n[\n  {\n    \"\
+            jian_cha_yao_dian\": \"\",\n    \"fen_xi_jie_guo\": \"\",\n    \"fen_xi_jie_guo_miao_shu\"\
+            : \"\",\n    \"text\": []\n  }\n]\n\n【核心任务】\n对所有批次结果进行合并：\n\U0001F449\
+            \ 每个 jian_cha_yao_dian 最终只能保留一条结果\n\n【合并规则（严格执行）】\n一、结论优先级（最关键）\n当同一个检查要点出现多个结论时，按以下优先级选择：\n\
+            不合规 > 合规 > 无法判断\n解释：\n只要任一分片判断为“不合规”，最终必须为“不合规”\n若没有“不合规”，但存在“合规”，则为“合规”\n\
+            仅当全部为“无法判断”，才输出“无法判断”\n\n二、text 合并规则\n汇总所有分片中的 text 内容\n去重（完全相同文本去重）\n\
+            保留原文，不允许改写\n最终 text 结构：\n\"text\": [\"原文1\", \"原文2\"]\n\n三、判断依据生成规则（重点）\n\
+            必须基于最终保留的 text 内容生成\n必须是客观描述，不允许：\n总结推断\n扩展解释\n不得出现：\n“可能 / 疑似 / 建议”\n\
+            必须与最终结论保持一致\n\n四、冲突处理规则（非常重要）\n当出现冲突时：\n情况1：有“不合规”\n直接采用“不合规”结论\n描述只保留支持“不合规”的内容\n\
+            情况2：无“不合规”，有“合规”\n输出“合规”\n仅保留支持“合规”的内容\n情况3：全部“无法判断”\n输出“无法判断”\ntext 为空数组\
+            \ []\n\n五、字段规范（必须严格）\n输出结构如下：\n{\n  \"jian_cha_yao_dian\": \"\",\n  \"\
+            fen_xi_jie_guo\": \"\",\n  \"fen_xi_jie_guo_miao_shu\": \"\",\n  \"text\"\
+            : []\n}\n要求：\n不允许缺字段\n不允许新增字段\ntext 必须是数组\n不可以做任何推断\n\n【输出要求】\n输出为 JSON数组\n\
+            每个检查要点只出现一次\n顺序按 jian_cha_yao_dian 原顺序（若有提供顺序）\n不允许输出任何解释说明\n不允许输出除JSON外的内容"
+        - id: 55f8542e-5826-480f-9f1a-8e5763c117d1
+          role: user
+          text: results_list：{{#1776158942022.output#}}
+        selected: false
+        title: 汇总
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 88
+      id: '1776161231201'
+      position:
+        x: 939.1524524366698
+        y: 652.1338582201475
+      positionAbsolute:
+        x: 939.1524524366698
+        y: 652.1338582201475
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "function safeParse(input) {\n    if (!input) return null;\n\n    let\
+          \ str = input;\n\n    // 1. 去掉首尾空白\n    str = str.trim();\n\n    // 2. 去掉\
+          \ ``` 包裹\n    if (str.startsWith(\"```\")) {\n        str = str.replace(/^```[\\\
+          w]*\\n?/, \"\").replace(/```$/, \"\").trim();\n    }\n\n    // 3. 截取第一个合法\
+          \ JSON（防止后面有脏数据）\n    const match = str.match(/(\\[[\\s\\S]*\\]|\\{[\\s\\\
+          S]*\\})/);\n    if (match) {\n        str = match[0];\n    }\n\n    // 4.\
+          \ 尝试直接解析\n    try {\n        return JSON.parse(str);\n    } catch (e) {}\n\
+          \n    // 5. 尝试“反转义”再解析\n    try {\n        const unescaped = str\n     \
+          \       .replace(/\\\\\"/g, '\"')\n            .replace(/\\\\\\\\/g, '\\\
+          \\');\n        return JSON.parse(unescaped);\n    } catch (e) {}\n\n   \
+          \ // 6. 再兜底：JSON字符串包裹情况\n    try {\n        return JSON.parse(JSON.parse(str));\n\
+          \    } catch (e) {}\n\n    return null;\n}\n\n\nfunction main({ arg1 })\
+          \ {\n    const parsed = safeParse(arg1);\n\n    return {\n        result:\
+          \ parsed || []\n    };\n}"
+        code_language: javascript
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: array[object]
+        selected: false
+        title: 转数组
+        type: code
+        variables:
+        - value_selector:
+          - '1776158523012'
+          - text
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1776161309999'
+      position:
+        x: 804.7725919490554
+        y: 525.3911596442077
+      positionAbsolute:
+        x: 804.7725919490554
+        y: 525.3911596442077
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: 5e5ec7f1-6460-4404-a427-e4e5a6fef699
+            value: .json
+            varType: file
+            variable_selector:
+            - '1763968469220'
+            - file
+            - extension
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        selected: false
+        title: 判断是否是json文件
+        type: if-else
+      height: 124
+      id: '1776161353231'
+      position:
+        x: 1143.0375646011541
+        y: 503.77650592182897
+      positionAbsolute:
+        x: 1143.0375646011541
+        y: 503.77650592182897
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1776161309999'
+          - result
+          value_type: array[object]
+          variable: result
+        - value_selector:
+          - '1774860162598'
+          - text
+          value_type: string
+          variable: FILE_TYPE
+        selected: false
+        title: 结束 8
+        type: end
+      height: 114
+      id: '1776161393808'
+      position:
+        x: 1538.4371374692246
+        y: 584.6281399743207
+      positionAbsolute:
+        x: 1538.4371374692246
+        y: 584.6281399743207
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '17769376112020'
+          - output
+          value_type: array[object]
+          variable: result
+        - value_selector:
+          - '1774860162598'
+          - text
+          value_type: string
+          variable: FILE_TYPE
+        selected: false
+        title: 结束 9
+        type: end
+      height: 114
+      id: '1776161501426'
+      position:
+        x: 4281.1623817332875
+        y: 760.1467199571753
+      positionAbsolute:
+        x: 4281.1623817332875
+        y: 760.1467199571753
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "function safeParse(input) {\n    if (!input) return null;\n\n    let\
+          \ str = input;\n\n    // 1. 去掉首尾空白\n    str = str.trim();\n\n    // 2. 去掉\
+          \ ``` 包裹\n    if (str.startsWith(\"```\")) {\n        str = str.replace(/^```[\\\
+          w]*\\n?/, \"\").replace(/```$/, \"\").trim();\n    }\n\n    // 3. 截取第一个合法\
+          \ JSON（防止后面有脏数据）\n    const match = str.match(/(\\[[\\s\\S]*\\]|\\{[\\s\\\
+          S]*\\})/);\n    if (match) {\n        str = match[0];\n    }\n\n    // 4.\
+          \ 尝试直接解析\n    try {\n        return JSON.parse(str);\n    } catch (e) {}\n\
+          \n    // 5. 尝试“反转义”再解析\n    try {\n        const unescaped = str\n     \
+          \       .replace(/\\\\\"/g, '\"')\n            .replace(/\\\\\\\\/g, '\\\
+          \\');\n        return JSON.parse(unescaped);\n    } catch (e) {}\n\n   \
+          \ // 6. 再兜底：JSON字符串包裹情况\n    try {\n        return JSON.parse(JSON.parse(str));\n\
+          \    } catch (e) {}\n\n    return null;\n}\n\n\nfunction main({ arg1 })\
+          \ {\n    const parsed = safeParse(arg1);\n\n    return {\n        result:\
+          \ parsed || []\n    };\n}"
+        code_language: javascript
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: array[object]
+        selected: false
+        title: 转数组
+        type: code
+        variables:
+        - value_selector:
+          - '1776161231201'
+          - text
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1776162409386'
+      position:
+        x: 1253.2918313111147
+        y: 742.7824542187358
+      positionAbsolute:
+        x: 1253.2918313111147
+        y: 742.7824542187358
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: 5e5ec7f1-6460-4404-a427-e4e5a6fef699
+            value: .json
+            varType: file
+            variable_selector:
+            - '1763968469220'
+            - file
+            - extension
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        selected: false
+        title: 判断是否是json文件
+        type: if-else
+      height: 124
+      id: '17761626426900'
+      position:
+        x: 1567.8893443218226
+        y: 736.1761006136197
+      positionAbsolute:
+        x: 1567.8893443218226
+        y: 736.1761006136197
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "function main({ arg1 }) {\n  const parsed = cleanAndParseJSON(arg1);\n\
+          \n  const list = Array.isArray(parsed)\n    ? parsed\n    : (parsed && typeof\
+          \ parsed === 'object' ? [parsed] : []);\n\n  const flatTexts = [];\n  const\
+          \ counts = [];\n\n  list.forEach(item => {\n    const texts = Array.isArray(item.text)\
+          \ ? item.text : [];\n\n    // 过滤空值 + 去首尾空格\n    const cleanTexts = texts\n\
+          \      .map(t => (t || '').trim())\n      .filter(t => t.length > 0);\n\n\
+          \    counts.push(cleanTexts.length);\n\n    flatTexts.push(...cleanTexts);\n\
+          \  });\n\n  return {\n    arg1: list,\n    flatTexts: JSON.stringify(flatTexts),\n\
+          \    counts\n  };\n}\nfunction cleanAndParseJSON(str) {\n  if (typeof str\
+          \ !== 'string') return [];\n\n  str = str.trim();\n\n  // \U0001F449 优先尝试直接\
+          \ parse（最快路径）\n  try {\n    return JSON.parse(str);\n  } catch (e) {}\n\n\
+          \  // \U0001F449 提取 JSON（支持 [] 或 {}）\n  const match = str.match(/(\\{[\\\
+          s\\S]*\\}|\\[[\\s\\S]*\\])/);\n\n  if (!match) return [];\n\n  let jsonStr\
+          \ = match[0];\n\n  // \U0001F449 去控制字符\n  jsonStr = jsonStr.replace(/[\\\
+          u0000-\\u001F]/g, '');\n\n  // \U0001F449 再 parse\n  try {\n    return JSON.parse(jsonStr);\n\
+          \  } catch (e) {\n    console.error('JSON parse failed:', e);\n    return\
+          \ [];\n  }\n}"
+        code_language: javascript
+        desc: ''
+        outputs:
+          arg1:
+            children: null
+            type: array[object]
+          counts:
+            children: null
+            type: array[number]
+          flatTexts:
+            children: null
+            type: string
+        selected: false
+        title: 记录各要点text数量 (2)
+        type: code
+        variables:
+        - value_selector:
+          - '1776161231201'
+          - text
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '17761626473840'
+      position:
+        x: 1922.7156702076568
+        y: 736.1761006136197
+      positionAbsolute:
+        x: 1922.7156702076568
+        y: 736.1761006136197
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: json格式数据
+            ja_JP: json格式数据
+            pt_BR: json格式数据
+            zh_Hans: json格式数据
+          label:
+            en_US: file
+            ja_JP: file
+            pt_BR: file
+            zh_Hans: file
+          llm_description: json格式数据
+          max: null
+          min: null
+          name: file
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 大模型输出内容
+            ja_JP: 大模型输出内容
+            pt_BR: 大模型输出内容
+            zh_Hans: 大模型输出内容
+          label:
+            en_US: text
+            ja_JP: text
+            pt_BR: text
+            zh_Hans: text
+          llm_description: 大模型输出内容
+          max: null
+          min: null
+          name: text
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          file: ''
+          text: ''
+        provider_id: 528a6f9a-3bc4-4cd3-9b66-7f255750a4d6
+        provider_name: 向量相似度校对工具
+        provider_type: workflow
+        selected: false
+        title: 向量相似度校对工具 (2)
+        tool_configurations: {}
+        tool_description: 大模型的输出可能总是不尽人意，强匹配正文的场景（预览高亮）需要用到它
+        tool_label: 向量相似度校对工具
+        tool_name: Vector_similarity
+        tool_node_version: '2'
+        tool_parameters:
+          file:
+            type: variable
+            value:
+            - '1763968469220'
+            - file
+          text:
+            type: mixed
+            value: '{{#17761626473840.flatTexts#}}'
+        type: tool
+      height: 52
+      id: '17761626801830'
+      position:
+        x: 2292.3455331501527
+        y: 760.1467199571753
+      positionAbsolute:
+        x: 2292.3455331501527
+        y: 760.1467199571753
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "function main({ res, counts, output }) {\n  const list = output ||\
+          \ [];\n  const sourceList = (res && res[0] && res[0].result) || [];\n\n\
+          \  let cursor = 0;\n\n  list.forEach((item, index) => {\n    const count\
+          \ = counts[index] || 0;\n\n    // 先切片（哪怕是0）\n    const slice = sourceList.slice(cursor,\
+          \ cursor + count);\n\n    // 统一赋值\n    item.text = slice.map(obj => ({\n\
+          \      text: obj.text,\n      nodeId: obj.nodeId,\n      position: obj.position,\n\
+          \      box: obj.box\n    }));\n\n    // ⚠️ 关键：必须始终移动 cursor\n    cursor\
+          \ += count;\n  });\n\n  return {\n    result: list\n  };\n}"
+        code_language: javascript
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: array[object]
+        selected: false
+        title: 代码执行 11 (2)
+        type: code
+        variables:
+        - value_selector:
+          - '17761626801830'
+          - json
+          value_type: array[object]
+          variable: res
+        - value_selector:
+          - '17761626473840'
+          - counts
+          value_type: array[number]
+          variable: counts
+        - value_selector:
+          - '17761626473840'
+          - arg1
+          value_type: array[object]
+          variable: output
+      height: 52
+      id: '17761627036520'
+      position:
+        x: 2566.0677224038486
+        y: 760.1467199571753
+      positionAbsolute:
+        x: 2566.0677224038486
+        y: 760.1467199571753
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1776162409386'
+          - result
+          value_type: array[object]
+          variable: result
+        - value_selector:
+          - '1774860162598'
+          - text
+          value_type: string
+          variable: FILE_TYPE
+        selected: false
+        title: 结束 8
+        type: end
+      height: 114
+      id: '1776162839079'
+      position:
+        x: 1929.7961713485174
+        y: 863.421702727688
+      positionAbsolute:
+        x: 1929.7961713485174
+        y: 863.421702727688
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is not
+            id: 196f66b1-dd27-4970-8d1f-91dc52e1696a
+            value: '[]'
+            varType: string
+            variable_selector:
+            - '17761597849210'
+            - flatTexts
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        selected: false
+        title: 条件分支 7
+        type: if-else
+      height: 124
+      id: '1776167454338'
+      position:
+        x: 1914.0206030603895
+        y: 489.9934122511336
+      positionAbsolute:
+        x: 1914.0206030603895
+        y: 489.9934122511336
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1776161309999'
+          - result
+          value_type: array[object]
+          variable: result
+        - value_selector:
+          - '1774860162598'
+          - text
+          value_type: string
+          variable: FILE_TYPE
+        selected: false
+        title: 结束 9
+        type: end
+      height: 114
+      id: '1776167481171'
+      position:
+        x: 2292.3455331501527
+        y: 599.4968400157362
+      positionAbsolute:
+        x: 2292.3455331501527
+        y: 599.4968400157362
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        error_handle_mode: terminated
+        height: 314
+        is_parallel: true
+        iterator_input_type: array[object]
+        iterator_selector:
+        - '1767856691325'
+        - list
+        output_selector:
+        - '1776935925731'
+        - output
+        output_type: array[object]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1776935014373start
+        title: 结果复核
+        type: iteration
+        width: 1290
+      height: 314
+      id: '1776935014373'
+      position:
+        x: 2868.862408111637
+        y: 369.8063704980872
+      positionAbsolute:
+        x: 2868.862408111637
+        y: 369.8063704980872
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 1290
+      zIndex: 0
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1776935014373start
+      parentId: '1776935014373'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 2892.862408111637
+        y: 437.8063704980872
+      selectable: false
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1001
+    - data:
+        code: "\nfunction main({index, textList}) {\n    return {\n        result:\
+          \ JSON.stringify(textList[index]),\n        resultObj:textList[index]\n\
+          \    }\n}\n"
+        code_language: javascript
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1776935014373'
+        outputs:
+          result:
+            children: null
+            type: string
+          resultObj:
+            children: null
+            type: object
+        selected: false
+        title: 提取每一项
+        type: code
+        variables:
+        - value_selector:
+          - '1776935014373'
+          - index
+          value_type: number
+          variable: index
+        - value_selector:
+          - '17761597935400'
+          - result
+          value_type: array[object]
+          variable: textList
+      height: 52
+      id: '1776935085527'
+      parentId: '1776935014373'
+      position:
+        x: 130.18521894096466
+        y: 69.09260947048233
+      positionAbsolute:
+        x: 2999.0476270526015
+        y: 438.8989799685695
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        desc: ''
+        error_strategy: fail-branch
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1776935014373'
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: 规则
+            ja_JP: 规则
+            pt_BR: 规则
+            zh_Hans: 规则
+          llm_description: ''
+          max: null
+          min: null
+          name: rule
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: 大模型输出内容
+            ja_JP: 大模型输出内容
+            pt_BR: 大模型输出内容
+            zh_Hans: 大模型输出内容
+          llm_description: ''
+          max: null
+          min: null
+          name: text
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          rule: ''
+          text: ''
+        provider_id: b28e6cb4-2f1c-4c6f-a05e-c1e4fd6ad75f
+        provider_name: 合规性检查要点验证
+        provider_type: workflow
+        selected: false
+        title: 合规性检查要点验证
+        tool_configurations: {}
+        tool_description: 大模型复核合规项/不合规项是否准确
+        tool_label: 合规性检查要点验证
+        tool_name: heguixingjiancha
+        tool_node_version: '2'
+        tool_parameters:
+          rule:
+            type: mixed
+            value: '{{#1776935014373.item#}}'
+          text:
+            type: mixed
+            value: '{{#1776935085527.result#}}'
+        type: tool
+      height: 88
+      id: '1776935462855'
+      parentId: '1776935014373'
+      position:
+        x: 430
+        y: 68
+      positionAbsolute:
+        x: 3298.862408111637
+        y: 437.8063704980872
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        code: "\nfunction main({arg1}) {\n    return {\n        result: JSON.parse(arg1)[\"\
+          result\"]\n    }\n}\n"
+        code_language: javascript
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1776935014373'
+        outputs:
+          result:
+            children: null
+            type: object
+        selected: false
+        title: 代码执行 15
+        type: code
+        variables:
+        - value_selector:
+          - '1776935462855'
+          - text
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1776935556341'
+      parentId: '1776935014373'
+      position:
+        x: 732
+        y: 68
+      positionAbsolute:
+        x: 3600.862408111637
+        y: 437.8063704980872
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1776935014373'
+        output_type: object
+        selected: false
+        title: 变量聚合器
+        type: variable-aggregator
+        variables:
+        - - '1776936361729'
+          - result
+        - - '1776935556341'
+          - result
+      height: 134
+      id: '1776935925731'
+      parentId: '1776935014373'
+      position:
+        x: 1032
+        y: 159
+      positionAbsolute:
+        x: 3900.862408111637
+        y: 528.8063704980872
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        code: "\nfunction main({arg1}) {\n    return {\n        result: arg1\n   \
+          \ }\n}\n"
+        code_language: javascript
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1776935014373'
+        outputs:
+          result:
+            children: null
+            type: object
+        selected: false
+        title: 代码执行 16
+        type: code
+        variables:
+        - value_selector:
+          - '1776935085527'
+          - resultObj
+          value_type: object
+          variable: arg1
+      height: 52
+      id: '1776936361729'
+      parentId: '1776935014373'
+      position:
+        x: 732
+        y: 159
+      positionAbsolute:
+        x: 3600.862408111637
+        y: 528.8063704980872
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        desc: ''
+        error_handle_mode: terminated
+        height: 314
+        is_parallel: true
+        iterator_input_type: array[object]
+        iterator_selector:
+        - '1767856691325'
+        - list
+        output_selector:
+        - '1776937611202017769376112023'
+        - output
+        output_type: array[object]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1776937611202start
+        title: 结果复核
+        type: iteration
+        width: 1290
+      height: 314
+      id: '17769376112020'
+      position:
+        x: 2868.862408111637
+        y: 771.489732269994
+      positionAbsolute:
+        x: 2868.862408111637
+        y: 771.489732269994
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 1290
+      zIndex: 0
+    - data:
+        code: "\nfunction main({index, textList}) {\n    return {\n        result:\
+          \ JSON.stringify(textList[index]),\n        resultObj:textList[index]\n\
+          \    }\n}\n"
+        code_language: javascript
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '17769376112020'
+        outputs:
+          result:
+            children: null
+            type: string
+          resultObj:
+            children: null
+            type: object
+        selected: false
+        title: 提取每一项
+        type: code
+        variables:
+        - value_selector:
+          - '17769376112020'
+          - index
+          value_type: number
+          variable: index
+        - value_selector:
+          - '17761627036520'
+          - result
+          value_type: array[object]
+          variable: textList
+      height: 52
+      id: '1776937611202017769376112020'
+      parentId: '17769376112020'
+      position:
+        x: 128
+        y: 68
+      positionAbsolute:
+        x: 2996.862408111637
+        y: 839.489732269994
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        desc: ''
+        error_strategy: fail-branch
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '17769376112020'
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: 规则
+            ja_JP: 规则
+            pt_BR: 规则
+            zh_Hans: 规则
+          llm_description: ''
+          max: null
+          min: null
+          name: rule
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: 大模型输出内容
+            ja_JP: 大模型输出内容
+            pt_BR: 大模型输出内容
+            zh_Hans: 大模型输出内容
+          llm_description: ''
+          max: null
+          min: null
+          name: text
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          rule: ''
+          text: ''
+        provider_id: b28e6cb4-2f1c-4c6f-a05e-c1e4fd6ad75f
+        provider_name: 合规性检查要点验证
+        provider_type: workflow
+        selected: false
+        title: 合规性检查要点验证
+        tool_configurations: {}
+        tool_description: 大模型复核合规项/不合规项是否准确
+        tool_label: 合规性检查要点验证
+        tool_name: heguixingjiancha
+        tool_node_version: '2'
+        tool_parameters:
+          rule:
+            type: mixed
+            value: '{{#17769376112020.item#}}'
+          text:
+            type: mixed
+            value: '{{#1776937611202017769376112020.result#}}'
+        type: tool
+      height: 88
+      id: '1776937611202017769376112021'
+      parentId: '17769376112020'
+      position:
+        x: 430
+        y: 68
+      positionAbsolute:
+        x: 3298.862408111637
+        y: 839.489732269994
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        code: "\nfunction main({arg1}) {\n    return {\n        result: JSON.parse(arg1)[\"\
+          result\"]\n    }\n}\n"
+        code_language: javascript
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '17769376112020'
+        outputs:
+          result:
+            children: null
+            type: object
+        selected: false
+        title: 代码执行 18
+        type: code
+        variables:
+        - value_selector:
+          - '1776937611202017769376112021'
+          - text
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1776937611202017769376112022'
+      parentId: '17769376112020'
+      position:
+        x: 732
+        y: 68
+      positionAbsolute:
+        x: 3600.862408111637
+        y: 839.489732269994
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '17769376112020'
+        output_type: object
+        selected: false
+        title: 变量聚合器 2
+        type: variable-aggregator
+        variables:
+        - - '1776937611202017769376112022'
+          - result
+        - - '1776937611202017769376112024'
+          - result
+      height: 134
+      id: '1776937611202017769376112023'
+      parentId: '17769376112020'
+      position:
+        x: 1032
+        y: 159
+      positionAbsolute:
+        x: 3900.862408111637
+        y: 930.489732269994
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        code: "\nfunction main({arg1}) {\n    return {\n        result: arg1\n   \
+          \ }\n}\n"
+        code_language: javascript
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '17769376112020'
+        outputs:
+          result:
+            children: null
+            type: object
+        selected: false
+        title: 代码执行 19
+        type: code
+        variables:
+        - value_selector:
+          - '1776937611202017769376112020'
+          - resultObj
+          value_type: object
+          variable: arg1
+      height: 52
+      id: '1776937611202017769376112024'
+      parentId: '17769376112020'
+      position:
+        x: 732
+        y: 159
+      positionAbsolute:
+        x: 3600.862408111637
+        y: 930.489732269994
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1776937611202start
+      parentId: '17769376112020'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 2892.862408111637
+        y: 839.489732269994
+      selectable: false
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1001
+    viewport:
+      x: 713.3270665402413
+      y: 59.14351056454757
+      zoom: 0.6725799656635246
+  rag_pipeline_variables: []

@@ -1,0 +1,259 @@
+app:
+  description: 审计发现描述&&二级表现下问题风险表现列表=描述对应的问题风险表现
+  icon: four
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 推理问题风险表现
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+      id: 1745474171362-source-1745474230768-target
+      source: '1745474171362'
+      sourceHandle: source
+      target: '1745474230768'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1745474230768-source-1747208577299-target
+      source: '1745474230768'
+      sourceHandle: source
+      target: '1747208577299'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1747208577299-source-1745474236736-target
+      source: '1747208577299'
+      sourceHandle: source
+      target: '1745474236736'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - label: 审计发现描述（具体事项）
+          max_length: 4800000
+          options: []
+          required: true
+          type: paragraph
+          variable: arg1
+        - label: 二级标签对应清单
+          max_length: 4800000
+          options: []
+          required: true
+          type: paragraph
+          variable: arg2
+      height: 135
+      id: '1745474171362'
+      position:
+        x: 58
+        y: 282
+      positionAbsolute:
+        x: 58
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 5c726b8c-e614-405d-8379-d84bce0cd343
+          role: system
+          text: You are a helpful assistant
+        - id: 227fcc05-e790-4309-950a-c5918e86a1a4
+          role: user
+          text: '## 数据内容：{{#1745474171362.arg1#}}
+
+            ## 问题风险表现清单：{{#1745474171362.arg2#}}
+
+
+            ## 处理要求：
+
+            请根据数据内容的内容，为数据内容匹配最符合的问题风险表现。
+
+            注意选择问题风险表现时，先按数据内容匹配问题风险表现清单，再在问题风险表现清单中选择合适的问题风险表现。
+
+
+            ## 要求：
+
+            1.仅从{{#1745474171362.arg2#}}当中选择，不可新增或修改问题风险表现。
+
+            2.仅返回一个最匹配的问题风险表现，不可返回多个。
+
+            3.仅返回问题风险表现，问题风险表现解释不用返回。
+
+
+            ## 输出要求：
+
+            仅返回对应的问题风险表现即可，无需返回其他内容'
+        selected: true
+        title: LLM
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 88
+      id: '1745474230768'
+      position:
+        x: 58
+        y: 447.0453259116217
+      positionAbsolute:
+        x: 58
+        y: 447.0453259116217
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1747208577299'
+          - result
+          variable: result
+        selected: false
+        title: 结束
+        type: end
+      height: 88
+      id: '1745474236736'
+      position:
+        x: 62.35275281648063
+        y: 661.6550563296123
+      positionAbsolute:
+        x: 62.35275281648063
+        y: 661.6550563296123
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "\nfunction main({arg1}) {\n    const pattern = /^(['\"]?)\\[([\"']?)(.*?)([\"\
+          ']?)\\](['\"]?)$/;\n    return {\n        result: arg1.replace(pattern,\
+          \ '$3')\n    }\n}\n"
+        code_language: javascript
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行
+        type: code
+        variables:
+        - value_selector:
+          - '1745474230768'
+          - text
+          variable: arg1
+      height: 52
+      id: '1747208577299'
+      position:
+        x: 58
+        y: 560.3624832344713
+      positionAbsolute:
+        x: 58
+        y: 560.3624832344713
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: 156.0702682804174
+      y: -266.4087379797818
+      zoom: 1.148698354997035
+  rag_pipeline_variables: []

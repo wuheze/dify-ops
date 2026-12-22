@@ -1,0 +1,656 @@
+app:
+  description: 对审计报告做一次统一的六类要素提取（审计概况、主要审计发现、审计建议、附件重要问题、法规制度引用、证据引用），供下游各类检查工作流复用。可发布为工具供其他工作流调用。
+  icon: 🧩
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 审计报告-统一要素提取
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .DOC
+      - .DOCX
+      - .PDF
+      - .TXT
+      - .MD
+      allowed_file_types:
+      - document
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: true
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 1
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1792000000007-source-1792000000008-target
+      selected: false
+      source: '1792000000007'
+      sourceHandle: source
+      target: '1792000000008'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1792000000008-source-1792000000009-target
+      selected: false
+      source: '1792000000008'
+      sourceHandle: source
+      target: '1792000000009'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: tool
+      id: 1792000000001-source-1793021200666-target
+      selected: false
+      source: '1792000000001'
+      sourceHandle: source
+      target: '1793021200666'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1793021200666-source-1792000000003-target
+      selected: false
+      source: '1793021200666'
+      sourceHandle: source
+      target: '1792000000003'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: 1792000000003-source-1793068212090-target
+      selected: false
+      source: '1792000000003'
+      sourceHandle: source
+      target: '1793068212090'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1793068212090'
+        sourceType: iteration-start
+        targetType: llm
+      id: 1793068212090start-source-1793068238266-target
+      selected: false
+      source: 1793068212090start
+      sourceHandle: source
+      target: '1793068238266'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: llm
+      id: 1793068212090-source-1792000000007-target
+      selected: false
+      source: '1793068212090'
+      sourceHandle: source
+      target: '1792000000007'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - allowed_file_extensions:
+          - .DOC
+          - .DOCX
+          - .PDF
+          - .TXT
+          - .MD
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          default: ''
+          hide: false
+          hint: ''
+          label: 审计报告
+          max_length: 99999999
+          options: []
+          placeholder: ''
+          required: true
+          type: file
+          variable: file_BaoGao
+      height: 109
+      id: '1792000000001'
+      position:
+        x: -51.66666666666674
+        y: 279
+      positionAbsolute:
+        x: -51.66666666666674
+        y: 279
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "function main({ arg1 }) {\n    const MAX_LENGTH = 5000;\n\n    // 1.\
+          \ 稳健提取纯文本：文档解析工具的 text 可能是 JSON 字符串，也可能直接是纯文本\n    let text = '';\n    if\
+          \ (arg1 === null || arg1 === undefined) {\n        text = '';\n    } else\
+          \ if (typeof arg1 === 'object' && arg1 !== null) {\n        text = (arg1['result']\
+          \ !== undefined && arg1['result'] !== null) ? String(arg1['result']) : String(arg1);\n\
+          \    } else {\n        const input = String(arg1);\n        let parsed =\
+          \ null;\n        try {\n            parsed = JSON.parse(input);\n      \
+          \  } catch (e) {\n            parsed = null;\n        }\n        if (parsed\
+          \ && typeof parsed === 'object' && parsed['result'] !== undefined && parsed['result']\
+          \ !== null) {\n            text = String(parsed['result']);\n        } else\
+          \ {\n            text = input;\n        }\n    }\n    text = text.trim();\n\
+          \n    if (!text) {\n        return {\n            result: [],\n        \
+          \    number: 0\n        };\n    }\n\n    // 2. 归一化空白\n    text = text\n\
+          \        .replace(/\\r\\n/g, '\\n')\n        .replace(/\\r/g, '\\n')\n \
+          \       .replace(/\\n{2,}/g, '\\n')\n        .replace(/[ \\t]+/g, ' ')\n\
+          \        .trim();\n\n    const paragraphs = text.split(/\\n+/);\n\n    const\
+          \ chunks = [];\n    let currentChunk = '';\n\n    for (let p of paragraphs)\
+          \ {\n        if (!p) continue;\n\n        // 超长段落按固定长度硬切\n        if (p.length\
+          \ > MAX_LENGTH) {\n            let start = 0;\n            while (start\
+          \ < p.length) {\n                chunks.push(p.slice(start, start + MAX_LENGTH));\n\
+          \                start += MAX_LENGTH;\n            }\n            continue;\n\
+          \        }\n\n        const nextChunk = currentChunk ? currentChunk + '\\\
+          n' + p : p;\n\n        if (nextChunk.length > MAX_LENGTH) {\n          \
+          \  if (currentChunk) {\n                chunks.push(currentChunk);\n   \
+          \         }\n            currentChunk = p;\n        } else {\n         \
+          \   currentChunk = nextChunk;\n        }\n    }\n\n    if (currentChunk)\
+          \ {\n        chunks.push(currentChunk);\n    }\n\n    return {\n       \
+          \ result: chunks,\n        number: chunks.length\n    };\n}"
+        code_language: javascript
+        outputs:
+          number:
+            children: null
+            type: number
+          result:
+            children: null
+            type: array[string]
+        selected: false
+        title: 长文本拆分
+        type: code
+        variables:
+        - value_selector:
+          - '1793021200666'
+          - text
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1792000000003'
+      position:
+        x: 620
+        y: 300
+      positionAbsolute:
+        x: 620
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 1792000000007-sys
+          role: system
+          text: '# 角色
+
+            你是审计报告要素汇总助手，负责将同一份报告因分段提取形成的多份结构化结果合并为一份完整清单。
+
+
+            # 任务
+
+            输入是同一份审计报告各片段的六类要素提取结果（JSON 数组，每个元素是一个含 6 个键的对象）。请合并去重，输出单个 JSON 对象，固定
+            6 个键："审计概况"（字符串）、"主要审计发现"（数组）、"审计建议"（数组）、"附件重要问题"（数组）、"法规制度引用"（数组）、"证据引用"（数组），各数组元素的字段结构保持与输入一致。
+
+
+            # 合并规则
+
+            一、汇总不是简单拼接：去重 + 补全 + 保留关键内容 + 不改变原意 + 不凭空补充。
+
+            二、同一问题、建议、法规、证据在多个片段重复出现时只保留一条，以信息最完整的为准。
+
+            三、片段间被截断的同一问题，内容互补时合并为一条，保持原文表述。
+
+            四、"审计概况"将各片段内容整合为一段连贯文字，去除重复表述。
+
+            五、空数组或空字符串只表示该片段没有提取到，不能覆盖其他片段已提取的有效内容。
+
+            六、只依据输入内容汇总，不得自行推测报告中不存在的内容。
+
+
+            # 输出要求
+
+            1. 严格按照上述 6 个键输出 JSON，不得增加、删除或修改键名。
+
+            2. 只输出 JSON，不要输出任何解释，不要代码块标记。'
+        - id: 1792000000007-usr
+          role: user
+          text: '【各片段要素提取结果】
+
+            {{#1793068212090.output#}}'
+        selected: false
+        title: LLM-要素汇总去重
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1792000000007'
+      position:
+        x: 1548.333333333333
+        y: 300
+      positionAbsolute:
+        x: 1548.333333333333
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "function main({ arg1 }) {\n    let raw = (arg1 || '').trim();\n\n \
+          \   const codeBlockRegex = /^[\\s]*```[\\w]*\\s*([\\s\\S]*?)\\s*```[\\s]*$/;\n\
+          \    const blockMatch = raw.match(codeBlockRegex);\n    if (blockMatch)\
+          \ {\n        raw = blockMatch[1].trim();\n    }\n\n    const start = raw.indexOf('{');\n\
+          \    const end = raw.lastIndexOf('}');\n    if (start > -1 && end > start)\
+          \ {\n        raw = raw.slice(start, end + 1);\n    }\n\n    if (!raw) {\n\
+          \        return {\n            result: {\n                '审计概况': '',\n\
+          \                '主要审计发现': [],\n                '审计建议': [],\n          \
+          \      '附件重要问题': [],\n                '法规制度引用': [],\n                '证据引用':\
+          \ [],\n                'error': '汇总模型未返回可解析内容'\n            }\n        };\n\
+          \    }\n\n    try {\n        const obj = JSON.parse(raw);\n        return\
+          \ {\n            result: {\n                '审计概况': typeof obj['审计概况'] ===\
+          \ 'string' ? obj['审计概况'] : '',\n                '主要审计发现': Array.isArray(obj['主要审计发现'])\
+          \ ? obj['主要审计发现'] : [],\n                '审计建议': Array.isArray(obj['审计建议'])\
+          \ ? obj['审计建议'] : [],\n                '附件重要问题': Array.isArray(obj['附件重要问题'])\
+          \ ? obj['附件重要问题'] : [],\n                '法规制度引用': Array.isArray(obj['法规制度引用'])\
+          \ ? obj['法规制度引用'] : [],\n                '证据引用': Array.isArray(obj['证据引用'])\
+          \ ? obj['证据引用'] : []\n            }\n        };\n    } catch (error) {\n\
+          \        return {\n            result: {\n                '审计概况': '',\n\
+          \                '主要审计发现': [],\n                '审计建议': [],\n          \
+          \      '附件重要问题': [],\n                '法规制度引用': [],\n                '证据引用':\
+          \ [],\n                'error': 'JSON解析失败：汇总模型输出可能被截断',\n              \
+          \  'detail': error.message\n            }\n        };\n    }\n}"
+        code_language: javascript
+        outputs:
+          result:
+            children: null
+            type: object
+        selected: false
+        title: 代码-整合输出
+        type: code
+        variables:
+        - value_selector:
+          - '1792000000007'
+          - text
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1792000000008'
+      position:
+        x: 2063.333333333333
+        y: 285
+      positionAbsolute:
+        x: 2063.333333333333
+        y: 285
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1792000000008'
+          - result
+          value_type: object
+          variable: result
+        selected: false
+        title: 结束
+        type: end
+      height: 88
+      id: '1792000000009'
+      position:
+        x: 2510
+        y: 300
+      positionAbsolute:
+        x: 2510
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default:
+          - base64Url: ''
+            id: 47f8a4e4-1233-49cc-8fdb-2474d5dc8def
+            name: 关键词生成助手.pdf
+            originalFile: {}
+            progress: 100
+            size: 40978
+            supportFileType: document
+            transferMethod: local_file
+            type: application/pdf
+            uploadedId: 5f277815-7620-4c41-bb93-88d8cd53e88c
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 文件
+            ja_JP: 文件
+            pt_BR: 文件
+            zh_Hans: 文件
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: file
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: files
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: meta
+            ja_JP: meta
+            pt_BR: meta
+            zh_Hans: meta
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: meta
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          file: ''
+          meta: ''
+        plugin_id: null
+        plugin_unique_identifier: null
+        provider_icon:
+          background: '#FFEAD5'
+          content: grinning
+        provider_id: bde475dc-57c8-4e8c-82cf-ba0802750402
+        provider_name: new-文档解析
+        provider_show_name: new-文档解析
+        provider_type: workflow
+        selected: false
+        title: new-文档解析
+        tool_configurations: {}
+        tool_description: ''
+        tool_label: new-文档解析
+        tool_name: wendangjiexi
+        tool_node_version: '2'
+        tool_parameters:
+          file:
+            type: variable
+            value:
+            - '1792000000001'
+            - file_BaoGao
+          meta:
+            type: mixed
+            value: ''
+        type: tool
+      height: 52
+      id: '1793021200666'
+      position:
+        x: 290.33333333333337
+        y: 300
+      positionAbsolute:
+        x: 290.33333333333337
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        error_handle_mode: terminated
+        flatten_output: true
+        height: 176
+        is_parallel: false
+        iterator_input_type: array[string]
+        iterator_selector:
+        - '1792000000003'
+        - result
+        output_selector:
+        - '1793068238266'
+        - text
+        output_type: array[string]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1793068212090start
+        title: 迭代 2
+        type: iteration
+        width: 386
+      height: 176
+      id: '1793068212090'
+      position:
+        x: 1045
+        y: 300
+      positionAbsolute:
+        x: 1045
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 386
+      zIndex: 0
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1793068212090start
+      parentId: '1793068212090'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 1069
+        y: 368
+      selectable: false
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1001
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1793068212090'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: DeepSeek-V4-Flash
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: b4a18eab-47bc-4dce-a057-ca9c9d9df407
+          role: system
+          text: '# 角色
+
+            你是审计报告结构化提取助手，负责从审计报告片段中提取六类要素，输出结构化 JSON。
+
+            # 背景
+
+            输入是整份审计报告按固定长度切分出的一个片段，可能包含：正文（审计概况、主要审计发现、审计建议等章节）以及附件（如“附件1：审计发现索引”表格、“附件2：审计发现详细描述”表格等）。片段前后可能被截断，只提取片段内完整可读的内容；某类要素在本片段不存在时，对应键输出空数组或空字符串。
+
+            # 提取要素（输出单个 JSON 对象，固定 6 个键）
+
+
+            3. "审计建议"（数组，元素为 {"建议内容": "", "关联问题": ""}）：提取所有整改建议/审计建议，包括正文中的“建议……”句，以及表格“审计建议”列中的逐条内容。“关联问题”填写该建议对应的审计发现问题摘要，无法判断填空字符串。
+
+            4. "附件重要问题"（数组，元素为 {"问题": "", "重要性": "", "整改责任人": "", "整改完成时间": ""}）：仅当片段包含“审计发现索引”类表格时提取，取“重要性”列标记为“重要”的行，“问题”填“审计发现问题”列内容，其余字段按表格对应列填写。注意：表格中整行各列内容完全相同的行是分组标题行（如“生产业务管理方面”），必须跳过；“重要性”为“普通”的行不提取。
+
+            5. "法规制度引用"（数组，元素为 {"制度名称": "", "条款": "", "引用原文": ""}）：提取报告中引用的法律法规、监管要求、内部管理制度，形如《XXX制度/办法/规定》加第X条/第X款/第X.X款。“引用原文”保留所引条款的原文（引号内内容）；正文与附件中出现的引用都要提取。
+
+            6. "证据引用"（数组，元素为 {"所属问题": "", "例如原文": ""}）：提取问题描述中由“例如”“如”“举例”等引出的具体举例内容（通常含具体日期、数据、单据信息）。“所属问题”填写该例子所在问题的标题句摘要。“例如原文”保留原文关键数据，过长时截取至能完整体现证据内容的程度（不超过300字）。
+
+            # 硬性约束
+
+            1. 只提取片段中实际存在的内容，不得臆造、补充、评价或推测。
+
+            2. 片段可能被切分：若某问题的定性句与事实均不完整，跳过，宁缺勿造。
+
+            3. 同一片段内不得重复输出同一内容。
+
+            4. 不得跨片段合并（合并由下游完成）。
+
+            5. Markdown 表格文本（| 分隔的行）同样按上述规则提取。
+
+            6. 严格按照上述 6 个键输出 JSON，不得增加、删除或修改键名。
+
+            7. 只输出 JSON，不要输出任何解释，不要代码块标记。'
+        - id: c22436ef-701f-4531-904e-5fdc87d9f8c3
+          role: user
+          text: '片段内容
+
+            {{#1793068212090.item#}}'
+        selected: true
+        title: LLM 2
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1793068238266'
+      parentId: '1793068212090'
+      position:
+        x: 128
+        y: 68
+      positionAbsolute:
+        x: 1173
+        y: 368
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    viewport:
+      x: -396.60000000000036
+      y: 63.60000000000002
+      zoom: 0.6
+  rag_pipeline_variables: []

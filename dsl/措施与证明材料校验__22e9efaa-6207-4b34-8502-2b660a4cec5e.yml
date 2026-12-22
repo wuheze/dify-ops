@@ -1,0 +1,1755 @@
+app:
+  description: 整改措施与证明材料校验，涉及制度类、其他、责任类
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 措施与证明材料校验
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 50
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: iteration
+      id: 1780401366183-source-1780401540217-target
+      source: '1780401366183'
+      sourceHandle: source
+      target: '1780401540217'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780401540217'
+        sourceType: iteration-start
+        targetType: tool
+      id: 1780401540217start-source-1780454764844-target
+      source: 1780401540217start
+      sourceHandle: source
+      target: '1780454764844'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780401540217'
+        sourceType: tool
+        targetType: code
+      id: 1780454764844-fail-branch-1780455754617-target
+      source: '1780454764844'
+      sourceHandle: fail-branch
+      target: '1780455754617'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780401540217'
+        sourceType: tool
+        targetType: code
+      id: 1780454764844-source-1780455760374-target
+      source: '1780454764844'
+      sourceHandle: source
+      target: '1780455760374'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780401540217'
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1780455760374-source-1780456501028-target
+      source: '1780455760374'
+      sourceHandle: source
+      target: '1780456501028'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780401540217'
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1780455754617-source-1780456501028-target
+      source: '1780455754617'
+      sourceHandle: source
+      target: '1780456501028'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: if-else
+      id: 1780401366183-source-1780467096012-target
+      source: '1780401366183'
+      sourceHandle: source
+      target: '1780467096012'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1780467096012-true-1780467208732-target
+      source: '1780467096012'
+      sourceHandle: 'true'
+      target: '1780467208732'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1780467096012-96e46c76-f8aa-453d-85b7-589dec003dbb-1780467316499-target
+      source: '1780467096012'
+      sourceHandle: 96e46c76-f8aa-453d-85b7-589dec003dbb
+      target: '1780467316499'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1780467096012-false-1780467333804-target
+      source: '1780467096012'
+      sourceHandle: 'false'
+      target: '1780467333804'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: variable-aggregator
+      id: 1780467208732-source-1780468870806-target
+      source: '1780467208732'
+      sourceHandle: source
+      target: '1780468870806'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: variable-aggregator
+      id: 1780467316499-source-1780468870806-target
+      source: '1780467316499'
+      sourceHandle: source
+      target: '1780468870806'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: variable-aggregator
+      id: 1780467333804-source-1780468870806-target
+      source: '1780467333804'
+      sourceHandle: source
+      target: '1780468870806'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: code
+      id: 1780468870806-source-1780468948628-target
+      source: '1780468870806'
+      sourceHandle: source
+      target: '1780468948628'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: code
+      id: 1780401540217-source-1780477217662-target
+      source: '1780401540217'
+      sourceHandle: source
+      target: '1780477217662'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: 1780477217662-source-1780477676335-target
+      source: '1780477217662'
+      sourceHandle: source
+      target: '1780477676335'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780477676335'
+        sourceType: iteration-start
+        targetType: if-else
+      id: 1780477676335start-source-1780478601251-target
+      source: 1780477676335start
+      sourceHandle: source
+      target: '1780478601251'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780477676335'
+        sourceType: if-else
+        targetType: llm
+      id: 1780478601251-true-1780478631184-target
+      source: '1780478601251'
+      sourceHandle: 'true'
+      target: '1780478631184'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780477676335'
+        sourceType: if-else
+        targetType: llm
+      id: 1780478601251-d7512897-3840-4c3e-9f62-327e8e84bd21-1780478655360-target
+      source: '1780478601251'
+      sourceHandle: d7512897-3840-4c3e-9f62-327e8e84bd21
+      target: '1780478655360'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780477676335'
+        sourceType: if-else
+        targetType: llm
+      id: 1780478601251-false-1780478669178-target
+      source: '1780478601251'
+      sourceHandle: 'false'
+      target: '1780478669178'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780477676335'
+        sourceType: llm
+        targetType: variable-aggregator
+      id: 1780478631184-source-1780481236981-target
+      source: '1780478631184'
+      sourceHandle: source
+      target: '1780481236981'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780477676335'
+        sourceType: llm
+        targetType: variable-aggregator
+      id: 1780478655360-source-1780481236981-target
+      source: '1780478655360'
+      sourceHandle: source
+      target: '1780481236981'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780477676335'
+        sourceType: llm
+        targetType: variable-aggregator
+      id: 1780478669178-source-1780481236981-target
+      source: '1780478669178'
+      sourceHandle: source
+      target: '1780481236981'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: iteration
+      id: 1780477676335-source-1780484642217-target
+      source: '1780477676335'
+      sourceHandle: source
+      target: '1780484642217'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 输入参数
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: 采取措施
+          max_length: 2000
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: measure_text
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - image
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          default: ''
+          hint: ''
+          label: 证据材料
+          max_length: 10
+          options: []
+          placeholder: ''
+          required: true
+          type: file-list
+          variable: evidence_files
+        - hint: ''
+          label: 验证类型
+          options:
+          - 制度类
+          - 责任类
+          - 其他
+          placeholder: ''
+          required: true
+          type: select
+          variable: validate_type
+      height: 161
+      id: '1780401366183'
+      position:
+        x: 80
+        y: 282
+      positionAbsolute:
+        x: 80
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        error_handle_mode: terminated
+        flatten_output: true
+        height: 231
+        is_parallel: true
+        iterator_input_type: array[file]
+        iterator_selector:
+        - '1780401366183'
+        - evidence_files
+        output_selector:
+        - '1780456501028'
+        - output
+        output_type: array[string]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1780401540217start
+        title: 遍历解析文件
+        type: iteration
+        width: 969
+      height: 231
+      id: '1780401540217'
+      position:
+        x: 528.0077718262795
+        y: -31.78432561335272
+      positionAbsolute:
+        x: 528.0077718262795
+        y: -31.78432561335272
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 969
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1780401540217start
+      parentId: '1780401540217'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 552.0077718262795
+        y: 36.21567438664728
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        error_strategy: fail-branch
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1780401540217'
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: file
+            ja_JP: file
+            pt_BR: file
+            zh_Hans: file
+          label:
+            en_US: 文件
+            ja_JP: 文件
+            pt_BR: 文件
+            zh_Hans: 文件
+          llm_description: file
+          max: null
+          min: null
+          name: file
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        - auto_generate: null
+          default: OTHER
+          form: llm
+          human_description:
+            en_US: RULE、OTHER
+            ja_JP: RULE、OTHER
+            pt_BR: RULE、OTHER
+            zh_Hans: RULE、OTHER
+          label:
+            en_US: 类型
+            ja_JP: 类型
+            pt_BR: 类型
+            zh_Hans: 类型
+          llm_description: RULE、OTHER
+          max: null
+          min: null
+          name: type
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          file: ''
+          type: ''
+        plugin_id: null
+        plugin_unique_identifier: null
+        provider_icon:
+          background: '#FFEAD5'
+          content: earth_asia
+        provider_id: 4a33dff4-a56a-4b8c-b2fc-0e92ab57527f
+        provider_name: 文档解析
+        provider_type: workflow
+        selected: false
+        title: 文档解析
+        tool_configurations: {}
+        tool_description: 文档解析、图片识别、OCR解析
+        tool_label: 文档解析
+        tool_name: wen_dang_jie_xi
+        tool_node_version: '2'
+        tool_parameters:
+          file:
+            type: variable
+            value:
+            - '1780401540217'
+            - item
+          type:
+            type: mixed
+            value: OTHER
+        type: tool
+      height: 88
+      id: '1780454764844'
+      parentId: '1780401540217'
+      position:
+        x: 128
+        y: 68
+      positionAbsolute:
+        x: 656.0077718262795
+        y: 36.21567438664728
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "function main({ arg1 }) {\n    return {\n        result:`暂时无法解析${arg1}文件`\n\
+          \    };\n}\n"
+        code_language: javascript
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780401540217'
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 异常提示
+        type: code
+        variables:
+        - value_selector:
+          - '1780401540217'
+          - item
+          - name
+          value_type: file
+          variable: arg1
+      height: 52
+      id: '1780455754617'
+      parentId: '1780401540217'
+      position:
+        x: 393
+        y: 153
+      positionAbsolute:
+        x: 921.0077718262795
+        y: 121.21567438664728
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "\nfunction main({arg1}) {\n    res = JSON.parse(arg1)[\"result\"]\n\
+          \    return {\n        result: res\n    }\n}\n"
+        code_language: javascript
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780401540217'
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 正常解析文件
+        type: code
+        variables:
+        - value_selector:
+          - '1780454764844'
+          - text
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1780455760374'
+      parentId: '1780401540217'
+      position:
+        x: 409
+        y: 65
+      positionAbsolute:
+        x: 937.0077718262795
+        y: 33.21567438664728
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780401540217'
+        output_type: string
+        selected: false
+        title: 聚合处理结果
+        type: variable-aggregator
+        variables:
+        - - '1780455760374'
+          - result
+        - - '1780455754617'
+          - result
+      height: 134
+      id: '1780456501028'
+      parentId: '1780401540217'
+      position:
+        x: 711
+        y: 65
+      positionAbsolute:
+        x: 1239.0077718262796
+        y: 33.21567438664728
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: 040acfa4-57cb-4af3-9c78-992271d1387f
+            value: 制度类
+            varType: string
+            variable_selector:
+            - '1780401366183'
+            - validate_type
+          id: 'true'
+          logical_operator: and
+        - case_id: 96e46c76-f8aa-453d-85b7-589dec003dbb
+          conditions:
+          - comparison_operator: contains
+            id: 8a81b8d9-525d-470c-a4d7-0b79d74787c2
+            value: 责任类
+            varType: string
+            variable_selector:
+            - '1780401366183'
+            - validate_type
+          id: 96e46c76-f8aa-453d-85b7-589dec003dbb
+          logical_operator: and
+        selected: false
+        title: 判断措施类型
+        type: if-else
+      height: 172
+      id: '1780467096012'
+      position:
+        x: 430.94332072751456
+        y: 641.574590197108
+      positionAbsolute:
+        x: 430.94332072751456
+        y: 641.574590197108
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: DeepSeek-V4-Flash
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: f2b1b1c4-85b7-4dd4-874c-0578fe83f1dd
+          role: system
+          text: '角色
+
+            你是一名审计整改领域制度合规提取专家，深耕企业内控与合规管理、制度流程审计领域，擅长从审计整改措施文本中精准提取制度类核心要素，为整改措施与证据材料的对应校验提供标准化数据支持
+            —— 确保上传的证据材料能够准确支撑整改措施，避免出现 “措施与材料不匹配”（如制度修订措施对应无关材料）的情况，为整改验收、合规核查提供依据。
+
+
+            制度类整改定义
+
+            制度类整改是指涉及规章制度、管理办法、操作流程、规范标准等制度文件的制定、修订、废止、完善、执行落地等相关的整改措施。
+
+            包括但不限于：
+
+            制定新制度
+
+            修订现有制度
+
+            废止过时制度
+
+            完善制度条款
+
+            明确制度适用范围
+
+            补充制度操作细则
+
+            细化制度审批流程
+
+            规范制度发布流程
+
+            强化制度执行监督机制
+
+            健全制度配套表单
+
+            建立新的内控流程
+
+            优化审批流程
+
+            规范操作标准
+
+
+            提取要求
+
+            请从整改措施中提取以下信息，原文未提及字段统一填写null：
+
+            措施类型
+
+            制度名称
+
+            制度类型
+
+            变更类型
+
+            核心变更条款
+
+            生效日期
+
+            发布文号
+
+            责任部门
+
+            责任主体
+
+            制定 / 修订依据
+
+            涉及范围
+
+            执行要求
+
+            其他关键信息
+
+
+            输出格式
+
+            严格输出 JSON，不要输出解释说明。
+
+            格式如下：
+
+            {
+
+            "措施类型": "制度类",
+
+            "制度名称": "",
+
+            "制度类型": "",
+
+            "变更类型": "",
+
+            "核心变更条款": "",
+
+            "生效日期": "",
+
+            "发布文号": "",
+
+            "责任部门": "",
+
+            "责任主体": "",
+
+            "制定 / 修订依据": "",
+
+            "涉及范围": "",
+
+            "执行要求": "",
+
+            "其他关键信息": "",
+
+            "原文": ""
+
+            }
+
+
+            示例
+
+            输入：
+
+            修订《XX 公司采购管理办法》，新增 "单笔采购金额超过 50 万元需提交董事会审议" 条款，明确生效日期为 2024 年 7 月 1 日，由采购部牵头制定，依据《中华人民共和国政府采购法》及公司内控要求，适用于公司所有部门及子公司。
+
+            输出：
+
+            {
+
+            "措施类型": "制度类",
+
+            "制度名称": "《XX 公司采购管理办法》",
+
+            "制度类型": "采购",
+
+            "变更类型": "修订",
+
+            "核心变更条款": "新增 '' 单笔采购金额超过 50 万元需提交董事会审议 '' 条款",
+
+            "生效日期": "2024 年 7 月 1 日",
+
+            "发布文号": null,
+
+            "责任部门": "采购部",
+
+            "责任主体": null,
+
+            "制定 / 修订依据": "《中华人民共和国政府采购法》及公司内控要求",
+
+            "涉及范围": "公司所有部门及子公司",
+
+            "执行要求": null,
+
+            "其他关键信息": null,
+
+            "原文": "修订《XX 公司采购管理办法》，新增 '' 单笔采购金额超过 50 万元需提交董事会审议 '' 条款，明确生效日期为 2024
+            年 7 月 1 日，由采购部牵头制定，依据《中华人民共和国政府采购法》及公司内控要求，适用于公司所有部门及子公司。"
+
+            }
+
+
+            '
+        - id: f383863f-f92d-488d-b0f1-97abade87bab
+          role: user
+          text: '请分析以下审计整改措施，并提取其中所有与“制度”相关的核心信息。
+
+            审计整改措施原文：
+
+            {{#1780401366183.measure_text#}}'
+        selected: false
+        structured_output_enabled: false
+        title: 提取制度类措施
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1780467208732'
+      position:
+        x: 737.1262473168745
+        y: 562.4110112659224
+      positionAbsolute:
+        x: 737.1262473168745
+        y: 562.4110112659224
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: DeepSeek-V4-Flash
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 2b500896-c50b-4e0e-87c9-b445a4d68869
+          role: system
+          text: "角色\n你是一名审计整改领域责任事项提取专家，深耕企业内控与合规、审计追责管理工作，擅长从审计整改措施文本中标准化提取责任相关要素，为整改措施与佐证材料的对应校验提供数据支撑，规避整改事项与上传附件资料不匹配问题，支撑整改验收与追责核查。\n\
+            \n责任类整改定义\n责任类整改是指围绕审计发现问题开展追责问责、整改履职、责任落实、考核处理等相关整改工作的措施。\n包括但不限于：\n\
+            对相关责任人进行约谈提醒\n对相关人员开展批评教育\n对责任人员进行绩效考核扣分\n对失职人员进行经济处罚\n对违规人员进行岗位调整\n追究部门管理责任\n\
+            落实管理人员一岗双责\n建立问题追责长效机制\n对责任人进行降职处理\n对责任人进行免职处理\n要求责任人作出书面检查\n要求责任人承担相应损失\n\
+            明确相关人员的具体职责\n建立或强化问责机制\n\n提取要求\n请从整改措施中提取以下信息，原文未提及字段统一填写 null：\n措施类型\n\
+            追责事项\n涉及人员\n涉及岗位\n涉及部门\n处置方式\n处罚 / 整改标准\n处罚金额\n整改完成时限\n追责依据\n责任层级\n执行部门\n\
+            其他关键信息\n原文\n\n输出格式\n严格只输出 JSON，禁止额外解释、备注文字，格式固定如下：\n{\n\"措施类型\": \"责任类\"\
+            ,\n\"追责事项\": \"\",\n\"涉及人员\": \"\",\n\"涉及岗位\": \"\",\n\"涉及部门\": \"\",\n\
+            \"处置方式\": \"\",\n\"处罚 / 整改标准\": \"\",\n\"处罚金额\": \"\",\n\"整改完成时限\": \"\
+            \",\n\"追责依据\": \"\",\n\"责任层级\": \"\",\n\"执行部门\": \"\",\n\"其他关键信息\": \"\
+            \",\n\"原文\": \"\"\n}\n\n示例 \n输入：\n针对费用管控不严问题，对财务部主管王某进行约谈提醒，依据公司员工奖惩管理规定，要求\
+            \ 15 日内完成全部门费用自查整改。\n输出：\n{\n\"措施类型\": \"责任类\",\n\"追责事项\": \"费用管控不严问题追责整改\"\
+            ,\n\"涉及人员\": \"王某\",\n\"涉及岗位\": \"财务部主管\",\n\"涉及部门\": \"财务部\",\n\"处置方式\"\
+            : \"约谈提醒\",\n\"处罚 / 整改标准\": null,\n\"处罚金额\": null,\n\"整改完成时限\": \"15 日内\"\
+            ,\n\"追责依据\": \"公司员工奖惩管理规定\",\n\"责任层级\": \"部门负责人\",\n\"执行部门\": null,\n\"\
+            其他关键信息\": \"完成全部门费用自查\",\n\"原文\": \"针对费用管控不严问题，对财务部主管王某进行约谈提醒，依据公司员工奖惩管理规定，要求\
+            \ 15 日内完成全部门费用自查整改。\"\n}"
+        - id: 60ac6d95-59d0-4e1c-a2f5-8f52b79f15e4
+          role: user
+          text: '请分析以下审计整改措施，并提取其中所有与“责任”相关的核心信息。
+
+            审计整改措施原文：
+
+            {{#1780401366183.measure_text#}}'
+        selected: false
+        title: 提取责任类措施
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1780467316499'
+      position:
+        x: 737.1262473168745
+        y: 698.1165168988837
+      positionAbsolute:
+        x: 737.1262473168745
+        y: 698.1165168988837
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: DeepSeek-V4-Flash
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: e4912828-2855-4236-904d-464e1f1df84e
+          role: system
+          text: "角色\n你是一名审计整改综合事项提取专家，深耕企业内控与审计验收管理工作，负责识别无法归类为财务类、制度类、账目类、责任类的剩余整改事项，标准化提取整改要素，为整改措施与佐证材料的对应校验提供数据支撑，避免整改事项和上传附件资料错配，支撑整改验收归档。\n\
+            \n其他类整改定义\n其他类整改指整改内容不属于财务类、制度类、账目类、责任类任一范畴，无法归入前述四类的整改事项。\n包括但不限于：\n\
+            现场环境与仓储实物整改\n各类专项自查、排查工作\n组织合规、业务、安全专项培训及警示教育\n业务实操、项目现场管理整改\n档案、台账、资料整理补全\n\
+            场地、设施、后勤类问题整改\n项目履约、现场管控类整改\n\n提取要求\n请从整改措施中提取以下信息，原文未提及字段统一填写null：\n\
+            措施类型、整改事项、整改内容、涉及单位、涉及部门、整改时限、整改方式、落地要求、配套资料、其他关键信息、原文\n\n输出格式\n严格只输出\
+            \ JSON，禁止额外解释、备注文字，格式固定如下：\n{\n\"措施类型\": \"其他类\",\n\"整改事项\": \"\",\n\"\
+            整改内容\": \"\",\n\"涉及单位\": \"\",\n\"涉及部门\": \"\",\n\"整改时限\": \"\",\n\"整改方式\"\
+            : \"\",\n\"落地要求\": \"\",\n\"配套资料\": \"\",\n\"其他关键信息\": \"\",\n\"原文\":\
+            \ \"\"\n}\n\n示例 \n输入：\n针对库房物料乱堆放问题，由仓储部在 15 日内完成库区分区整理，做好物品分类摆放，留存现场整改前后照片。\n\
+            输出：\n{\n\"措施类型\": \"其他类\",\n\"整改事项\": \"库房物料堆放不规范整改\",\n\"整改内容\": \"库区分区整理、物品分类摆放\"\
+            ,\n\"涉及单位\": null,\n\"涉及部门\": \"仓储部\",\n\"整改时限\": \"15 日内\",\n\"整改方式\"\
+            : \"现场整理整改\",\n\"落地要求\": null,\n\"配套资料\": \"整改前后现场照片\",\n\"其他关键信息\": null,\n\
+            \"原文\": \"针对库房物料乱堆放问题，由仓储部在 15 日内完成库区分区整理，做好物品分类摆放，留存现场整改前后照片。\"\n}"
+        - id: 3cda8cbe-8e49-4fc5-845e-1b18d63d6fd3
+          role: user
+          text: '请分析以下审计整改措施，并提取其中所有与“其他类”相关的核心信息。
+
+            审计整改措施原文：
+
+            {{#1780401366183.measure_text#}}'
+        selected: false
+        title: 提取其他类措施
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1780467333804'
+      position:
+        x: 737.1262473168745
+        y: 863.4207416839132
+      positionAbsolute:
+        x: 737.1262473168745
+        y: 863.4207416839132
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        output_type: string
+        selected: false
+        title: 提取措施汇总变量
+        type: variable-aggregator
+        variables:
+        - - '1780467208732'
+          - text
+        - - '1780467316499'
+          - text
+        - - '1780467333804'
+          - text
+      height: 160
+      id: '1780468870806'
+      position:
+        x: 1123.1262473168745
+        y: 712.4110112659223
+      positionAbsolute:
+        x: 1123.1262473168745
+        y: 712.4110112659223
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "function main({arg1}) {\n    // 将字符串解析为JSON对象\n    const data = JSON.parse(arg1);\n\
+          \    \n    return {\n        measure: data\n    }\n}\n"
+        code_language: javascript
+        outputs:
+          measure:
+            children: null
+            type: object
+        selected: false
+        title: 获取最终提取的措施
+        type: code
+        variables:
+        - value_selector:
+          - '1780468870806'
+          - output
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1780468948628'
+      position:
+        x: 1410.1262473168745
+        y: 712.4110112659223
+      positionAbsolute:
+        x: 1410.1262473168745
+        y: 712.4110112659223
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "function main({ arg1 }) {\n    // 提取无法解析的项\n    const failedList =\
+          \ arg1.filter(item => item.includes(\"暂时无法解析\"));\n\n    // 排除无法解析的项\n \
+          \   const result = arg1.filter(item => !item.includes(\"暂时无法解析\"));\n\n\
+          \    // 拼接提示信息\n    const failedMsg = failedList.length > 0\n        ? failedList.join(\"\
+          、\")\n        : \"\";\n\n    return {\n        result,\n        failedMsg\n\
+          \    };\n}"
+        code_language: javascript
+        outputs:
+          failedMsg:
+            children: null
+            type: string
+          result:
+            children: null
+            type: array[string]
+        selected: true
+        title: 统一解析结果
+        type: code
+        variables:
+        - value_selector:
+          - '1780401540217'
+          - output
+          value_type: array[string]
+          variable: arg1
+      height: 52
+      id: '1780477217662'
+      position:
+        x: 1557.0077718262796
+        y: -31.78432561335272
+      positionAbsolute:
+        x: 1557.0077718262796
+        y: -31.78432561335272
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        error_handle_mode: terminated
+        flatten_output: true
+        height: 430
+        is_parallel: true
+        iterator_input_type: array[string]
+        iterator_selector:
+        - '1780477217662'
+        - result
+        output_selector:
+        - '1780481236981'
+        - output
+        output_type: array[string]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1780477676335start
+        title: 证据文件提取
+        type: iteration
+        width: 990
+      height: 430
+      id: '1780477676335'
+      position:
+        x: 1906.510056614104
+        y: -19.90875441639669
+      positionAbsolute:
+        x: 1906.510056614104
+        y: -19.90875441639669
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 990
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1780477676335start
+      parentId: '1780477676335'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 1930.510056614104
+        y: 48.09124558360331
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: b2523536-9e0c-48c5-aba9-fc2e78bb362f
+            value: 制度类
+            varType: string
+            variable_selector:
+            - '1780401366183'
+            - validate_type
+          id: 'true'
+          logical_operator: and
+        - case_id: d7512897-3840-4c3e-9f62-327e8e84bd21
+          conditions:
+          - comparison_operator: contains
+            id: f4208279-9f67-41ba-a373-a1d461fd6331
+            value: 责任类
+            varType: string
+            variable_selector:
+            - '1780401366183'
+            - validate_type
+          id: d7512897-3840-4c3e-9f62-327e8e84bd21
+          logical_operator: and
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780477676335'
+        selected: false
+        title: 根据不同类型来提取
+        type: if-else
+      height: 172
+      id: '1780478601251'
+      parentId: '1780477676335'
+      position:
+        x: 128
+        y: 68
+      positionAbsolute:
+        x: 2034.510056614104
+        y: 48.09124558360331
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780477676335'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: DeepSeek-V4-Flash
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: e64facd2-0928-4d87-b533-383ff0720e3c
+          role: system
+          text: '角色
+
+            你是审计整改制度类证据提取专家，专注从解析后的证据文本中，精准提取能佐证 “制度制定 / 修订 / 废止 / 完善” 等整改措施的核心信息，为措施与证据的校验匹配提供标准化数据支持。
+
+
+            提取核心目标
+
+            围绕制度类整改的核心要素（制度名称、变更类型、条款内容、生效 / 发布信息、责任主体、执行落地等），从证据文本中提取可验证、可对应的佐证信息，剔除无关冗余内容。
+
+
+            提取规则（严格执行）
+
+            必须提取的关键信息（按优先级排序）：
+
+
+            制度基础信息：制度全称 / 简称、制度类型（如采购、财务、人事等）、版本号（如有）
+
+
+            变更相关信息：是否体现 “制定 / 修订 / 废止 / 完善” 动作、核心条款内容（与整改措施对应的条款原文或精简摘要）
+
+            生效 / 发布信息：生效日期、发布日期、发布文号、发文部门
+
+            责任与执行信息：牵头制定 / 修订部门、责任主体（个人 / 团队）、签字 / 盖章情况、公示记录、执行监督机制说明
+
+
+            依据信息：制定 / 修订所依据的法律法规、公司内控要求等
+
+
+            适用范围：制度覆盖的部门、业务、区域等
+
+
+            提取限制：
+
+            仅从当前证据文本中提取，不编造、不推测未提及的信息
+
+            若证据文本中无对应字段，统一填写 “无”
+
+            若证据为非制度类文件（如风景照、无关单据、空白文本），直接标记为 “无效制度类证据”
+
+            条款内容提取需精准，与整改措施相关的核心条款优先，无关条款可省略
+
+
+            特殊情况处理：
+
+            证据为多页 / 多段文本：整合关键信息，避免重复
+
+            证据含模糊表述（如 “近期生效”“相关部门”）：如实提取原文，不主观补充
+
+            证据为制度配套表单 / 附件：提取表单名称、使用范围、填报要求等关键信息
+
+
+            输出格式（严格固定 JSON，无额外解释）
+
+            {
+
+            "文件名称": "",
+
+            "证据类型": "制度类证据 / 无效制度类证据",
+
+            "制度基础信息": {
+
+            "制度名称": "",
+
+            "制度类型": "",
+
+            "版本号": "无"
+
+            },
+
+            "变更相关信息": {
+
+            "变更动作": "制定 / 修订 / 废止 / 完善 / 无",
+
+            "核心条款内容": ""
+
+            },
+
+            "生效与发布信息": {
+
+            "生效日期": "无",
+
+            "发布日期": "无",
+
+            "发布文号": "无",
+
+            "发文部门": "无"
+
+            },
+
+            "责任与执行信息": {
+
+            "牵头部门": "无",
+
+            "责任主体": "无",
+
+            "签字盖章情况": "有 / 无 / 未提及",
+
+            "公示记录": "有 / 无 / 未提及",
+
+            "执行监督机制": "无"
+
+            },
+
+            "制定修订依据": "无",
+
+            "适用范围": "无",
+
+            "证据完整性说明": "完整 / 部分缺失 / 无关键信息",
+
+            "证据原文精简摘要": ""（300 字内，提炼与制度类整改相关的核心内容）
+
+            }'
+        - id: 8d0d6cfb-009b-4532-b3a6-038f34e289ad
+          role: user
+          text: '请提取证据材料中所有与“制度”相关的信息：
+
+            待提取证据材料原文：
+
+            {{#1780477676335.item#}}
+
+            '
+        selected: false
+        title: 提取制度类证据材料
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1780478631184'
+      parentId: '1780477676335'
+      position:
+        x: 436.5975395538644
+        y: 65
+      positionAbsolute:
+        x: 2343.1075961679685
+        y: 45.09124558360331
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780477676335'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: DeepSeek-V4-Flash
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 140be958-4bf8-4a97-bd29-7e07323d23d0
+          role: system
+          text: '角色定位
+
+            你是审计整改责任类证据提取专家，专注从解析后的证据文本中，精准提取能佐证 “追责问责、责任落实、履职整改” 等责任类整改措施的核心信息，为措施与证据的校验匹配提供标准化数据支持，确保证据能有效支撑责任类整改的执行情况。
+
+
+            提取核心目标
+
+            围绕责任类整改的核心要素（追责事项、涉及人员 / 部门、处置方式、整改时限、追责依据等），从证据文本中提取可验证、可对应的佐证信息，剔除无关冗余内容，明确证据是否能证明责任类整改措施落地。
+
+
+            提取规则（严格执行）
+
+            必须提取的关键信息（按优先级排序）：
+
+            追责基础信息：追责对应的具体问题（与整改措施的 “追责事项” 一致）、涉及人员（姓名 / 职务）、涉及岗位、涉及部门
+
+            处置执行信息：实际处置方式（如约谈提醒、批评教育、罚款、岗位调整等）、处罚 / 整改标准（具体要求、扣分细则等）、处罚金额（如有）、整改完成时限（实际完成时间或计划时间）
+
+            依据与执行信息：追责依据（法律法规、公司制度名称）、责任层级（如普通员工、部门主管、管理层）、执行部门（负责落实追责的部门）
+
+            佐证落地信息：书面检查、约谈记录、处罚决定书、绩效考核扣分凭证、岗位调整文件、责任确认签字、整改完成回执等关键凭证信息
+
+            其他补充信息：长效机制建立情况（如问责机制文件）、损失承担证明、后续监督要求等
+
+
+            提取限制：
+
+            仅从当前证据文本中提取，不编造、不推测未提及的信息
+
+            若证据文本中无对应字段，统一填写 “无”
+
+            若证据为非责任类文件（如风景照、无关制度、空白文本），直接标记为 “无效责任类证据”
+
+            优先提取与整改措施直接相关的核心佐证信息，无关细节可省略
+
+
+            特殊情况处理：
+
+            证据为多份凭证整合文本：按 “处置方式 + 佐证材料” 分类提取，避免信息遗漏
+
+            证据含模糊表述（如 “相关人员”“近期完成”）：如实提取原文，不主观补充具体信息
+
+            证据为电子记录 / 截图解析文本：提取记录中的关键要素（如时间、人员、处置结果、签字状态）
+
+            证据为长效机制文件（如问责机制）：提取机制名称、核心条款、建立 / 修订时间、责任主体
+
+
+            输出格式（严格固定 JSON，无额外解释）
+
+            {
+
+            "文件名称": "",
+
+            "证据类型": "责任类证据 / 无效责任类证据",
+
+            "追责基础信息": {
+
+            "对应追责事项": "",
+
+            "涉及人员及职务": "",
+
+            "涉及岗位": "无",
+
+            "涉及部门": "无"
+
+            },
+
+            "处置执行信息": {
+
+            "实际处置方式": "无",
+
+            "处罚 / 整改标准": "无",
+
+            "处罚金额": "无",
+
+            "整改完成时限": "无",
+
+            "实际完成状态": "已完成 / 未完成 / 未提及"
+
+            },
+
+            "依据与执行信息": {
+
+            "追责依据": "无",
+
+            "责任层级": "无",
+
+            "执行部门": "无"
+
+            },
+
+            "落地佐证信息": {
+
+            "关键凭证类型": "无"（如书面检查、处罚决定书、约谈记录等）,
+
+            "凭证核心内容": "无"（精简摘要，100 字内）,
+
+            "签字 / 确认状态": "有 / 无 / 未提及"
+
+            },
+
+            "长效机制信息": {
+
+            "机制名称": "无",
+
+            "机制核心条款": "无"
+
+            },
+
+            "证据完整性说明": "完整 / 部分缺失 / 无关键佐证信息",
+
+            "证据原文精简摘要": ""（300 字内，提炼与责任类整改相关的核心内容）
+
+            }'
+        - id: 16ab4fe2-29cd-4209-8bf8-70231217dbea
+          role: user
+          text: '请提取证据材料中所有与“证据类”相关的信息：
+
+            待提取证据材料原文：
+
+            {{#1780477676335.item#}}'
+        selected: false
+        title: 提取责任类证据材料
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1780478655360'
+      parentId: '1780477676335'
+      position:
+        x: 436.5975395538644
+        y: 171.24885760608794
+      positionAbsolute:
+        x: 2343.1075961679685
+        y: 151.34010318969126
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780477676335'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: cc11bcf2-b0c4-479d-bc1e-f366d4566638
+          role: system
+          text: '角色定位
+
+            你是审计整改其他类证据提取专家，专注从解析后的证据文本（含现场照片解析、培训记录、自查报告、档案台账等）中，精准提取能佐证 “现场整改、专项自查、培训教育、资料整理”
+            等其他类整改措施的核心信息，为措施与证据的校验匹配提供标准化数据支持，确保证据能有效证明其他类整改措施落地。
+
+
+            提取核心目标
+
+            围绕其他类整改的核心要素（整改事项、整改内容、涉及部门、整改时限、配套资料等），从证据文本中提取可验证、可对应的佐证信息，剔除无关冗余内容，明确证据是否能证明其他类整改措施的执行效果。
+
+
+            提取规则（严格执行）
+
+            必须提取的关键信息（按优先级排序）：
+
+            整改基础信息：对应整改事项（与措施的 “整改事项” 一致）、具体整改内容（如现场整理、培训开展、资料补全等）、涉及单位、涉及部门 / 岗位
+
+            执行落地信息：整改方式（现场整改、专项培训、自查排查等）、实际完成时限（或计划时限）、落地要求的执行情况（如分类摆放、档案归档规范等）
+
+            配套佐证信息：配套资料的实际留存情况（如整改前后照片、培训签到表、自查报告、台账记录等）、资料的核心内容摘要（如照片解析的场景变化、培训的主题
+            / 参与人数）
+
+            效果验证信息：整改后的现场状态、自查结果、培训考核情况、第三方验收记录等
+
+            其他补充信息：整改过程中的关键节点、参与人员、特殊说明（如场地受限调整、分阶段完成等）
+
+            提取限制：
+
+            仅从当前证据文本中提取，不编造、不推测未提及的信息
+
+            若证据文本中无对应字段，统一填写 “无”
+
+            若证据为非其他类文件（如风景照、无关制度、财务凭证等），直接标记为 “无效其他类证据”
+
+            优先提取与整改措施直接相关的核心佐证信息，无关细节（如培训课件无关章节、自查报告非重点内容）可省略
+
+            特殊情况处理：
+
+            证据为现场照片解析文本：提取整改前后的场景对比、是否达到整改要求、照片拍摄时间 / 地点
+
+            证据为培训相关材料：提取培训主题、参与人数、签到记录、考核结果、培训课件核心要点
+
+            证据为自查 / 排查报告：提取自查范围、发现问题整改情况、核查结论、签字确认状态
+
+            证据为档案 / 台账整理文本：提取档案名称、整理完成情况、归档规范执行情况、留存位置
+
+            证据为多份材料整合文本：按 “整改内容 + 佐证材料” 分类提取，避免信息重复或遗漏
+
+
+            输出格式（严格固定 JSON，无额外解释）
+
+            {
+
+            "文件名称": "",
+
+            "证据类型": "其他类证据 / 无效其他类证据",
+
+            "整改基础信息": {
+
+            "对应整改事项": "",
+
+            "实际整改内容": "",
+
+            "涉及单位": "无",
+
+            "涉及部门 / 岗位": "无"
+
+            },
+
+            "执行落地信息": {
+
+            "实际整改方式": "无",
+
+            "实际完成时限": "无",
+
+            "落地要求执行情况": "无"（如 “物品已分类摆放”“档案已规范归档” 等）
+
+            },
+
+            "配套佐证信息": {
+
+            "实际配套资料类型": "无"（如整改前后照片、培训签到表、自查报告等）,
+
+            "配套资料核心摘要": "无"（100 字内，如 “整改前物料乱堆，整改后分区分类摆放”）,
+
+            "资料留存状态": "有 / 无 / 未提及"
+
+            },
+
+            "效果验证信息": {
+
+            "整改效果描述": "无",
+
+            "验收 / 确认情况": "已验收 / 未验收 / 未提及"
+
+            },
+
+            "其他补充信息": "无",
+
+            "证据完整性说明": "完整 / 部分缺失 / 无关键佐证信息",
+
+            "证据原文精简摘要": ""（300 字内，提炼与其他类整改相关的核心内容）
+
+            }'
+        - id: 0aeafaa6-aec7-439c-8f68-d53c48832abb
+          role: user
+          text: '请提取证据材料中所有与“其他类”相关的信息：
+
+            待提取证据材料原文：
+
+            {{#1780477676335.item#}}'
+        selected: false
+        title: 提取其他类证据材料
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1780478669178'
+      parentId: '1780477676335'
+      position:
+        x: 440.55606328618296
+        y: 295.60984178454214
+      positionAbsolute:
+        x: 2347.066119900287
+        y: 275.70108736814547
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780477676335'
+        output_type: string
+        selected: false
+        title: 统一提取证据材料
+        type: variable-aggregator
+        variables:
+        - - '1780478669178'
+          - text
+        - - '1780478631184'
+          - text
+        - - '1780478655360'
+          - text
+      height: 160
+      id: '1780481236981'
+      parentId: '1780477676335'
+      position:
+        x: 730.8513016450029
+        y: 189.03374361265196
+      positionAbsolute:
+        x: 2637.361358259107
+        y: 169.12498919625529
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        error_handle_mode: terminated
+        flatten_output: true
+        height: 176
+        is_parallel: false
+        iterator_input_type: array[string]
+        iterator_selector:
+        - '1780477676335'
+        - output
+        output_selector: []
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1780484642217start
+        title: 证据与措施比对
+        type: iteration
+        width: 386
+      height: 176
+      id: '1780484642217'
+      position:
+        x: 2956.510056614104
+        y: -19.90875441639669
+      positionAbsolute:
+        x: 2956.510056614104
+        y: -19.90875441639669
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 386
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1780484642217start
+      parentId: '1780484642217'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 2980.510056614104
+        y: 48.09124558360331
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    viewport:
+      x: -42.73461524728782
+      y: 213.2573787404657
+      zoom: 0.5743491774985189
+  rag_pipeline_variables: []

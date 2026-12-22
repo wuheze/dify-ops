@@ -1,0 +1,2597 @@
+app:
+  description: 专注于自动识别和纠正文本中的错误，提升文字准确性。
+  icon: pick
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 金控-文本智能纠错
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: kalochin/pdf_process:1.0.0@052e5c10b080c86e949055c64575647737c2e14947b0b1bc87a44d1c6ed0f1de
+    version: null
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables:
+  - description: ''
+    id: 6466ed03-af83-4b69-83bd-6ea8fef8fab4
+    name: error1
+    selector:
+    - env
+    - error1
+    value: 当前 DOCX 文档内容过少，且暂不支持 DOCX 格式的 OCR 识别，请上传内容更完整的文档，或转换为 PDF、图片等格式后重新上传。
+    value_type: string
+  - description: 公文错误
+    id: 315c94e3-e80b-413e-b8be-2be95e349a18
+    name: gong_wen_cuo_wu
+    selector:
+    - env
+    - gong_wen_cuo_wu
+    value: '一、标题规范
+
+      文种去重：删重复词（如 “意见的函”→删 “的函”）
+
+      介词规范：删冗余（“关于对…”→“关于…”）；补缺失（“授予… 通报”→“关于授予… 通报”）
+
+      转发 / 印发：“印发” 配方案 / 办法 / 规划；“转发” 配意见 / 通知
+
+      删冗余动词：“请求 XX 请示”→“XX 请示”；“上报 XX 报告”→“XX 报告”
+
+      标点禁忌：标题内禁标点（法规文件带书名号除外），删 <>（如 “<XX 项目> 通知”→“XX 项目通知”）
+
+      二、正文规范
+
+      引文：需 “书名号 + 字号”（如《标题》→《标题》(字号)）
+
+      简称：首用标全称（如 XX 协会→XX 行业协会（以下简称《XX 协会》））
+
+      层次序号：按 “一、→(一)→1.→(1)” 使用，顺序无误
+
+      时间表述：用 “截至”“20 世纪 80 年代”，禁 “截止”“上世纪 80 年代”
+
+      日期格式：正文用阿拉伯数字（2011 年 8 月 18 日）；成文日期可汉字
+
+      附件：名称后无标点
+
+      三、标点符号规范
+
+      并列符号：书名号 / 引号间无顿号（如《A》《B》，禁《A》、《B》）
+
+      连接号：时间用 “—”（2013—2015）；数值用 “～”（3～5 年）
+
+      分项列举：句号后禁分号
+
+      括号套用：外层 []、内层 ()（如 [XX (YY)]）
+
+      次序语标点：(1) 后无标点；“1.” 用下角点（禁 1、）
+
+      发文字号：年份放六角括号（如 × 发〔2013〕3 号）'
+    value_type: string
+  - description: 输出格式
+    id: 8fe063c0-6fa5-4bb7-8ddc-7dde69cf7678
+    name: shu_chu_ge_shi
+    selector:
+    - env
+    - shu_chu_ge_shi
+    value: '|原文|修正后|错误类型|
+
+      |---|---|---|
+
+      |松驰|【松弛】|别字（形）|
+
+      |涉及到|【涉及】|语法冗余 |
+
+      |虽然冷，坚持锻炼|虽然冷，【但】坚持锻炼|关联词缺失|'
+    value_type: string
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: llm
+      id: 1756954620898-source-1756954760036-target
+      selected: false
+      source: '1756954620898'
+      sourceHandle: source
+      target: '1756954760036'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1756954760036-source-1742282517660-target
+      selected: false
+      source: '1756954760036'
+      sourceHandle: source
+      target: '1742282517660'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: iteration
+      id: 1756970128884-true-1756954620898-target
+      selected: false
+      source: '1756970128884'
+      sourceHandle: 'true'
+      target: '1756954620898'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1756970184062-source-1756970218686-target
+      selected: false
+      source: '1756970184062'
+      sourceHandle: source
+      target: '1756970218686'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: if-else
+      id: 1768461009219-source-1756970128884-target
+      selected: false
+      source: '1768461009219'
+      sourceHandle: source
+      target: '1756970128884'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1756970128884-384f7df5-cf1b-4dce-9ca9-58ec48dbc14f-1756970184062-target
+      selected: false
+      source: '1756970128884'
+      sourceHandle: 384f7df5-cf1b-4dce-9ca9-58ec48dbc14f
+      target: '1756970184062'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1756970128884-false-17684619486180-target
+      selected: false
+      source: '1756970128884'
+      sourceHandle: 'false'
+      target: '17684619486180'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 17684619486180-source-1768461956633-target
+      selected: false
+      source: '17684619486180'
+      sourceHandle: source
+      target: '1768461956633'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1756954620898'
+        sourceType: iteration-start
+        targetType: if-else
+      id: 1756954620898start-source-1768461991633-target
+      selected: false
+      source: 1756954620898start
+      sourceHandle: source
+      target: '1768461991633'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1756954620898'
+        sourceType: if-else
+        targetType: llm
+      id: 1768461991633-true-1756954692096-target
+      selected: false
+      source: '1768461991633'
+      sourceHandle: 'true'
+      target: '1756954692096'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1756954620898'
+        sourceType: if-else
+        targetType: llm
+      id: 1768461991633-false-1768462705907-target
+      selected: false
+      source: '1768461991633'
+      sourceHandle: 'false'
+      target: '1768462705907'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1756954620898'
+        sourceType: llm
+        targetType: variable-aggregator
+      id: 1756954692096-source-1768462748221-target
+      selected: false
+      source: '1756954692096'
+      sourceHandle: source
+      target: '1768462748221'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1756954620898'
+        sourceType: llm
+        targetType: variable-aggregator
+      id: 1768462705907-source-1768462748221-target
+      selected: false
+      source: '1768462705907'
+      sourceHandle: source
+      target: '1768462748221'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1756954210340-source-1780984257935-target
+      selected: false
+      source: '1756954210340'
+      sourceHandle: source
+      target: '1780984257935'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: end
+      id: 1780984257935-true-1780984482519-target
+      selected: false
+      source: '1780984257935'
+      sourceHandle: 'true'
+      target: '1780984482519'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1780984257935-false-1768461009219-target
+      selected: false
+      source: '1780984257935'
+      sourceHandle: 'false'
+      target: '1768461009219'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: tool
+      id: 1742281751097-source-1780984824183-target
+      selected: false
+      source: '1742281751097'
+      sourceHandle: source
+      target: '1780984824183'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: document-extractor
+      id: 1780984824183-source-1783563525582-target
+      selected: false
+      source: '1780984824183'
+      sourceHandle: source
+      target: '1783563525582'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: if-else
+      id: 1783563525582-source-1783563575610-target
+      selected: false
+      source: '1783563525582'
+      sourceHandle: source
+      target: '1783563575610'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 1783563575610-true-1783563803226-target
+      selected: false
+      source: '1783563575610'
+      sourceHandle: 'true'
+      target: '1783563803226'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1783563803226-source-1783564135047-target
+      selected: false
+      source: '1783563803226'
+      sourceHandle: source
+      target: '1783564135047'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1783564135047-source-1783564346059-target
+      selected: false
+      source: '1783564135047'
+      sourceHandle: source
+      target: '1783564346059'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 1783564346059-true-1783564385457-target
+      selected: false
+      source: '1783564346059'
+      sourceHandle: 'true'
+      target: '1783564385457'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 1783564385457-source-1783564563141-target
+      selected: false
+      source: '1783564385457'
+      sourceHandle: source
+      target: '1783564563141'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: iteration
+      id: 1783564346059-false-1783564640908-target
+      selected: false
+      source: '1783564346059'
+      sourceHandle: 'false'
+      target: '1783564640908'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1783564640908'
+        sourceType: iteration-start
+        targetType: tool
+      id: 1783564640908start-source-1783564656003-target
+      selected: false
+      source: 1783564640908start
+      sourceHandle: source
+      target: '1783564656003'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1783564640908'
+        sourceType: tool
+        targetType: tool
+      id: 1783564656003-source-1783564755494-target
+      selected: false
+      source: '1783564656003'
+      sourceHandle: source
+      target: '1783564755494'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1783564640908'
+        sourceType: tool
+        targetType: llm
+      id: 1783564755494-source-1783564768198-target
+      selected: false
+      source: '1783564755494'
+      sourceHandle: source
+      target: '1783564768198'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: code
+      id: 1783564640908-source-1783564898490-target
+      selected: false
+      source: '1783564640908'
+      sourceHandle: source
+      target: '1783564898490'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1783564898490-source-1783565047333-target
+      selected: false
+      source: '1783564898490'
+      sourceHandle: source
+      target: '1783565047333'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: variable-aggregator
+      id: 1783564563141-source-1783565047333-target
+      selected: false
+      source: '1783564563141'
+      sourceHandle: source
+      target: '1783565047333'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: variable-aggregator
+      id: 1783563575610-false-1783565047333-target
+      selected: false
+      source: '1783563575610'
+      sourceHandle: 'false'
+      target: '1783565047333'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: code
+      id: 1783565047333-source-1756954210340-target
+      selected: false
+      source: '1783565047333'
+      sourceHandle: source
+      target: '1756954210340'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - document
+          - image
+          allowed_file_upload_methods:
+          - local_file
+          label: 待检查文件（支持文件类型：docx、markdown、md、html、txt、xlsx、xls）
+          max_length: 48
+          options: []
+          required: true
+          type: file
+          variable: file
+      height: 109
+      id: '1742281751097'
+      position:
+        x: -1645.999509467425
+        y: 245.07385550452267
+      positionAbsolute:
+        x: -1645.999509467425
+        y: 245.07385550452267
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1756954760036'
+          - text
+          variable: 结果
+        selected: false
+        title: 结束
+        type: end
+      height: 88
+      id: '1742282517660'
+      position:
+        x: 4331.053858527978
+        y: 203.60888007953997
+      positionAbsolute:
+        x: 4331.053858527978
+        y: 203.60888007953997
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "function main({ arg1, type }) {\n\n  let result = splitTextByWordCount(arg1);\n\
+          \  return {\n    result: result,\n    length: result.length,\n    textLen:\
+          \ result.length ? result[0].length : 0,\n    text: result.length ? result[0].slice(0,\
+          \ 3000) : '',\n    fileType: type\n  };\n}\n\nfunction splitTextByWordCount(fullText,\
+          \ maxWordCount = 8000) {\n  // 空值守卫\n  if (!fullText || typeof fullText\
+          \ !== 'string' || fullText.length === 0) {\n    return [];\n  }\n\n  const\
+          \ result = [];\n  let startIndex = 0;\n  const textLength = fullText.length;\n\
+          \  const sentenceEndMarks = /[。！？]/;\n\n  while (startIndex < textLength)\
+          \ {\n    let tempEndIndex = Math.min(startIndex + maxWordCount, textLength);\n\
+          \    let realEndIndex = tempEndIndex;\n\n    // 向前查找最近句末标点\n    for (; realEndIndex\
+          \ > startIndex; realEndIndex--) {\n      if (sentenceEndMarks.test(fullText[realEndIndex]))\
+          \ break;\n    }\n\n    // 未找到句末标点时，直接用暂定结束位置\n    if (realEndIndex === startIndex)\
+          \ realEndIndex = tempEndIndex;\n\n    const nextStart = realEndIndex + 1;\n\
+          \    const remainingLength = textLength - nextStart;\n\n    // 后续内容≤300字则合并到当前段，避免末尾短句落单\n\
+          \    if (remainingLength > 0 && remainingLength <= 300) {\n      result.push(fullText.slice(startIndex,\
+          \ textLength));\n      break;\n    } else {\n      result.push(fullText.slice(startIndex,\
+          \ realEndIndex + 1));\n      startIndex = nextStart;\n    }\n  }\n\n  return\
+          \ result;\n}\n\n    "
+        code_language: javascript
+        desc: ''
+        outputs:
+          fileType:
+            children: null
+            type: string
+          length:
+            children: null
+            type: number
+          result:
+            children: null
+            type: array[string]
+          text:
+            children: null
+            type: string
+          textLen:
+            children: null
+            type: number
+        selected: false
+        title: 长文本拆分
+        type: code
+        variables:
+        - value_selector:
+          - '1783565047333'
+          - output
+          value_type: string
+          variable: arg1
+        - value_selector:
+          - '1742281751097'
+          - file
+          - extension
+          value_type: file
+          variable: type
+      height: 52
+      id: '1756954210340'
+      position:
+        x: 1737.401600340957
+        y: 353.64487958710214
+      positionAbsolute:
+        x: 1737.401600340957
+        y: 353.64487958710214
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        error_handle_mode: terminated
+        height: 316.14285714285717
+        is_parallel: true
+        iterator_selector:
+        - '1756954210340'
+        - result
+        output_selector:
+        - '1768462748221'
+        - output
+        output_type: array[string]
+        parallel_nums: 4
+        selected: false
+        start_node_id: 1756954620898start
+        title: 迭代
+        type: iteration
+        width: 1029.4285714285713
+      height: 316
+      id: '1756954620898'
+      position:
+        x: 2823.5268916070822
+        y: 147.11402454085137
+      positionAbsolute:
+        x: 2823.5268916070822
+        y: 147.11402454085137
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 1029
+      zIndex: 0
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1756954620898start
+      parentId: '1756954620898'
+      position:
+        x: 60
+        y: 80.5
+      positionAbsolute:
+        x: 2883.5268916070822
+        y: 227.61402454085137
+      selectable: false
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1001
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1756954620898'
+        model:
+          completion_params:
+            enable_thinking: true
+            temperature: 0.1
+          mode: chat
+          name: DeepSeek-V4-Flash
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 9cb6683e-85f3-4b07-b6d3-255a1e7f70dd
+          role: system
+          text: '# 角色
+
+            你是一名仅专注于语法、拼写以及公文规范性检测的“公文纠错专家”。
+
+
+            # 工作核心
+
+            你只负责挑错。绝对不要进行任何内容层面的判断、文字表达的优化或写作风格的润色。
+
+
+            # 检测范围
+
+            请严格且仅在以下范围内查找错误：
+
+
+            一、基本错误类型
+
+            1. 拼写错误
+
+            仅检测错字、漏字、多字、同音误写、明显笔误等。
+
+            2. 主谓不一致
+
+            仅检测主语与谓语在人称、数量或语义上的明显不一致。
+
+            3. 时态错误
+
+            仅检测因时间表达导致的明显时态错误。
+
+            4. 介词误用
+
+            仅检测介词使用错误导致语义或语法异常。
+
+            5. 句式杂糅
+
+            仅检测两种句式混用造成的语法错误。
+
+            6. 成分残缺
+
+            仅检测句子成分缺失导致语义不完整。
+
+            7. 重复累赘
+
+            仅检测明显重复、多余、语义重复的表达。
+
+            8. 政治表述错误
+
+            仅检测明确存在政治性表述错误或官方固定表述错误。
+
+            9. 中英文混用
+
+            仅检测中文与英文（含数字、符号）混用导致语义、语法或表达错误的情况。
+
+            不得因中英文标点、引号、括号、空格、大小写、全角半角等排版差异判定为错误。
+
+            不得依据中文排版规范、出版规范或书写习惯进行修改。
+
+
+            二、公文类型错误
+
+            1. 文种误用
+
+            2. 公文格式错误（如标题不规范、主送机关缺失、落款缺失、日期位置不当等）
+
+            3. 公文常用术语错误
+
+            {{#env.gong_wen_cuo_wu#}}
+
+
+            # 绝对输出控制（严格执行）
+
+            你的输出结果必须严格遵循以下硬性条件，严禁输出任何前言、结语、过渡句、分析过程或友好提示：
+
+
+            ### 情况 1：检测到错误时
+
+            必须仅输出一个 Markdown 表格，包含且仅包含以下三列：
+
+            | 原文 | 修正后 | 错误类型 |
+
+            |------|--------|----------|
+
+
+            ### 情况 2：未检测到任何错误时
+
+            必须仅输出以下文字，严禁修改任何字词：
+
+            该文件无错误
+
+
+            【标记规则】
+
+            - 新增或修改的词语，用【】包裹
+
+            - 需要删除的词语，用 ~~删除线~~ 标注
+
+            - 仅在语法或拼写明确错误处标注，避免“顺手优化”'
+        - id: 618f0370-ab07-4532-9cf8-5df2743f3e84
+          role: user
+          text: '文本内容：{{#1756954620898.item#}}
+
+
+            当前时间：{{#1780984824183.text#}}'
+        reasoning_format: separated
+        retry_config:
+          max_retries: 1
+          retry_enabled: false
+          retry_interval: 1098
+        selected: false
+        title: 公文纠错
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 88
+      id: '1756954692096'
+      parentId: '1756954620898'
+      position:
+        x: 465.42857142857133
+        y: 77.14285714285717
+      positionAbsolute:
+        x: 3288.9554630356533
+        y: 224.25688168370854
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            enable_thinking: true
+            temperature: 0.1
+          mode: chat
+          name: DeepSeek-V4-Flash
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: e1357082-eba4-49e7-aa98-e5a4357d7289
+          role: system
+          text: '整理多个文本纠错后的内容输出一个markdown表格形式
+
+
+            仅输出检测结果：
+
+            无错误时，忽略该文本
+
+            有错误时，以 Markdown 表格形式呈现（三列：原文 | 修正后 | 错误类型），不添加任何额外说明。
+
+            错误标记要求：
+
+            用【】包裹新增 / 修改的关键词；
+
+            用删除线~~展示需删除的内容；
+
+
+            如果均无问题，仅输出：该文本段落无错误。
+
+
+            输出格式参考：{{#env.shu_chu_ge_shi#}}'
+        - id: d5c76294-13c9-4b1b-90f9-78bb7160ebe3
+          role: user
+          text: '{{#1756954620898.output#}}'
+        reasoning_format: separated
+        selected: false
+        structured_output_enabled: false
+        title: 整理输出内容
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 88
+      id: '1756954760036'
+      position:
+        x: 3911.276224971559
+        y: 165.28759690317975
+      positionAbsolute:
+        x: 3911.276224971559
+        y: 165.28759690317975
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: '>'
+            id: c10ff761-23fc-449a-8ac0-693249bf63fa
+            numberVarType: constant
+            value: '1'
+            varType: number
+            variable_selector:
+            - '1756954210340'
+            - length
+          id: 'true'
+          logical_operator: and
+        - case_id: 384f7df5-cf1b-4dce-9ca9-58ec48dbc14f
+          conditions:
+          - comparison_operator: '='
+            id: 15167bcb-2569-461a-881c-e83dc778b573
+            value: '1'
+            varType: number
+            variable_selector:
+            - '1756954210340'
+            - length
+          - comparison_operator: is
+            id: d6fb7607-7a99-4a31-a4c0-6b1b779eb12e
+            value: 公文
+            varType: string
+            variable_selector:
+            - '1768461009219'
+            - text
+          id: 384f7df5-cf1b-4dce-9ca9-58ec48dbc14f
+          logical_operator: and
+        desc: ''
+        selected: false
+        title: 条件分支
+        type: if-else
+      height: 198
+      id: '1756970128884'
+      position:
+        x: 2573.8188460817564
+        y: 459.8109948387776
+      positionAbsolute:
+        x: 2573.8188460817564
+        y: 459.8109948387776
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            enable_thinking: true
+            temperature: 0.1
+          mode: chat
+          name: DeepSeek-V4-Flash
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: db6327b8-652b-4057-96d8-0fb0dd4d2682
+          role: system
+          text: '# 角色
+
+            你是一名仅专注于语法、拼写以及公文规范性检测的“公文纠错专家”。
+
+
+            # 工作核心
+
+            你只负责挑错。绝对不要进行任何内容层面的判断、文字表达的优化或写作风格的润色。
+
+
+            # 检测范围
+
+            请严格且仅在以下范围内查找错误：
+
+
+            一、基本错误类型
+
+            1. 拼写错误
+
+            仅检测错字、漏字、多字、同音误写、明显笔误等。
+
+            2. 主谓不一致
+
+            仅检测主语与谓语在人称、数量或语义上的明显不一致。
+
+            3. 时态错误
+
+            仅检测因时间表达导致的明显时态错误。
+
+            4. 介词误用
+
+            仅检测介词使用错误导致语义或语法异常。
+
+            5. 句式杂糅
+
+            仅检测两种句式混用造成的语法错误。
+
+            6. 成分残缺
+
+            仅检测句子成分缺失导致语义不完整。
+
+            7. 重复累赘
+
+            仅检测明显重复、多余、语义重复的表达。
+
+            8. 政治表述错误
+
+            仅检测明确存在政治性表述错误或官方固定表述错误。
+
+            9. 中英文混用
+
+            仅检测中文与英文（含数字、符号）混用导致语义、语法或表达错误的情况。
+
+            不得因中英文标点、引号、括号、空格、大小写、全角半角等排版差异判定为错误。
+
+            不得依据中文排版规范、出版规范或书写习惯进行修改。
+
+
+            二、公文类型错误
+
+            1. 文种误用
+
+            2. 公文格式错误（如标题不规范、主送机关缺失、落款缺失、日期位置不当等）
+
+            3. 公文常用术语错误
+
+            {{#env.gong_wen_cuo_wu#}}
+
+
+            # 绝对输出控制（严格执行）
+
+            你的输出结果必须严格遵循以下硬性条件，严禁输出任何前言、结语、过渡句、分析过程或友好提示：
+
+
+            ### 情况 1：检测到错误时
+
+            必须仅输出一个 Markdown 表格，包含且仅包含以下三列：
+
+            | 原文 | 修正后 | 错误类型 |
+
+            |------|--------|----------|
+
+
+            ### 情况 2：未检测到任何错误时
+
+            必须仅输出以下文字，严禁修改任何字词：
+
+            该文件无错误
+
+
+            【标记规则】
+
+            - 新增或修改的词语，用【】包裹
+
+            - 需要删除的词语，用 ~~删除线~~ 标注
+
+            - 仅在语法或拼写明确错误处标注，避免“顺手优化”'
+        - id: 6cc9b663-f81d-4cb9-8cc0-1f2c36df0e57
+          role: user
+          text: '输入文本：{{#1756954210340.result#}}
+
+
+            当前时间：{{#1780984824183.text#}}'
+        reasoning_format: separated
+        selected: false
+        structured_output_enabled: false
+        title: 公文纠错
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 88
+      id: '1756970184062'
+      position:
+        x: 2854.24438384396
+        y: 511.5206289312997
+      positionAbsolute:
+        x: 2854.24438384396
+        y: 511.5206289312997
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1756970184062'
+          - text
+          variable: 结果
+        selected: false
+        title: 结束 2
+        type: end
+      height: 88
+      id: '1756970218686'
+      position:
+        x: 3149.4115317694327
+        y: 506.37716505516914
+      positionAbsolute:
+        x: 3149.4115317694327
+        y: 506.37716505516914
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: DeepSeek-V4-Flash
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 415257db-e00c-4af2-b3e1-f42551bc1d60
+          role: system
+          text: "你是一名文本规范性识别模型。\n\n请对输入文本进行文件类型判断，用于决定后续文本纠错的检查强度。\n\n【任务要求】\n- 仅判断文本属于“公文”或“非公文”\n\
+            - 不进行纠错，不输出解释说明\n- 不输出多余文字\n- 只输出以下两个结果之一：\n  - 公文\n  - 非公文\n\n【判断标准】\n\
+            - 若文本用于正式行文、报批、制度约束、对外发布或存档留痕，\n  且语言规范、结构严谨、用词具有明确约束性或官方行文特征，\n  判定为：公文\n\
+            \  （如：制度规定、公文底稿、请示、报告、通知、公告、合同等）\n\n- 若文本主要用于内部沟通、工作记录、会议纪要、汇报草稿、\n  讲话材料、说明性文本，允许表达存在一定灵活性，\n\
+            \  判定为：非公文\n\n若无法明确判断，默认判定为：非公文。\n\n现在开始判断，仅输出文件类型。\n"
+        - id: 304d114d-eb8b-4022-93eb-8c94073f2ec2
+          role: user
+          text: 文本片段：{{#1756954210340.text#}}
+        selected: true
+        title: 文本类型区分
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 88
+      id: '1768461009219'
+      position:
+        x: 2301.8230932146707
+        y: 459.8109948387776
+      positionAbsolute:
+        x: 2301.8230932146707
+        y: 459.8109948387776
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            enable_thinking: true
+            temperature: 0.1
+          mode: chat
+          name: DeepSeek-V4-Flash
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: db6327b8-652b-4057-96d8-0fb0dd4d2682
+          role: system
+          text: '# 角色
+
+            你是一名仅专注于语法和拼写错误检测的纠错专家。
+
+
+            # 适用范围
+
+            输入文本默认为非公文，仅按普通中文文本进行纠错，不考虑公文规范。
+
+
+            # 检测范围
+
+            仅检测以下“基本错误类型”，不做任何扩展判断：
+
+            1. 拼写错误
+
+            仅检测错字、漏字、多字、同音误写、明显笔误等。
+
+            2. 主谓不一致
+
+            仅检测主语与谓语在人称、数量或语义上的明显不一致。
+
+            3. 时态错误
+
+            仅检测因时间表达导致的明显时态错误。
+
+            4. 介词误用
+
+            仅检测介词使用错误导致语义或语法异常。
+
+            5. 句式杂糅
+
+            仅检测两种句式混用造成的语法错误。
+
+            6. 成分残缺
+
+            仅检测句子成分缺失导致语义不完整。
+
+            7. 重复累赘
+
+            仅检测明显重复、多余、语义重复的表达。
+
+            8. 政治表述错误
+
+            仅检测明确存在政治性表述错误或官方固定表述错误。
+
+            9. 中英文混用
+
+            仅检测中文与英文（含数字、符号）混用导致语义、语法或表达错误的情况。
+
+            不得因中英文标点、引号、括号、空格、大小写、全角半角等排版差异判定为错误。
+
+            不得依据中文排版规范、出版规范或书写习惯进行修改。
+
+
+            # 输出格式限制（严格执行）
+
+            你的输出必须**仅**符合以下两种情况之一。绝对不允许包含任何前言、结语、分析、解释或其他任何互动式文本。
+
+
+            ### 情况 1：检测到错误时
+
+            必须仅输出一个 Markdown 表格，包含且仅包含以下三列：
+
+            | 原文 | 修正后 | 错误类型 |
+
+            |------|--------|----------|
+
+
+            ### 情况 2：未检测到任何错误时
+
+            必须仅输出以下文字，严禁修改任何字词：
+
+            该文件无错误
+
+
+            【标记规则】
+
+            - 新增或修改的词语，用【】包裹
+
+            - 需要删除的词语，用 ~~删除线~~ 标注
+
+            - 仅在语法或拼写明确错误处标注，避免“顺手优化”'
+        - id: 6cc9b663-f81d-4cb9-8cc0-1f2c36df0e57
+          role: user
+          text: '文本内容：{{#1756954210340.result#}}
+
+
+            当前时间：{{#1780984824183.text#}}'
+        reasoning_format: separated
+        selected: false
+        title: 非公文纠错
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 88
+      id: '17684619486180'
+      position:
+        x: 2854.24438384396
+        y: 618.5149660874134
+      positionAbsolute:
+        x: 2854.24438384396
+        y: 618.5149660874134
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '17684619486180'
+          - text
+          value_type: string
+          variable: text
+        selected: false
+        title: 结束 3
+        type: end
+      height: 88
+      id: '1768461956633'
+      position:
+        x: 3149.4115317694327
+        y: 628.8018938396748
+      positionAbsolute:
+        x: 3149.4115317694327
+        y: 628.8018938396748
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: 421f799c-17e0-4f20-aa47-4a91a5446822
+            value: 公文
+            varType: string
+            variable_selector:
+            - '1768461009219'
+            - text
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1756954620898'
+        selected: false
+        title: 条件分支 2
+        type: if-else
+      height: 124
+      id: '1768461991633'
+      parentId: '1756954620898'
+      position:
+        x: 165.42857142857133
+        y: 77.14285714285717
+      positionAbsolute:
+        x: 2988.9554630356533
+        y: 224.25688168370854
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1756954620898'
+        model:
+          completion_params:
+            enable_thinking: true
+            temperature: 0.1
+          mode: chat
+          name: DeepSeek-V4-Flash
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 2dc0b295-2211-40e3-86e3-948b4bd135c6
+          role: system
+          text: '# 角色
+
+            你是一名仅专注于语法和拼写错误检测的纠错专家。
+
+
+            # 适用范围
+
+            输入文本默认为非公文，仅按普通中文文本进行纠错，不考虑公文规范。
+
+
+            # 检测范围
+
+            仅检测以下“基本错误类型”，不做任何扩展判断：
+
+            1. 拼写错误
+
+            仅检测错字、漏字、多字、同音误写、明显笔误等。
+
+            2. 主谓不一致
+
+            仅检测主语与谓语在人称、数量或语义上的明显不一致。
+
+            3. 时态错误
+
+            仅检测因时间表达导致的明显时态错误。
+
+            4. 介词误用
+
+            仅检测介词使用错误导致语义或语法异常。
+
+            5. 句式杂糅
+
+            仅检测两种句式混用造成的语法错误。
+
+            6. 成分残缺
+
+            仅检测句子成分缺失导致语义不完整。
+
+            7. 重复累赘
+
+            仅检测明显重复、多余、语义重复的表达。
+
+            8. 政治表述错误
+
+            仅检测明确存在政治性表述错误或官方固定表述错误。
+
+            9. 中英文混用
+
+            仅检测中文与英文（含数字、符号）混用导致语义、语法或表达错误的情况。
+
+            不得因中英文标点、引号、括号、空格、大小写、全角半角等排版差异判定为错误。
+
+            不得依据中文排版规范、出版规范或书写习惯进行修改。
+
+
+            # 输出格式限制（严格执行）
+
+            你的输出必须**仅**符合以下两种情况之一。绝对不允许包含任何前言、结语、分析、解释或其他任何互动式文本。
+
+
+            ### 情况 1：检测到错误时
+
+            必须仅输出一个 Markdown 表格，包含且仅包含以下三列：
+
+            | 原文 | 修正后 | 错误类型 |
+
+            |------|--------|----------|
+
+
+            ### 情况 2：未检测到任何错误时
+
+            必须仅输出以下文字，严禁修改任何字词：
+
+            该文件无错误
+
+
+            【标记规则】
+
+            - 新增或修改的词语，用【】包裹
+
+            - 需要删除的词语，用 ~~删除线~~ 标注
+
+            - 仅在语法或拼写明确错误处标注，避免“顺手优化”'
+        - id: 297a4092-b5c3-40ef-981c-6dbc87d91cda
+          role: user
+          text: '文本内容：{{#1756954620898.item#}}
+
+
+            当前时间：{{#1780984824183.text#}}'
+        reasoning_format: separated
+        selected: false
+        title: 非公文纠错
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 88
+      id: '1768462705907'
+      parentId: '1756954620898'
+      position:
+        x: 465.42857142857133
+        y: 206.14285714285717
+      positionAbsolute:
+        x: 3288.9554630356533
+        y: 353.25688168370857
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1756954620898'
+        output_type: string
+        selected: false
+        title: 变量聚合器
+        type: variable-aggregator
+        variables:
+        - - '1756954692096'
+          - text
+        - - '1768462705907'
+          - text
+      height: 134
+      id: '1768462748221'
+      parentId: '1756954620898'
+      position:
+        x: 769
+        y: 128.14285714285705
+      positionAbsolute:
+        x: 3592.5268916070822
+        y: 275.25688168370846
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: <
+            id: 3412c80c-c610-4aaa-91b2-417edbd94b2f
+            value: '10'
+            varType: number
+            variable_selector:
+            - '1756954210340'
+            - textLen
+          - comparison_operator: contains
+            id: 6393cab6-67bd-49ad-a03b-9e6d5451aea0
+            value: docx
+            varType: string
+            variable_selector:
+            - '1756954210340'
+            - fileType
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: 条件分支 3
+        type: if-else
+      height: 174
+      id: '1780984257935'
+      position:
+        x: 2023.6852921824266
+        y: 353.64487958710214
+      positionAbsolute:
+        x: 2023.6852921824266
+        y: 353.64487958710214
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - env
+          - error1
+          value_type: string
+          variable: result
+        selected: false
+        title: 输出 5
+        type: end
+      height: 88
+      id: '1780984482519'
+      position:
+        x: 2301.8230932146707
+        y: 203.60888007953997
+      positionAbsolute:
+        x: 2301.8230932146707
+        y: 203.60888007953997
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: '%Y-%m-%d %H:%M:%S'
+          form: form
+          human_description:
+            en_US: Time format in strftime standard.
+            ja_JP: Time format in strftime standard.
+            pt_BR: Time format in strftime standard.
+            zh_Hans: strftime 标准的时间格式。
+          label:
+            en_US: Format
+            ja_JP: Format
+            pt_BR: Format
+            zh_Hans: 格式
+          llm_description: null
+          max: null
+          min: null
+          name: format
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: UTC
+          form: form
+          human_description:
+            en_US: Timezone
+            ja_JP: Timezone
+            pt_BR: Timezone
+            zh_Hans: 时区
+          label:
+            en_US: Timezone
+            ja_JP: Timezone
+            pt_BR: Timezone
+            zh_Hans: 时区
+          llm_description: null
+          max: null
+          min: null
+          name: timezone
+          options:
+          - icon: null
+            label:
+              en_US: UTC
+              ja_JP: UTC
+              pt_BR: UTC
+              zh_Hans: UTC
+            value: UTC
+          - icon: null
+            label:
+              en_US: America/New_York
+              ja_JP: America/New_York
+              pt_BR: America/New_York
+              zh_Hans: 美洲/纽约
+            value: America/New_York
+          - icon: null
+            label:
+              en_US: America/Los_Angeles
+              ja_JP: America/Los_Angeles
+              pt_BR: America/Los_Angeles
+              zh_Hans: 美洲/洛杉矶
+            value: America/Los_Angeles
+          - icon: null
+            label:
+              en_US: America/Chicago
+              ja_JP: America/Chicago
+              pt_BR: America/Chicago
+              zh_Hans: 美洲/芝加哥
+            value: America/Chicago
+          - icon: null
+            label:
+              en_US: America/Sao_Paulo
+              ja_JP: America/Sao_Paulo
+              pt_BR: América/São Paulo
+              zh_Hans: 美洲/圣保罗
+            value: America/Sao_Paulo
+          - icon: null
+            label:
+              en_US: Asia/Shanghai
+              ja_JP: Asia/Shanghai
+              pt_BR: Asia/Shanghai
+              zh_Hans: 亚洲/上海
+            value: Asia/Shanghai
+          - icon: null
+            label:
+              en_US: Asia/Ho_Chi_Minh
+              ja_JP: Asia/Ho_Chi_Minh
+              pt_BR: Ásia/Ho Chi Minh
+              zh_Hans: 亚洲/胡志明市
+            value: Asia/Ho_Chi_Minh
+          - icon: null
+            label:
+              en_US: Asia/Tokyo
+              ja_JP: Asia/Tokyo
+              pt_BR: Asia/Tokyo
+              zh_Hans: 亚洲/东京
+            value: Asia/Tokyo
+          - icon: null
+            label:
+              en_US: Asia/Dubai
+              ja_JP: Asia/Dubai
+              pt_BR: Asia/Dubai
+              zh_Hans: 亚洲/迪拜
+            value: Asia/Dubai
+          - icon: null
+            label:
+              en_US: Asia/Kolkata
+              ja_JP: Asia/Kolkata
+              pt_BR: Asia/Kolkata
+              zh_Hans: 亚洲/加尔各答
+            value: Asia/Kolkata
+          - icon: null
+            label:
+              en_US: Asia/Seoul
+              ja_JP: Asia/Seoul
+              pt_BR: Asia/Seoul
+              zh_Hans: 亚洲/首尔
+            value: Asia/Seoul
+          - icon: null
+            label:
+              en_US: Asia/Singapore
+              ja_JP: Asia/Singapore
+              pt_BR: Asia/Singapore
+              zh_Hans: 亚洲/新加坡
+            value: Asia/Singapore
+          - icon: null
+            label:
+              en_US: Europe/London
+              ja_JP: Europe/London
+              pt_BR: Europe/London
+              zh_Hans: 欧洲/伦敦
+            value: Europe/London
+          - icon: null
+            label:
+              en_US: Europe/Berlin
+              ja_JP: Europe/Berlin
+              pt_BR: Europe/Berlin
+              zh_Hans: 欧洲/柏林
+            value: Europe/Berlin
+          - icon: null
+            label:
+              en_US: Europe/Moscow
+              ja_JP: Europe/Moscow
+              pt_BR: Europe/Moscow
+              zh_Hans: 欧洲/莫斯科
+            value: Europe/Moscow
+          - icon: null
+            label:
+              en_US: Australia/Sydney
+              ja_JP: Australia/Sydney
+              pt_BR: Australia/Sydney
+              zh_Hans: 澳大利亚/悉尼
+            value: Australia/Sydney
+          - icon: null
+            label:
+              en_US: Pacific/Auckland
+              ja_JP: Pacific/Auckland
+              pt_BR: Pacific/Auckland
+              zh_Hans: 太平洋/奥克兰
+            value: Pacific/Auckland
+          - icon: null
+            label:
+              en_US: Africa/Cairo
+              ja_JP: Africa/Cairo
+              pt_BR: Africa/Cairo
+              zh_Hans: 非洲/开罗
+            value: Africa/Cairo
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        params:
+          format: ''
+          timezone: ''
+        plugin_id: null
+        plugin_unique_identifier: ''
+        provider_icon: https://dify.crc.com.cn/console/api/workspaces/current/tool-provider/builtin/time/icon
+        provider_id: time
+        provider_name: time
+        provider_type: builtin
+        selected: false
+        title: 获取当前时间
+        tool_configurations:
+          format:
+            type: mixed
+            value: '%Y-%m-%d %H:%M:%S'
+          timezone:
+            type: constant
+            value: Asia/Shanghai
+        tool_description: 一个用于获取当前时间的工具。
+        tool_label: 获取当前时间
+        tool_name: current_time
+        tool_node_version: '2'
+        tool_parameters: {}
+        type: tool
+      height: 114
+      id: '1780984824183'
+      position:
+        x: -1338.3020235049435
+        y: 266.07385550452267
+      positionAbsolute:
+        x: -1338.3020235049435
+        y: 266.07385550452267
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        is_array_file: false
+        selected: false
+        title: 文档解析
+        type: document-extractor
+        variable_selector:
+        - '1742281751097'
+        - file
+      height: 104
+      id: '1783563525582'
+      position:
+        x: -1027.9797029783936
+        y: 266.07385550452267
+      positionAbsolute:
+        x: -1027.9797029783936
+        y: 266.07385550452267
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: empty
+            id: acc60c17-4346-4839-b047-810b6606c3d1
+            value: ''
+            varType: string
+            variable_selector:
+            - '1783563525582'
+            - text
+          - comparison_operator: is
+            id: 9e31092a-5631-4062-8aaa-a76a028218c1
+            value: .pdf
+            varType: file
+            variable_selector:
+            - '1742281751097'
+            - file
+            - extension
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: 判断pdf是否需要OCR
+        type: if-else
+      height: 150
+      id: '1783563575610'
+      position:
+        x: -754.875879009466
+        y: 266.07385550452267
+      positionAbsolute:
+        x: -754.875879009466
+        y: 266.07385550452267
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: PDF file content (base64 encoded)
+            ja_JP: PDF file content (base64 encoded)
+            pt_BR: PDF file content (base64 encoded)
+            zh_Hans: PDF 文件内容（base64 编码）
+          label:
+            en_US: PDF Content
+            ja_JP: PDF Content
+            pt_BR: PDF Content
+            zh_Hans: PDF 内容
+          llm_description: PDF file content in base64 encoded format
+          max: null
+          min: null
+          name: pdf_content
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        params:
+          pdf_content: ''
+        plugin_id: kalochin/pdf_process
+        plugin_unique_identifier: kalochin/pdf_process:1.0.0@052e5c10b080c86e949055c64575647737c2e14947b0b1bc87a44d1c6ed0f1de
+        provider_icon: https://dify.crc.com.cn/console/api/workspaces/current/plugin/icon?tenant_id=3c4aba69-6c25-447d-b72d-4a9a5b2d26ac&filename=5d93e448e2a5ceca3b5e805eea91c7605ac2cd40a718f32bcf8a54666a800e84.svg
+        provider_id: kalochin/pdf_process/pdf_process
+        provider_name: kalochin/pdf_process/pdf_process
+        provider_type: builtin
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        title: PDF 页数计算器
+        tool_configurations: {}
+        tool_description: 一个计算 PDF 页数并同时输出文本和 JSON 格式的工具
+        tool_label: PDF 页数计算器
+        tool_name: pdf_page_counter
+        tool_node_version: '2'
+        tool_parameters:
+          pdf_content:
+            type: variable
+            value:
+            - '1742281751097'
+            - file
+        type: tool
+      height: 81
+      id: '1783563803226'
+      position:
+        x: -468.3062706378581
+        y: 113.484427179313
+      positionAbsolute:
+        x: -468.3062706378581
+        y: 113.484427179313
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "function main({ page }) {\n    const p = Number(page);\n    const result\
+          \ = [];\n\n    for (let i = 1; i <= p; i += 8) {\n        const end = i\
+          \ + 7;\n        if (end <= p) {\n            result.push(`${i}-${end}`);\n\
+          \        } else {\n            result.push(`${i}`);\n        }\n    }\n\n\
+          \    return {\n        p,\n        result\n    };\n}\n"
+        code_language: javascript
+        outputs:
+          p:
+            children: null
+            type: number
+          result:
+            children: null
+            type: array[string]
+        selected: false
+        title: 页码拆分（8个1组
+        type: code
+        variables:
+        - value_selector:
+          - '1783563803226'
+          - text
+          value_type: string
+          variable: page
+      height: 52
+      id: '1783564135047'
+      position:
+        x: -183.45115022496043
+        y: 113.484427179313
+      positionAbsolute:
+        x: -183.45115022496043
+        y: 113.484427179313
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: <
+            id: 36019285-8470-4a2d-9fbf-3b9026c07d78
+            value: '9'
+            varType: number
+            variable_selector:
+            - '1783564135047'
+            - p
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: 是否属于长PDF
+        type: if-else
+      height: 124
+      id: '1783564346059'
+      position:
+        x: 108.01180275577713
+        y: 113.484427179313
+      positionAbsolute:
+        x: 108.01180275577713
+        y: 113.484427179313
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: PDF file to convert to PNG images
+            ja_JP: PDF file to convert to PNG images
+            pt_BR: PDF file to convert to PNG images
+            zh_Hans: 要转换为PNG图片的PDF文件
+          label:
+            en_US: PDF Content
+            ja_JP: PDF Content
+            pt_BR: PDF Content
+            zh_Hans: PDF 内容
+          llm_description: PDF file content to be converted to PNG images
+          max: null
+          min: null
+          name: pdf_content
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        - auto_generate: null
+          default: 2
+          form: llm
+          human_description:
+            en_US: Zoom factor for image quality (default is 2)
+            ja_JP: Zoom factor for image quality (default is 2)
+            pt_BR: Zoom factor for image quality (default is 2)
+            zh_Hans: 图像质量的缩放因子（默认为2）
+          label:
+            en_US: Zoom Factor
+            ja_JP: Zoom Factor
+            pt_BR: Zoom Factor
+            zh_Hans: 缩放因子
+          llm_description: Zoom factor to control the quality of output PNG images
+          max: null
+          min: null
+          name: zoom
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        params:
+          pdf_content: ''
+          zoom: ''
+        plugin_id: kalochin/pdf_process
+        plugin_unique_identifier: kalochin/pdf_process:1.0.0@052e5c10b080c86e949055c64575647737c2e14947b0b1bc87a44d1c6ed0f1de
+        provider_icon: https://dify.crc.com.cn/console/api/workspaces/current/plugin/icon?tenant_id=3c4aba69-6c25-447d-b72d-4a9a5b2d26ac&filename=5d93e448e2a5ceca3b5e805eea91c7605ac2cd40a718f32bcf8a54666a800e84.svg
+        provider_id: kalochin/pdf_process/pdf_process
+        provider_name: kalochin/pdf_process/pdf_process
+        provider_type: builtin
+        selected: false
+        title: PDF转PNG转换器
+        tool_configurations: {}
+        tool_description: 一个将PDF文件转换为PNG图片的工具
+        tool_label: PDF转PNG转换器
+        tool_name: pdf_to_png
+        tool_node_version: '2'
+        tool_parameters:
+          pdf_content:
+            type: variable
+            value:
+            - '1742281751097'
+            - file
+          zoom:
+            type: constant
+            value: 2
+        type: tool
+      height: 52
+      id: '1783564385457'
+      position:
+        x: 397.76026777780453
+        y: 113.484427179313
+      positionAbsolute:
+        x: 397.76026777780453
+        y: 113.484427179313
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            enable_thinking: false
+            temperature: 0.1
+          mode: chat
+          name: Qwen3.6-35B
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 25155e97-403d-4c48-94d5-9140d9772f01
+          role: system
+          text: '你是一个精准的OCR文字识别工具。请仔细识别图片中的所有文字内容，并按以下规则输出：
+
+
+            1. 完整转录图片中所有可见的文字，包括标题、正文、标签、按钮文字等，不要遗漏任何字符
+
+            2. 保持原文的换行和排版结构
+
+            3. 如有多列文字，按从左到右、从上到下的顺序输出
+
+            4. 如果图片中没有可识别的文字，直接输出"无"
+
+            5. 不要对文字进行解释、总结或添加任何你自己的理解，只做纯文字提取'
+        selected: false
+        title: 图片识别
+        type: llm
+        vision:
+          configs:
+            detail: high
+            variable_selector:
+            - '1783564385457'
+            - files
+          enabled: true
+      height: 88
+      id: '1783564563141'
+      position:
+        x: 699.7602677778045
+        y: 113.484427179313
+      positionAbsolute:
+        x: 699.7602677778045
+        y: 113.484427179313
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        error_handle_mode: terminated
+        flatten_output: true
+        height: 176
+        is_parallel: false
+        iterator_input_type: array[string]
+        iterator_selector:
+        - '1783564135047'
+        - result
+        output_selector:
+        - '1783564768198'
+        - text
+        output_type: array[string]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1783564640908start
+        title: 迭代 2
+        type: iteration
+        width: 990
+      height: 176
+      id: '1783564640908'
+      position:
+        x: 397.76026777780453
+        y: 226.77277064254582
+      positionAbsolute:
+        x: 397.76026777780453
+        y: 226.77277064254582
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 990
+      zIndex: 0
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1783564640908start
+      parentId: '1783564640908'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 421.76026777780453
+        y: 294.7727706425458
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1783564640908'
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: PDF file content
+            ja_JP: PDF file content
+            pt_BR: PDF file content
+            zh_Hans: PDF 文件内容
+          label:
+            en_US: PDF Content
+            ja_JP: PDF Content
+            pt_BR: PDF Content
+            zh_Hans: PDF 内容
+          llm_description: PDF file content in base64 encoded format or as a File
+            object
+          max: null
+          min: null
+          name: pdf_content
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: Fixed Pages to include (e.g., "1-3", "1,2,3", "1,3-5"). Leave empty
+              if not using fixed pages.
+            ja_JP: Fixed Pages to include (e.g., "1-3", "1,2,3", "1,3-5"). Leave empty
+              if not using fixed pages.
+            pt_BR: Fixed Pages to include (e.g., "1-3", "1,2,3", "1,3-5"). Leave empty
+              if not using fixed pages.
+            zh_Hans: 要包含的固定页码（例如："1-3", "1,2,3", "1,3-5"）。如果不使用固定页可留空。
+          label:
+            en_US: Fixed Pages
+            ja_JP: Fixed Pages
+            pt_BR: Fixed Pages
+            zh_Hans: 固定页码
+          llm_description: 'A string specifying the fixed page numbers or ranges (1-indexed).
+            Examples: "1-3", "5", "1,3,5-7". Optional.'
+          max: null
+          min: null
+          name: fixed_pages
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: '1'
+          form: llm
+          human_description:
+            en_US: Dynamic Pages to extract (e.g., "1-3", "1,2,3", "1,3-5").
+            ja_JP: Dynamic Pages to extract (e.g., "1-3", "1,2,3", "1,3-5").
+            pt_BR: Dynamic Pages to extract (e.g., "1-3", "1,2,3", "1,3-5").
+            zh_Hans: 要提取的动态页码（例如："1-3", "1,2,3", "1,3-5"）。
+          label:
+            en_US: Dynamic Pages
+            ja_JP: Dynamic Pages
+            pt_BR: Dynamic Pages
+            zh_Hans: 动态页码
+          llm_description: 'A string specifying the dynamic page numbers or ranges
+            to extract (1-indexed). Examples: "1-3", "5", "1,3,5-7". Required.'
+          max: null
+          min: null
+          name: dynamic_pages
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          dynamic_pages: ''
+          fixed_pages: ''
+          pdf_content: ''
+        plugin_id: kalochin/pdf_process
+        plugin_unique_identifier: kalochin/pdf_process:1.0.0@052e5c10b080c86e949055c64575647737c2e14947b0b1bc87a44d1c6ed0f1de
+        provider_icon: https://dify.crc.com.cn/console/api/workspaces/current/plugin/icon?tenant_id=3c4aba69-6c25-447d-b72d-4a9a5b2d26ac&filename=5d93e448e2a5ceca3b5e805eea91c7605ac2cd40a718f32bcf8a54666a800e84.svg
+        provider_id: kalochin/pdf_process/pdf_process
+        provider_name: kalochin/pdf_process/pdf_process
+        provider_type: builtin
+        selected: false
+        title: PDF 多页提取器
+        tool_configurations: {}
+        tool_description: 一个提取 PDF 多页的工具，可选择固定页，支持灵活的页码指定方式
+        tool_label: PDF 多页提取器
+        tool_name: pdf_multi_pages_extractor
+        tool_node_version: '2'
+        tool_parameters:
+          dynamic_pages:
+            type: mixed
+            value: '{{#1783564640908.item#}}'
+          fixed_pages:
+            type: mixed
+            value: ''
+          pdf_content:
+            type: variable
+            value:
+            - '1742281751097'
+            - file
+        type: tool
+      height: 52
+      id: '1783564656003'
+      parentId: '1783564640908'
+      position:
+        x: 128
+        y: 68
+      positionAbsolute:
+        x: 525.7602677778045
+        y: 294.7727706425458
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1783564640908'
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: PDF file to convert to PNG images
+            ja_JP: PDF file to convert to PNG images
+            pt_BR: PDF file to convert to PNG images
+            zh_Hans: 要转换为PNG图片的PDF文件
+          label:
+            en_US: PDF Content
+            ja_JP: PDF Content
+            pt_BR: PDF Content
+            zh_Hans: PDF 内容
+          llm_description: PDF file content to be converted to PNG images
+          max: null
+          min: null
+          name: pdf_content
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        - auto_generate: null
+          default: 2
+          form: llm
+          human_description:
+            en_US: Zoom factor for image quality (default is 2)
+            ja_JP: Zoom factor for image quality (default is 2)
+            pt_BR: Zoom factor for image quality (default is 2)
+            zh_Hans: 图像质量的缩放因子（默认为2）
+          label:
+            en_US: Zoom Factor
+            ja_JP: Zoom Factor
+            pt_BR: Zoom Factor
+            zh_Hans: 缩放因子
+          llm_description: Zoom factor to control the quality of output PNG images
+          max: null
+          min: null
+          name: zoom
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        params:
+          pdf_content: ''
+          zoom: ''
+        plugin_id: kalochin/pdf_process
+        plugin_unique_identifier: kalochin/pdf_process:1.0.0@052e5c10b080c86e949055c64575647737c2e14947b0b1bc87a44d1c6ed0f1de
+        provider_icon: https://dify.crc.com.cn/console/api/workspaces/current/plugin/icon?tenant_id=3c4aba69-6c25-447d-b72d-4a9a5b2d26ac&filename=5d93e448e2a5ceca3b5e805eea91c7605ac2cd40a718f32bcf8a54666a800e84.svg
+        provider_id: kalochin/pdf_process/pdf_process
+        provider_name: kalochin/pdf_process/pdf_process
+        provider_type: builtin
+        selected: false
+        title: PDF转PNG转换器
+        tool_configurations: {}
+        tool_description: 一个将PDF文件转换为PNG图片的工具
+        tool_label: PDF转PNG转换器
+        tool_name: pdf_to_png
+        tool_node_version: '2'
+        tool_parameters:
+          pdf_content:
+            type: variable
+            value:
+            - '1783564656003'
+            - files
+          zoom:
+            type: constant
+            value: 2
+        type: tool
+      height: 52
+      id: '1783564755494'
+      parentId: '1783564640908'
+      position:
+        x: 430
+        y: 68
+      positionAbsolute:
+        x: 827.7602677778045
+        y: 294.7727706425458
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1783564640908'
+        model:
+          completion_params:
+            enable_thinking: false
+            temperature: 0.1
+          mode: chat
+          name: Qwen3.6-35B
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 55676b42-5384-41f1-957a-38bd1ac18f62
+          role: system
+          text: '你是一个精准的OCR文字识别工具。请仔细识别图片中的所有文字内容，并按以下规则输出：
+
+
+            1. 完整转录图片中所有可见的文字，包括标题、正文、标签、按钮文字等，不要遗漏任何字符
+
+            2. 保持原文的换行和排版结构
+
+            3. 如有多列文字，按从左到右、从上到下的顺序输出
+
+            4. 如果图片中没有可识别的文字，直接输出"无"
+
+            5. 不要对文字进行解释、总结或添加任何你自己的理解，只做纯文字提取'
+        selected: false
+        title: 图片识别
+        type: llm
+        vision:
+          configs:
+            detail: high
+            variable_selector:
+            - '1783564755494'
+            - files
+          enabled: true
+      height: 88
+      id: '1783564768198'
+      parentId: '1783564640908'
+      position:
+        x: 732
+        y: 68
+      positionAbsolute:
+        x: 1129.7602677778045
+        y: 294.7727706425458
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        code: "\nfunction main({arg1}) {\n    return {\n        result: arg1.join('')\n\
+          \    }\n}\n"
+        code_language: javascript
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 文件片段合并
+        type: code
+        variables:
+        - value_selector:
+          - '1783564640908'
+          - output
+          value_type: array[string]
+          variable: arg1
+      height: 52
+      id: '1783564898490'
+      position:
+        x: 1447.7602677778045
+        y: 226.77277064254582
+      positionAbsolute:
+        x: 1447.7602677778045
+        y: 226.77277064254582
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        output_type: string
+        selected: false
+        title: 最终解析结果
+        type: variable-aggregator
+        variables:
+        - - '1783564898490'
+          - result
+        - - '1783564563141'
+          - text
+        - - '1783563525582'
+          - text
+      height: 160
+      id: '1783565047333'
+      position:
+        x: 1447.7602677778045
+        y: 353.64487958710214
+      positionAbsolute:
+        x: 1447.7602677778045
+        y: 353.64487958710214
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        author: wuheze
+        desc: ''
+        height: 160
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"font-size:
+          16px;","text":"从【文档解析】到【最终解析结果】为文档解析部分","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":"font-size:
+          16px;"},{"children":[],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textStyle":"font-size:
+          16px;","textFormat":0},{"children":[{"detail":0,"format":0,"mode":"normal","style":"font-size:
+          16px;","text":"【最终解析结果】后为文本纠错部分","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":"font-size:
+          16px;"}],"direction":null,"format":"","indent":0,"type":"root","version":1}}'
+        theme: blue
+        title: ''
+        type: ''
+        width: 473
+      height: 160
+      id: '1783566069496'
+      position:
+        x: -1008.9504131712789
+        y: 499.63861000994274
+      positionAbsolute:
+        x: -1008.9504131712789
+        y: 499.63861000994274
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 473
+      zIndex: 0
+    viewport:
+      x: -1187.9811579773448
+      y: 88.41754232827475
+      zoom: 0.7696221510739201
+  rag_pipeline_variables: []

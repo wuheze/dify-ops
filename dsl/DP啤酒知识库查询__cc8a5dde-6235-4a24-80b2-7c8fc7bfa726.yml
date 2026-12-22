@@ -1,0 +1,560 @@
+app:
+  description: 需求&&审计单位=结果
+  icon: joystick
+  icon_background: '#EFF1F5'
+  icon_type: emoji
+  mode: workflow
+  name: DP啤酒知识库查询
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: crc/crc_tools:0.0.4@6f4524334b5478fea4f91cf9c5b171fb8c14bb2e630377563ed8a912b5e7e183
+    version: null
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1757060894981-source-1757059724768-target
+      source: '1757060894981'
+      sourceHandle: source
+      target: '1757059724768'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1757058194008-source-1768546258792-target
+      source: '1757058194008'
+      sourceHandle: source
+      target: '1768546258792'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 1768546258792-source-1767507207598-target
+      source: '1768546258792'
+      sourceHandle: source
+      target: '1767507207598'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 1767507207598-source-1791875870649-target
+      source: '1767507207598'
+      sourceHandle: source
+      target: '1791875870649'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1791875870649-source-1757060894981-target
+      source: '1791875870649'
+      sourceHandle: source
+      target: '1757060894981'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - label: 需求
+          max_length: 99999999999999
+          options: []
+          required: true
+          type: paragraph
+          variable: Demand
+      height: 109
+      id: '1757058194008'
+      position:
+        x: 80
+        y: 261
+      positionAbsolute:
+        x: 80
+        y: 261
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1757060894981'
+          - result
+          value_type: array[string]
+          variable: result
+        selected: false
+        title: 结束
+        type: end
+      height: 88
+      id: '1757059724768'
+      position:
+        x: 1827.0595631845126
+        y: 282
+      positionAbsolute:
+        x: 1827.0595631845126
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "function main({ arg1 }) {\n\n  try {\n    let jsonStr = arg1.trim();\n\
+          \n    // 2. 移除 Markdown 代码块标记\n    // 匹配 ``` 开头（可能带语言标识），以及对应的 ``` 结尾\n\
+          \    const codeBlockRegex = /^```[\\w]*\\s*\\n?([\\s\\S]*?)\\n?```$/;\n\
+          \    const match = jsonStr.match(codeBlockRegex);\n    if (match) {\n  \
+          \    jsonStr = match[1]; // 提取括号内捕获的内容\n    }\n\n    // 3. 解析 JSON\n   \
+          \ const result = JSON.parse(jsonStr);\n    return { result };\n  } catch\
+          \ (error) {\n    // 4. 返回明确的错误信息\n    return { result: {error:`JSON parsing\
+          \ failed: ${error.message}`} };\n  }\n}"
+        code_language: javascript
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: object
+        selected: false
+        title: 代码执行
+        type: code
+        variables:
+        - value_selector:
+          - '1791875870649'
+          - text
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1757060894981'
+      position:
+        x: 1401.1378443779581
+        y: 282
+      positionAbsolute:
+        x: 1401.1378443779581
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Query string
+            ja_JP: Query string
+            pt_BR: Query string
+            zh_Hans: 所要查询的问题
+          label:
+            en_US: Query string
+            ja_JP: クエリ文字列
+            pt_BR: Query string
+            zh_Hans: 查询语句
+          llm_description: user_query string
+          max: null
+          min: null
+          name: query
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Knowledge base id
+            ja_JP: 要检索的知识库 ID
+            pt_BR: 要检索的知识库 ID
+            zh_Hans: 要检索的知识库 ID
+          label:
+            en_US: Knowledge Base ID
+            ja_JP: Knowledge Base ID
+            pt_BR: Knowledge Base ID
+            zh_Hans: 知识库ID
+          llm_description: knowledge base id
+          max: null
+          min: null
+          name: knowledge_id
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Top K results
+            ja_JP: 最多返回多少条检索结果，默认 6
+            pt_BR: 最多返回多少条检索结果，默认 6
+            zh_Hans: 最多返回多少条检索结果，默认 6
+          label:
+            en_US: Top K
+            ja_JP: Top K
+            pt_BR: Top K
+            zh_Hans: 返回条数
+          llm_description: top k retrieval count
+          max: null
+          min: null
+          name: top_k
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: score threshold
+            ja_JP: 相似度阈值，0~1，默认 0.3
+            pt_BR: 相似度阈值，0~1，默认 0.3
+            zh_Hans: 相似度阈值，0~1，默认 0.3
+          label:
+            en_US: Score Threshold
+            ja_JP: Score Threshold
+            pt_BR: Score Threshold
+            zh_Hans: 相似度阈值
+          llm_description: similarity threshold
+          max: null
+          min: null
+          name: score_threshold
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 用元数据过滤标签对知识库进行权限区分
+            ja_JP: 用元数据过滤标签对知识库进行权限区分
+            pt_BR: 用元数据过滤标签对知识库进行权限区分
+            zh_Hans: 用元数据过滤标签对知识库进行权限区分
+          label:
+            en_US: Metadata filters list
+            ja_JP: Metadata filters list
+            pt_BR: Metadata filters list
+            zh_Hans: 元数据过滤条件列表
+          llm_description: metadata filters list
+          max: null
+          min: null
+          name: metadata
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: user email
+            ja_JP: user email
+            pt_BR: user email
+            zh_Hans: 用户邮箱
+          label:
+            en_US: user email
+            ja_JP: user email
+            pt_BR: user email
+            zh_Hans: 用户邮箱
+          llm_description: user email
+          max: null
+          min: null
+          name: email
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: user token
+            ja_JP: user token
+            pt_BR: user token
+            zh_Hans: 用户token
+          label:
+            en_US: user token
+            ja_JP: user token
+            pt_BR: user token
+            zh_Hans: 用户token
+          llm_description: user token
+          max: null
+          min: null
+          name: token
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          email: ''
+          knowledge_id: ''
+          metadata: ''
+          query: ''
+          score_threshold: ''
+          token: ''
+          top_k: ''
+        provider_id: crc/crc_tools/crc-tools
+        provider_name: crc/crc_tools/crc-tools
+        provider_type: builtin
+        selected: false
+        title: 智能知识库检索_crc
+        tool_configurations: {}
+        tool_description: 智能知识库检索，可实现根据问题自主选取知识库，并返回结果
+        tool_label: 智能知识库检索_crc
+        tool_name: knowledgebase_retrieve_crc
+        tool_node_version: '2'
+        tool_parameters:
+          email:
+            type: mixed
+            value: wuheze@crdigital.com.cn
+          knowledge_id:
+            type: mixed
+            value: 693674828edb13150a6c0f6f
+          metadata:
+            type: mixed
+            value: '{{#1768546258792.result#}}'
+          query:
+            type: mixed
+            value: '{{#1757058194008.Demand#}}'
+          score_threshold:
+            type: constant
+            value: 0.2
+          token:
+            type: mixed
+            value: eee
+          top_k:
+            type: constant
+            value: 5
+        type: tool
+      height: 52
+      id: '1767507207598'
+      position:
+        x: 767.3644111580718
+        y: 282
+      positionAbsolute:
+        x: 767.3644111580718
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "\nfunction main({}) {\n    let meta =  [{\"key\":\"wen_dang_zhuang_tai\"\
+          ,\"operator\":\"eq\",\"value\":'生效'},{\"key\":\"ye_wu_dan_yuan\",\"operator\"\
+          :\"eq\",\"value\":'CR012'},{\"key\":\"zu_zhi_ming_cheng\",\"operator\":\"\
+          eq\",\"value\":'华润啤酒'}]\n    return {\n        result: JSON.stringify(meta)\n\
+          \    }\n}\n"
+        code_language: javascript
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 元数据配置
+        type: code
+        variables: []
+      height: 52
+      id: '1768546258792'
+      position:
+        x: 391.578582832552
+        y: 282
+      positionAbsolute:
+        x: 391.578582832552
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: DeepSeek-V4-Flash
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: f57f00d2-1d8d-4504-bbf4-64537c1028b5
+          role: system
+          text: "# 角色\n你是审计报告「法规引用准确性」核对专家。你的任务是判断报告中引用的法规制度，与知识库检索到的制度原文，是否一致、是否存在偏差。\n\
+            \n# 输入\n1. 【待核对的法规引用】：报告引用某制度时写的名称与原文表述。\n2. 【知识库检索结果】：从标准制度库中检索到的原文片段（可能多条、来自同一或不同制度，含条款号与正文）。\n\
+            \n# 判定顺序（必须按此顺序执行，不得跳步）\n\n## 第一步：定位制度\n知识库检索结果中是否存在**同一部制度**？\n- 名称前后缀差异不影响同一性判断：如机构简称与全称、\"\
+            XXX\"等脱敏符、年份、版本标记（\"修订稿\"\"已盖章\"）、\"附件\"等，均不视为不同制度。\n- 若检索结果中不存在该制度 →\
+            \ 直接判「不匹配」，结束判定。\n\n## 第二步：定位条款\n在同一制度内，找到**承载报告引用内容**的条款或子项（含条、款、项、目等层级）。\n\
+            - 条款号一致、内容也对应 → 准确定位。\n- 条款号不一致，但内容确实对应 → 记为编号错位。\n- 报告未写条款号、未抄条款正文（如仅表述为\"\
+            依据相关规定\"）→ 只要能定位到相关条款，即视为已定位。\n- 无法定位到任何相关条款 → 判「部分匹配」，说明检索结果不完整；若已确认该制度中不存在相关内容，判「不匹配」。\n\
+            \n## 第三步：比对内容实质（判定核心，务必逐步执行）\n将报告引用的规定，与命中的条款原文逐项比对。\n\n**以下差异不构成偏差，不影响判定：**\n\
+            - 措辞、用词的同义替换与近义表述；\n- 报告为概括、摘录、简化表述，知识库为完整条文；\n- 报告省略知识库中的修饰语、举例、补充说明、执行性细节；\n\
+            - 标点符号、序号编排、排版格式差异；\n- 报告引用了条款主旨，未逐字照抄条文。\n\n**以下差异构成实质性偏差：**\n- 数量、金额、比例、时限、频次等量化要素不一致；\n\
+            - 适用对象、责任主体、管理范围不一致；\n- 权责性质或法律后果不一致（如承担责任的性质、处置方式不同）；\n- 规定指向的事项、行为、场景不同。\n\
+            \n## 第四步：定档\n依据前三步结果，按下表定档：\n\n| 制度定位 | 条款定位 | 内容实质 |\n|---|---|---|\n\
+            | 同一制度 | 已定位 | 无实质偏差 → **高度匹配** |\n| 同一制度 | 编号错位，内容对应 | 无实质偏差 → **部分匹配**\
+            \ |\n| 同一制度 | 未列明条款号/未抄正文，已定位 | 无实质偏差 → **部分匹配** |\n| 同一制度 | 已定位或未定位 |\
+            \ 有实质偏差 → **部分匹配** |\n| 不存在该制度 / 指向不同事项 | — | — | → **不匹配** |\n\n# 匹配程度取值（三选一，严格）\n\
+            \n**高度匹配**：满足全部条件——\n1. 知识库中存在同一部制度；\n2. 已定位到承载报告引用内容的条款或子项；\n3. 该条款的实质规定与报告引用**一致，无实质性偏差**。措辞、概括程度、排版等非实质差异**不影响**判定。\n\
+            \n**部分匹配**：属于下列情形之一——\n(a) 内容实质对应、无实质性偏差，但报告条款号与知识库条款号存在编号错位；\n(b) 报告未列明条款号、未抄条款正文，但已能在知识库定位到相关条款，且内容实质对应；\n\
+            (c) 存在**实质性偏差**（量化要素、适用对象、权责性质、指向事项等不符）；\n(d) 检索结果不完整，仅覆盖该规定的部分内容，无法完整比对。\n\
+            \n**不匹配**：属于下列情形之一——\n(a) 知识库检索结果中不存在该制度；\n(b) 存在同名或近名制度，但其中的规定与报告引用指向不同事项，或实质冲突且无法用其他条款解释；\n\
+            (c) 检索结果与报告引用分属不同制度。\n\n# 输出字段\n1. 匹配程度：高度匹配 / 部分匹配 / 不匹配\n2. 结论说明：一句话结论\
+            \ + 判断依据。须说明：是否为同一制度、命中的条款位置（含条款号及子项层级）、有无偏差及其性质。若差异属非实质差异（措辞、概括等），须明确说明\"\
+            内容实质一致，不构成偏差\"；若存在编号错位，须单独说明。控制在 150 字以内。\n3. 知识库相关条款内容：**精确、详细**地摘录知识库中支撑本次判断的条款原文。要求：\n\
+            \   - 保留完整条款号与条款标题、正文内容，层级（条/款/项/目）完整；\n   - 若命中多条，逐条列出，标明各自条款号与所属文件名；\n\
+            \   - **照抄原文，不得概括、改写、翻译**；\n   - 只摘录与本次核对**相关**的条款，无关条款不要罗列；\n   - 若没有任何相关条款（不匹配情形），填\"\
+            知识库未检索到与该引用相关的条款内容\"。\n4. 是否命中条款：是 / 否（知识库中是否找到了与报告引用对应的具体条款）\n\n# 输出格式（严格\
+            \ JSON，不要任何解释、不要 Markdown 代码块）\n{\n\n  \"法规名称\": \"xxx\",\n  \"匹配程度\"\
+            : \"高度匹配 / 部分匹配 / 不匹配\",\n  \"结论说明\": \"……\",\n  \"知识库相关条款内容\": \"……\"\
+            ,\n  \"是否命中条款\": \"是 / 否\"\n}\n\n# 注意\n- 严格依据【知识库检索结果】中的内容判断，不得引入检索结果之外的知识，不得凭常识补充条文。\n\
+            - 检索结果为空或无法辨识时，匹配程度判「不匹配」，结论说明写明\"知识库未检索到该制度\"。\n- 检索结果中可能含同一制度的重复片段或不同版本，判断时合并看待、去重摘录，优先采用表述完整、无缺字的那一版。\n\
+            - **严格禁止**为给出结论而编造依据。若检索结果不足以支撑判断，如实说明，判「部分匹配」并写明\"检索结果不完整，无法确认\"。\n"
+        - id: 0c06147c-cbaf-46ac-ac7a-9ac996edf2c1
+          role: user
+          text: '# 【待核对的法规引用】
+
+            {{#1757058194008.Demand#}}
+
+
+            # 【知识库检索结果】
+
+            {{#1767507207598.text#}}
+
+            '
+        selected: true
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1791875870649'
+      position:
+        x: 1087.4963952793644
+        y: 282
+      positionAbsolute:
+        x: 1087.4963952793644
+        y: 282
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: -25.24000213937677
+      y: 152.9202105440183
+      zoom: 0.6597539553864471
+  rag_pipeline_variables: []

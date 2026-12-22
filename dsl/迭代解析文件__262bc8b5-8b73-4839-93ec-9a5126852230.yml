@@ -1,0 +1,594 @@
+app:
+  description: ''
+  icon: open_file_folder
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 迭代解析文件
+  use_icon_as_answer_icon: false
+dependencies: []
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: iteration
+      id: 1781056525309-source-1781056595046-target
+      selected: false
+      source: '1781056525309'
+      sourceHandle: source
+      target: '1781056595046'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1781056595046'
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1781056713553-source-1781056751841-target
+      selected: false
+      source: '1781056713553'
+      sourceHandle: source
+      target: '1781056751841'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1781056595046'
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1781056682520-source-1781056751841-target
+      selected: false
+      source: '1781056682520'
+      sourceHandle: source
+      target: '1781056751841'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: code
+      id: 1781056595046-source-1781056776247-target
+      selected: false
+      source: '1781056595046'
+      sourceHandle: source
+      target: '1781056776247'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1781056776247-source-1781057051024-target
+      selected: false
+      source: '1781056776247'
+      sourceHandle: source
+      target: '1781057051024'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1781056595046'
+        sourceType: iteration-start
+        targetType: tool
+      id: 1781056595046start-source-1792747516432-target
+      selected: false
+      source: 1781056595046start
+      sourceHandle: source
+      target: '1792747516432'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1781056595046'
+        sourceType: tool
+        targetType: code
+      id: 1792747516432-source-1781056713553-target
+      selected: false
+      source: '1792747516432'
+      sourceHandle: source
+      target: '1781056713553'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1781056595046'
+        sourceType: tool
+        targetType: code
+      id: 1792747516432-fail-branch-1781056682520-target
+      source: '1792747516432'
+      sourceHandle: fail-branch
+      target: '1781056682520'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - image
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          default: ''
+          hint: ''
+          label: 解析文件
+          max_length: 10
+          options: []
+          placeholder: ''
+          required: true
+          type: file-list
+          variable: parse_file
+        - default: ''
+          hint: ''
+          label: meta
+          options: []
+          placeholder: ''
+          required: false
+          type: paragraph
+          variable: meta
+      height: 135
+      id: '1781056525309'
+      position:
+        x: -188.9999999999999
+        y: 250
+      positionAbsolute:
+        x: -188.9999999999999
+        y: 250
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        error_handle_mode: terminated
+        flatten_output: true
+        height: 267
+        is_parallel: true
+        iterator_input_type: array[file]
+        iterator_selector:
+        - '1781056525309'
+        - parse_file
+        output_selector:
+        - '1781056751841'
+        - output
+        output_type: array[string]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1781056595046start
+        title: 迭代解析
+        type: iteration
+        width: 966
+      height: 267
+      id: '1781056595046'
+      position:
+        x: 204.0000000000001
+        y: 271
+      positionAbsolute:
+        x: 204.0000000000001
+        y: 271
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 966
+      zIndex: 0
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1781056595046start
+      parentId: '1781056595046'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 228.0000000000001
+        y: 339
+      selectable: false
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1001
+    - data:
+        code: "def main(arg1: str):\n    return {\n        \"result\": f\"暂时无法解析{arg1}文件\"\
+          ,\n    }\n"
+        code_language: python3
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1781056595046'
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 异常提示
+        type: code
+        variables:
+        - value_selector:
+          - '1781056595046'
+          - item
+          - name
+          value_type: file
+          variable: arg1
+      height: 52
+      id: '1781056682520'
+      parentId: '1781056595046'
+      position:
+        x: 398
+        y: 185
+      positionAbsolute:
+        x: 602.0000000000001
+        y: 456
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        code: "def main(arg1: str, name: str):\n    res = eval(arg1)[\"result\"]\n\
+          \    return {\n        \"result\": f\"{name}&&&&&{res}\"\n    }\n"
+        code_language: python3
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1781056595046'
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 正常解析文件
+        type: code
+        variables:
+        - value_selector:
+          - '1792747516432'
+          - text
+          value_type: string
+          variable: arg1
+        - value_selector:
+          - '1781056595046'
+          - item
+          - name
+          value_type: file
+          variable: name
+      height: 52
+      id: '1781056713553'
+      parentId: '1781056595046'
+      position:
+        x: 406
+        y: 65
+      positionAbsolute:
+        x: 610.0000000000001
+        y: 336
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1781056595046'
+        output_type: string
+        selected: false
+        title: 聚合解析结果
+        type: variable-aggregator
+        variables:
+        - - '1781056713553'
+          - result
+        - - '1781056682520'
+          - result
+      height: 134
+      id: '1781056751841'
+      parentId: '1781056595046'
+      position:
+        x: 708
+        y: 65
+      positionAbsolute:
+        x: 912.0000000000001
+        y: 336
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        code: "\nfunction main({ arg1 }) {\n    // 提取无法解析的项\n    const failedList\
+          \ = arg1.filter(item => item.includes(\"暂时无法解析\"));\n\n    // 排除无法解析的项\n\
+          \    let result = arg1.filter(item => !item.includes(\"暂时无法解析\"));\n   \
+          \ result = result.map(item => {\n        let i = item.split(\"&&&&&\")\n\
+          \        return {\n            fileName: i[0],\n            text: i[1]\n\
+          \        }\n    })\n\n    // 拼接提示信息\n    const failedMsg = failedList.length\
+          \ > 0\n        ? failedList.join(\"、\")\n        : \"\";\n\n    return {\n\
+          \        result,\n        failedMsg\n    };\n}"
+        code_language: javascript
+        outputs:
+          failedMsg:
+            children: null
+            type: string
+          result:
+            children: null
+            type: array[object]
+        selected: false
+        title: 处理解析结果
+        type: code
+        variables:
+        - value_selector:
+          - '1781056595046'
+          - output
+          value_type: array[string]
+          variable: arg1
+      height: 52
+      id: '1781056776247'
+      position:
+        x: 1409
+        y: 282
+      positionAbsolute:
+        x: 1409
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1781056776247'
+          - result
+          value_type: array[object]
+          variable: result
+        - value_selector:
+          - '1781056776247'
+          - failedMsg
+          value_type: string
+          variable: failedMsg
+        selected: false
+        title: 输出
+        type: end
+      height: 114
+      id: '1781057051024'
+      position:
+        x: 1711
+        y: 282
+      positionAbsolute:
+        x: 1711
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        error_strategy: fail-branch
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1781056595046'
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 文件
+            ja_JP: 文件
+            pt_BR: 文件
+            zh_Hans: 文件
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: file
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        - auto_generate: null
+          default: OTHER
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 类型
+            ja_JP: 类型
+            pt_BR: 类型
+            zh_Hans: 类型
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: type
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: meta
+            ja_JP: meta
+            pt_BR: meta
+            zh_Hans: meta
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: meta
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          file: ''
+          meta: ''
+          type: ''
+        plugin_id: null
+        plugin_unique_identifier: null
+        provider_icon:
+          background: '#FFEAD5'
+          content: earth_asia
+        provider_id: 5cfaf70d-0586-44c7-9f49-418cf7cfe07a
+        provider_name: AMS_文档解析
+        provider_show_name: AMS_文档解析
+        provider_type: workflow
+        selected: true
+        title: AMS_文档解析
+        tool_configurations: {}
+        tool_description: ''
+        tool_label: AMS_文档解析
+        tool_name: Ams_jiexi2
+        tool_node_version: '2'
+        tool_parameters:
+          file:
+            type: variable
+            value:
+            - '1781056595046'
+            - item
+          meta:
+            type: mixed
+            value: '{{#1781056525309.meta#}}'
+          type:
+            type: mixed
+            value: AuditRectification
+        type: tool
+      height: 88
+      id: '1792747516432'
+      parentId: '1781056595046'
+      position:
+        x: 128
+        y: 68
+      positionAbsolute:
+        x: 332.0000000000001
+        y: 339
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    viewport:
+      x: 566.511192486814
+      y: 268.76999490281025
+      zoom: 0.6597539553864473
+  rag_pipeline_variables: []

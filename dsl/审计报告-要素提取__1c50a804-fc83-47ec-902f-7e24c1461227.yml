@@ -1,0 +1,301 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 审计报告-要素提取
+  use_icon_as_answer_icon: false
+dependencies: []
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1788101673421-source-1788185967673-target
+      source: '1788101673421'
+      sourceHandle: source
+      target: '1788185967673'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1788185967673-source-1788186328526-target
+      source: '1788185967673'
+      sourceHandle: source
+      target: '1788186328526'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - image
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          default:
+            base64Url: ''
+            id: 9526c845-2fcc-4a03-8f25-3e3d97860b4b
+            name: 1222017654.pdf
+            originalFile: {}
+            progress: 100
+            size: 1480665
+            supportFileType: document
+            transferMethod: local_file
+            type: application/pdf
+            uploadedId: 97dfb176-0953-4300-82b2-2b461f04c848
+          hint: ''
+          label: 审计报告
+          options: []
+          placeholder: ''
+          required: true
+          type: file
+          variable: file_BaoGao
+      height: 109
+      id: '1788101673421'
+      position:
+        x: 80
+        y: 282
+      positionAbsolute:
+        x: 80
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import io\nimport ssl\nimport json\nimport zipfile\nfrom urllib.request\
+          \ import urlopen, Request\n\n\ndef wrap(blocks, file_type, page_count=None,\
+          \ is_scanned=False, error=\"\"):\n    return {\n        \"result\": {\n\
+          \            \"file_type\": file_type,\n            \"total_blocks\": len(blocks),\n\
+          \            \"page_count\": page_count,\n            \"is_scanned\": is_scanned,\n\
+          \            \"error\": error,\n            \"data\": json.dumps(blocks,\
+          \ ensure_ascii=False)\n        }\n    }\n\n\n# =========================================================\n\
+          # DOCX\n# =========================================================\n\n\
+          def parse_docx_fast(data):\n    \"\"\"\n    极速 DOCX 文本解析\n    不提取字体、字号、段落格式\n\
+          \    \"\"\"\n\n    try:\n        from lxml import etree as ET\n    except\
+          \ ImportError:\n        import xml.etree.ElementTree as ET\n\n    W = \"\
+          {http://schemas.openxmlformats.org/wordprocessingml/2006/main}\"\n\n   \
+          \ with zipfile.ZipFile(io.BytesIO(data)) as z:\n        xml = z.read(\"\
+          word/document.xml\")\n\n    root = ET.fromstring(xml)\n\n    blocks = []\n\
+          \    bid = 0\n\n    body = root.find(W + \"body\")\n\n    if body is None:\n\
+          \        return blocks\n\n    for element in body:\n\n        # -------------------------\n\
+          \        # 段落\n        # -------------------------\n        if element.tag\
+          \ == W + \"p\":\n\n            texts = []\n\n            for node in element.iter():\n\
+          \                if node.tag == W + \"t\":\n                    if node.text:\n\
+          \                        texts.append(node.text)\n\n                elif\
+          \ node.tag == W + \"tab\":\n                    texts.append(\"\\t\")\n\n\
+          \                elif node.tag == W + \"br\":\n                    texts.append(\"\
+          \\n\")\n\n            text = \"\".join(texts).strip()\n\n            if\
+          \ text:\n                blocks.append({\n                    \"block_id\"\
+          : bid,\n                    \"type\": \"paragraph\",\n                 \
+          \   \"text\": text,\n                    \"page\": None\n              \
+          \  })\n\n                bid += 1\n\n        # -------------------------\n\
+          \        # 表格\n        # -------------------------\n        elif element.tag\
+          \ == W + \"tbl\":\n\n            rows = []\n\n            for tr in element.findall(W\
+          \ + \"tr\"):\n\n                row = []\n\n                for tc in tr.findall(W\
+          \ + \"tc\"):\n\n                    texts = []\n\n                    for\
+          \ node in tc.iter(W + \"t\"):\n                        if node.text:\n \
+          \                           texts.append(node.text)\n\n                \
+          \    row.append({\n                        \"text\": \"\".join(texts).strip()\n\
+          \                    })\n\n                if row:\n                   \
+          \ rows.append(row)\n\n            if rows:\n                blocks.append({\n\
+          \                    \"block_id\": bid,\n                    \"type\": \"\
+          table\",\n                    \"rows\": rows,\n                    \"page\"\
+          : None\n                })\n\n                bid += 1\n\n    return blocks\n\
+          \n\n# =========================================================\n# PDF 极速解析\n\
+          # =========================================================\n\ndef parse_pdf_fast(data):\n\
+          \n    try:\n        import fitz\n    except ImportError:\n        return\
+          \ wrap(\n            [],\n            \"pdf\",\n            error=\"沙箱未安装PyMuPDF\"\
+          \n        )\n\n    blocks = []\n    bid = 0\n    total_chars = 0\n\n   \
+          \ try:\n\n        doc = fitz.open(\n            stream=data,\n         \
+          \   filetype=\"pdf\"\n        )\n\n        page_count = len(doc)\n\n   \
+          \     for page_index in range(page_count):\n\n            page = doc[page_index]\n\
+          \n            # --------------------------------\n            # 核心：直接获取纯文本\n\
+          \            # 比 dict / blocks / words 快很多\n            # --------------------------------\n\
+          \            text = page.get_text(\"text\")\n\n            text = text.strip()\n\
+          \n            if not text:\n                continue\n\n            total_chars\
+          \ += len(text)\n\n            # --------------------------------\n     \
+          \       # 按空行拆分段落\n            # --------------------------------\n    \
+          \        paragraphs = [\n                x.strip()\n                for\
+          \ x in text.split(\"\\n\\n\")\n                if x.strip()\n          \
+          \  ]\n\n            # 某些 PDF 没有空行\n            if not paragraphs:\n    \
+          \            paragraphs = [text]\n\n            for paragraph in paragraphs:\n\
+          \n                blocks.append({\n                    \"block_id\": bid,\n\
+          \                    \"type\": \"paragraph\",\n                    \"text\"\
+          : paragraph,\n                    \"page\": page_index + 1\n           \
+          \     })\n\n                bid += 1\n\n        doc.close()\n\n        #\
+          \ --------------------------------\n        # 扫描件判断\n        # --------------------------------\n\
+          \        avg_chars = (\n            total_chars / page_count\n         \
+          \   if page_count\n            else 0\n        )\n\n        if avg_chars\
+          \ < 30:\n\n            return wrap(\n                [],\n             \
+          \   \"pdf\",\n                page_count=page_count,\n                is_scanned=True,\n\
+          \                error=\"疑似扫描件PDF，请进行OCR\"\n            )\n\n        return\
+          \ wrap(\n            blocks,\n            \"pdf\",\n            page_count=page_count,\n\
+          \            is_scanned=False\n        )\n\n    except Exception as e:\n\
+          \n        return wrap(\n            [],\n            \"pdf\",\n        \
+          \    error=\"PDF解析失败: \"\n                  + type(e).__name__\n       \
+          \           + \": \"\n                  + str(e)\n        )\n\n\n# =========================================================\n\
+          # PDF 表格按需解析\n# =========================================================\n\
+          \ndef parse_pdf_tables(data, page_numbers=None):\n\n    try:\n        import\
+          \ fitz\n    except ImportError:\n        return []\n\n    doc = fitz.open(\n\
+          \        stream=data,\n        filetype=\"pdf\"\n    )\n\n    tables = []\n\
+          \    bid = 0\n\n    for page_index in range(len(doc)):\n\n        page_number\
+          \ = page_index + 1\n\n        # 如果指定页面，只解析指定页面\n        if page_numbers\
+          \ and page_number not in page_numbers:\n            continue\n\n       \
+          \ page = doc[page_index]\n\n        try:\n\n            finder = page.find_tables()\n\
+          \n            for table in finder.tables:\n\n                rows = table.extract()\n\
+          \n                rows_out = []\n\n                for row in rows:\n\n\
+          \                    rows_out.append([\n                        {\n    \
+          \                        \"text\": (cell or \"\").strip()\n            \
+          \            }\n                        for cell in row\n              \
+          \      ])\n\n                tables.append({\n                    \"block_id\"\
+          : bid,\n                    \"type\": \"table\",\n                    \"\
+          rows\": rows_out,\n                    \"page\": page_number\n         \
+          \       })\n\n                bid += 1\n\n        except Exception:\n  \
+          \          continue\n\n    doc.close()\n\n    return tables\n\n\n# =========================================================\n\
+          # 主入口\n# =========================================================\n\ndef\
+          \ main(url: str) -> dict:\n\n    try:\n\n        # --------------------------------\n\
+          \        # 下载文件\n        # --------------------------------\n\n        ctx\
+          \ = ssl.create_default_context()\n\n        ctx.check_hostname = False\n\
+          \        ctx.verify_mode = ssl.CERT_NONE\n\n        req = Request(\n   \
+          \         url,\n            headers={\n                \"User-Agent\": \"\
+          Mozilla/5.0\"\n            }\n        )\n\n        with urlopen(\n     \
+          \       req,\n            timeout=30,\n            context=ctx\n       \
+          \ ) as resp:\n\n            data = resp.read()\n\n        # --------------------------------\n\
+          \        # PDF\n        # --------------------------------\n\n        if\
+          \ data[:4] == b\"%PDF\":\n\n            return parse_pdf_fast(data)\n\n\
+          \        # --------------------------------\n        # DOCX\n        # --------------------------------\n\
+          \n        elif data[:2] == b\"PK\":\n\n            blocks = parse_docx_fast(data)\n\
+          \n            return wrap(\n                blocks,\n                \"\
+          docx\"\n            )\n\n        # --------------------------------\n  \
+          \      # 不支持\n        # --------------------------------\n\n        else:\n\
+          \n            return wrap(\n                [],\n                \"\",\n\
+          \                error=\"不支持的文件格式，请上传docx或pdf\"\n            )\n\n    except\
+          \ Exception as e:\n\n        return wrap(\n            [],\n           \
+          \ \"\",\n            error=\"解析失败: \"\n                   + type(e).__name__\n\
+          \                   + \": \"\n                   + str(e)\n        )"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: object
+        selected: true
+        title: 代码执行
+        type: code
+        variables:
+        - value_selector:
+          - '1788101673421'
+          - file_BaoGao
+          - url
+          value_type: file
+          variable: url
+      height: 52
+      id: '1788185967673'
+      position:
+        x: 382
+        y: 282
+      positionAbsolute:
+        x: 382
+        y: 282
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1788185967673'
+          - result
+          value_type: object
+          variable: result
+        selected: false
+        title: 输出
+        type: end
+      height: 88
+      id: '1788186328526'
+      position:
+        x: 684
+        y: 282
+      positionAbsolute:
+        x: 684
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: 83
+      y: -44
+      zoom: 1
+  rag_pipeline_variables: []

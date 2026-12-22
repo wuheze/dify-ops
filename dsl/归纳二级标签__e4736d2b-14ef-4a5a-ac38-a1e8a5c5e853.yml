@@ -1,0 +1,349 @@
+app:
+  description: 相同一级标签下内容-审计发现概述列表&&二级标签=二级标签下细化分类（问题风险表现）
+  icon: three
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 归纳二级标签
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1745464016733-source-1745464259049-target
+      source: '1745464016733'
+      sourceHandle: source
+      target: '1745464259049'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1745473721819-source-1747108925106-target
+      source: '1745473721819'
+      sourceHandle: source
+      target: '1747108925106'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1745464259049-source-1745473721819-target
+      source: '1745464259049'
+      sourceHandle: source
+      target: '1745473721819'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1747108925106-source-1747130690000-target
+      source: '1747108925106'
+      sourceHandle: source
+      target: '1747130690000'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1747130690000-source-1745473809522-target
+      source: '1747130690000'
+      sourceHandle: source
+      target: '1745473809522'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - label: 审计发现概述列表
+          max_length: 48000000000
+          options: []
+          required: true
+          type: paragraph
+          variable: arg1
+        - label: 二级标签
+          max_length: 4800000000000
+          options: []
+          required: true
+          type: paragraph
+          variable: arg2
+      height: 134
+      id: '1745464016733'
+      position:
+        x: -251.9999999999996
+        y: 262.71383035418165
+      positionAbsolute:
+        x: -251.9999999999996
+        y: 262.71383035418165
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "\nfunction main({arg1,arg2}) {\n    let ARG1 = arg1.split('$$$');\n\
+          \    let ARG2 = arg2.split('$$$');\n    let result = ARG2.map((item, index)\
+          \ => `${item},${ARG1[index]}`)\n    \n    return {\n        result: result,\n\
+          \    }\n}\n"
+        code_language: javascript
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: array[string]
+        selected: false
+        title: 代码执行
+        type: code
+        variables:
+        - value_selector:
+          - '1745464016733'
+          - arg1
+          variable: arg1
+        - value_selector:
+          - '1745464016733'
+          - arg2
+          variable: arg2
+      height: 51
+      id: '1745464259049'
+      position:
+        x: 57.14252431443981
+        y: 283.71383035418165
+      positionAbsolute:
+        x: 57.14252431443981
+        y: 283.71383035418165
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.3
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 0da125d9-d91c-4246-be4d-a1d8707af41e
+          role: system
+          text: You are a helpful assistant
+        - id: 0a191a12-d7a4-4eb1-a36f-82ba6911501f
+          role: user
+          text: '请基于{{#1745464259049.result#}}中的内容，提炼出通用性问题风险表现，每个问题风险表现控制在≥20字。数组内容的每一项以逗号隔开，逗号左面是标签，逗号右面是审计问题描述
+
+
+            ### 通用性问题风险表现，不要输出内容的具体金额等标志性信息
+
+
+            ### 特别要求：每一个标签 提炼的总问题风险表现≤3个（可以是1-3任意个数）；不同标签的问题风险表现不能相同
+
+            ### 输出格式不要修改标签文字，保持原标签文字，不要随意去掉文字！
+
+            ### 输出格式 {"标签1":["问题风险表现1","问题风险表现2"]}
+
+
+            ### 严格按照JSON.stringfy形式输出,无需输出其他内容,不需要任何换行'
+        retry_config:
+          max_retries: 3
+          retry_enabled: false
+          retry_interval: 1000
+        selected: true
+        structured_output_enabled: false
+        title: LLM
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 87
+      id: '1745473721819'
+      position:
+        x: 57.14252431443981
+        y: 374.3799755072076
+      positionAbsolute:
+        x: 57.14252431443981
+        y: 374.3799755072076
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1747130690000'
+          - result
+          variable: result
+        selected: false
+        title: 结束
+        type: end
+      height: 88
+      id: '1745473809522'
+      position:
+        x: 57.14252431443981
+        y: 701.4264432523923
+      positionAbsolute:
+        x: 57.14252431443981
+        y: 701.4264432523923
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "\nfunction main({arg1}) {\n    let cleanedText = arg1.replace(/[\\\
+          s\\S]*<\\/think>\\n\\n/, '');\n    cleanedText = cleanedText.replace(/[\\\
+          s\\S]*<\\/think>\\n/, '');\n    cleanedText = cleanedText.replace(/[\\s\\\
+          S]*<\\/think>/, '');\n    return {\n        result: cleanedText\n    }\n\
+          }\n"
+        code_language: javascript
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 去掉思考过程
+        type: code
+        variables:
+        - value_selector:
+          - '1745473721819'
+          - text
+          variable: arg1
+      height: 51
+      id: '1747108925106'
+      position:
+        x: 57.14252431443981
+        y: 521.6479368345246
+      positionAbsolute:
+        x: 57.14252431443981
+        y: 521.6479368345246
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "\nfunction main({arg1}) {\n    let result = arg1\n    .replace(/^```json/,\
+          \ '')\n    .replace(/```$/, '')\n    .replace(/\\n/g, '');\n\n    result\
+          \ = JSON.parse(result)\n    return {\n        result: result\n    }\n}\n"
+        code_language: javascript
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: object
+        selected: false
+        title: 去掉```json
+        type: code
+        variables:
+        - value_selector:
+          - '1747108925106'
+          - result
+          variable: arg1
+      height: 51
+      id: '1747130690000'
+      position:
+        x: 57.14252431443981
+        y: 611.1969414465423
+      positionAbsolute:
+        x: 57.14252431443981
+        y: 611.1969414465423
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: 292.21732434188834
+      y: -5.069822422295829
+      zoom: 0.8312378961427886
+  rag_pipeline_variables: []

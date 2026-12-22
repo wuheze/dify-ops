@@ -1,0 +1,644 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 制度废止关系抽取
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: kalochin/pdf_process:1.0.0@052e5c10b080c86e949055c64575647737c2e14947b0b1bc87a44d1c6ed0f1de
+    version: null
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 50
+        image_file_size_limit: 30
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: iteration
+      id: 1772503775046-source-1772503831704-target
+      source: '1772503775046'
+      sourceHandle: source
+      target: '1772503831704'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1772503831704'
+        sourceType: iteration-start
+        targetType: tool
+      id: 1772503831704start-source-1772503852172-target
+      source: 1772503831704start
+      sourceHandle: source
+      target: '1772503852172'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1772503831704'
+        sourceType: tool
+        targetType: code
+      id: 1772503852172-source-1772504073116-target
+      source: '1772503852172'
+      sourceHandle: source
+      target: '1772504073116'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1772503831704'
+        sourceType: code
+        targetType: tool
+      id: 1772504073116-source-1772503993460-target
+      source: '1772504073116'
+      sourceHandle: source
+      target: '1772503993460'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1772503831704'
+        sourceType: tool
+        targetType: document-extractor
+      id: 1772503993460-source-1772504209633-target
+      source: '1772503993460'
+      sourceHandle: source
+      target: '1772504209633'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1772503831704'
+        sourceType: document-extractor
+        targetType: llm
+      id: 1772504209633-source-1772504403285-target
+      source: '1772504209633'
+      sourceHandle: source
+      target: '1772504403285'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: code
+      id: 1772503831704-source-1772504856438-target
+      source: '1772503831704'
+      sourceHandle: source
+      target: '1772504856438'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1772504856438-source-1772504020122-target
+      source: '1772504856438'
+      sourceHandle: source
+      target: '1772504020122'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          label: 文件列表
+          max_length: 10
+          options: []
+          required: true
+          type: file-list
+          variable: fileList
+      height: 89
+      id: '1772503775046'
+      position:
+        x: 80
+        y: 282
+      positionAbsolute:
+        x: 80
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: ''
+        error_handle_mode: terminated
+        height: 182
+        is_parallel: false
+        iterator_input_type: array[file]
+        iterator_selector:
+        - '1772503775046'
+        - fileList
+        output_selector:
+        - '1772504403285'
+        - text
+        output_type: array[string]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1772503831704start
+        title: 迭代
+        type: iteration
+        width: 1600
+      height: 182
+      id: '1772503831704'
+      position:
+        x: 305
+        y: 456
+      positionAbsolute:
+        x: 305
+        y: 456
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 1600
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1772503831704start
+      parentId: '1772503831704'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 329
+        y: 524
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1772503831704'
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: PDF file content (base64 encoded)
+            ja_JP: PDF file content (base64 encoded)
+            pt_BR: PDF file content (base64 encoded)
+            zh_Hans: PDF 文件内容（base64 编码）
+          label:
+            en_US: PDF Content
+            ja_JP: PDF Content
+            pt_BR: PDF Content
+            zh_Hans: PDF 内容
+          llm_description: PDF file content in base64 encoded format
+          max: null
+          min: null
+          name: pdf_content
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        params:
+          pdf_content: ''
+        provider_id: kalochin/pdf_process/pdf_process
+        provider_name: kalochin/pdf_process/pdf_process
+        provider_type: builtin
+        selected: false
+        title: PDF 页数计算器
+        tool_configurations: {}
+        tool_description: 一个计算 PDF 页数并同时输出文本和 JSON 格式的工具
+        tool_label: PDF 页数计算器
+        tool_name: pdf_page_counter
+        tool_node_version: '2'
+        tool_parameters:
+          pdf_content:
+            type: variable
+            value:
+            - '1772503831704'
+            - item
+        type: tool
+      height: 53
+      id: '1772503852172'
+      parentId: '1772503831704'
+      position:
+        x: 128
+        y: 68
+      positionAbsolute:
+        x: 433
+        y: 524
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1772503831704'
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: PDF file content
+            ja_JP: PDF file content
+            pt_BR: PDF file content
+            zh_Hans: PDF 文件内容
+          label:
+            en_US: PDF Content
+            ja_JP: PDF Content
+            pt_BR: PDF Content
+            zh_Hans: PDF 内容
+          llm_description: PDF file content in base64 encoded format
+          max: null
+          min: null
+          name: pdf_content
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Page number to extract (starting from 1)
+            ja_JP: Page number to extract (starting from 1)
+            pt_BR: Page number to extract (starting from 1)
+            zh_Hans: 要提取的页码（从1开始）
+          label:
+            en_US: Page Number
+            ja_JP: Page Number
+            pt_BR: Page Number
+            zh_Hans: 页码
+          llm_description: Specific page number to extract from the PDF. If not provided,
+            all pages will be extracted.
+          max: null
+          min: null
+          name: page_number
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: number
+        params:
+          page_number: ''
+          pdf_content: ''
+        provider_id: kalochin/pdf_process/pdf_process
+        provider_name: kalochin/pdf_process/pdf_process
+        provider_type: builtin
+        selected: true
+        title: PDF 单页提取器
+        tool_configurations: {}
+        tool_description: 一个提取 PDF 内容的工具
+        tool_label: PDF 单页提取器
+        tool_name: pdf_single_page_extractor
+        tool_node_version: '2'
+        tool_parameters:
+          page_number:
+            type: variable
+            value:
+            - '1772504073116'
+            - result
+          pdf_content:
+            type: variable
+            value:
+            - '1772503831704'
+            - item
+        type: tool
+      height: 53
+      id: '1772503993460'
+      parentId: '1772503831704'
+      position:
+        x: 732
+        y: 68
+      positionAbsolute:
+        x: 1037
+        y: 524
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+      zIndex: 1002
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1772504856438'
+          - markdown
+          value_type: string
+          variable: output
+        selected: false
+        title: 结束
+        type: end
+      height: 89
+      id: '1772504020122'
+      position:
+        x: 2516
+        y: 456
+      positionAbsolute:
+        x: 2516
+        y: 456
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        code: "\nfunction main({arg1,name}) {\n    return {\n        result: Number(arg1),\n\
+          \        name\n    }\n}\n"
+        code_language: javascript
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1772503831704'
+        outputs:
+          name:
+            children: null
+            type: string
+          result:
+            children: null
+            type: number
+        selected: false
+        title: 代码执行
+        type: code
+        variables:
+        - value_selector:
+          - '1772503852172'
+          - text
+          value_type: string
+          variable: arg1
+        - value_selector:
+          - '1772503831704'
+          - item
+          - name
+          value_type: file
+          variable: name
+      height: 53
+      id: '1772504073116'
+      parentId: '1772503831704'
+      position:
+        x: 432
+        y: 68
+      positionAbsolute:
+        x: 737
+        y: 524
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        is_array_file: true
+        iteration_id: '1772503831704'
+        selected: false
+        title: 文档提取器
+        type: document-extractor
+        variable_selector:
+        - '1772503993460'
+        - files
+      height: 93
+      id: '1772504209633'
+      parentId: '1772503831704'
+      position:
+        x: 1036
+        y: 68
+      positionAbsolute:
+        x: 1341
+        y: 524
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1772503831704'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 5e831b03-9f79-4c46-8de9-8aebda8b122a
+          role: system
+          text: '任务目标：
+
+            判断该制度是否明确提及“废止”或“同时废止”某个既有制度（包括但不限于“废止”“同时废止”“自本制度施行之日起废止”“原××制度同时废止”等表述）。
+
+            提取规则：
+
+            仅当明确出现废止某个具体制度时才输出。
+
+            若未提及废止任何制度，输出空数组：[]
+
+            若提及废止制度，则以数组形式输出。
+
+            每一个被废止制度为一个子数组，格式必须为：
+
+            [''当前制度名称'',''颁布单位'',''颁布日期'',''制度名称'',''制度编号'']
+
+            若某字段在原文中未出现，填入空字符串 ''''。
+
+            严禁输出任何解释、说明、文字或格式之外内容。
+
+            严禁输出对象结构，只能输出数组结构。
+
+            输出示例（仅示例格式，不要输出示例说明）：
+
+            [
+
+            [{{#1772504073116.name#}},''某某集团'',''2020年5月1日'',''关于加强采购管理的规定'',''CR-2020-15'']
+
+            ]
+
+            或
+
+            []
+
+            只输出最终数组结果。'
+        - id: 08249747-89b8-4988-bee2-6e78919b591b
+          role: user
+          text: 制度尾页内容：{{#1772504209633.text#}}
+        selected: false
+        title: LLM
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 89
+      id: '1772504403285'
+      parentId: '1772503831704'
+      position:
+        x: 1340
+        y: 68
+      positionAbsolute:
+        x: 1645
+        y: 524
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+      zIndex: 1002
+    - data:
+        code: "function main({ arg1 }) {\n    const headers = ['当前制度名称','颁布单位','颁布日期','废止的制度名称','制度编号'];\n\
+          \n    const list = [];\n\n    (arg1 || []).forEach(str => {\n        if\
+          \ (!str) return;\n\n        try {\n            const normalized = str\n\
+          \                .replace(/'/g, '\"')\n                .replace(/\\n/g,\
+          \ '')\n                .trim();\n\n            const parsed = JSON.parse(normalized);\n\
+          \n            if (Array.isArray(parsed)) {\n                parsed.forEach(item\
+          \ => {\n                    if (Array.isArray(item)) {\n\n             \
+          \           const row = headers.map((_, index) => item[index] || '');\n\n\
+          \                        list.push(row.join('||'));\n                  \
+          \  }\n                });\n            }\n        } catch (e) {}\n    });\n\
+          \n    let markdown = '';\n\n    if (list.length > 0) {\n        const headerRow\
+          \ = `| ${headers.join(' | ')} |`;\n        const separatorRow = `| ${headers.map(()\
+          \ => '---').join(' | ')} |`;\n\n        const dataRows = list.map(str =>\
+          \ {\n            const row = str.split('||');\n            return `| ${row.join('\
+          \ | ')} |`;\n        });\n\n        markdown = [headerRow, separatorRow,\
+          \ ...dataRows].join('\\n');\n    }\n\n    return {\n        list,\n    \
+          \    markdown\n    };\n}"
+        code_language: javascript
+        desc: ''
+        outputs:
+          list:
+            children: null
+            type: array[string]
+          markdown:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行 2
+        type: code
+        variables:
+        - value_selector:
+          - '1772503831704'
+          - output
+          value_type: array[string]
+          variable: arg1
+      height: 53
+      id: '1772504856438'
+      position:
+        x: 2028
+        y: 456
+      positionAbsolute:
+        x: 2028
+        y: 456
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    viewport:
+      x: -573
+      y: -156
+      zoom: 1
+  rag_pipeline_variables: []

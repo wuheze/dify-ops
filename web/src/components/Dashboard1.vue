@@ -1,0 +1,208 @@
+<script setup>
+import { computed, watch, ref, onMounted } from 'vue';
+import { state } from '../state.js';
+import { api } from '../api.js';
+import { fmt, fmtMs, fmtTokens, fmtPrice, esc, shortJson, RANGE_LABEL, MODE_LABEL, fmtTime, trunc } from '../utils.js';
+
+// ---- KPI ----
+const kpi = computed(() => {
+  const k = state.summary?.kpi || {};
+  const total = k.runs || 0;
+  return [
+    { label: '运行次数', value: fmt(k.runs), sub: `成功 ${fmt(k.ok)} · 失败 ${fmt(k.failed)}`, cls: k.failed ? 'warn' : '' },
+    { label: 'Token 消耗', value: fmtTokens(k.tokens), sub: `约 ${fmtPrice(k.price)}` },
+    { label: '平均耗时', value: fmtMs(k.avg_ms), sub: `P95 ${fmtMs(state.summary?.p95)}` },
+    { label: '成功率', value: total ? `${((k.ok / total) * 100).toFixed(1)}%` : '—', sub: `${fmt(k.failed)} 次失败`, cls: k.failed ? 'bad' : 'ok' },
+  ];
+});
+
+// ---- 图表 ----
+const chartRef = ref(null);
+const daily = computed(() => state.summary?.daily || []);
+
+function drawChart() {
+  const cv = chartRef.value;
+  if (!cv || !daily.value.length) return;
+  const dpr = window.devicePixelRatio || 1;
+  const W = cv.parentElement.clientWidth;
+  const H = 240;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = `${W}px`; cv.style.height = `${H}px`;
+  const ctx = cv.getContext('2d');
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, W, H);
+
+  const days = daily.value.map((d) => d.date.slice(5));
+  const runs = daily.value.map((d) => d.runs);
+  const tokens = daily.value.map((d) => d.tokens);
+  const maxR = Math.max(...runs, 1);
+  const maxT = Math.max(...tokens, 1);
+  const pad = { l: 44, r: 50, t: 20, b: 26 };
+  const cw = W - pad.l - pad.r;
+  const ch = H - pad.t - pad.b;
+  const n = days.length;
+  const x = (i) => pad.l + (i / Math.max(n - 1, 1)) * cw;
+
+  // 网格
+  ctx.strokeStyle = 'rgba(139,152,168,.08)';
+  ctx.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) {
+    const y = pad.t + (i / 4) * ch;
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
+  }
+
+  // 柱状图（运行次数）
+  const bw = Math.min(cw / n * 0.55, 28);
+  const grad = ctx.createLinearGradient(0, pad.t, 0, pad.t + ch);
+  grad.addColorStop(0, 'rgba(55,214,192,.55)');
+  grad.addColorStop(1, 'rgba(55,214,192,.08)');
+  ctx.fillStyle = grad;
+  for (let i = 0; i < n; i++) {
+    const h = (runs[i] / maxR) * ch;
+    ctx.fillRect(x(i) - bw / 2, pad.t + ch - h, bw, h);
+  }
+
+  // 折线（Token）
+  ctx.strokeStyle = '#6ea8fe';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  for (let i = 0; i < n; i++) {
+    const y = pad.t + ch - (tokens[i] / maxT) * ch * 0.9;
+    i === 0 ? ctx.moveTo(x(i), y) : ctx.lineTo(x(i), y);
+  }
+  ctx.stroke();
+
+  // Y 轴标签
+  ctx.fillStyle = 'rgba(139,152,168,.7)';
+  ctx.font = '10px system-ui';
+  ctx.textAlign = 'right';
+  ctx.fillText(fmtTokens(maxR), pad.l - 6, pad.t + 10);
+  ctx.fillText('0', pad.l - 6, pad.t + ch);
+  ctx.textAlign = 'left';
+  ctx.fillText(fmtTokens(maxT), W - pad.r + 4, pad.t + 10);
+  ctx.textAlign = 'center';
+  const step = Math.ceil(n / 10);
+  for (let i = 0; i < n; i += step) {
+    ctx.fillText(days[i], x(i), H - 8);
+  }
+}
+
+watch(daily, () => requestAnimationFrame(drawChart));
+onMounted(() => {
+  drawChart();
+  window.addEventListener('resize', drawChart);
+});
+
+// ---- 运行表格 ----
+const runSearchInput = ref(state.runQuery);
+let searchTimer = null;
+function onRunSearch(e) {
+  state.runQuery = e.target.value;
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => loadRuns(1), 350);
+}
+
+async function loadRuns(page = 1) {
+  if (!state.appId) return;
+  state.page = page;
+  const r = await api.runs(state.appId, {
+    page, limit: state.pageSize, days: state.days,
+    status: state.runFilter !== 'all' ? state.runFilter : null,
+    q: state.runQuery,
+  });
+  state.runs = r.runs.map((row) => ({
+    ...row,
+    inputs: typeof row.inputs === 'string' ? JSON.parse(row.inputs) : row.inputs,
+    outputs: typeof row.outputs === 'string' ? JSON.parse(row.outputs) : row.outputs,
+  }));
+  state.total = r.total;
+}
+
+watch(() => state.runFilter, () => loadRuns(1));
+watch(() => state.days, () => loadRuns(1));
+
+const totalPages = computed(() => Math.max(Math.ceil(state.total / state.pageSize), 1));
+
+function setRunFilter(f) { state.runFilter = f; }
+function prevPage() { if (state.page > 1) loadRuns(state.page - 1); }
+function nextPage() { if (state.page < totalPages.value) loadRuns(state.page + 1); }
+
+function openRun(run) {
+  state.runModal = { appId: state.appId, runId: run.id, run, nodes: [], chatTrace: null };
+}
+</script>
+
+<template>
+  <div>
+    <section class="kpis">
+      <div v-for="k in kpi" :key="k.label" class="kpi">
+        <div class="label">{{ k.label }}</div>
+        <div class="value" :class="k.cls || ''">{{ k.value }}</div>
+        <div class="sub">{{ k.sub }}</div>
+      </div>
+    </section>
+
+    <section class="card chart-card">
+      <div class="card-head">
+        <h3>用量与成本</h3>
+        <div class="legend">
+          <span><i class="dot bar" />运行次数</span>
+          <span><i class="dot line" />Token</span>
+        </div>
+      </div>
+      <div class="chart"><canvas ref="chartRef" /></div>
+    </section>
+
+    <section class="card runs-card">
+      <div class="card-head">
+        <div class="runs-head-left">
+          <h3>最近运行</h3>
+          <span class="muted small">近 {{ state.days }} 天 · {{ fmt(state.total) }} 条</span>
+        </div>
+        <div class="runs-head-right">
+          <input class="runs-search" type="search" placeholder="搜索输入 / 输出 / 节点内容…" :value="runSearchInput" @input="onRunSearch" />
+          <div class="seg small">
+            <button v-for="f in ['all', 'succeeded', 'failed']" :key="f" :class="{ on: state.runFilter === f }" @click="setRunFilter(f)">
+              {{ f === 'all' ? '全部' : f === 'succeeded' ? '成功' : '失败' }}
+            </button>
+          </div>
+          <span class="muted small">点任意一行，查看节点执行详情</span>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="runs-table">
+          <thead>
+            <tr><th>时间</th><th>状态</th><th>输入</th><th>输出 / 错误</th><th>Token · 步骤</th><th>耗时</th><th></th></tr>
+          </thead>
+          <tbody>
+            <tr v-if="!state.runs.length">
+              <td colspan="7" class="muted" style="text-align:center;padding:24px">
+                {{ state.runQuery ? `没有匹配「${state.runQuery}」的运行` : '近 ' + state.days + ' 天没有运行记录' }}
+              </td>
+            </tr>
+            <tr v-for="r in state.runs" :key="r.id" class="run-row" @click="openRun(r)">
+              <td class="muted small">{{ fmtTime(r.created_at) }}</td>
+              <td>
+                <span :class="['pill', r.status === 'succeeded' ? 'ok' : r.status === 'failed' ? 'bad' : 'warn']">
+                  {{ RANGE_LABEL[r.status] || r.status }}
+                </span>
+              </td>
+              <td class="mono small" style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ shortJson(r.inputs) }}</td>
+              <td class="mono small" style="max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
+                <span v-if="r.status === 'failed'" class="bad-ink">{{ shortJson(r.error) }}</span>
+                <span v-else>{{ shortJson(r.outputs) }}</span>
+              </td>
+              <td class="muted small">{{ fmtTokens(r.total_tokens) }} · {{ r.total_steps ?? '—' }}</td>
+              <td class="muted small">{{ fmtMs(r.elapsed_time) }}</td>
+              <td><button class="ghost mini" @click.stop="openRun(r)">详情</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div v-if="totalPages > 1" class="pager">
+        <button class="ghost mini" :disabled="state.page <= 1" @click="prevPage">←</button>
+        <span class="pager-info">{{ state.page }} / {{ totalPages }}</span>
+        <button class="ghost mini" :disabled="state.page >= totalPages" @click="nextPage">→</button>
+      </div>
+    </section>
+  </div>
+</template>

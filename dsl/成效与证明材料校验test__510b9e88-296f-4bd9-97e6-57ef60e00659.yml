@@ -1,0 +1,1281 @@
+app:
+  description: 对成效与证明材料进行智能比对，自动判断证明材料是否能够支撑成效指标项。
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 成效与证明材料校验test
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 50
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: iteration
+      id: 1780973311675-source-1780975455696-target
+      source: '1780973311675'
+      sourceHandle: source
+      target: '1780975455696'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780975455696'
+        sourceType: iteration-start
+        targetType: tool
+      id: 1780975455696start-source-1780975493801-target
+      source: 1780975455696start
+      sourceHandle: source
+      target: '1780975493801'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780975455696'
+        sourceType: tool
+        targetType: code
+      id: 1780975493801-fail-branch-1780975552592-target
+      source: '1780975493801'
+      sourceHandle: fail-branch
+      target: '1780975552592'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780975455696'
+        sourceType: tool
+        targetType: code
+      id: 1780975493801-source-1780975667930-target
+      source: '1780975493801'
+      sourceHandle: source
+      target: '1780975667930'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780975455696'
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1780975667930-source-1780975812452-target
+      source: '1780975667930'
+      sourceHandle: source
+      target: '1780975812452'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780975455696'
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1780975552592-source-1780975812452-target
+      source: '1780975552592'
+      sourceHandle: source
+      target: '1780975812452'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: code
+      id: 1780975455696-source-1780975865981-target
+      source: '1780975455696'
+      sourceHandle: source
+      target: '1780975865981'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1780973311675-source-1780983875598-target
+      source: '1780973311675'
+      sourceHandle: source
+      target: '1780983875598'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: 1780975865981-source-1780986949516-target
+      source: '1780975865981'
+      sourceHandle: source
+      target: '1780986949516'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780986949516'
+        sourceType: iteration-start
+        targetType: llm
+      id: 1780986949516start-source-1780987310891-target
+      source: 1780986949516start
+      sourceHandle: source
+      target: '1780987310891'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780986949516'
+        sourceType: llm
+        targetType: code
+      id: 1780987310891-source-1780987373060-target
+      source: '1780987310891'
+      sourceHandle: source
+      target: '1780987373060'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: code
+      id: 1780986949516-source-1780987708402-target
+      source: '1780986949516'
+      sourceHandle: source
+      target: '1780987708402'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1780983875598-source-1780988001748-target
+      source: '1780983875598'
+      sourceHandle: source
+      target: '1780988001748'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1780987708402-source-1780988001748-target
+      source: '1780987708402'
+      sourceHandle: source
+      target: '1780988001748'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1780988190243-source-1780988261972-target
+      source: '1780988190243'
+      sourceHandle: source
+      target: '1780988261972'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1780988001748-source-1780994721200-target
+      source: '1780988001748'
+      sourceHandle: source
+      target: '1780994721200'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1780994721200-source-1780996292347-target
+      source: '1780994721200'
+      sourceHandle: source
+      target: '1780996292347'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1780996292347-source-1780988190243-target
+      source: '1780996292347'
+      sourceHandle: source
+      target: '1780988190243'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - image
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          default: ''
+          hint: ''
+          label: 证据材料
+          max_length: 10
+          options: []
+          placeholder: ''
+          required: true
+          type: file-list
+          variable: evidence_files
+        - default: 增加收入(万元)：0；节约支出或避免损失(万元)：0；挽回损失(万元)：0；收回款项(万元)：0；退还款项(万元)：0；调整会计账目(万元)：0；补缴税款(万元)：0
+          hint: ''
+          label: 金额类指标
+          max_length: null
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: amount_indicators
+        - default: '完善制度流程(项)：0
+
+            【制度】
+
+            制度名称：《采购管理办法》
+
+            变更类型：修订
+
+            发布主体：财务部
+
+            发布时间：2025-03-15
+
+            主要条款：新增供应商准入审批流程
+
+            适用范围：全公司'
+          hint: ''
+          label: 制度指标
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: system_indicators
+        - default: '是否移送：否；
+
+            移送接收单位：**
+
+            '
+          hint: ''
+          label: 移送指标
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: discipline_inspection
+        - default: '追责问责人数：0；
+
+            向司法机关移送/报告案件线索涉案人数：0
+
+
+            【人员】
+
+            涉及人员姓名：**
+
+            涉及人员职务：***
+
+            问责时间：2026-05-01
+
+            '
+          hint: ''
+          label: 追责指标
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: accountability
+      height: 213
+      id: '1780973311675'
+      position:
+        x: 80
+        y: 282
+      positionAbsolute:
+        x: 80
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        error_handle_mode: terminated
+        flatten_output: true
+        height: 231
+        is_parallel: true
+        iterator_input_type: array[file]
+        iterator_selector:
+        - '1780973311675'
+        - evidence_files
+        output_selector:
+        - '1780975812452'
+        - output
+        output_type: array[string]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1780975455696start
+        title: 解析证据材料
+        type: iteration
+        width: 983
+      height: 231
+      id: '1780975455696'
+      position:
+        x: 427.2686292913985
+        y: -195.06170868627618
+      positionAbsolute:
+        x: 427.2686292913985
+        y: -195.06170868627618
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 983
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1780975455696start
+      parentId: '1780975455696'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 451.2686292913985
+        y: -127.06170868627618
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        error_strategy: fail-branch
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1780975455696'
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: file
+            ja_JP: file
+            pt_BR: file
+            zh_Hans: file
+          label:
+            en_US: 文件
+            ja_JP: 文件
+            pt_BR: 文件
+            zh_Hans: 文件
+          llm_description: file
+          max: null
+          min: null
+          name: file
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        - auto_generate: null
+          default: OTHER
+          form: llm
+          human_description:
+            en_US: RULE、OTHER
+            ja_JP: RULE、OTHER
+            pt_BR: RULE、OTHER
+            zh_Hans: RULE、OTHER
+          label:
+            en_US: 类型
+            ja_JP: 类型
+            pt_BR: 类型
+            zh_Hans: 类型
+          llm_description: RULE、OTHER
+          max: null
+          min: null
+          name: type
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          file: ''
+          type: ''
+        plugin_id: null
+        plugin_unique_identifier: null
+        provider_icon:
+          background: '#FFEAD5'
+          content: earth_asia
+        provider_id: 4a33dff4-a56a-4b8c-b2fc-0e92ab57527f
+        provider_name: 文档解析
+        provider_type: workflow
+        selected: false
+        title: 文档解析
+        tool_configurations: {}
+        tool_description: 文档解析、图片识别、OCR解析
+        tool_label: 文档解析
+        tool_name: wen_dang_jie_xi
+        tool_node_version: '2'
+        tool_parameters:
+          file:
+            type: variable
+            value:
+            - '1780975455696'
+            - item
+          type:
+            type: mixed
+            value: OTHER
+        type: tool
+      height: 88
+      id: '1780975493801'
+      parentId: '1780975455696'
+      position:
+        x: 128
+        y: 68
+      positionAbsolute:
+        x: 555.2686292913985
+        y: -127.06170868627618
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "def main(arg1: str):\n    return {\n        \"result\": f\"暂时无法解析{arg1}文件\"\
+          ,\n    }"
+        code_language: python3
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780975455696'
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: true
+        title: 异常提示
+        type: code
+        variables:
+        - value_selector: []
+          variable: arg1
+      height: 52
+      id: '1780975552592'
+      parentId: '1780975455696'
+      position:
+        x: 417
+        y: 129
+      positionAbsolute:
+        x: 844.2686292913985
+        y: -66.06170868627618
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "def main(arg1: str, name: str):\n    res = eval(arg1)[\"result\"]\n\
+          \    return {\n        \"result\": f\"{name}&&&&&{res}\"\n    }"
+        code_language: python3
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780975455696'
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 正常解析文件
+        type: code
+        variables:
+        - value_selector:
+          - '1780975493801'
+          - text
+          value_type: string
+          variable: arg1
+        - value_selector:
+          - '1780975455696'
+          - item
+          - name
+          value_type: file
+          variable: name
+      height: 52
+      id: '1780975667930'
+      parentId: '1780975455696'
+      position:
+        x: 423
+        y: 65
+      positionAbsolute:
+        x: 850.2686292913985
+        y: -130.06170868627618
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780975455696'
+        output_type: string
+        selected: false
+        title: 聚合解析结果
+        type: variable-aggregator
+        variables:
+        - - '1780975667930'
+          - result
+        - - '1780975552592'
+          - result
+      height: 134
+      id: '1780975812452'
+      parentId: '1780975455696'
+      position:
+        x: 725
+        y: 65
+      positionAbsolute:
+        x: 1152.2686292913986
+        y: -130.06170868627618
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "\nfunction main({ arg1 }) {\n    // 提取无法解析的项\n    const failedList\
+          \ = arg1.filter(item => item.includes(\"暂时无法解析\"));\n\n    // 排除无法解析的项\n\
+          \    let result = arg1.filter(item => !item.includes(\"暂时无法解析\"));\n   \
+          \ result = result.map(item => {\n        let i = item.split(\"&&&&&\")\n\
+          \        return {\n            fileName: i[0],\n            text: i[1]\n\
+          \        }\n    })\n\n    // 拼接提示信息\n    const failedMsg = failedList.length\
+          \ > 0\n        ? failedList.join(\"、\")\n        : \"\";\n\n    return {\n\
+          \        result,\n        failedMsg\n    };\n}"
+        code_language: javascript
+        outputs:
+          failedMsg:
+            children: null
+            type: string
+          result:
+            children: null
+            type: array[object]
+        selected: false
+        title: 处理解析结果
+        type: code
+        variables:
+        - value_selector:
+          - '1780975455696'
+          - output
+          value_type: array[string]
+          variable: arg1
+      height: 52
+      id: '1780975865981'
+      position:
+        x: 1420.9867480043665
+        y: -27.587630953531303
+      positionAbsolute:
+        x: 1420.9867480043665
+        y: -27.587630953531303
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import re\nimport json\n\ndef main(arg1: str, arg2: str, arg3: str,\
+          \ arg4: str) -> dict:\n    # 1. 金额类指标\n    amount_pattern = r'(增加收入|节约支出或避免损失|挽回损失|收回款项|退还款项|调整会计账目|补缴税款)\\\
+          (万元\\)：([\\d\\.]*)'\n    amounts = []\n    for match in re.finditer(amount_pattern,\
+          \ arg1):\n        try:\n            val = float(match.group(2)) if match.group(2)\
+          \ and match.group(2) != '0' else 0.0\n        except ValueError:\n     \
+          \       val = 0.0\n        amounts.append({\"type\": match.group(1), \"\
+          value\": val})\n\n    # 2. 制度类指标\n    systems = []\n    system_count_match\
+          \ = re.search(r'完善制度流程\\(项\\)：(\\d+)', arg2)\n    system_count = int(system_count_match.group(1))\
+          \ if system_count_match else 0\n    \n    if system_count > 0:\n       \
+          \ sys_blocks = arg2.split('【制度】')\n        for block in sys_blocks[1:]:\n\
+          \            if not block.strip():\n                continue\n         \
+          \       \n            name_match = re.search(r'制度名称：《(.+?)》', block)\n \
+          \           change_match = re.search(r'变更类型：(.+)', block)\n            publisher_match\
+          \ = re.search(r'发布主体：(.+)', block)\n            pub_time_match = re.search(r'发布时间：(.+)',\
+          \ block)\n            scope_match = re.search(r'制度适用范围：(.+)', block)\n \
+          \           clause_match = re.search(r'主要条款内容：(.+)', block)\n          \
+          \  \n            systems.append({\n                \"name\": name_match.group(1).strip()\
+          \ if name_match else \"未知制度\",\n                \"change_type\": change_match.group(1).strip()\
+          \ if change_match else \"未知类型\",\n                \"publisher\": publisher_match.group(1).strip()\
+          \ if publisher_match else \"未知\",\n                \"publish_time\": pub_time_match.group(1).strip()\
+          \ if pub_time_match else \"未知\",\n                \"scope\": scope_match.group(1).strip()\
+          \ if scope_match else \"未知\",\n                \"main_clause\": clause_match.group(1).strip()\
+          \ if clause_match else \"未知\"\n            })\n\n    # 3. 移送纪检指标\n    is_transfer\
+          \ = \"是否移送：是\" in arg3\n    transfer_unit_match = re.search(r'移送接收单位：(.+)',\
+          \ arg3)\n    transfer_unit = transfer_unit_match.group(1).strip() if transfer_unit_match\
+          \ else \"无\"\n    if transfer_unit in [\"**\", \"\", \"无\", \"无单位\"]:\n\
+          \        transfer_unit = \"无\"\n        \n    transfers = {\n        \"\
+          is_transferred\": is_transfer,\n        \"unit\": transfer_unit\n    }\n\
+          \n    # 4. 问责追责指标 - 优化：修复人员信息提取\n    account_count_match = re.search(r'追责问责人数：(\\\
+          d+)', arg4)\n    accountability_count = int(account_count_match.group(1))\
+          \ if account_count_match else 0\n    \n    judicial_count_match = re.search(r'向司法机关移送/报告案件线索涉案人数：(\\\
+          d+)', arg4)\n    judicial_count = int(judicial_count_match.group(1)) if\
+          \ judicial_count_match else 0\n\n    persons = []\n    if accountability_count\
+          \ > 0:\n        person_blocks = arg4.split('【人员】')\n        for block in\
+          \ person_blocks[1:]:\n            if not block.strip():\n              \
+          \  continue\n                \n            # 修复：使用更精确的正则表达式\n          \
+          \  name_match = re.search(r'涉及人员姓名：(.+)', block)\n            pos_match\
+          \ = re.search(r'涉及人员职务：(.+)', block)\n            time_match = re.search(r'问责时间：(.+)',\
+          \ block)\n            \n            name_val = name_match.group(1).strip()\
+          \ if name_match else \"未知\"\n            pos_val = pos_match.group(1).strip()\
+          \ if pos_match else \"未知\"\n            time_val = time_match.group(1).strip()\
+          \ if time_match else \"未知\"\n            \n            # 清理多余空格\n      \
+          \      name_val = name_val.strip()\n            pos_val = pos_val.strip()\n\
+          \            time_val = time_val.strip()\n            \n            if not\
+          \ name_val:\n                name_val = \"未知\"\n            if not pos_val:\n\
+          \                pos_val = \"未知\"\n                \n            persons.append({\n\
+          \                \"name\": name_val,\n                \"position\": pos_val,\n\
+          \                \"time\": time_val\n            })\n\n    accountabilities\
+          \ = {\n        \"total_count\": accountability_count,\n        \"judicial_count\"\
+          : judicial_count,\n        \"persons\": persons\n    }\n\n    structured_data\
+          \ = {\n        \"amounts\": amounts,\n        \"systems\": systems,\n  \
+          \      \"transfers\": transfers,\n        \"accountabilities\": accountabilities\n\
+          \    }\n    \n    return {\n        \"structured_indicators\": json.dumps(structured_data,\
+          \ ensure_ascii=False)\n    }\n"
+        code_language: python3
+        outputs:
+          structured_indicators:
+            children: null
+            type: string
+        selected: false
+        title: 指标结构化提取
+        type: code
+        variables:
+        - value_selector:
+          - '1780973311675'
+          - amount_indicators
+          value_type: string
+          variable: arg1
+        - value_selector:
+          - '1780973311675'
+          - system_indicators
+          value_type: string
+          variable: arg2
+        - value_selector:
+          - '1780973311675'
+          - discipline_inspection
+          value_type: string
+          variable: arg3
+        - value_selector:
+          - '1780973311675'
+          - accountability
+          value_type: string
+          variable: arg4
+      height: 52
+      id: '1780983875598'
+      position:
+        x: 456.86734844346677
+        y: 743.5211239251473
+      positionAbsolute:
+        x: 456.86734844346677
+        y: 743.5211239251473
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        error_handle_mode: terminated
+        flatten_output: true
+        height: 176
+        is_parallel: true
+        iterator_input_type: array[object]
+        iterator_selector:
+        - '1780975865981'
+        - result
+        output_selector:
+        - '1780987373060'
+        - clean_result
+        output_type: array[string]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1780986949516start
+        title: 单文件信息抽取
+        type: iteration
+        width: 688
+      height: 176
+      id: '1780986949516'
+      position:
+        x: 1674.7669662022322
+        y: -195.06170868627618
+      positionAbsolute:
+        x: 1674.7669662022322
+        y: -195.06170868627618
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 688
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1780986949516start
+      parentId: '1780986949516'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 1698.7669662022322
+        y: -127.06170868627618
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780986949516'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: DeepSeek-V4-Flash
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: c3b59a81-b596-4d22-b8b4-e595ac4696bc
+          role: system
+          text: "你是一个专业的审计信息抽取专家。你的任务是从给定的【证明材料数据】中，精确提取出与审计整改相关的四类关键信息。\n\n【输入说明】\n\
+            你会收到一个 JSON 对象字符串，包含 \"fileName\" 和 \"text\" 两个字段，分别代表文件名和文件内容。\n\n【提取规则】\n\
+            1. 金额类：提取所有与“增加收入、节约支出、避免损失、挽回损失、收退款项、退还款项、调整会计账目、补缴税款”相关的金额及对应事由。\n2.\
+            \ 制度类：提取所有出现的制度、规范、办法、流程的名称，及其变更类型、发布主体、发布时间、主要条款、适用范围。\n3. 移送纪检类：提取是否提及移送纪检、监委等机构，以及移送单位名称和人员姓名。\n\
+            4. 问责追责类：提取被问责、处分的人员姓名、职务、问责时间、处分情况。\n\n【输出格式】\n严格输出如下 JSON 结构，不要输出任何思考过程或\
+            \ Markdown 标记。未找到则对应数组返回空 []。\n{\n  \"fileName\": \"从输入数据中提取的文件名\",\n\
+            \  \"evidence_amounts\": [ {\"type\": \"类型\", \"value\": 数值, \"context\"\
+            : \"原文句子\"} ],\n  \"evidence_systems\": [ {\"name\": \"名称\", \"change_type\"\
+            : \"类型\", \"publisher\": \"发布主体\", \"publish_time\": \"时间\", \"main_clause\"\
+            : \"条款\", \"scope\": \"范围\"} ],\n  \"evidence_transfers\": { \"is_transferred\"\
+            : true/false, \"unit\": \"单位\", \"person_names\": [\"姓名\"] },\n  \"evidence_accountabilities\"\
+            : [ {\"name\": \"姓名\", \"position\": \"职务\", \"time\": \"时间\", \"punishment\"\
+            : \"处分\"} ]\n}\n"
+        - id: f58c9734-3230-4bf2-921d-94c0555f65ee
+          role: user
+          text: '请从以下证明材料数据中抽取关键信息：
+
+            {{#1780986949516.item#}}'
+        selected: false
+        title: 关键信息抽取
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1780987310891'
+      parentId: '1780986949516'
+      position:
+        x: 134.9644045063692
+        y: 65
+      positionAbsolute:
+        x: 1809.7313707086014
+        y: -130.06170868627618
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "import json\nimport re\n\ndef main(llm_output: str) -> dict:\n    try:\n\
+          \        # 尝试提取 JSON 块（防止模型自作主张加了json ``` 标记）\n        json_match = re.search(r'{.*}',\
+          \ llm_output, re.DOTALL)\n        if json_match:\n            clean_json\
+          \ = json_match.group(0)\n            # 验证是否为合法 JSON\n            data =\
+          \ json.loads(clean_json)\n            return {\"clean_result\": json.dumps(data,\
+          \ ensure_ascii=False)}\n        else:\n            return {\"clean_result\"\
+          : \"{}\"}\n    except Exception:\n        return {\"clean_result\": \"{}\"\
+          }"
+        code_language: python3
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780986949516'
+        outputs:
+          clean_result:
+            children: null
+            type: string
+        selected: false
+        title: 清洗代码
+        type: code
+        variables:
+        - value_selector:
+          - '1780987310891'
+          - text
+          value_type: string
+          variable: llm_output
+      height: 52
+      id: '1780987373060'
+      parentId: '1780986949516'
+      position:
+        x: 430
+        y: 68
+      positionAbsolute:
+        x: 2104.766966202232
+        y: -127.06170868627618
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "import json\n\ndef main(file_results: list) -> dict:\n    pool = {\n\
+          \        \"evidence_amounts\": [],\n        \"evidence_systems\": [],\n\
+          \        \"evidence_transfers\": [],\n        \"evidence_accountabilities\"\
+          : [],\n        \"file_mapping\": []  # 记录制度与文件的映射关系\n    }\n    \n    for\
+          \ res_str in file_results:\n        try:\n            data = json.loads(res_str)\n\
+          \            file_name = data.get(\"fileName\", \"未知文件\")\n            \n\
+          \            # 记录制度与文件的映射关系（用于后续输出：附件[附件名称]）\n            for sys_item in\
+          \ data.get(\"evidence_systems\", []):\n                pool[\"file_mapping\"\
+          ].append({\n                    \"system_name\": sys_item.get(\"name\"),\n\
+          \                    \"fileName\": file_name\n                })\n     \
+          \       \n            # 合并金额\n            pool[\"evidence_amounts\"].extend(data.get(\"\
+          evidence_amounts\", []))\n            # 合并制度\n            pool[\"evidence_systems\"\
+          ].extend(data.get(\"evidence_systems\", []))\n            # 合并问责\n     \
+          \       pool[\"evidence_accountabilities\"].extend(data.get(\"evidence_accountabilities\"\
+          , []))\n            \n            # 合并移交纪检（逻辑或：只要有一份文件提了就算提了）\n        \
+          \    evi_trans = data.get(\"evidence_transfers\", {})\n            if evi_trans.get(\"\
+          is_transferred\"):\n                pool[\"evidence_transfers\"][\"is_transferred\"\
+          ] = True\n                if evi_trans.get(\"unit\"):\n                \
+          \    pool[\"evidence_transfers\"].setdefault(\"unit\", []).append(evi_trans[\"\
+          unit\"])\n                pool[\"evidence_transfers\"].setdefault(\"person_names\"\
+          , []).extend(evi_trans.get(\"person_names\", []))\n        except:\n   \
+          \         continue\n\n    # 确保移交纪检有默认值\n    if not pool[\"evidence_transfers\"\
+          ]:\n        pool[\"evidence_transfers\"] = {\"is_transferred\": False, \"\
+          unit\": [], \"person_names\": []}\n\n    return {\n        \"merged_evidence\"\
+          : json.dumps(pool, ensure_ascii=False)\n    }\n"
+        code_language: python3
+        outputs:
+          merged_evidence:
+            children: null
+            type: string
+        selected: false
+        title: 全局证据池
+        type: code
+        variables:
+        - value_selector:
+          - '1780986949516'
+          - output
+          value_type: array[string]
+          variable: file_results
+      height: 52
+      id: '1780987708402'
+      position:
+        x: 2382.721640290611
+        y: -50.55031517911958
+      positionAbsolute:
+        x: 2382.721640290611
+        y: -50.55031517911958
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import re\nimport json\n\ndef main(structured_indicators: str, merged_evidence:\
+          \ str) -> dict:\n    # 解析输入JSON（兼容双重转义）\n    try:\n        indicators =\
+          \ json.loads(structured_indicators)\n    except json.JSONDecodeError:\n\
+          \        indicators = json.loads(json.loads(structured_indicators))\n  \
+          \  \n    try:\n        evidence = json.loads(merged_evidence)\n    except\
+          \ json.JSONDecodeError:\n        evidence = json.loads(json.loads(merged_evidence))\n\
+          \    \n    # 统一证据数据结构，方便LLM对比\n    evidence_persons = evidence.get(\"evidence_accountabilities\"\
+          , [])\n    evidence_systems = evidence.get(\"evidence_systems\", [])\n \
+          \   evidence_transfers = evidence.get(\"evidence_transfers\", {})\n    \n\
+          \    # 格式化对比数据\n    comparison_data = {\n        \"金额对比\": {\n         \
+          \   \"指标数据\": indicators.get(\"amounts\", []),\n            \"证据数据\": evidence.get(\"\
+          evidence_amounts\", [])\n        },\n        \"制度对比\": {\n            \"\
+          指标数据\": indicators.get(\"systems\", []),\n            \"证据数据\": evidence_systems\n\
+          \        },\n        \"转移稽查对比\": {\n            \"指标数据\": indicators.get(\"\
+          transfers\", {}),\n            \"证据数据\": {\n                \"is_transferred\"\
+          : evidence_transfers.get(\"is_transferred\", False),\n                \"\
+          unit\": evidence_transfers.get(\"unit\", []),\n                \"person_names\"\
+          : evidence_transfers.get(\"person_names\", [])\n            }\n        },\n\
+          \        \"问责追责对比\": {\n            \"指标数据\": indicators.get(\"accountabilities\"\
+          , {}),\n            \"证据数据\": evidence_persons\n        },\n        \"文件映射\"\
+          : evidence.get(\"file_mapping\", [])\n    }\n    \n    return {\n      \
+          \  \"comparison_data\": json.dumps(comparison_data, ensure_ascii=False)\n\
+          \    }\n"
+        code_language: python3
+        outputs:
+          comparison_data:
+            children: null
+            type: string
+        selected: false
+        title: 数据结构预处理
+        type: code
+        variables:
+        - value_selector:
+          - '1780983875598'
+          - structured_indicators
+          value_type: string
+          variable: structured_indicators
+        - value_selector:
+          - '1780987708402'
+          - merged_evidence
+          value_type: string
+          variable: merged_evidence
+      height: 52
+      id: '1780988001748'
+      position:
+        x: 2788.270515212178
+        y: 730.3260448174184
+      positionAbsolute:
+        x: 2788.270515212178
+        y: 730.3260448174184
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\nimport re\n\ndef main(clean_result: str, is_valid: bool)\
+          \ -> dict:\n    # 1. 优先判断清洗是否成功，如果不成功，直接友好提示，绝不报错卡死流程\n    if not is_valid:\n\
+          \        return {\"final_output\": \"⚠️ 系统无法解析比对结果，请检查大模型输出是否正常。\"}\n  \
+          \  \n    # 2. 此时 clean_result 一定是合法的 JSON，直接解析即可，无需 try-except 容错\n    data\
+          \ = json.loads(clean_result)\n\n    result_status = data.get(\"比对结果\", \"\
+          正常\")\n    details = data.get(\"比对明细\", {})\n    \n    is_anomaly = (result_status\
+          \ == \"异常\")\n    output_md = \"\"\n\n    if not is_anomaly:\n        output_md\
+          \ = \"整改成效匹配检查：无异常\"\n    else:\n        output_md = \"整改成效匹配检查：异常发现\\n\\\
+          n\"\n        \n        # 1. 金额类\n        amount_detail = details.get(\"\
+          金额对比\", {})\n        if amount_detail and amount_detail.get(\"匹配状态\") !=\
+          \ \"一致\":\n            output_md += \"**1、金额类**\\n\"\n            diff_desc\
+          \ = amount_detail.get(\"差异说明\", \"\")\n            items = re.split(r'[；\\\
+          n]', diff_desc)\n            for item in items:\n                if item.strip():\n\
+          \                    output_md += f\"{item.strip()}\\n\"\n            output_md\
+          \ += \"\\n\"\n\n        # 2. 制度类\n        system_detail = details.get(\"\
+          制度对比\", {})\n        if system_detail and system_detail.get(\"匹配状态\") !=\
+          \ \"一致\":\n            output_md += \"**2、制度类**\\n\"\n            match_list\
+          \ = system_detail.get(\"匹配详情\", [])\n            diff_desc = system_detail.get(\"\
+          差异说明\", \"\")\n            \n            if match_list:\n              \
+          \  for item in match_list:\n                    indicator_name = item.get(\"\
+          指标制度\", item.get(\"名称\", \"\"))\n                    evidence_name = item.get(\"\
+          证据制度\", item.get(\"证据名称\", \"\"))\n                    match_result = item.get(\"\
+          匹配结果\", item.get(\"状态\", \"\"))\n                    \n                \
+          \    if indicator_name and indicator_name not in [\"无\", \"\"]:\n      \
+          \                  output_md += f\"《{indicator_name}》\"\n              \
+          \          if not evidence_name or evidence_name == \"无\":\n           \
+          \                 output_md += \" 证明材料中未找到该制度文件\"\n                    \
+          \    else:\n                            output_md += f\" 证明材料中识别为《{evidence_name}》\
+          \ {match_result}\"\n                    elif evidence_name and evidence_name\
+          \ not in [\"无\", \"\"]:\n                        output_md += f\"《{evidence_name}》\
+          \ 证明材料中存在该制度，但指标中未提及\"\n                    else:\n                    \
+          \    output_md += f\"{match_result}\"\n                    output_md +=\
+          \ \"\\n\"\n            elif diff_desc:\n                output_md += f\"\
+          {diff_desc}\\n\"\n            output_md += \"\\n\"\n\n        # 3. 移送纪检\n\
+          \        transfer_detail = details.get(\"移送纪检比对\", {})\n        if transfer_detail\
+          \ and transfer_detail.get(\"匹配状态\") != \"一致\":\n            output_md +=\
+          \ \"**3、移送纪检**\\n\"\n            diff_desc = transfer_detail.get(\"差异说明\"\
+          , \"移送信息不一致\")\n            output_md += f\"{diff_desc}\\n\\n\"\n\n    \
+          \    # 4. 问责追责\n        acc_detail = details.get(\"问责追责比对\", {})\n     \
+          \   if acc_detail and acc_detail.get(\"匹配状态\") != \"一致\":\n            output_md\
+          \ += \"**4、问责追责**\\n\"\n            person_list = acc_detail.get(\"人员匹配详情\"\
+          , [])\n            \n            for p in person_list:\n               \
+          \ p_name = p.get(\"姓名\", \"未知\")\n                p_ind_pos = p.get(\"指标职务\"\
+          , p.get(\"职务\", \"\"))\n                p_ind_time = p.get(\"指标时间\", p.get(\"\
+          时间\", \"\"))\n                p_evi_pos = p.get(\"证据职务\", \"\")\n      \
+          \          p_evi_time = p.get(\"证据时间\", \"\")\n                \n      \
+          \          name_match = p.get(\"姓名匹配\", \"\")\n                pos_match\
+          \ = p.get(\"职务匹配\", \"\")\n                time_match = p.get(\"时间匹配\",\
+          \ \"\")\n                \n                is_indicator_empty = (p_ind_pos\
+          \ in [\"无\", \"\"] and p_ind_time in [\"无\", \"\"])\n                \n\
+          \                if is_indicator_empty:\n                    output_md +=\
+          \ f\"{p_name} 证明材料中发现指标未记录的问责人员\"\n                    if p_evi_pos:\n \
+          \                       output_md += f\"（{p_evi_pos}）\"\n              \
+          \      if p_evi_time:\n                        output_md += f\" {p_evi_time}\"\
+          \n                else:\n                    name_status = \"姓名匹配\" if name_match\
+          \ == \"一致\" else \"姓名未匹配\"\n                    pos_status = \"职务匹配\" if\
+          \ pos_match == \"一致\" else \"职务未提及\"\n                    time_status =\
+          \ \"时间匹配\" if time_match == \"一致\" else \"时间未提及\"\n                    output_md\
+          \ += f\"{p_name} {p_ind_pos} {p_ind_time} 证明材料中{name_status} {pos_status}\
+          \ {time_status}\"\n                \n                output_md += \"\\n\"\
+          \n            \n            ind_total = acc_detail.get(\"指标总人数\", 0)\n \
+          \           evi_total = acc_detail.get(\"证据可验证人数\", 0)\n            diff_total\
+          \ = acc_detail.get(\"差异人数\", abs(ind_total - evi_total))\n            output_md\
+          \ += f\"数量统计：指标总问责{ind_total}人，证明材料可验证{evi_total}人，差异{diff_total}人\\n\"\n\
+          \n    return {\"final_output\": output_md}\n"
+        code_language: python3
+        outputs:
+          final_output:
+            children: null
+            type: string
+        selected: false
+        title: 格式化输出
+        type: code
+        variables:
+        - value_selector:
+          - '1780996292347'
+          - clean_result
+          value_type: string
+          variable: clean_result
+        - value_selector:
+          - '1780996292347'
+          - is_valid
+          value_type: number
+          variable: is_valid
+      height: 52
+      id: '1780988190243'
+      position:
+        x: 3549.447239677213
+        y: 934.1181568157497
+      positionAbsolute:
+        x: 3549.447239677213
+        y: 934.1181568157497
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        outputs:
+        - value_selector:
+          - '1780988190243'
+          - final_output
+          value_type: string
+          variable: result
+        selected: false
+        title: 输出
+        type: end
+      height: 88
+      id: '1780988261972'
+      position:
+        x: 3810.091567166339
+        y: 730.3260448174184
+      positionAbsolute:
+        x: 3810.091567166339
+        y: 730.3260448174184
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: DeepSeek-V4-Flash
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 80f42939-c1f1-4ffa-80b8-829f4544a6b6
+          role: system
+          text: "你是专业的审计整改成效比对专家，请对提供的数据进行语义级智能比对。\n\n## 比对规则\n1. **金额**：数值一致即匹配；证据为空视为无材料。\n\
+            2. **制度**：名称核心词、变更类型语义一致即匹配；条款与范围包含即匹配。\n3. **移送纪检**：移送状态及接收单位核心名称一致即匹配。\n\
+            4. **问责追责（重点）**：\n   - 姓名：完全一致。\n   - 职务：核心语义一致即匹配，不局限于字面包含。例：\"经营公司测试部门\"\
+            =\"集团经营公司测试部门\"（包含）；\"东三区专员\"=\"东三区地区专员\"（等价修饰）；\"人事经理\"=\"人力资源经理\"（同义）。\n\
+            \   - 时间：语义相同即匹配，忽略格式差异（如 2024/6/19 = 2024年6月19日）。\n   - 处分：证据多出的处分信息属额外信息，不判异常。\n\
+            5. **数量统计**：指标为0且证据为空判一致；指标>0时，证据验证数量须与指标一致。\n\n## 输出要求\n严格输出如下JSON，使用英文双引号，禁止输出思考过程或Markdown标记：\n\
+            {\n  \"比对结果\": \"正常|异常\",\n  \"异常详情\": [{\"类别\": \"金额|制度|移送纪检|问责追责\",\
+            \ \"指标值\": \"\", \"证据值\": \"\", \"异常原因\": \"\"}],\n  \"比对明细\": {\n   \
+            \ \"金额比对\": {\"匹配状态\": \"一致|不一致|无数据\", \"指标总计\": 0, \"证据可验证\": 0, \"差异说明\"\
+            : \"\"},\n    \"制度比对\": {\"匹配状态\": \"一致|不一致|无数据\", \"指标数量\": 0, \"证据数量\"\
+            : 0, \"匹配详情\": []},\n    \"移送纪检比对\": {\"匹配状态\": \"一致|不一致|无数据\", \"差异说明\"\
+            : \"\"},\n    \"问责追责比对\": {\n      \"匹配状态\": \"一致|不一致|无数据\", \"指标总人数\"\
+            : 0, \"证据可验证人数\": 0, \"差异人数\": 0,\n      \"人员匹配详情\": [{\"姓名\": \"\", \"\
+            指标职务\": \"\", \"证据职务\": \"\", \"职务匹配\": \"一致|不一致\", \"指标时间\": \"\", \"\
+            证据时间\": \"\", \"时间匹配\": \"一致|不一致\", \"整体匹配\": \"一致|不一致\"}]\n    }\n  },\n\
+            \  \"总结\": \"一句话总结\"\n}\n"
+        - id: 55971498-11a6-474a-89d4-ee697f85796d
+          role: user
+          text: '## 比对数据
+
+            {{#1780988001748.comparison_data#}}'
+        selected: false
+        title: 智能比对
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1780994721200'
+      position:
+        x: 3068.27993353038
+        y: 730.3260448174184
+      positionAbsolute:
+        x: 3068.27993353038
+        y: 730.3260448174184
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\nimport re\n\ndef main(llm_output: str) -> dict:\n    if\
+          \ not llm_output or not llm_output.strip():\n        return {\"clean_result\"\
+          : \"{}\", \"is_valid\": False}\n    \n    text = llm_output.strip()\n  \
+          \  \n    # ===== 第一步：基础清洗 =====\n    # 1. 去除 Markdown 代码块标记\n    text =\
+          \ re.sub(r'^(?:json)?\\s*```', '', text)\n    text = re.sub(r'```$', '',\
+          \ text)\n\n    # 2. 强制替换中文标点为英文标点（核心修复）\n    text = text.replace('\\u201c',\
+          \ '\"').replace('\\u201d', '\"')  # 左右双引号\n    text = text.replace('\\u2018',\
+          \ \"'\").replace('\\u2019', \"'\")  # 左右单引号\n    text = text.replace('\\\
+          uff1a', ':')  # 全角冒号 → 半角冒号\n    text = text.replace('\\uff0c', ',')  #\
+          \ 全角逗号 → 半角逗号\n    text = text.replace('\\u3001', ',')  # 顿号 → 半角逗号（根据场景可选）\n\
+          \n    # ===== 第二步：尝试直接解析 =====\n    try:\n        data = json.loads(text)\n\
+          \        return {\"clean_result\": json.dumps(data, ensure_ascii=False),\
+          \ \"is_valid\": True}\n    except json.JSONDecodeError:\n        pass  #\
+          \ 继续进入修复流程\n\n    # ===== 第三步：提取核心 JSON 块（应对前后有多余文字） =====\n    # 寻找第一个\
+          \ { 到最后一个 } 之间的内容\n    json_match = re.search(r'\\{.*\\}', text, re.DOTALL)\n\
+          \    if json_match:\n        extracted = json_match.group(0)\n        try:\n\
+          \            data = json.loads(extracted)\n            return {\"clean_result\"\
+          : json.dumps(data, ensure_ascii=False), \"is_valid\": True}\n        except\
+          \ json.JSONDecodeError:\n            pass  # 继续进入深度修复\n\n    # ===== 第四步：深度修复（处理残缺的尾部逗号等）\
+          \ =====\n    if json_match:\n        deep_cleaned = json_match.group(0)\n\
+          \        # 修复对象或数组末尾多余的逗号，如 {\"name\": \"test\",}\n        deep_cleaned\
+          \ = re.sub(r',\\s*([}\\]])', r'\\1', deep_cleaned)\n        try:\n     \
+          \       data = json.loads(deep_cleaned)\n            return {\"clean_result\"\
+          : json.dumps(data, ensure_ascii=False), \"is_valid\": True}\n        except\
+          \ json.JSONDecodeError as e:\n            # 如果深度修复依然失败，记录错误原因，但不中断流程\n \
+          \           error_msg = str(e)\n            return {\"clean_result\": \"\
+          {}\", \"is_valid\": False}\n\n    # 彻底无法提取\n    return {\"clean_result\"\
+          : \"{}\", \"is_valid\": False}"
+        code_language: python3
+        outputs:
+          clean_result:
+            children: null
+            type: string
+          is_valid:
+            children: null
+            type: number
+        selected: false
+        title: 清洗数据
+        type: code
+        variables:
+        - value_selector:
+          - '1780994721200'
+          - text
+          value_type: string
+          variable: llm_output
+      height: 52
+      id: '1780996292347'
+      position:
+        x: 3373.0866607529697
+        y: 730.3260448174184
+      positionAbsolute:
+        x: 3373.0866607529697
+        y: 730.3260448174184
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: -368.073326722679
+      y: 541.6514883140892
+      zoom: 1.1486983549970362
+  rag_pipeline_variables: []

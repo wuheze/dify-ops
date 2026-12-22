@@ -1,0 +1,324 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 错漏查找,_多文件_生产_主
+  use_icon_as_answer_icon: false
+dependencies: []
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: iteration
+      id: 1776937648084-source-1776940893562-target
+      source: '1776937648084'
+      sourceHandle: source
+      target: '1776940893562'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1776940893562'
+        sourceType: iteration-start
+        targetType: tool
+      id: 1776940893562start-source-1776940901426-target
+      source: 1776940893562start
+      sourceHandle: source
+      target: '1776940901426'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: end
+      id: 1776940893562-source-1776940926730-target
+      source: '1776940893562'
+      sourceHandle: source
+      target: '1776940926730'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          label: fileList
+          max_length: 10
+          options: []
+          required: true
+          type: file-list
+          variable: fileList
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          label: template_file
+          max_length: 48
+          options: []
+          required: false
+          type: file
+          variable: template_file
+        - label: logId
+          max_length: 100
+          options: []
+          required: false
+          type: text-input
+          variable: logId
+        - default: ''
+          hide: true
+          hint: ''
+          label: meta
+          options: []
+          placeholder: ''
+          required: false
+          type: paragraph
+          variable: meta
+      height: 186
+      id: '1776937648084'
+      position:
+        x: 81.58740107140022
+        y: 283.5874010714002
+      positionAbsolute:
+        x: 81.58740107140022
+        y: 283.5874010714002
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        error_handle_mode: terminated
+        height: 202
+        is_parallel: false
+        iterator_input_type: array[file]
+        iterator_selector:
+        - '1776937648084'
+        - fileList
+        output_selector:
+        - '1776940901426'
+        - text
+        output_type: array[string]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1776940893562start
+        title: 迭代
+        type: iteration
+        width: 386
+      height: 202
+      id: '1776940893562'
+      position:
+        x: 794.221968209838
+        y: -159.7730914208655
+      positionAbsolute:
+        x: 794.221968209838
+        y: -159.7730914208655
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 386
+      zIndex: 0
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1776940893562start
+      parentId: '1776940893562'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 818.221968209838
+        y: -91.77309142086551
+      selectable: false
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1001
+    - data:
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1776940893562'
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 文件
+            ja_JP: 文件
+            pt_BR: 文件
+            zh_Hans: 文件
+          label:
+            en_US: file
+            ja_JP: file
+            pt_BR: file
+            zh_Hans: file
+          llm_description: 文件
+          max: null
+          min: null
+          name: file
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        params:
+          file: ''
+        provider_id: 42e3002d-1702-4d9d-9967-b0f4e122045c
+        provider_name: 错别字查找_新
+        provider_type: workflow
+        selected: false
+        title: 错别字查找_新
+        tool_configurations:
+          file:
+            type: variable
+            value:
+            - '1776940893562'
+            - item
+          template_file:
+            type: variable
+            value:
+            - '1776937648084'
+            - template_file
+        tool_description: 查找传入文件中的错别字,返回数组v1.0
+        tool_label: 错别字查找_新
+        tool_name: find_error_word
+        tool_node_version: '2'
+        tool_parameters:
+          meta:
+            type: mixed
+            value: '{{#1776937648084.meta#}}'
+        type: tool
+      height: 113
+      id: '1776940901426'
+      parentId: '1776940893562'
+      position:
+        x: 128
+        y: 68
+      positionAbsolute:
+        x: 922.221968209838
+        y: -91.77309142086551
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1776940893562'
+          - output
+          value_type: array[string]
+          variable: output
+        selected: false
+        title: 结束
+        type: end
+      height: 88
+      id: '1776940926730'
+      position:
+        x: 1767.5494764212622
+        y: -167.2345032062687
+      positionAbsolute:
+        x: 1767.5494764212622
+        y: -167.2345032062687
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: -92.71750407460195
+      y: 309.4622176587252
+      zoom: 0.5743491774985182
+  rag_pipeline_variables: []

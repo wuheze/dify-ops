@@ -9,3 +9,9 @@ shot-*.png
 
 # 技能包的演示与备份
 _demo/
+node_modules/
+web/dist/
+web/public/assets/
+.comate/
+*.log
+data/

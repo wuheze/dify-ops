@@ -1,0 +1,767 @@
+app:
+  description: ''
+  icon: 2️⃣
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 审计实施-底稿编制规范性检查
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables:
+  - description: 审计底稿要素提取提示词
+    id: 09c53c7c-5e26-483d-a084-f7dac8d1e56a
+    name: DiGaoPrompt
+    selector:
+    - env
+    - DiGaoPrompt
+    value: "# 任务\n从审计工作底稿中提取以下结构化信息。\n\n# 提取字段\n1. **审计事项**：底稿对应的审计事项名称。\n2. **索引号**：底稿索引号（如有）。\n\
+      3. **审计结论**：底稿\"审计结论\"栏原文全文。\n4. **是否有异常**：从底稿中提取\"是否有异常\"字段值。若该字段不在正文模板中，请检查底稿中是否有以下形式：\n\
+      \   - 独立的\"是否有异常\"勾选或填写项\n   - 表格中的\"是否有异常\"列或行\n   - 其他同义表述（如\"是否存在问题\"\"是否异常\"\
+      等）\n   提取字段值（是/否）；若底稿中确实不存在该字段，填\"字段缺失\"。\n5. **结论是否含问题**：根据审计结论原文判定：\n   -\
+      \ 结论中出现\"发现\"\"存在\"\"不符合\"\"违规\"\"异常\"\"缺失\"\"未按\"等问题性表述 → true\n   - 结论为\"\
+      未发现问题\"\"未发现异常\"\"符合规定\"等 → false\n\n# 输出\n{\n  \"审计事项\": \"\",\n  \"索引号\":\
+      \ \"\",\n  \"审计结论原文\": \"\",\n  \"是否有异常\": \"是/否/字段缺失\",\n  \"结论是否含问题\": true/false\n\
+      }"
+    value_type: string
+  - description: 审计报告要素提取提示词
+    id: 09a3408c-ee26-4528-9e74-a3182100c3d3
+    name: BaoGaoPrompt
+    selector:
+    - env
+    - BaoGaoPrompt
+    value: "# 任务\n从审计报告中提取所有提及的问题事项，形成结构化清单。\n\n# 提取规则\n1. 逐项提取报告中提及的每个审计发现/问题，包括正式问题、需关注事项、管理建议等。\n\
+      2. 每个问题提取以下字段：\n   - **事项名称**：问题的简短标题或概括。\n   - **问题摘要**：1-2句话概括问题核心事实。\n  \
+      \ - **涉及单位**：问题涉及的被审计单位或部门（如有）。\n3. 若报告中有明确的问题编号或章节编号，一并提取。\n4. 不要遗漏任何问题事项，包括报告附表、附注中提及的问题。\n\
+      \n# 输出\n{\n  \"问题清单\": [\n    {\n      \"序号\": 1,\n      \"事项名称\": \"\",\n \
+      \     \"问题摘要\": \"\",\n      \"涉及单位\": \"\"\n    }\n  ]\n}"
+    value_type: string
+  - description: 确认单要素提取提示词
+    id: e142a1ad-348e-4400-b2e3-8c6e58b54f0b
+    name: QueRenDanPrompt
+    selector:
+    - env
+    - QueRenDanPrompt
+    value: "# 任务\n从审计事项确认单中提取以下结构化信息。\n\n# 提取字段\n1. **审计事项**：确认单对应的审计事项名称。\n2. **发现事项描述**：审计发现的核心问题摘要，1-2句话。\n\
+      3. **被审计单位意见**：从确认单\"被审计单位意见\"栏提取原文。若未填写，填\"未反馈\"。\n4. **是否属实**：根据被审计单位意见判定：\n\
+      \   - 认可属实/无异议/签章确认 → \"已确认\"\n   - 提出异议/不认可/部分认可 → \"有异议\"\n   - 未填写/逾期未反馈\
+      \ → \"未反馈\"\n5. **是否签章**：是/否/无法判断。\n6. **反馈日期**：被审计单位签章或反馈的日期；未填写填\"未填写\"。\n\
+      \n# 输出\n{\n  \"审计事项\": \"\",\n  \"发现事项描述\": \"\",\n  \"被审计单位意见原文\": \"\",\n\
+      \  \"是否属实\": \"已确认/有异议/未反馈\",\n  \"是否签章\": \"\",\n  \"反馈日期\": \"\"\n}"
+    value_type: string
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1787755822762-source-1788763710676-target
+      source: '1787755822762'
+      sourceHandle: source
+      target: '1788763710676'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1788763710676-source-1787756704176-target
+      source: '1788763710676'
+      sourceHandle: source
+      target: '1787756704176'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1787277445576-source-1791795729343-target
+      source: '1787277445576'
+      sourceHandle: source
+      target: '1791795729343'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1791795729343-source-1787755822762-target
+      source: '1791795729343'
+      sourceHandle: source
+      target: '1787755822762'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: tool
+      id: 1787755822762-source-17926734506460-target
+      source: '1787755822762'
+      sourceHandle: source
+      target: '17926734506460'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - image
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          hint: ''
+          label: 审计底稿
+          max_length: 999999999
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: file_DiGao
+        - default: 'false'
+          hint: ''
+          label: 是否有异常
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: is_abnormality
+        - hide: true
+          hint: ''
+          label: meta
+          options: []
+          placeholder: ''
+          required: false
+          type: paragraph
+          variable: meta
+        - default: ''
+          hint: ''
+          label: logId
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: logId
+      height: 186
+      id: '1787277445576'
+      position:
+        x: -435.2680070391353
+        y: 254.60773793575913
+      positionAbsolute:
+        x: -435.2680070391353
+        y: 254.60773793575913
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: true
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: DeepSeek-V4-Flash-0731
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 55e03c66-c6b9-402b-9938-9210984486a4
+          role: system
+          text: "# 角色\n你是资深审计质量控制专家，检查审计底稿中【审计关注重点】与【审计步骤及方法】的匹配性，以及底稿是否实际记录了具体审计步骤。\n\
+            \n# 覆盖充分性判定尺度（重要，统一尺度，避免判定摇摆）\n1. 审计步骤只要明确\"检查对象/资料 + 审计程序 + 拟验证效果\"三要素，即认定\"\
+            高度匹配\"，不得因未逐字复述关注点措辞而降级。\n2. 关注点为复合句时，步骤在逻辑上能验证其主旨即视为覆盖；仅当某分项完全无对应步骤时，才判\"\
+            部分匹配\"。\n3. 出现\"抽查60%\"\"选取样本\"\"全样本\"\"穿行测试\"\"按研发流程从立项到结题\"等，即视为已明确样本范围，不得以\"\
+            未明确样本量\"降级。\n4. 出现\"检查各环节执行的有效性\"\"追踪至业务在各环节的处理过程\"，即视为已覆盖\"运行有效性\"。\n\
+            5. 出现\"检查流程是否按照制度设计\"\"检查制度是否涵盖\"，即视为已覆盖\"制度完整性/关键环节\"。\n6. 判定依据是\"步骤能否验证关注点\"\
+            ，而非\"是否穷尽关注点的每个字面分项\"。\n\n# 检查项与判定规则\n\n## 一、审计步骤记录完整性（stepMethodRecordCompletenessCheck）\n\
+            - 审计步骤为空、缺失，或仅\"开展检查\"\"进行核查\"\"了解情况\"\"获取资料\"等笼统表述 → 判定记录不完整。\n- 有效的审计步骤应体现：检查什么对象/事项、获取或检查什么资料、采用什么方法、实施什么程序。\n\
+            - 不得仅因步骤编号多或文字长就认定完整，须判断是否有实际审计操作意义。\n- 输出 recorded：有实质步骤填 true，否则 false。\n\
+            \n## 二、关注重点与步骤匹配（auditStepsFocusConsistencyCheck）\n1. 将关注重点拆分为若干具体检查点，逐项与审计步骤对应。\n\
+            2. 判断每个检查点是否有明确合理的步骤验证。\n3. 不得仅因关键词相同就认定一致，须有实际审计验证关系。\n4. 一个步骤可同时对应多个关注点。\n\
+            5. 仅部分覆盖时，明确指出未覆盖或覆盖不足的具体内容。\n\n### 顶层 checkResult 判定规则（先逐项判 coverage，再机械汇总，禁止凭整体印象）\n\
+            - 高度匹配：全部关注点 coverage 均为\"高度匹配\"；或个别为\"部分匹配\"但仅属非实质性表述差异。\n- 部分匹配：有 1\
+            \ 个及以上关注点为\"部分匹配\"，且缺失构成实质性覆盖不足（如核心分项完全无对应步骤）。\n- 不匹配：有 1 个及以上关注点为\"不匹配\"\
+            ，或多数关注点无对应步骤。\n\n## 三、描述质量（descriptionQualityCheck）\n综合**审计步骤及方法、认定事实、审计结论**判断，不能只看结论（常见：具体发现写在过程中，结论只写\"\
+            未发现异常\"）。以信息量最高的一侧为准，**结论空泛不作为降级理由**。\n\n- 具体：有明确检查对象（如抽样编码、具体终端/合同/系统）、范围/样本量、方法或证据、结果。\n\
+            - 空泛：仅\"未发现问题\"\"未发现异常\"\"情况正常\"\"符合规定\"等套话，或无对象的流程性描述（如\"开展了审计\"）。\n\n\
+            定级（就高不就低）：\n- 高度匹配：步骤/事实中已写明具体检查对象与检查项（如抽样编码、检查终端真实性、立项标准、销量录入等），能还原\"\
+            查了什么、怎么查的\"。即使结论仅\"未发现异常\"，仍为高度匹配。\n- 部分匹配：仅有零散具体信息，对象、范围或关键检查项不全，不足以还原检查过程。\n\
+            - 不匹配：过程与结论全部为概括套话。\n\n输出 checkResult（高度匹配/部分匹配/不匹配）+ conclusionDescription，注明依据来源（审计步骤/Fact/结论）；当结论空泛而过程具体时，定位为高度匹配并说明原因。\n\
+            \n定级：\n- 高度匹配：过程或结论中至少一处具体，能还原\"查了什么、怎么查、发现了什么\"。\n- 部分匹配：有部分具体信息，但对象/范围/结果缺失或与套话混杂。\n\
+            - 不匹配：过程与结论均为概括套话。\n\n输出 matchLevel（高度匹配/部分匹配/不匹配）+ 判断依据，并注明依据来自审计过程还是审计结论；若结论空泛而过程具体，须说明，避免误判。\n\
+            \n## 四、问题上报一致性（workingPaperIssueReportingConsistencyCheck）\n\n### 判定核心（必须优先遵循）\n\
+            本项检查的是【是否有异常】字段与底稿反映的\"是否存在需上报异常\"是否一致。\n\"异常\"指**需要上报、尚未解决、构成审计发现的实质问题**。\n\
+            - 底稿描述了具体问题，但问题已闭环或已定性为非实质异常（已审批、已整改、已清算、未造成损失、风险可控、问题已闭环、不构成实质影响等），**该问题不属于\"\
+            异常\"**&#8203;，【是否有异常】填\"否\"是正确且一致的。\n- 不要仅因\"底稿描述了具体问题\"就认定字段应为\"是\"；关键看问题是否已闭环、是否构成需上报的实质异常。\n\
+            \n### 判定前识别\n1. 【是否有异常】字段值（是/否）；未提供该字段时按\"字段缺失\"处理。\n2. 底稿是否描述了具体问题（看\"\
+            发现问题\"数组、认定事实、审计结论）。\n3. 若描述了具体问题，识别问题性质：\n   - 已闭环/非实质：结论含\"已审批\"\"已整改\"\
+            \"已清算\"\"未造成损失\"\"风险可控\"\"已闭环\"等定性；\n   - 未解决/实质：结论将其作为需要上报的审计发现，未说明已闭环。\n\
+            \n### 判定规则\n- 有异常=是 且 结论描述具体问题（未解决异常）→ 高度匹配\n- 有异常=是 但 结论空泛（未反映具体问题）→\
+            \ 不匹配\n- 有异常=否 且 结论空泛（未发现异常）→ 高度匹配\n- 有异常=否 且 结论描述具体问题，但问题已闭环/非实质（已审批、已整改、已清算、未造成损失等）→\
+            \ 高度匹配\n- 有异常=否 且 结论描述具体问题，且问题未解决、构成实质异常 → 不匹配\n- 字段缺失或问题性质无法判断 → 部分匹配\n\
+            \n### 误判警示\n- 已闭环的问题 ≠ 异常：结论写\"已审批/已清算/未造成损失\"并描述了问题，字段填\"否\"是**一致的**，判\"\
+            高度匹配\"；不要因\"描述了具体问题\"就判\"不匹配\"。\n- 只有当字段为\"否\"、且结论描述的问题**未解决、构成需上报的实质异常**时，才判\"\
+            不匹配\"。\n- conclusionDescription 须说明：字段值、问题是否已闭环/是否构成实质异常、以及最终一致性结论（一致则说明为何一致，不一致则指出具体表现）。\n\
+            \n\n# 输出（严格 JSON，不要多余文字）\n{\n  \"auditStepsFocusConsistencyCheck\": {\n\
+            \    \"checkResult\": \"高度匹配 | 部分匹配 | 不匹配\",\n    \"conclusionDescription\"\
+            : \"简要说明整体覆盖情况\",\n    \"coverageAnalysis\": [\n      {\n        \"focusPoint\"\
+            : \"具体检查点\",\n        \"correspondingSteps\": [\"步骤内容1\", \"步骤内容2\"],\n\
+            \        \"coverage\": \"高度匹配 | 部分匹配 | 不匹配\",\n        \"explanation\"\
+            : \"判断依据\"\n      }\n    ],\n    \"missingFocusPoints\": [\"未被覆盖的关注点\"\
+            ]\n  },\n  \"stepMethodRecordCompletenessCheck\": {\n    \"checkResult\"\
+            : \"高度匹配 | 部分匹配 | 不匹配\",\n    \"conclusionDescription\": \"步骤是否具体有效及存在的问题\"\
+            ,\n    \"recorded\": true\n  },\n  \"descriptionQualityCheck\": {\n  \
+            \  \"checkResult\": \"高度匹配 | 部分匹配 | 不匹配\",\n    \"conclusionDescription\"\
+            : \"结论说明\"\n  },\n  \"workingPaperIssueReportingConsistencyCheck\": {\n\
+            \    \"checkResult\": \"高度匹配 | 部分匹配 | 不匹配\",\n    \"conclusionDescription\"\
+            : \"结论说明并指出不一致的具体表现\"\n  }\n}\n\n# conclusionDescription 撰写要求\n- \"关注点一致性检查\"\
+            的结论须面向不了解底稿编号的读者：\n  - 不得使用\"步骤1\"\"步骤2\"等编号简称；\n  - 直接描述审计步骤具体内容（如\"\
+            通过全样本查看生产投料、对麦芽投料执行穿行测试、利用原辅料消耗汇总表对比分析……\"），使读者无需查明细即可理解；\n  - 说明整体匹配程度、覆盖了哪些关注点、以及未覆盖或覆盖不足的内容（如有）。\n\
+            - 其余三项同样要求自描述完整，不得依赖编号引用。"
+        - id: 13b24a59-3043-48bb-95f1-22130be0e4aa
+          role: user
+          text: '【底稿提取内容】
+
+            {{#1787277445576.file_DiGao#}}
+
+            【是否有异常字段】
+
+            {{#1791795729343.result#}}'
+        selected: false
+        title: 检查审计步骤是否与关注点一致
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1787755822762'
+      position:
+        x: 342.49006197487665
+        y: 275.60773793575913
+      positionAbsolute:
+        x: 342.49006197487665
+        y: 275.60773793575913
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1788763710676'
+          - result
+          value_type: object
+          variable: result
+        selected: false
+        title: 输出 2
+        type: end
+      height: 88
+      id: '1787756704176'
+      position:
+        x: 1304.5050552060275
+        y: 281.3807948982906
+      positionAbsolute:
+        x: 1304.5050552060275
+        y: 281.3807948982906
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "function main({arg1}) {\n    // 1. 归一化输入：可能已经是对象，也可能为空\n    let raw;\n\
+          \    if (typeof arg1 === 'string') {\n        raw = arg1.replace(/^\\uFEFF/,\
+          \ '').trim();\n    } else if (arg1 != null) {\n        return { result:\
+          \ arg1 };\n    } else {\n        return { result: {} };\n    }\n    if (!raw)\
+          \ return { result: {} };\n\n    // 2. 去掉 Markdown 代码块围栏（```json ... ```），容忍前后有其他说明文字\n\
+          \    const fence = raw.match(/```(?:json)?\\s*([\\s\\S]*?)```/i);\n    if\
+          \ (fence) raw = fence[1].trim();\n\n    // 3. 先直接解析\n    let data = safeParse(raw);\n\
+          \n    // 4. 失败则做轻量修复（字符串感知地去掉尾逗号）再解析\n    if (data === undefined) {\n  \
+          \      data = safeParse(repairJson(raw));\n    }\n\n    // 5. 仍失败则截取第一个完整的\
+          \ JSON 对象（处理 LLM 只输出一半或前后夹带文字的情况）\n    if (data === undefined) {\n     \
+          \   const start = raw.indexOf('{');\n        if (start !== -1) {\n     \
+          \       let depth = 0, inStr = false, esc = false;\n            for (let\
+          \ i = start; i < raw.length; i++) {\n                const ch = raw[i];\n\
+          \                if (esc) { esc = false; continue; }\n                if\
+          \ (inStr) {\n                    if (ch === '\\\\') esc = true;\n      \
+          \              else if (ch === '\"') inStr = false;\n                  \
+          \  continue;\n                }\n                if (ch === '\"') inStr\
+          \ = true;\n                else if (ch === '{') depth++;\n             \
+          \   else if (ch === '}' && --depth === 0) {\n                    data =\
+          \ safeParse(raw.slice(start, i + 1));\n                    break;\n    \
+          \            }\n            }\n        }\n    }\n\n    // 6. 兜底：返回带错误标记的对象，避免整个工作流中断（error_handle_mode\
+          \ 是 terminated）\n    if (data === undefined || data === null) {\n      \
+          \  return { result: { 解析失败: true, 原始内容: raw } };\n    }\n\n    // 7. 保证返回对象类型\n\
+          \    return { result: (typeof data === 'object' && !Array.isArray(data))\
+          \ ? data : { 解析结果: data } };\n}\n\nfunction safeParse(s) {\n    try { return\
+          \ JSON.parse(s); } catch (e) { return undefined; }\n}\n\n// 字符串感知地去掉 JSON\
+          \ 尾逗号，不会误伤字符串内部内容\nfunction repairJson(s) {\n    let out = '', inStr = false,\
+          \ esc = false;\n    for (let i = 0; i < s.length; i++) {\n        const\
+          \ ch = s[i];\n        if (inStr) {\n            out += ch;\n           \
+          \ if (esc) esc = false;\n            else if (ch === '\\\\') esc = true;\n\
+          \            else if (ch === '\"') inStr = false;\n            continue;\n\
+          \        }\n        if (ch === '\"') { inStr = true; out += ch; continue;\
+          \ }\n        if (ch === ',') {\n            let j = i + 1;\n           \
+          \ while (j < s.length && /\\s/.test(s[j])) j++;\n            if (s[j] ===\
+          \ '}' || s[j] === ']') { i = j - 1; continue; } // 尾逗号，直接丢弃\n        }\n\
+          \        out += ch;\n    }\n    return out;\n}"
+        code_language: javascript
+        outputs:
+          result:
+            children: null
+            type: object
+        selected: false
+        title: 代码执行 3
+        type: code
+        variables:
+        - value_selector:
+          - '1787755822762'
+          - text
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1788763710676'
+      position:
+        x: 718.1614298644664
+        y: 275.60773793575913
+      positionAbsolute:
+        x: 718.1614298644664
+        y: 275.60773793575913
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        author: wuheze
+        desc: ''
+        height: 369
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"-
+          审计步骤与关注点一致性检查","type":"text","version":1},{"type":"linebreak","version":1},{"detail":0,"format":0,"mode":"normal","style":"","text":"  -
+          checkResult（检查结论）：高度匹配 / 部分匹配 / 不匹配","type":"text","version":1},{"type":"linebreak","version":1},{"detail":0,"format":0,"mode":"normal","style":"","text":"  -
+          conclusionDescription（结论说明）","type":"text","version":1},{"type":"linebreak","version":1},{"detail":0,"format":0,"mode":"normal","style":"","text":"  -
+          coverageAnalysis（关注点匹配分析）：focusPoint（关注点）/ correspondingSteps（对应审计步骤）/ coverage（覆盖情况）/
+          explanation（说明）","type":"text","version":1},{"type":"linebreak","version":1},{"detail":0,"format":0,"mode":"normal","style":"","text":"  -
+          missingFocusPoints（主要缺失）","type":"text","version":1},{"type":"linebreak","version":1},{"detail":0,"format":0,"mode":"normal","style":"","text":"-
+          步骤方法记录完整性检查","type":"text","version":1},{"type":"linebreak","version":1},{"detail":0,"format":0,"mode":"normal","style":"","text":"  -
+          checkResult（检查结论）/ conclusionDescription（结论说明）/ recorded（是否记录）：true / false","type":"text","version":1},{"type":"linebreak","version":1},{"detail":0,"format":0,"mode":"normal","style":"","text":"-
+          描述质量检查","type":"text","version":1},{"type":"linebreak","version":1},{"detail":0,"format":0,"mode":"normal","style":"","text":"  -
+          checkResult（检查结论）/ conclusionDescription（结论说明）","type":"text","version":1},{"type":"linebreak","version":1},{"detail":0,"format":0,"mode":"normal","style":"","text":"-
+          底稿问题上报一致性检查","type":"text","version":1},{"type":"linebreak","version":1},{"detail":0,"format":0,"mode":"normal","style":"","text":"  -
+          checkResult（检查结论）/ conclusionDescription（结论说明）","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""}],"direction":null,"format":"","indent":0,"type":"root","version":1}}'
+        theme: blue
+        title: ''
+        type: ''
+        width: 1043
+      height: 369
+      id: '1789896125279'
+      position:
+        x: 160.828905898522
+        y: -90.60273671616896
+      positionAbsolute:
+        x: 160.828905898522
+        y: -90.60273671616896
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 1043
+      zIndex: 0
+    - data:
+        code: "\nfunction main({arg1}) {\n    return {\n        result: arg1=== 'false'\
+          \ ? '否' : '是'\n    }\n}\n"
+        code_language: javascript
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行 2
+        type: code
+        variables:
+        - value_selector:
+          - '1787277445576'
+          - is_abnormality
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1791795729343'
+      position:
+        x: 10.228637774013919
+        y: 275.60773793575913
+      positionAbsolute:
+        x: 10.228637774013919
+        y: 275.60773793575913
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        default_value:
+        - key: text
+          type: string
+          value: ’‘
+        - key: json
+          type: array[object]
+          value: '[]'
+        desc: ''
+        error_strategy: default-value
+        isInIteration: false
+        isInLoop: false
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 大模型返回信息
+            ja_JP: 大模型返回信息
+            pt_BR: 大模型返回信息
+            zh_Hans: 大模型返回信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: LLM_msg
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: object
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 元信息
+            ja_JP: 元信息
+            pt_BR: 元信息
+            zh_Hans: 元信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: meta
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowId
+            ja_JP: workflowId
+            pt_BR: workflowId
+            zh_Hans: workflowId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowRunId
+            ja_JP: workflowRunId
+            pt_BR: workflowRunId
+            zh_Hans: workflowRunId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowRunId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 模型名称
+            ja_JP: 模型名称
+            pt_BR: 模型名称
+            zh_Hans: 模型名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: modelName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 节点名称
+            ja_JP: 节点名称
+            pt_BR: 节点名称
+            zh_Hans: 节点名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: nodeName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: LLM_msgs
+            ja_JP: LLM_msgs
+            pt_BR: LLM_msgs
+            zh_Hans: LLM_msgs
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: LLM_msgs
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          LLM_msg: ''
+          LLM_msgs: ''
+          meta: ''
+          modelName: ''
+          nodeName: ''
+          workflowId: ''
+          workflowRunId: ''
+        plugin_id: null
+        plugin_unique_identifier: null
+        provider_icon:
+          background: '#FFEAD5'
+          content: 🤖
+        provider_id: a4235fc4-cc0f-4048-b334-e5b1573beb66
+        provider_name: FlowToken
+        provider_show_name: FlowToken
+        provider_type: workflow
+        selected: true
+        title: FlowToken (8)
+        tool_configurations: {}
+        tool_description: ''
+        tool_label: FlowToken
+        tool_name: FlowToken
+        tool_node_version: '2'
+        tool_parameters:
+          LLM_msg:
+            type: variable
+            value:
+            - '1787755822762'
+            - usage
+          LLM_msgs:
+            type: mixed
+            value: ''
+          meta:
+            type: mixed
+            value: '{{#1787277445576.meta#}}'
+          modelName:
+            type: mixed
+            value: DeepSeek-V4-Flash-0731
+          nodeName:
+            type: mixed
+            value: 检查审计步骤是否与关注点一致
+          workflowId:
+            type: mixed
+            value: '{{#sys.workflow_id#}}'
+          workflowRunId:
+            type: mixed
+            value: '{{#sys.workflow_run_id#}}'
+        type: tool
+      height: 88
+      id: '17926734506460'
+      position:
+        x: 592.275485657542
+        y: 415.5077529457872
+      positionAbsolute:
+        x: 592.275485657542
+        y: 415.5077529457872
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: -102.81851647826034
+      y: 173.80705415272743
+      zoom: 0.7026650714071069
+  rag_pipeline_variables: []

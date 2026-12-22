@@ -1,0 +1,1177 @@
+app:
+  description: 专门处理非Excel文件，通过LLM迭代提取四类审计指标并返回JSON数据
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 子工作流A-非Excel通用解析
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: list-operator
+      id: 1780973311675-source-1781161820439-target
+      selected: false
+      source: '1780973311675'
+      sourceHandle: source
+      target: '1781161820439'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: list-operator
+        targetType: list-operator
+      id: 1781161820439-source-1781162345113-target
+      selected: false
+      source: '1781161820439'
+      sourceHandle: source
+      target: '1781162345113'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: list-operator
+        targetType: tool
+      id: 1781162345113-source-1781162454584-target
+      selected: false
+      source: '1781162345113'
+      sourceHandle: source
+      target: '1781162454584'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1781162454584-source-1781075282963-target
+      selected: false
+      source: '1781162454584'
+      sourceHandle: source
+      target: '1781075282963'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: 1781075282963-source-1781662908296-target
+      selected: false
+      source: '1781075282963'
+      sourceHandle: source
+      target: '1781662908296'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1781662908296'
+        sourceType: iteration-start
+        targetType: code
+      id: 1781662908296start-source-1781662995753-target
+      selected: false
+      source: 1781662908296start
+      sourceHandle: source
+      target: '1781662995753'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1781662908296'
+        sourceType: code
+        targetType: if-else
+      id: 1781662995753-source-1781663896860-target
+      selected: false
+      source: '1781662995753'
+      sourceHandle: source
+      target: '1781663896860'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1781662908296'
+        sourceType: if-else
+        targetType: code
+      id: 1781663896860-false-1781664019905-target
+      source: '1781663896860'
+      sourceHandle: 'false'
+      target: '1781664019905'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1781662908296'
+        sourceType: if-else
+        targetType: llm
+      id: 1781663896860-true-1781665350354-target
+      source: '1781663896860'
+      sourceHandle: 'true'
+      target: '1781665350354'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1781662908296'
+        sourceType: llm
+        targetType: if-else
+      id: 1781665350354-source-1781665426845-target
+      source: '1781665350354'
+      sourceHandle: source
+      target: '1781665426845'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1781662908296'
+        sourceType: if-else
+        targetType: code
+      id: 1781665426845-true-1781665840572-target
+      source: '1781665426845'
+      sourceHandle: 'true'
+      target: '1781665840572'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1781662908296'
+        sourceType: if-else
+        targetType: code
+      id: 1781665426845-false-1781665876333-target
+      source: '1781665426845'
+      sourceHandle: 'false'
+      target: '1781665876333'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1781662908296'
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1781665840572-source-1781667120836-target
+      source: '1781665840572'
+      sourceHandle: source
+      target: '1781667120836'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1781662908296'
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1781665876333-source-1781667120836-target
+      source: '1781665876333'
+      sourceHandle: source
+      target: '1781667120836'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1781662908296'
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1781664019905-source-1781667120836-target
+      source: '1781664019905'
+      sourceHandle: source
+      target: '1781667120836'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1781662908296'
+        sourceType: variable-aggregator
+        targetType: code
+      id: 1781667120836-source-1781667160492-target
+      source: '1781667120836'
+      sourceHandle: source
+      target: '1781667160492'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1781662908296'
+        sourceType: code
+        targetType: llm
+      id: 1781667160492-source-1781667675058-target
+      source: '1781667160492'
+      sourceHandle: source
+      target: '1781667675058'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: end
+      id: 1781662908296-source-1781076791517-target
+      source: '1781662908296'
+      sourceHandle: source
+      target: '1781076791517'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - image
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          default: ''
+          hint: ''
+          label: 证据材料
+          max_length: 10
+          options: []
+          placeholder: ''
+          required: true
+          type: file-list
+          variable: evidence_files
+        - default: '0'
+          hint: ''
+          label: 【金额类】增加收入(万元)
+          options: []
+          placeholder: ''
+          required: false
+          type: number
+          variable: income_increase
+        - default: '0'
+          hint: ''
+          label: 【金额类】节约支出或避免损失(万元)
+          options: []
+          placeholder: ''
+          required: false
+          type: number
+          variable: cost_save
+        - default: '0'
+          hint: ''
+          label: 【金额类】挽回损失(万元)
+          options: []
+          placeholder: ''
+          required: false
+          type: number
+          variable: loss_recovery
+        - default: '0'
+          hint: ''
+          label: 【金额类】收回款项(万元)
+          options: []
+          placeholder: ''
+          required: false
+          type: number
+          variable: money_recovered
+        - default: '0'
+          hint: ''
+          label: 【金额类】退还款项(万元)
+          options: []
+          placeholder: ''
+          required: false
+          type: number
+          variable: refund_amount
+        - default: '0'
+          hint: ''
+          label: 【金额类】调整会计账目(万元)
+          options: []
+          placeholder: ''
+          required: false
+          type: number
+          variable: accounting_adjust
+        - default: '0'
+          hint: ''
+          label: 【金额类】补缴税款(万元)
+          options: []
+          placeholder: ''
+          required: false
+          type: number
+          variable: tax_supplement
+      height: 291
+      id: '1780973311675'
+      position:
+        x: -107.98066590484973
+        y: 280.3879585282428
+      positionAbsolute:
+        x: -107.98066590484973
+        y: 280.3879585282428
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "\ndef main(evidence_json):\n    # evidence_json 是一个数组，每个元素包含 result\
+          \ 字段\n    all_files = []\n    for item in evidence_json:\n        output_array\
+          \ = item.get(\"result\", [])\n        all_files.extend(output_array)\n \
+          \   # all_files 现在是 [{fileName, text}, ...] 的数组\n    return {\"file_list\"\
+          : all_files}\n"
+        code_language: python3
+        outputs:
+          file_list:
+            children: null
+            type: array[object]
+        selected: false
+        title: 提取文件数组
+        type: code
+        variables:
+        - value_selector:
+          - '1781162454584'
+          - json
+          value_type: array[object]
+          variable: evidence_json
+      height: 52
+      id: '1781075282963'
+      position:
+        x: 1656.769933115735
+        y: 301.3879585282428
+      positionAbsolute:
+        x: 1656.769933115735
+        y: 301.3879585282428
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1781662908296'
+          - output
+          value_type: array[string]
+          variable: non_excel_results
+        selected: false
+        title: 输出
+        type: end
+      height: 88
+      id: '1781076791517'
+      position:
+        x: 2563.001358560012
+        y: 439.20333366124055
+      positionAbsolute:
+        x: 2563.001358560012
+        y: 439.20333366124055
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        extract_by:
+          enabled: false
+          serial: '1'
+        filter_by:
+          conditions:
+          - comparison_operator: not contains
+            key: extension
+            value: .xlsx
+          enabled: true
+        item_var_type: file
+        limit:
+          enabled: false
+          size: 10
+        order_by:
+          enabled: false
+          key: ''
+          value: asc
+        selected: false
+        title: 过滤XLSX
+        type: list-operator
+        var_type: array[file]
+        variable:
+        - '1780973311675'
+        - evidence_files
+      height: 92
+      id: '1781161820439'
+      position:
+        x: 379.48277217861573
+        y: 301.3879585282428
+      positionAbsolute:
+        x: 379.48277217861573
+        y: 301.3879585282428
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        extract_by:
+          enabled: false
+          serial: '1'
+        filter_by:
+          conditions:
+          - comparison_operator: not contains
+            key: extension
+            value: .xls
+          enabled: true
+        item_var_type: file
+        limit:
+          enabled: false
+          size: 10
+        order_by:
+          enabled: false
+          key: ''
+          value: asc
+        selected: false
+        title: 过滤XLS
+        type: list-operator
+        var_type: array[file]
+        variable:
+        - '1781161820439'
+        - result
+      height: 92
+      id: '1781162345113'
+      position:
+        x: 768.2283805316773
+        y: 301.3879585282428
+      positionAbsolute:
+        x: 768.2283805316773
+        y: 301.3879585282428
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: 解析文件
+            ja_JP: 解析文件
+            pt_BR: 解析文件
+            zh_Hans: 解析文件
+          llm_description: ''
+          max: null
+          min: null
+          name: parse_file
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: files
+        params:
+          parse_file: ''
+        plugin_id: null
+        plugin_unique_identifier: null
+        provider_icon:
+          background: '#FFEAD5'
+          content: 🤖
+        provider_id: be128965-7b73-43ef-b9f0-12b7598566d4
+        provider_name: 迭代解析文件
+        provider_type: workflow
+        selected: false
+        title: 迭代解析非EXCEL文件
+        tool_configurations: {}
+        tool_description: 迭代解析文件，并处理输出。输出包含name与text的结果，同时记录failedMsg
+        tool_label: 迭代解析文件
+        tool_name: diedai
+        tool_node_version: '2'
+        tool_parameters:
+          parse_file:
+            type: variable
+            value:
+            - '1781162345113'
+            - result
+        type: tool
+      height: 52
+      id: '1781162454584'
+      position:
+        x: 1162.582955852665
+        y: 301.3879585282428
+      positionAbsolute:
+        x: 1162.582955852665
+        y: 301.3879585282428
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        error_handle_mode: terminated
+        flatten_output: true
+        height: 413.8378879306233
+        is_parallel: true
+        iterator_input_type: array[object]
+        iterator_selector:
+        - '1781075282963'
+        - file_list
+        output_selector:
+        - '1781667675058'
+        - text
+        output_type: array[string]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1781662908296start
+        title: 迭代处理证据文件
+        type: iteration
+        width: 2817.810560346884
+      height: 414
+      id: '1781662908296'
+      position:
+        x: 591.7271581580399
+        y: 625.6165262790871
+      positionAbsolute:
+        x: 591.7271581580399
+        y: 625.6165262790871
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 2818
+      zIndex: 0
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1781662908296start
+      parentId: '1781662908296'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 615.7271581580399
+        y: 693.6165262790871
+      selectable: false
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1001
+    - data:
+        code: "def main(item: dict) -> dict:\n    # 从item中解构文件名和文本\n    file_name\
+          \ = item.get(\"fileName\", \"\")\n    text = item.get(\"text\", \"\")\n\
+          \    \n    combined_text = file_name + \" \" + text\n    \n    # 规则1：支付截图（扩展支付状态关键词+金额/时间特征）\n\
+          \    payment_keywords = [\"交易成功\", \"支付成功\", \"已收款\", \"交易完成\", \"支付完成\"\
+          ]\n    time_keywords = [\"支付时间\", \"转账时间\", \"收款时间\"]\n    \n    if any(keyword\
+          \ in combined_text for keyword in payment_keywords) and \\\n       any(keyword\
+          \ in combined_text for keyword in time_keywords):\n        return {\n  \
+          \          \"physical_type\": \"structured_payment\",\n            \"text\"\
+          : text,\n            \"file_name\": file_name\n        }\n    \n    # 规则2：发票特征（保持不变）\n\
+          \    if (\"增值税\" in combined_text and \"发票\" in combined_text) or \\\n \
+          \      (\"发票代码\" in combined_text) or (\"机器编号\" in combined_text):\n   \
+          \     return {\n            \"physical_type\": \"structured_invoice\",\n\
+          \            \"text\": text,\n            \"file_name\": file_name\n   \
+          \     }\n    \n    # 规则3：银行回单（保持不变）\n    if \"银行\" in combined_text and\
+          \ \\\n       (\"贷方发生额\" in combined_text or \"借方发生额\" in combined_text or\
+          \ \"账号\" in combined_text):\n        return {\n            \"physical_type\"\
+          : \"structured_bank_voucher\",\n            \"text\": text,\n          \
+          \  \"file_name\": file_name\n        }\n    \n    # 兜底：非结构化文本\n    return\
+          \ {\n        \"physical_type\": \"unstructured_text\",\n        \"text\"\
+          : text,\n        \"file_name\": file_name\n    }\n"
+        code_language: python3
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1781662908296'
+        outputs:
+          file_name:
+            children: null
+            type: string
+          physical_type:
+            children: null
+            type: string
+          text:
+            children: null
+            type: string
+        selected: false
+        title: 证据结构化分类器
+        type: code
+        variables:
+        - value_selector:
+          - '1781662908296'
+          - item
+          value_type: object
+          variable: item
+      height: 52
+      id: '1781662995753'
+      parentId: '1781662908296'
+      position:
+        x: 134.3242241387536
+        y: 68
+      positionAbsolute:
+        x: 726.0513822967935
+        y: 693.6165262790871
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: 92f3e860-b051-4e05-a360-59492abaac10
+            value: unstructured_text
+            varType: string
+            variable_selector:
+            - '1781662995753'
+            - physical_type
+          id: 'true'
+          logical_operator: and
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1781662908296'
+        selected: false
+        title: 路由判断
+        type: if-else
+      height: 148
+      id: '1781663896860'
+      parentId: '1781662908296'
+      position:
+        x: 430
+        y: 68
+      positionAbsolute:
+        x: 1021.7271581580399
+        y: 693.6165262790871
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        code: "import re\nfrom decimal import Decimal\n\ndef extract_and_convert(amount_str,\
+          \ text):\n    \"\"\"\n    辅助函数：提取金额字符串，识别单位，并统一换算为\"万元\"\n    \"\"\"\n \
+          \   if not amount_str:\n        return None\n\n    # 去除千分位逗号\n    clean_str\
+          \ = amount_str.replace(\",\", \"\")\n    try:\n        val = Decimal(clean_str)\n\
+          \    except Exception:\n        return None\n\n    # 判断单位并统一换算为\"万元\"\n\
+          \    if \"亿\" in text:\n        # 1亿元 = 10000万元\n        val = val * Decimal(\"\
+          10000\")\n    elif \"万\" in text:\n        # 已经是万元单位，不换算\n        pass\n\
+          \    else:\n        # 默认为元，1万元 = 10000元\n        val = val / Decimal(\"\
+          10000\")\n\n    # 保留两位小数并返回字符串\n    return str(val.quantize(Decimal(\"0.01\"\
+          )))\n\n\ndef main(file_name: str, text: str, physical_type: str) -> dict:\n\
+          \    amount_str = None\n    evidence_weight = \"primary\"\n    confidence\
+          \ = \"high\"\n\n    if physical_type == \"structured_payment\":\n      \
+          \  patterns = [\n            (r'\\u8d37\\u65b9\\u53d1\\u751f\\u989d\\s*[\\\
+          uff1a:=|]\\s*[\\u00a5\\uffe5]?\\s*RMB\\s*([\\d,]+\\.\\d{2})\\s*\\u5143?',\
+          \ 1),\n            (r'\\u501f\\u65b9\\u53d1\\u751f\\u989d\\s*[\\uff1a:=|]\\\
+          s*[\\u00a5\\uffe5]?\\s*RMB\\s*(-?[\\d,]+\\.\\d{2})\\s*\\u5143?', 1),\n \
+          \           (r'\\u91d1\\u989d\\s*[\\uff1a:=|\\s]\\s*[\\u00a5\\uffe5]?\\\
+          s*RMB\\s*([\\d,]+\\.\\d{2})\\s*\\u5143?', 1),\n            (r'\\u5c0f\\\
+          u5199\\u91d1\\u989d\\s*[\\uff1a:=|]\\s*[\\u00a5\\uffe5]?\\s*([\\d,]+\\.\\\
+          d{2})\\s*\\u5143?', 1),\n            (r'\\u8f6c\\u8d26\\u91d1\\u989d\\s*[\\\
+          uff1a:=|]\\s*[\\u00a5\\uffe5]?\\s*([\\d,]+\\.\\d{2})\\s*\\u5143?', 1),\n\
+          \            (r'\\u4ea4\\u6613\\u91d1\\u989d\\s*[\\uff1a:=|]\\s*[\\u00a5\\\
+          uffe5]?\\s*([\\d,]+\\.\\d{2})\\s*\\u5143?', 1),\n            (r'[\\u00a5\\\
+          uffe5]\\s*([\\d,]+\\.\\d{2})', 1),\n            (r'RMB\\s*([\\d,]+\\.\\\
+          d{2})', 1),\n            (r'([\\d,]+\\.\\d{2})\\s*\\u5143[\\u6574]?', 1)\n\
+          \        ]\n        for p, group_num in patterns:\n            m = re.search(p,\
+          \ text)\n            if m:\n                amount_str = m.group(group_num)\n\
+          \                break\n\n    elif physical_type == \"structured_invoice\"\
+          :\n        patterns = [\n            (r'\\u8d37\\u65b9\\u53d1\\u751f\\u989d\\\
+          s*[\\uff1a:=|]\\s*[\\u00a5\\uffe5]?\\s*RMB\\s*([\\d,]+\\.\\d{2})\\s*\\u5143?',\
+          \ 1),\n            (r'\\u501f\\u65b9\\u53d1\\u751f\\u989d\\s*[\\uff1a:=|]\\\
+          s*[\\u00a5\\uffe5]?\\s*RMB\\s*(-?[\\d,]+\\.\\d{2})\\s*\\u5143?', 1),\n \
+          \           (r'\\u91d1\\u989d\\s*[\\uff1a:=|\\s]\\s*[\\u00a5\\uffe5]?\\\
+          s*RMB\\s*([\\d,]+\\.\\d{2})\\s*\\u5143?', 1),\n            (r'\\u5c0f\\\
+          u5199\\u91d1\\u989d\\s*[\\uff1a:=|]\\s*[\\u00a5\\uffe5]?\\s*([\\d,]+\\.\\\
+          d{2})\\s*\\u5143?', 1),\n            (r'\\u8f6c\\u8d26\\u91d1\\u989d\\s*[\\\
+          uff1a:=|]\\s*[\\u00a5\\uffe5]?\\s*([\\d,]+\\.\\d{2})\\s*\\u5143?', 1),\n\
+          \            (r'\\u4ea4\\u6613\\u91d1\\u989d\\s*[\\uff1a:=|]\\s*[\\u00a5\\\
+          uffe5]?\\s*([\\d,]+\\.\\d{2})\\s*\\u5143?', 1),\n            (r'[\\u00a5\\\
+          uffe5]\\s*([\\d,]+\\.\\d{2})', 1),\n            (r'RMB\\s*([\\d,]+\\.\\\
+          d{2})', 1),\n            (r'([\\d,]+\\.\\d{2})\\s*\\u5143[\\u6574]?', 1)\n\
+          \        ]\n        for p, group_num in patterns:\n            m = re.search(p,\
+          \ text, re.DOTALL)\n            if m:\n                amount_str = m.group(group_num)\n\
+          \                break\n        if \"\\u4f5c\\u5e9f\" in text:\n       \
+          \     evidence_weight = \"none\"\n            confidence = \"void\"\n\n\
+          \    elif physical_type == \"structured_bank_voucher\":\n        patterns\
+          \ = [\n            (r'\\u8d37\\u65b9\\u53d1\\u751f\\u989d\\s*[\\uff1a:=|]\\\
+          s*[\\u00a5\\uffe5]?\\s*RMB\\s*([\\d,]+\\.\\d{2})\\s*\\u5143?', 1),\n   \
+          \         (r'\\u501f\\u65b9\\u53d1\\u751f\\u989d\\s*[\\uff1a:=|]\\s*[\\\
+          u00a5\\uffe5]?\\s*RMB\\s*(-?[\\d,]+\\.\\d{2})\\s*\\u5143?', 1),\n      \
+          \      (r'\\u91d1\\u989d\\s*[\\uff1a:=|\\s]\\s*[\\u00a5\\uffe5]?\\s*RMB\\\
+          s*([\\d,]+\\.\\d{2})\\s*\\u5143?', 1),\n            (r'\\u5c0f\\u5199\\\
+          u91d1\\u989d\\s*[\\uff1a:=|]\\s*[\\u00a5\\uffe5]?\\s*([\\d,]+\\.\\d{2})\\\
+          s*\\u5143?', 1),\n            (r'\\u8f6c\\u8d26\\u91d1\\u989d\\s*[\\uff1a:=|]\\\
+          s*[\\u00a5\\uffe5]?\\s*([\\d,]+\\.\\d{2})\\s*\\u5143?', 1),\n          \
+          \  (r'\\u4ea4\\u6613\\u91d1\\u989d\\s*[\\uff1a:=|]\\s*[\\u00a5\\uffe5]?\\\
+          s*([\\d,]+\\.\\d{2})\\s*\\u5143?', 1),\n            (r'[\\u00a5\\uffe5]\\\
+          s*([\\d,]+\\.\\d{2})', 1),\n            (r'RMB\\s*([\\d,]+\\.\\d{2})', 1),\n\
+          \            (r'([\\d,]+\\.\\d{2})\\s*\\u5143[\\u6574]?', 1)\n        ]\n\
+          \        for p, group_num in patterns:\n            m = re.search(p, text,\
+          \ re.IGNORECASE)\n            if m:\n                amount_str = m.group(group_num)\n\
+          \                break\n\n    # 调用换算函数，统一换算为\"万元\"\n    extracted_amount\
+          \ = extract_and_convert(amount_str, text)\n\n    if not extracted_amount:\n\
+          \        obj = {\n            \"extracted_amount\": None,\n            \"\
+          evidence_weight\": evidence_weight,\n            \"confidence\": confidence,\n\
+          \            \"physical_type\": physical_type,\n            \"file_name\"\
+          : file_name,\n            \"raw_text\": text\n        }\n        return\
+          \ {\"result\": obj}\n\n    obj = {\n        \"extracted_amount\": extracted_amount,\n\
+          \        \"evidence_weight\": evidence_weight,\n        \"confidence\":\
+          \ confidence,\n        \"physical_type\": physical_type,\n        \"file_name\"\
+          : file_name,\n        \"raw_text\": text\n    }\n\n    return {\"result\"\
+          : obj}\n"
+        code_language: python3
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1781662908296'
+        outputs:
+          result:
+            children: null
+            type: object
+        selected: false
+        title: 结构化凭证金额提取
+        type: code
+        variables:
+        - value_selector:
+          - '1781662995753'
+          - file_name
+          value_type: string
+          variable: file_name
+        - value_selector:
+          - '1781662995753'
+          - text
+          value_type: string
+          variable: text
+        - value_selector:
+          - '1781662995753'
+          - physical_type
+          value_type: string
+          variable: physical_type
+      height: 52
+      id: '1781664019905'
+      parentId: '1781662908296'
+      position:
+        x: 824.6416517379919
+        y: 82.46124651458933
+      positionAbsolute:
+        x: 1416.3688098960317
+        y: 708.0777727936764
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1781662908296'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: DeepSeek-V4-Flash
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: d336fad5-9945-45fc-80fb-0f7c2094466e
+          role: system
+          text: '你是一个审计业务专家。请阅读以下文件内容，判断文中提到的金额是否属于“审计成效金额”（如：挽回损失、节约支出、补缴税款、收回款项等）。
+
+            如果属于成效金额，请输出：{"is_effective_amount": true}
+
+            如果不属于（如：预算金额、背景介绍金额、涉案总金额但未收回等），请输出：{"is_effective_amount": false}
+
+            仅输出 JSON，不要其他内容。'
+        - id: c935b0c5-e679-4c69-b7d7-3cbdd15c27c8
+          role: user
+          text: 文件内容:{{#1781662908296.item#}}
+        selected: false
+        title: ' 统一文本业务语义分类器'
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1781665350354'
+      parentId: '1781662908296'
+      position:
+        x: 746.7565229904251
+        y: 228.56646552628933
+      positionAbsolute:
+        x: 1338.483681148465
+        y: 854.1829918053764
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: 68bab548-fe9c-4c28-aa7d-d1c2a9adde59
+            value: 'true'
+            varType: string
+            variable_selector:
+            - '1781665350354'
+            - text
+          id: 'true'
+          logical_operator: and
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1781662908296'
+        selected: false
+        title: 判断语义分类结果
+        type: if-else
+      height: 124
+      id: '1781665426845'
+      parentId: '1781662908296'
+      position:
+        x: 1048.756522990425
+        y: 228.56646552628933
+      positionAbsolute:
+        x: 1640.483681148465
+        y: 854.1829918053764
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        code: "import re\ndef main(file_name: str, text: str) -> dict:\n    # 匹配常见的中文金额表达，如：10000元、1.5万元、￥1,000.00等\n\
+          \    patterns = [\n        r'([\\d,]+\\.\\d{1,2})\\s*万元',\n        r'￥\\\
+          s*([\\d,]+\\.\\d{1,2})',\n        r'([\\d,]+)\\s*元'\n    ]\n    extracted_amount\
+          \ = None\n    for p in patterns:\n        m = re.search(p, text)\n     \
+          \   if m:\n            extracted_amount = m.group(1)\n            break\n\
+          \n    obj = {\n        \"extracted_amount\": extracted_amount,\n       \
+          \ \"evidence_weight\": \"primary\",\n        \"confidence\": \"high\" if\
+          \ extracted_amount else \"low\",\n        \"physical_type\": \"unstructured_text\"\
+          ,\n        \"file_name\": file_name,\n        \"raw_text\": text\n    }\n\
+          \n    return {\n        \"result\": obj\n    }"
+        code_language: python3
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1781662908296'
+        outputs:
+          result:
+            children: null
+            type: object
+        selected: false
+        title: 文本金额正则提取
+        type: code
+        variables:
+        - value_selector:
+          - '1781662995753'
+          - file_name
+          value_type: string
+          variable: file_name
+        - value_selector:
+          - '1781662995753'
+          - text
+          value_type: string
+          variable: text
+      height: 52
+      id: '1781665840572'
+      parentId: '1781662908296'
+      position:
+        x: 1350.756522990425
+        y: 228.56646552628933
+      positionAbsolute:
+        x: 1942.483681148465
+        y: 854.1829918053764
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        code: "def main(file_name: str, text: str) -> dict:\n    obj = {\n       \
+          \ \"extracted_amount\": None,\n        \"evidence_weight\": \"none\",\n\
+          \        \"confidence\": \"high\",\n        \"physical_type\": \"unstructured_text\"\
+          ,\n        \"file_name\": file_name,\n        \"raw_text\": text\n    }\n\
+          \n    return {\n        \"result\": obj\n    }\n"
+        code_language: python3
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1781662908296'
+        outputs:
+          result:
+            children: null
+            type: object
+        selected: false
+        title: 空金额透传
+        type: code
+        variables:
+        - value_selector:
+          - '1781662995753'
+          - file_name
+          value_type: string
+          variable: file_name
+        - value_selector:
+          - '1781662995753'
+          - text
+          value_type: string
+          variable: text
+      height: 52
+      id: '1781665876333'
+      parentId: '1781662908296'
+      position:
+        x: 1349.7024856339663
+        y: 319.56646552628933
+      positionAbsolute:
+        x: 1941.4296437920061
+        y: 945.1829918053764
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1781662908296'
+        output_type: object
+        selected: false
+        title: 变量聚合器
+        type: variable-aggregator
+        variables:
+        - - '1781665840572'
+          - result
+        - - '1781665876333'
+          - result
+        - - '1781664019905'
+          - result
+      height: 160
+      id: '1781667120836'
+      parentId: '1781662908296'
+      position:
+        x: 1704.4043534569123
+        y: 91.54160918662888
+      positionAbsolute:
+        x: 2296.131511614952
+        y: 717.158135465716
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        code: "def main(aggregated_result) -> dict:\n    # 兼容处理：判断如果是列表（Array），就取第一个元素；如果是字典直接用。\n\
+          \    if isinstance(aggregated_result, list):\n        item = aggregated_result[0]\
+          \ if len(aggregated_result) > 0 else {}\n    elif isinstance(aggregated_result,\
+          \ dict):\n        item = aggregated_result\n    else:\n        item = {}\n\
+          \n    # 安全提取字段\n    file_name = item.get(\"file_name\", \"\")\n    raw_text\
+          \ = item.get(\"raw_text\", \"\")\n    extracted_amount = item.get(\"extracted_amount\"\
+          )\n    physical_type = item.get(\"physical_type\", \"未知类型\")\n\n    # 拼接最终文本\n\
+          \    combined_text = f\"文件名: {file_name}\\n文件类型: {physical_type}\\n\"\n\n\
+          \    if extracted_amount:\n        combined_text += f\"系统预提取金额: {extracted_amount}\\\
+          n\"\n\n    combined_text += f\"文件内容: {raw_text}\"\n\n    return {\n    \
+          \    \"final_text\": combined_text\n    }\n"
+        code_language: python3
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1781662908296'
+        outputs:
+          final_text:
+            children: null
+            type: string
+        selected: false
+        title: 拼接最终文本
+        type: code
+        variables:
+        - value_selector:
+          - '1781667120836'
+          - output
+          value_type: object
+          variable: aggregated_result
+      height: 52
+      id: '1781667160492'
+      parentId: '1781662908296'
+      position:
+        x: 2099.159640825298
+        y: 175.86459770334295
+      positionAbsolute:
+        x: 2690.886798983338
+        y: 801.4811239824301
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1781662908296'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: DeepSeek-V4-Flash
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: bd691f54-22f5-446d-a709-4b1619d999b7
+          role: system
+          text: "你是审计信息抽取专家。从文件内容提取四类信息，只输出JSON，不要其他内容。\n\n## 1. 金额类\n提取货币金额，根据语义映射到以下标准类型：[增加收入,节约支出或避免损失,挽回损失,收回款项,退还款项,调整会计账目,补缴税款]。\n\
+            - 【强制排除规则】：仅提取已经实际发生的审计成效金额。问题线索中的损失/报废/违规金额、预算金额、尚未追回的涉案总金额均不得提取。\n-\
+            \ 【单位处理规则】：直接提取原文中的数值，不要进行任何除法或乘法换算。如果原文是“199.68万元”，value直接填199.68；如果原文是“1000元”，做对应的单位换算。\n\
+            - 示例：“收回了1000元” → type:\"收回款项\", value:1000\n- 字段：type, value(数字), context(摘录原文≥10字，同类型可汇总),\
+            \ source_file\n- 无成效金额则输出[]\n\n## 2. 制度流程类\n仅提取具备普遍约束力的企业规章制度或管理流程文件。\n\
+            - 【强制排除规则】：不得将操作指引、操作规程、作业指导书、使用手册、实施细则等低层级操作规范（SOP）作为制度提取。\n- 【范围识别】：仅限名称中明确包含“制度”、“管理办法”、“管理规定”、“管理条例”、“章程”、“流程”等关键词的文件。\n\
+            - 字段：name, change_type, publisher, publish_time, main_clause, scope, source_file\n\
+            - 示例：“《采购管理条例》” → name:“采购管理条例”\n- 无则输出[]\n\n## 3. 移送纪检类\n提取是否移送至纪检监察机关或司法机关，根据语义识别（提及移交、转交、移送纪委/监委/司法/公安机关等均为true）。\n\
+            - 【范围限定】：仅限移送至纪检监察机关（纪委、监委）或司法机关（公安、检察院、法院）。企业内部部门之间的问题线索移交（如审计部移交至追责办）不属于移送纪检。\n\
+            - 字段：is_transferred(bool), unit(完整单位名称), person_names(list), source_file\n\
+            - 示例：\"已将问题线索移交市纪委\" → is_transferred=true, unit:\"市纪委\"\n- 无则输出{\"is_transferred\"\
+            :false,\"unit\":\"\",\"person_names\":[]}\n\n\n## 4. 问责追责类\n提取针对具体自然人的问责处分信息，根据语义识别处分情形（警告、记过、降职、诫勉谈话等）。\n\
+            - 【强制规则】：name 字段必须是具体的自然人姓名（如“张三”、“李四”）。严禁将部门、机构、车间、单位等组织名称作为人员姓名提取。\n\
+            - 如果文本中仅描述了责任追究的原则或制度规定（如“追究当事人直接责任和部门负责人管理责任”），但没有提及具体被处分的人员姓名，则不提取，直接输出空数组\
+            \ []。\n- 字段：name(具体自然人姓名), position(职务), time, punishment, source_file\n\
+            - 示例：“给予张三警告处分” → name:\"张三\", punishment:\"警告\"\n- 无具体人员则输出[]\n\n## 输出格式（严格JSON）\n\
+            {\n  \"fileName\": \"文件名\",\n  \"evidence_amounts\": [],\n  \"evidence_systems\"\
+            : [],\n  \"evidence_transfers\": {\"is_transferred\": false, \"unit\"\
+            : \"\", \"person_names\": []},\n  \"evidence_accountabilities\": []\n\
+            }\n\n## 说明：每条记录必须填写 source_file，使用输入的文件名"
+        - id: 42e1e594-de04-4f7d-9f43-db0a3cdfd53d
+          role: user
+          text: '文件内容：
+
+            {{#1781667160492.final_text#}}
+
+            '
+        selected: false
+        structured_output_enabled: false
+        title: 提取最终信息
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1781667675058'
+      parentId: '1781662908296'
+      position:
+        x: 2536.076422452041
+        y: 171.9213373616243
+      positionAbsolute:
+        x: 3127.8035806100806
+        y: 797.5378636407114
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    viewport:
+      x: -1264.9978688815754
+      y: 13.048375600344798
+      zoom: 0.6259303347681268
+  rag_pipeline_variables: []

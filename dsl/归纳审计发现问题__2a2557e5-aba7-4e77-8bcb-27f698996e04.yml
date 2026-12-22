@@ -1,0 +1,226 @@
+app:
+  description: 审计发现描述=审计发现描述（简洁版）
+  icon: two
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 归纳审计发现问题
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+      id: 1745463736849-source-1745463788000-target
+      source: '1745463736849'
+      sourceHandle: source
+      target: '1745463788000'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: template-transform
+      id: 1745463788000-source-1745577616831-target
+      source: '1745463788000'
+      sourceHandle: source
+      target: '1745577616831'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: template-transform
+        targetType: end
+      id: 1745577616831-source-1745463824990-target
+      source: '1745577616831'
+      sourceHandle: source
+      target: '1745463824990'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - label: 审计发现描述（具体事项）
+          max_length: 480000000
+          options: []
+          required: true
+          type: paragraph
+          variable: arg1
+      height: 108
+      id: '1745463736849'
+      position:
+        x: 80
+        y: 239.49816086510975
+      positionAbsolute:
+        x: 80
+        y: 239.49816086510975
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.2
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 4f321d49-9eab-49df-a56e-4226931faf30
+          role: system
+          text: You are a helpful assistant
+        - id: 4380c628-010b-45f6-b948-06da3e5da4b6
+          role: user
+          text: '请用一句话归纳总结审计发现描述：{{#1745463736849.arg1#}}，归纳总结的方向为问题风险表现。
+
+
+            仅返回归纳结果，不返回其他信息'
+        selected: true
+        title: LLM
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 87
+      id: '1745463788000'
+      position:
+        x: 80
+        y: 381
+      positionAbsolute:
+        x: 80
+        y: 381
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1745577616831'
+          - output
+          variable: result
+        selected: false
+        title: 结束
+        type: end
+      height: 88
+      id: '1745463824990'
+      position:
+        x: 80
+        y: 555
+      positionAbsolute:
+        x: 80
+        y: 555
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        selected: false
+        template: '{{ arg1 }}'
+        title: 模板转换
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1745463788000'
+          - text
+          variable: arg1
+      height: 51
+      id: '1745577616831'
+      position:
+        x: 80
+        y: 483
+      positionAbsolute:
+        x: 80
+        y: 483
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: 231.81069105393954
+      y: -71.57950643309158
+      zoom: 0.8705505632961243
+  rag_pipeline_variables: []

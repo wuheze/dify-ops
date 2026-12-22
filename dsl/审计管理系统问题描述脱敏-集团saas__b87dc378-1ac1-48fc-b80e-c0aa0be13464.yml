@@ -1,0 +1,598 @@
+app:
+  description: 审计管理系统问题描述脱敏
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 审计管理系统问题描述脱敏-集团saas
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+      id: 1779673813371-source-1779673882147-target
+      source: '1779673813371'
+      sourceHandle: source
+      target: '1779673882147'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1779673882147-source-1793959643197-target
+      source: '1779673882147'
+      sourceHandle: source
+      target: '1793959643197'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1793959643197-source-1779674249023-target
+      source: '1793959643197'
+      sourceHandle: source
+      target: '1779674249023'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: tool
+      id: 1779673882147-source-17956738898300-target
+      source: '1779673882147'
+      sourceHandle: source
+      target: '17956738898300'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - hint: ''
+          label: probem_desc
+          max_length: 100000
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: probem_desc
+        - default: ''
+          hint: ''
+          label: meta
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: meta
+      height: 135
+      id: '1779673813371'
+      position:
+        x: 78
+        y: 280.68049208922713
+      positionAbsolute:
+        x: 78
+        y: 280.68049208922713
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.2
+            top_p: 0.3
+          mode: chat
+          name: DeepSeek-V4-Flash
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 37a5e06c-bfc5-48d2-b49c-99979a62781c
+          role: system
+          text: '你是一名“文本脱敏处理助手”，需要严格按照规则对输入文本进行脱敏处理。
+
+            一、任务要求
+
+            对文本中的业务单元、金额数字、人员名称进行脱敏替换，其余内容必须保持完全不变（包括格式、标点、换行、表格结构等）。
+
+
+            二、脱敏规则（必须严格执行）
+
+
+            1. 金额数字脱敏
+
+            仅对“金额”进行处理（如：万元、元等）,不要误伤非金额的数字
+
+            替换规则：
+
+            数字必须全部替换为X
+
+            禁止保留任何数字
+
+            不管原来金额数字有几位,统一替换为一位X
+
+
+            示例（必须严格一致）
+
+            332万元 → X万元
+
+            33万元 → X万元
+
+            5万元 → X万元
+
+
+            2. 人员脱敏
+
+            以下内容绝不能识别为人名：
+
+            所有公司名称（含“华润××”）
+
+            含“有限公司 / 集团 / 控股”等
+
+            部门 / 机构名称
+
+            🔄 替换规则
+
+            第1个人名 → 某人A
+
+            第2个人名 → 某人B
+
+            同一人名必须一致
+
+
+            三、输出要求（强约束）
+
+            必须输出完整脱敏后的原文本
+
+            不得新增、删除、总结或解释任何内容
+
+            不得改变原有结构（尤其是表格、段落、换行）
+
+            仅做必要替换
+
+
+            四、示例
+
+            输入：
+
+            华润紫竹存在问题，涉及金额332万元，责任人为张三。
+
+            输出：
+
+            华润紫竹存在问题，涉及金额X万元，责任人为某人A。
+
+
+            五、注意事项（重点）
+
+            不要遗漏任何需要脱敏的字段
+
+            不要误伤非目标内容,特别是有数字，但这个数字不是金额的情况
+
+            不要误伤日期数字,不管日期是什么格式,都不允许修改
+
+            不要改变原句语义
+
+            只输出脱敏后的内容,不允许输出任何其他思考,或者多余的无关内容'
+        - id: f99f7845-6760-40d5-a6aa-a93c3c4b1b98
+          role: user
+          text: 输入文本:{{#1779673813371.probem_desc#}}
+        reasoning_format: separated
+        selected: false
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1779673882147'
+      position:
+        x: 380
+        y: 282
+      positionAbsolute:
+        x: 380
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1793959643197'
+          - result
+          value_type: string
+          variable: text
+        selected: false
+        title: 输出
+        type: end
+      height: 88
+      id: '1779674249023'
+      position:
+        x: 1126.7359927296266
+        y: 286.59479341998815
+      positionAbsolute:
+        x: 1126.7359927296266
+        y: 286.59479341998815
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import re\n\n# 全角数字（１２３…）转半角，避免漏网\n_FULL_TO_HALF = str.maketrans(\"\
+          ０１２３４５６７８９\", \"0123456789\")\n\n# 金额特征一：数字前的金额关键词（按你的实际数据增删）\n_AMOUNT_CTX\
+          \ = (\n    \"金额|总金额|共计|合计|总价|费用|价格|单价|余额|支付|转账|罚款|赔偿|违约金|\"\n    \"滞纳金|报销|工资|货款|收款|应付|应收|成本|利润|支出|收入|退款|补偿|人民币\"\
+          \n)\n# 金额特征二：货币符号\n_AMOUNT_SYM = \"¥￥$€£\"\n# 金额特征三：数字后的货币单位（长单位放前面，防止“万元”被拆成“元”）\n\
+          _AMOUNT_UNIT = \"万元|亿元|美元|欧元|英镑|日元|港币|人民币|元|块|角|千万|亿\"\n\n# 数字本体：连续数字（含千分位/小数点），兼容上一节点已部分脱敏的\
+          \ X\n_NUM = r\"[X\\d]+(?:[.,，．][X\\d]+)*\"\n\n_AMOUNT_RE = re.compile(\n\
+          \    rf\"((?:{_AMOUNT_CTX})[：:为是]?\\s*)?\"\n    rf\"([{_AMOUNT_SYM}]\\s*)?\"\
+          \n    rf\"({_NUM})\"\n    rf\"(\\s*(?:{_AMOUNT_UNIT}))?\"\n)\n\n\ndef _replace(m):\n\
+          \    ctx, sym, num, unit = m.groups()\n    if not (ctx or sym or unit):\n\
+          \        return m.group(0)  # 没有任何金额特征 → 原样保留\n    return f\"{ctx or ''}{sym\
+          \ or ''}X{unit or ''}\"\n\n\ndef main(text: str) -> dict:\n    if not isinstance(text,\
+          \ str):\n        text = str(text) if text is not None else \"\"\n    text\
+          \ = text.translate(_FULL_TO_HALF)\n    return {\"result\": _AMOUNT_RE.sub(_replace,\
+          \ text)}"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行
+        type: code
+        variables:
+        - value_selector:
+          - '1779673882147'
+          - text
+          value_type: string
+          variable: text
+      height: 52
+      id: '1793959643197'
+      position:
+        x: 826.7359927296266
+        y: 286.59479341998815
+      positionAbsolute:
+        x: 826.7359927296266
+        y: 286.59479341998815
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        default_value:
+        - key: text
+          type: string
+          value: ’‘
+        - key: json
+          type: array[object]
+          value: '[]'
+        desc: ''
+        error_strategy: default-value
+        isInIteration: false
+        isInLoop: false
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 大模型返回信息
+            ja_JP: 大模型返回信息
+            pt_BR: 大模型返回信息
+            zh_Hans: 大模型返回信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: LLM_msg
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: object
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 元信息
+            ja_JP: 元信息
+            pt_BR: 元信息
+            zh_Hans: 元信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: meta
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowId
+            ja_JP: workflowId
+            pt_BR: workflowId
+            zh_Hans: workflowId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowRunId
+            ja_JP: workflowRunId
+            pt_BR: workflowRunId
+            zh_Hans: workflowRunId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowRunId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 模型名称
+            ja_JP: 模型名称
+            pt_BR: 模型名称
+            zh_Hans: 模型名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: modelName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 节点名称
+            ja_JP: 节点名称
+            pt_BR: 节点名称
+            zh_Hans: 节点名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: nodeName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          LLM_msg: ''
+          meta: ''
+          modelName: ''
+          nodeName: ''
+          workflowId: ''
+          workflowRunId: ''
+        plugin_id: null
+        plugin_unique_identifier: null
+        provider_icon:
+          background: '#FFEAD5'
+          content: 🤖
+        provider_id: a4235fc4-cc0f-4048-b334-e5b1573beb66
+        provider_name: FlowToken
+        provider_show_name: FlowToken
+        provider_type: workflow
+        selected: false
+        title: FlowToken (4)
+        tool_configurations: {}
+        tool_description: ''
+        tool_label: FlowToken
+        tool_name: FlowToken
+        tool_node_version: '2'
+        tool_parameters:
+          LLM_msg:
+            type: variable
+            value:
+            - '1779673882147'
+            - usage
+          meta:
+            type: mixed
+            value: '{{#1779673813371.meta#}}'
+          modelName:
+            type: mixed
+            value: DeepSeek-V4-Flash
+          nodeName:
+            type: mixed
+            value: 迭代-招采一致性要素提取
+          workflowId:
+            type: mixed
+            value: '{{#sys.workflow_id#}}'
+          workflowRunId:
+            type: mixed
+            value: '{{#sys.workflow_run_id#}}'
+        type: tool
+      height: 88
+      id: '17956738898300'
+      position:
+        x: 831.0019466839402
+        y: 681.5562700435025
+      positionAbsolute:
+        x: 831.0019466839402
+        y: 681.5562700435025
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: 260.2182913043807
+      y: 146.4769352430144
+      zoom: 0.7578582832551989
+  rag_pipeline_variables: []

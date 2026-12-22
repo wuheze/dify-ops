@@ -1,0 +1,411 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: demo
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: crc/multi_kb_retrieve:0.1.0@691bf974b3781d5ab7cb95fee099464c3abf9a5504023a6cccd2f5a4fffcd84c
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1792989898521-source-1792992768548-target
+      source: '1792989898521'
+      sourceHandle: source
+      target: '1792992768548'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 1792992768548-source-1792989980299-target
+      source: '1792992768548'
+      sourceHandle: source
+      target: '1792989980299'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: end
+      id: 1792989980299-source-1792993875449-target
+      source: '1792989980299'
+      sourceHandle: source
+      target: '1792993875449'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: query
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: query
+        - default: CR039,CR001
+          hint: ''
+          label: code
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: code
+        - default: 华润数科
+          hint: ''
+          label: zuzhi
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: zuzhi
+      height: 161
+      id: '1792989898521'
+      position:
+        x: 80
+        y: 282
+      positionAbsolute:
+        x: 80
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Query string
+            ja_JP: Query string
+            pt_BR: Query string
+            zh_Hans: 所要查询的问题
+          input_schema: null
+          label:
+            en_US: Query string
+            ja_JP: クエリ文字列
+            pt_BR: Query string
+            zh_Hans: 查询语句
+          llm_description: user_query string
+          max: null
+          min: null
+          multiple: false
+          name: query
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Knowledge base IDs, separated by commas, e.g., 1,2,3
+            ja_JP: 検索する知識ベース ID リスト、カンマ区切り
+            pt_BR: 要检索的知识库 ID 列表，多个 ID 用逗号分隔
+            zh_Hans: 要检索的知识库 ID 列表，多个 ID 用逗号分隔，例如：1,2,3
+          input_schema: null
+          label:
+            en_US: Knowledge Base IDs
+            ja_JP: Knowledge Base IDs
+            pt_BR: Knowledge Base IDs
+            zh_Hans: 知识库ID列表
+          llm_description: knowledge base ids, comma separated, e.g., 1,2,3
+          max: null
+          min: null
+          multiple: false
+          name: knowledge_ids
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 用元数据过滤标签对知识库进行权限区分
+            ja_JP: 用元数据过滤标签对知识库进行权限区分
+            pt_BR: 用元数据过滤标签对知识库进行权限区分
+            zh_Hans: 用元数据过滤标签对知识库进行权限区分
+          input_schema: null
+          label:
+            en_US: Metadata filters list
+            ja_JP: Metadata filters list
+            pt_BR: Metadata filters list
+            zh_Hans: 元数据过滤条件列表
+          llm_description: metadata filters list
+          max: null
+          min: null
+          multiple: false
+          name: metadata
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: user email
+            ja_JP: user email
+            pt_BR: user email
+            zh_Hans: 用户邮箱
+          input_schema: null
+          label:
+            en_US: user email
+            ja_JP: user email
+            pt_BR: user email
+            zh_Hans: 用户邮箱
+          llm_description: user email
+          max: null
+          min: null
+          multiple: false
+          name: email
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: user token
+            ja_JP: user token
+            pt_BR: user token
+            zh_Hans: 用户token
+          input_schema: null
+          label:
+            en_US: user token
+            ja_JP: user token
+            pt_BR: user token
+            zh_Hans: 用户token
+          llm_description: user token
+          max: null
+          min: null
+          multiple: false
+          name: token
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          email: ''
+          knowledge_ids: ''
+          metadata: ''
+          query: ''
+          token: ''
+        plugin_id: crc/multi_kb_retrieve
+        plugin_unique_identifier: crc/multi_kb_retrieve:0.1.0@6992ab709c5f0dba2644abd79f283ab2d17feafeb15c46b7093ce4a333207b3b
+        provider_icon: https://dify.crc.com.cn/console/api/workspaces/current/plugin/icon?tenant_id=3c4aba69-6c25-447d-b72d-4a9a5b2d26ac&filename=3e03cb834bcc26a02a1d61fee231daf5897fcacee8b3bafee6d2651e4c4e1bef.svg
+        provider_id: crc/multi_kb_retrieve/crc-tools
+        provider_name: crc/multi_kb_retrieve/crc-tools
+        provider_show_name: 华润知识检索工具
+        provider_type: builtin
+        selected: false
+        title: 多知识库动态检索
+        tool_configurations: {}
+        tool_description: 支持同时查询多个知识库，自动合并结果并返回
+        tool_label: 多知识库动态检索
+        tool_name: multi_kb_retrieve_tool
+        tool_node_version: '2'
+        tool_parameters:
+          email:
+            type: mixed
+            value: wuheze@crdigital.com.cn
+          knowledge_bases:
+            type: mixed
+            value: '{{#1792992768548.arr#}}'
+          knowledge_ids:
+            type: mixed
+            value: '{{#1792992768548.arr#}}'
+          metadata:
+            type: mixed
+            value: '{{#1792992768548.meta#}}'
+          query:
+            type: mixed
+            value: '{{#1792989898521.query#}}'
+          token:
+            type: mixed
+            value: '111'
+        type: tool
+      height: 52
+      id: '1792989980299'
+      position:
+        x: 664
+        y: 303
+      positionAbsolute:
+        x: 664
+        y: 303
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "\nfunction main({arg1,arg2}) {\n    let meta =  [{\"key\":\"ye_wu_dan_yuan\"\
+          ,\"operator\":\"in\",\"value\":arg1.split(',')},{\"key\":\"zu_zhi_ming_cheng\"\
+          ,\"operator\":\"in\",\"value\":arg2.split(',')}]\n    let arr = [\n  {\n\
+          \    \"kb_id\": \"69367456ae418413190f3ca8\",\n    \"name\": \"通用-法律法规库\"\
+          ,\n    \"top_k\": 6,\n    \"score_threshold\": 0.3,\n    \"apply_metadata\"\
+          : false\n  },\n  {\n    \"kb_id\": \"693674828edb13150a6c0f6f\", \n    \"\
+          name\": \"内部-华润制度库\",\n    \"top_k\": 20,\n    \"score_threshold\": 0.3,\n\
+          \    \"apply_metadata\": true  // 只有这个库需要权限过滤\n  }\n]\n    return {\n  \
+          \      meta: JSON.stringify(meta),\n        arr:JSON.stringify(arr)\n  \
+          \  }\n}\n"
+        code_language: javascript
+        outputs:
+          arr:
+            children: null
+            type: string
+          meta:
+            children: null
+            type: string
+        selected: true
+        title: 代码执行
+        type: code
+        variables:
+        - value_selector:
+          - '1792989898521'
+          - code
+          value_type: string
+          variable: arg1
+        - value_selector:
+          - '1792989898521'
+          - zuzhi
+          value_type: string
+          variable: arg2
+      height: 52
+      id: '1792992768548'
+      position:
+        x: 380
+        y: 303
+      positionAbsolute:
+        x: 380
+        y: 303
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1792989980299'
+          - text
+          value_type: string
+          variable: text
+        selected: false
+        title: 输出
+        type: end
+      height: 88
+      id: '1792993875449'
+      position:
+        x: 966
+        y: 303
+      positionAbsolute:
+        x: 966
+        y: 303
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: -219.60788411587936
+      y: 106.12638665026316
+      zoom: 0.757858283255199
+  rag_pipeline_variables: []

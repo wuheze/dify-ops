@@ -1,0 +1,2909 @@
+app:
+  description: ''
+  icon: 2️⃣
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 审前准备-审计方案结构检查
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables:
+  - description: ''
+    id: 1f9516bf-79a9-4149-9bd1-08c8d865054a
+    name: LLM
+    selector:
+    - env
+    - LLM
+    value: DeepSeek-V4-Flash-0731
+    value_type: string
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: 1789712450559-source-1789712430649-target
+      source: '1789712450559'
+      sourceHandle: source
+      target: '1789712430649'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1789712430649'
+        sourceType: iteration-start
+        targetType: llm
+      id: 1789712430649start-source-1789714007303-target
+      source: 1789712430649start
+      sourceHandle: source
+      target: '1789714007303'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1789712430649'
+        sourceType: llm
+        targetType: code
+      id: 1789714007303-source-1789716721684-target
+      source: '1789714007303'
+      sourceHandle: source
+      target: '1789716721684'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: code
+      id: 1789712430649-source-1791443354036-target
+      source: '1789712430649'
+      sourceHandle: source
+      target: '1791443354036'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1791443354036-source-1791443217508-target
+      source: '1791443354036'
+      sourceHandle: source
+      target: '1791443217508'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1791443217508-source-1791443507778-target
+      source: '1791443217508'
+      sourceHandle: source
+      target: '1791443507778'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: if-else
+      id: 1789112177328-source-1793242075889-target
+      source: '1789112177328'
+      sourceHandle: source
+      target: '1793242075889'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: code
+      id: 1793242075889-false-1789453729219-target
+      source: '1793242075889'
+      sourceHandle: 'false'
+      target: '1789453729219'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 1793242075889-true-1793253586836-target
+      source: '1793242075889'
+      sourceHandle: 'true'
+      target: '1793253586836'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1793253586836-source-1793253651866-target
+      source: '1793253586836'
+      sourceHandle: source
+      target: '1793253651866'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: 1793253651866-source-1793606331192-target
+      source: '1793253651866'
+      sourceHandle: source
+      target: '1793606331192'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1793606331192'
+        sourceType: iteration-start
+        targetType: llm
+      id: 1793606331192start-source-1793606338074-target
+      source: 1793606331192start
+      sourceHandle: source
+      target: '1793606338074'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: llm
+      id: 1793606331192-source-1793606379788-target
+      source: '1793606331192'
+      sourceHandle: source
+      target: '1793606379788'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1793606379788-source-1793608298348-target
+      source: '1793606379788'
+      sourceHandle: source
+      target: '1793608298348'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1793608298348-source-1793607180463-target
+      source: '1793608298348'
+      sourceHandle: source
+      target: '1793607180463'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: code
+      id: 1793611217749-source-1789712450559-target
+      source: '1793611217749'
+      sourceHandle: source
+      target: '1789712450559'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1793607180463-source-1793611217749-target
+      source: '1793607180463'
+      sourceHandle: source
+      target: '1793611217749'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1791443507778-source-1789395121854-target
+      source: '1791443507778'
+      sourceHandle: source
+      target: '1789395121854'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1789453729219-source-1793860109028-target
+      source: '1789453729219'
+      sourceHandle: source
+      target: '1793860109028'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: variable-aggregator
+      id: 1793860109028-true-1793611217749-target
+      source: '1793860109028'
+      sourceHandle: 'true'
+      target: '1793611217749'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 1793860109028-false-1793253586836-target
+      source: '1793860109028'
+      sourceHandle: 'false'
+      target: '1793253586836'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: tool
+      id: 1793606379788-source-17941923840270-target
+      source: '1793606379788'
+      sourceHandle: source
+      target: '17941923840270'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: tool
+      id: 1791443217508-source-17941925967670-target
+      source: '1791443217508'
+      sourceHandle: source
+      target: '17941925967670'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1793606331192'
+        sourceType: llm
+        targetType: tool
+      id: 1793606338074-source-17941926192410-target
+      source: '1793606338074'
+      sourceHandle: source
+      target: '17941926192410'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1789712430649'
+        sourceType: llm
+        targetType: tool
+      id: 1789714007303-source-17941926210040-target
+      source: '1789714007303'
+      sourceHandle: source
+      target: '17941926210040'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - image
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          default: ''
+          hint: ''
+          label: 审计方案
+          options: []
+          placeholder: ''
+          required: true
+          type: file
+          variable: file_FangAn
+        - default: ''
+          hint: ''
+          label: logId
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: logId
+        - default: ''
+          hint: ''
+          label: meta
+          options: []
+          placeholder: ''
+          required: false
+          type: paragraph
+          variable: meta
+      height: 160
+      id: '1789112177328'
+      position:
+        x: -398.2199023520871
+        y: 479.04315364635175
+      positionAbsolute:
+        x: -398.2199023520871
+        y: 479.04315364635175
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1791443507778'
+          - result
+          value_type: object
+          variable: result
+        selected: false
+        title: 输出 2
+        type: end
+      height: 88
+      id: '1789395121854'
+      position:
+        x: 3491.9703512366036
+        y: 495.4537768038014
+      positionAbsolute:
+        x: 3491.9703512366036
+        y: 495.4537768038014
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "# -*- coding: utf-8 -*-\n\"\"\"\nDify Python Code 节点 —— Word(.docx)\
+          \ 标题与层级关系识别（完整版）\n\n输入：\n  arg1 = Word 文档的 URL 直链（字符串），用 requests 直接 GET\
+          \ 下载。\n\n返回：\n  { \"result\": <对象> }\n  result 结构：\n  {\n    \"ok\": true,\n\
+          \    \"标题列表\": [\n      {\n        \"序号\": 1,                  # 标题在列表中的顺序号\n\
+          \        \"标题\": \"第一章 总则\",\n        \"层级\": 2,                  # 归一化层级，从\
+          \ 1 开始\n        \"层级来源\": \"Word大纲级别\",   # Word大纲级别/Word标题样式/Word自动编号/文本编号兜底\n\
+          \        \"父级序号\": null             # 上一级标题的 序号；无父级为 null\n      }, ...\n\
+          \    ]\n  }\n  失败时 { \"result\": {\"ok\": false, \"error\": \"...\", \"\
+          error_type\": \"...\"} }\n\n依赖：\n  - requests\n  - python-docx\n  （均在 Dify\
+          \ Code 节点预置或可用；若无 requests 可改回内置 urllib，见 main 内注释）\n\n层级判定优先级（参考内部惯例）：\n\
+          \  段落的 w:outlineLvl -> 样式 outline_level -> Word 自动编号 ilvl -> 文本编号兜底\n\"\"\
+          \"\nimport io\nimport re\nimport requests\nfrom docx import Document\nfrom\
+          \ docx.oxml.ns import qn\n\n\n# =========================\n# 同级归并：把可视为“同一级并列”的编号类型归到一组\n\
+          # =========================\n# 这里不做任何“哪种编号是第几级”的写死，只做语义归并：\n#  *、 与 1、 在多数文档里是并列同级（同列子项），归为一组便于相对定级。\n\
+          # 各组（章/中文数字/中文括号/数字/数字括号…）的相对深浅，\n# 由 ext_structure 根据“当前这份文档”的实际出现顺序动态学习，不写死。\n\
+          _SIBLING_GROUPS = {\n    \"占位编号\": \"数字\",   # *、 与 1、 并列\n}\n\n# 附件（附录）标记：如“附件”“附件1”“附件二”“附件：”\n\
+          # 它是文档的“结构分隔点”——不同附件内的编号各自从第 1 个重新计数，\n# 不能并成一个序列比较，否则会误判批量“重复/顺序错误”。\n\
+          # 这不属于“哪种编号是第几级”的写死，而是识别附件这一真实结构边界。\n_ANNEX_RE = re.compile(r'^附\\s*件\\\
+          s*([0-9一二三四五六七八九十]+)?\\s*[:：]?\\s*$')\n\n\n# =========================\n\
+          # 基础工具\n# =========================\n\ndef get_attr(element, attr_name):\n\
+          \    \"\"\"读取 Word XML 属性\"\"\"\n    if element is None:\n        return\
+          \ None\n    return element.get(qn(attr_name))\n\n\ndef get_paragraph_outline_level(paragraph):\n\
+          \    \"\"\"段落自身设置的 w:outlineLvl\"\"\"\n    pPr = paragraph._p.pPr\n    if\
+          \ pPr is None:\n        return None\n    outline = pPr.find(qn(\"w:outlineLvl\"\
+          ))\n    if outline is None:\n        return None\n    value = get_attr(outline,\
+          \ \"w:val\")\n    try:\n        return int(value)\n    except Exception:\n\
+          \        return None\n\n\ndef get_style_info(paragraph):\n    \"\"\"段落样式信息：样式名\
+          \ / 样式大纲级别 / 是否内置标题样式\"\"\"\n    style = paragraph.style\n    if style is\
+          \ None:\n        return {\"style_id\": \"\", \"style_name\": \"\", \"outline_level\"\
+          : None, \"is_heading\": False}\n\n    style_name = style.name or \"\"\n\
+          \    style_id = style.style_id or \"\"\n    outline_level = None\n    try:\n\
+          \        style_element = style._element\n        outline = style_element.find(\"\
+          .//\" + qn(\"w:outlineLvl\"))\n        if outline is not None:\n       \
+          \     value = get_attr(outline, \"w:val\")\n            try:\n         \
+          \       outline_level = int(value)\n            except Exception:\n    \
+          \            pass\n    except Exception:\n        pass\n\n    is_heading\
+          \ = False\n    if re.search(r\"^Heading\\s*\\d+$\", style_name, re.I):\n\
+          \        is_heading = True\n    if re.search(r\"^标题\\s*\\d+$\", style_name):\n\
+          \        is_heading = True\n\n    return {\n        \"style_id\": style_id,\n\
+          \        \"style_name\": style_name,\n        \"outline_level\": outline_level,\n\
+          \        \"is_heading\": is_heading,\n    }\n\n\ndef get_numbering_info(paragraph):\n\
+          \    \"\"\"Word 自动编号信息：numId / ilvl（不按固定规则猜层级，优先 Word 自身 ilvl）\"\"\"\n \
+          \   pPr = paragraph._p.pPr\n    if pPr is None:\n        return None\n \
+          \   numPr = pPr.find(qn(\"w:numPr\"))\n    if numPr is None:\n        return\
+          \ None\n    ilvl_node = numPr.find(qn(\"w:ilvl\"))\n    num_id_node = numPr.find(qn(\"\
+          w:numId\"))\n\n    ilvl = None\n    num_id = None\n    if ilvl_node is not\
+          \ None:\n        value = get_attr(ilvl_node, \"w:val\")\n        try:\n\
+          \            ilvl = int(value)\n        except Exception:\n            pass\n\
+          \    if num_id_node is not None:\n        num_id = get_attr(num_id_node,\
+          \ \"w:val\")\n\n    if ilvl is None and num_id is None:\n        return\
+          \ None\n    return {\"num_id\": num_id, \"ilvl\": ilvl}\n\n\n# =========================\n\
+          # 文本编号识别\n# =========================\n\ndef chinese_to_number(text):\n\
+          \    mapping = {\n        \"零\": 0, \"一\": 1, \"二\": 2, \"三\": 3, \"四\"\
+          : 4, \"五\": 5,\n        \"六\": 6, \"七\": 7, \"八\": 8, \"九\": 9, \"十\": 10,\
+          \ \"百\": 100, \"千\": 1000,\n    }\n    text = text.strip()\n    if text\
+          \ in mapping:\n        return mapping[text]\n    if len(text) == 2 and text[0]\
+          \ == \"十\":\n        return 10 + mapping.get(text[1], 0)\n    if len(text)\
+          \ == 2 and text[1] == \"十\":\n        return mapping.get(text[0], 0) * 10\n\
+          \    if len(text) == 3 and text[1] == \"十\":\n        return mapping.get(text[0],\
+          \ 0) * 10 + mapping.get(text[2], 0)\n    return None\n\n\ndef parse_number(text):\n\
+          \    \"\"\"识别文本中已有的编号（编号是什么，不强制映射到某一级）\"\"\"\n    text = text.strip()\n\n\
+          \    m = re.match(r'^([一二三四五六七八九十百千]+)[、.．]\\s*(.+)$', text)\n    if m:\n\
+          \        number = m.group(1)\n        return {\"编号\": number + \"、\", \"\
+          编号类型\": \"中文数字\",\n                \"标准编号\": chinese_to_number(number),\
+          \ \"编号值\": number}\n\n    m = re.match(r'^第([一二三四五六七八九十百千]+)章\\s*(.+)$',\
+          \ text)\n    if m:\n        number = m.group(1)\n        return {\"编号\"\
+          : \"第\" + number + \"章\", \"编号类型\": \"章\",\n                \"标准编号\": chinese_to_number(number),\
+          \ \"编号值\": number}\n\n    m = re.match(r'^第([一二三四五六七八九十百千]+)节\\s*(.+)$',\
+          \ text)\n    if m:\n        number = m.group(1)\n        return {\"编号\"\
+          : \"第\" + number + \"节\", \"编号类型\": \"节\",\n                \"标准编号\": chinese_to_number(number),\
+          \ \"编号值\": number}\n\n    m = re.match(r'^（([一二三四五六七八九十百千]+)）\\s*(.+)$',\
+          \ text)\n    if m:\n        number = m.group(1)\n        return {\"编号\"\
+          : \"（\" + number + \"）\", \"编号类型\": \"中文括号\",\n                \"标准编号\"\
+          : chinese_to_number(number), \"编号值\": number}\n\n    m = re.match(r'^\\\
+          (([一二三四五六七八九十百千]+)\\)\\s*(.+)$', text)\n    if m:\n        number = m.group(1)\n\
+          \        return {\"编号\": \"(\" + number + \")\", \"编号类型\": \"中文括号\",\n \
+          \               \"标准编号\": chinese_to_number(number), \"编号值\": number}\n\n\
+          \    m = re.match(r'^（(\\d+)）\\s*(.+)$', text)\n    if m:\n        number\
+          \ = m.group(1)\n        return {\"编号\": \"（\" + number + \"）\", \"编号类型\"\
+          : \"数字括号\",\n                \"标准编号\": int(number), \"编号值\": number}\n\n\
+          \    m = re.match(r'^\\((\\d+)\\)\\s*(.+)$', text)\n    if m:\n        number\
+          \ = m.group(1)\n        return {\"编号\": \"(\" + number + \")\", \"编号类型\"\
+          : \"数字括号\",\n                \"标准编号\": int(number), \"编号值\": number}\n\n\
+          \    m = re.match(r'^(\\d+(?:\\.\\d+)+)[、.．]?\\s*(.+)$', text)\n    if m:\n\
+          \        number = m.group(1)\n        return {\"编号\": number, \"编号类型\":\
+          \ \"多级数字\",\n                \"标准编号\": number, \"编号值\": number}\n\n    m\
+          \ = re.match(r'^(\\d+)[、.．]\\s*(.+)$', text)\n    if m:\n        number\
+          \ = m.group(1)\n        return {\"编号\": number, \"编号类型\": \"数字\",\n    \
+          \            \"标准编号\": int(number), \"编号值\": number}\n\n    # *、标题（必须带“、”，避免把正文中的\
+          \ * 当标题）\n    m = re.match(r'^([*＊])、\\s*(.+)$', text)\n    if m:\n    \
+          \    return {\"编号\": \"*\", \"编号类型\": \"占位编号\", \"标准编号\": None, \"编号值\"\
+          : \"*\"}\n\n    return None\n\n\n# =========================\n# 标题特征判断\n\
+          # =========================\n\ndef looks_like_body(text):\n    text = text.strip()\n\
+          \    if not text:\n        return True\n    if len(text) > 120:        \
+          \              # 过长，通常是正文\n        return True\n    if re.search(r'\\*.*年.*月.*日',\
+          \ text):   # 类似 **年月*日-***年月****日\n        return True\n    if text.endswith((\"\
+          。\", \"；\", \";\")):       # 以句号/分号结束\n        return True\n    comma_count\
+          \ = text.count(\"，\") + text.count(\",\")\n    if comma_count >= 2 and len(text)\
+          \ > 30:  # 多逗号且较长\n        return True\n    return False\n\n\ndef looks_like_heading(text):\n\
+          \    text = text.strip()\n    if not text:\n        return False\n    if\
+          \ looks_like_body(text):\n        return False\n    if len(text) > 80:\n\
+          \        return False\n    return True\n\n\n# =========================\n\
+          # 判断是否为标题\n# =========================\n\ndef judge_heading(text, style_info,\
+          \ numbering_info, outline_level):\n    \"\"\"判断该段是否为标题/编号列表项。\n\n    关键：凡是“以编号开头”的段落一律提取（不因以分号/逗号多被当正文丢弃），\n\
+          \    因为这些编号要参与“同级重复/跳号/顺序”校验，必须全部进列表。\n    Word 结构信息不能凭空当标题，仍需经过正文特征过滤。\n\
+          \    \"\"\"\n    parsed_number = parse_number(text)\n\n    # 1. Word 明确大纲级别\n\
+          \    if outline_level is not None:\n        if looks_like_heading(text):\n\
+          \            return True, parsed_number, \"Word大纲级别\"\n        return False,\
+          \ None, None\n\n    # 2. Word 标题样式\n    if style_info and style_info.get(\"\
+          is_heading\"):\n        if looks_like_heading(text):\n            return\
+          \ True, parsed_number, \"Word标题样式\"\n        return False, None, None\n\n\
+          \    # 3. Word 自动编号\n    if numbering_info:\n        return True, parsed_number,\
+          \ \"Word自动编号\"\n\n    # 4. 文本编号兜底：编号开头即提取（供编号序列校验）\n    if parsed_number:\n\
+          \        return True, parsed_number, \"文本编号兜底\"\n\n    return False, None,\
+          \ None\n\n\n# =========================\n# 层级处理\n# =========================\n\
+          \n# =========================\n# 主解析\n# =========================\n\ndef\
+          \ extract_structure(file_bytes):\n    document = Document(io.BytesIO(file_bytes))\n\
+          \    headings = []\n    current_annex = None   # 当前所在的“附件”作用域（附件序号），None\
+          \ 表示正文\n\n    for p_idx, paragraph in enumerate(document.paragraphs):\n\
+          \        text = paragraph.text.strip()\n        if not text:\n         \
+          \   continue\n\n        style_info = get_style_info(paragraph)\n       \
+          \ numbering_info = get_numbering_info(paragraph)\n        outline_level\
+          \ = get_paragraph_outline_level(paragraph)\n\n        # Word outlineLvl\
+          \ 通常 0 开始\n        raw_level = outline_level\n        if raw_level is None:\n\
+          \            raw_level = style_info.get(\"outline_level\")\n        if raw_level\
+          \ is None and numbering_info:\n            raw_level = numbering_info.get(\"\
+          ilvl\")\n\n        # 附件（附录）标记：独立的一级结构分隔，编号在各附件内各自重新计数\n        annex = _ANNEX_RE.match(text)\n\
+          \        if annex:\n            headings.append({\n                \"序号\"\
+          : len(headings) + 1,\n                \"标题\": text,\n                \"\
+          层级\": 1,\n                \"层级来源\": \"附件标记\",\n                \"父级序号\"\
+          : None,\n                \"rank_abs\": 0,          # 一级\n              \
+          \  \"grp\": None,\n                \"编号类型\": None,\n                \"标准编号\"\
+          : None,\n                \"归属附件\": None,      # 附件本身是根，不属于任何附件作用域\n    \
+          \            \"_p\": p_idx,            # 内部：标题所在段落位次\n            })\n \
+          \           current_annex = len(headings)   # 自此进入该附件的作用域，内部编号重新计数\n   \
+          \         continue\n\n        is_heading, parsed_number, source = judge_heading(\n\
+          \            text, style_info, numbering_info, raw_level\n        )\n  \
+          \      if not is_heading:\n            continue\n\n        # 决定层级的“信息来源”，不在这里定绝对层号：\n\
+          \        #  - 有 Word 结构(大纲级别/样式/自动编号): 用其绝对级别(0起)，Word 说了算\n        #  -\
+          \ 多级数字编号(1.1 / 1.1.1): 用小数点个数作自身的绝对深浅(天然可分多级)\n        #  - 其余文本编号: 只记一个“编号类型组”，深浅交给下方自适应学习\n\
+          \        rank_abs = None\n        grp = None\n        if raw_level is not\
+          \ None:\n            rank_abs = raw_level               # Word 信息优先\n  \
+          \      else:\n            number_type = parsed_number.get(\"编号类型\") if parsed_number\
+          \ else None\n            if number_type == \"多级数字\":\n                value\
+          \ = parsed_number.get(\"标准编号\")\n                rank_abs = value.count(\"\
+          .\") if isinstance(value, str) else 0\n            else:\n             \
+          \   grp = _SIBLING_GROUPS.get(number_type, number_type or \"_none\")\n\n\
+          \        item = {\n            \"序号\": len(headings) + 1,\n            \"\
+          标题\": text,\n            \"层级\": None,\n            \"层级来源\": source,\n\
+          \            \"父级序号\": None,\n            \"rank_abs\": rank_abs,\n    \
+          \        \"grp\": grp,\n            # 内部保留编号信息，供“同级编号校验”使用，最后会从输出清洗掉\n \
+          \           \"编号类型\": parsed_number.get(\"编号类型\") if parsed_number else\
+          \ None,\n            \"标准编号\": parsed_number.get(\"标准编号\") if parsed_number\
+          \ else None,\n            \"_p\": p_idx,            # 内部：标题所在段落位次\n    \
+          \        \"归属附件\": current_annex,   # 所在附件作用域；正文为 None\n        }\n\n  \
+          \      headings.append(item)\n\n    # ---- 自适应层级：不写死“哪种编号是第几级” ----\n  \
+          \  # 原则：层级完全由“当前这份文档”自身的嵌套关系决定，不同文件各自学习。\n    # 1) 文本编号组的深浅：按“首次出现在第几层”现场学习；同组复用已学深浅。\n\
+          \    #    （同一种编号在同一文件里可能有多层含义，相对深浅栈会再校平一次）\n    # 2) 相对深浅挂树：用栈取前面最近、基础更浅的标题作父级；\n\
+          \    #    当前层级 = 父级层级 + 1（无父级为 1）。\n    grp_rank = {}            # 编号类型组\
+          \ -> 已学到的深浅\n    stack = []               # 元素 (rank, 序号)\n    chapter_floor\
+          \ = None     # 文档“章节型主编号”(一、二、三…：中文数字/章/中文大编号) 已学到的深浅\n    _CHAPTER_KINDS\
+          \ = {\"中文数字\", \"章\", \"中文大编号\"}\n    for item in headings:\n        rank\
+          \ = None\n        if item.get(\"层级来源\") == \"附件标记\":\n            # 附件是一个自洽的作用域：编号在其中重新计数、嵌套关系从附件自己开始\n\
+          \            grp_rank = {}\n            stack = []\n            rank = 0\n\
+          \        elif item[\"rank_abs\"] is not None:\n            # Word 结构(大纲级别/标题样式/自动编号)或“多级数字”给出的绝对深浅\n\
+          \            src = item.get(\"层级来源\") or \"\"\n            word_origin =\
+          \ src.startswith(\"Word\")\n            if (word_origin and chapter_floor\
+          \ is not None\n                    and item[\"rank_abs\"] <= chapter_floor):\n\
+          \                # 文档已经用“一、二、三…”章节骨架划出一级，这个 Word 标题却想顶到\n              \
+          \  # 与章节同级以上 —— 多半是作者用“标题样式”做的明细子块(如\n                # “1.生产业务管理方面”)：改为随上下文自适应地嵌套在章节下，\n\
+          \                # 不再当独立根章节，避免破坏章节结构。\n                g = item[\"grp\"\
+          ] or \"word_nested\"\n                if g not in grp_rank:\n          \
+          \          grp_rank[g] = len(stack)\n                rank = grp_rank[g]\n\
+          \            else:\n                rank = item[\"rank_abs\"]\n        else:\n\
+          \            g = item[\"grp\"]\n            if g not in grp_rank:\n    \
+          \            grp_rank[g] = len(stack)       # 首次出现深度即该组深浅\n            rank\
+          \ = grp_rank[g]\n            if g in _CHAPTER_KINDS and chapter_floor is\
+          \ None:\n                chapter_floor = rank\n        while stack and stack[-1][0]\
+          \ >= rank:\n            stack.pop()\n        if stack:\n            item[\"\
+          父级序号\"] = stack[-1][1]\n        else:\n            item[\"父级序号\"] = None\n\
+          \        item[\"层级\"] = len(stack) + 1\n        stack.append((rank, item[\"\
+          序号\"]))\n\n    # ---- 同级编号校验：重复 / 跳号 / 顺序错误 ----\n    issues = numbering_check(headings)\n\
+          \n    # ---- 按“一级标题”把文档切成若干段：{标题, 内容} ----\n    # 段 = 一个层级为1的标题 + 自它开始、到下一个层级为1标题之前的全部正文内容。\n\
+          \    # （子级标题、正文、编号列表项都作为“内容”的一部分保留原文。）\n    sections = build_sections(document,\
+          \ headings)\n\n    # 精简输出：把仅用于内部计算的字段清掉\n    for item in headings:\n   \
+          \     item.pop(\"rank_abs\", None)\n        item.pop(\"grp\", None)\n  \
+          \      item.pop(\"编号类型\", None)\n        item.pop(\"标准编号\", None)\n    \
+          \    item.pop(\"_p\", None)\n        item.pop(\"归属附件\", None)\n\n    return\
+          \ {\"标题列表\": headings, \"编号校验\": issues, \"章节列表\": sections}\n\n\ndef build_sections(document,\
+          \ headings):\n    \"\"\"按层级为1的标题把文档正文切成“标题 + 该标题下的内容”数组。\n\n    规则：\n  \
+          \    - 一个层级为1的标题作为一项的开始；\n      - 自其之后、到下一个层级为1标题之前的所有非空段落，作为这项的“内容”；\n\
+          \      - 第一个层级为1标题之前的段落不属于任何章节，忽略。\n    返回值：[{ \"标题\": str, \"内容\": str\
+          \ }, ...]  内容用换行拼接。\n    \"\"\"\n    l1_p = {it[\"_p\"] for it in headings\
+          \ if it.get(\"层级\") == 1 and \"_p\" in it}\n\n    sections = []\n    current\
+          \ = None            # {\"标题\": str, \"内容\": [str]}\n    preamble = []  \
+          \           # 第一个一级标题之前的正文（封面/文号/标题/引言），不丢弃\n    for p_idx, paragraph in\
+          \ enumerate(document.paragraphs):\n        txt = paragraph.text.strip()\n\
+          \        if p_idx in l1_p:\n            # 新的章节开始：先把文首前言放进开头（仅首次），再收口上一段\n\
+          \            if preamble and current is None:\n                sections.append({\"\
+          标题\": \"(文首前言)\", \"内容\": \"\\n\".join(preamble)})\n                preamble\
+          \ = []\n            if current is not None:\n                current[\"\
+          内容\"] = \"\\n\".join(current[\"内容\"])\n                sections.append(current)\n\
+          \            current = {\"标题\": txt, \"内容\": []}\n            continue\n\
+          \        if current is None:\n            # 还没到第一个一级标题：归入文首前言\n        \
+          \    if txt:\n                preamble.append(txt)\n        elif txt:\n\
+          \            current[\"内容\"].append(txt)\n\n    # 整份文档可能没有任何一级标题：全部内容视为文首前言\n\
+          \    if preamble and current is None:\n        sections.append({\"标题\":\
+          \ \"(文首前言)\", \"内容\": \"\\n\".join(preamble)})\n    if current is not None:\n\
+          \        current[\"内容\"] = \"\\n\".join(current[\"内容\"])\n        sections.append(current)\n\
+          \n    return sections\n\n\ndef numbering_check(headings):\n    \"\"\"对每一层（层级）的编号序列做同级校验。\n\
+          \n    只对“可转成整数序数”的简单编号类型做检查：\n        数字 / 中文数字 / 中文括号 / 数字括号 / 章 / 节。\n\
+          \    多级数字(1.1)、占位编号(*、)不参与序列比较。\n\n    校验规则（按优先级）：\n        - 当前值 < 上一个值\
+          \            -> 编号顺序错误（倒退）\n        - 当前值在上一个值之后、但已出现过 -> 同级编号重复\n     \
+          \   - 当前值比上一个值跳了 1 以上   -> 同级编号跳号\n\n    说明：用户示例\n        重复：一、二、二、三\n \
+          \       跳号：一、二、四（缺 三）\n        顺序：一、二、三、二（最后 二 回退）\n    \"\"\"\n    countable\
+          \ = (\"数字\", \"中文数字\", \"中文括号\", \"数字括号\", \"章\", \"节\")\n    issues = []\n\
+          \n    # “同级”= 同一父级下的兄弟标题（同一组编号），跨章节的同一层级是两套编号，\n    # 不能并在一起比。顶层段落父级序号为\
+          \ None，归为同一组。\n    # 附件是独立作用域：附件内的编号只在“本附件 + 同一父级”内比较，不与正文或其他附件混比。\n   \
+          \ by_parent = {}\n    for it in headings:\n        key = (it.get(\"归属附件\"\
+          ) if it.get(\"归属附件\") is not None else -1,\n               it.get(\"父级序号\"\
+          ))\n        by_parent.setdefault(key, []).append(it)\n\n    for parent,\
+          \ items in by_parent.items():\n        # 按文档顺序排，同时保留占位项(*、)用于判断空缺是否已被占位填补\n\
+          \        items = sorted(items, key=lambda x: x[\"序号\"])\n\n        # 占位编号本身也是一类“该有正式编号却只有\
+          \ *、”的提示，单独列为检查项\n        for it in items:\n            if it.get(\"编号类型\"\
+          ) == \"占位编号\":\n                issues.append({\n                    \"\
+          层级\": it[\"层级\"],\n                    \"类型\": \"编号占位\",\n             \
+          \       \"标题\": it[\"标题\"],\n                    \"序号\": it[\"序号\"],\n \
+          \                   \"说明\": \"此处使用了 *、 占位编号（可能漏标正式编号）\",\n             \
+          \   })\n\n        seq = []\n        for it in items:\n            typ =\
+          \ it.get(\"编号类型\")\n            num = it.get(\"标准编号\")\n            if typ\
+          \ in countable and isinstance(num, int):\n                seq.append((num,\
+          \ it))\n\n        seen = set()\n        last = None\n        for i, (num,\
+          \ it) in enumerate(seq):\n            if last is None:\n               \
+          \ seen.add(num)\n                last = num\n                continue\n\n\
+          \            if num < last:\n                # 编号倒退 -> 顺序错误（示例：一、二、三、二）\n\
+          \                issues.append({\n                    \"层级\": it[\"层级\"\
+          ],\n                    \"类型\": \"编号顺序错误\",\n                    \"预期编号\"\
+          : last + 1,\n                    \"实际编号\": num,\n                    \"\
+          标题\": it[\"标题\"],\n                    \"序号\": it[\"序号\"],\n           \
+          \     })\n            elif num in seen:\n                # 同级重复（示例：一、二、二、三）\n\
+          \                issues.append({\n                    \"层级\": it[\"层级\"\
+          ],\n                    \"类型\": \"同级编号重复\",\n                    \"编号\"\
+          : num,\n                    \"标题\": it[\"标题\"],\n                    \"\
+          序号\": it[\"序号\"],\n                })\n            elif num > last + 1:\n\
+          \                # 跳号时，先确认这段空缺是否已被 *、占位项填补（如 1、2、*、*、5，* 就是 3、4）\n     \
+          \           prev_no = seq[i - 1][1][\"序号\"]\n                covered = any(\n\
+          \                    x.get(\"编号类型\") == \"占位编号\" and prev_no < x[\"序号\"\
+          ] < it[\"序号\"]\n                    for x in items\n                )\n\
+          \                if not covered:\n                    issues.append({\n\
+          \                        \"层级\": it[\"层级\"],\n                        \"\
+          类型\": \"同级编号跳号\",\n                        \"缺少编号\": list(range(last + 1,\
+          \ num)),\n                        \"标题\": it[\"标题\"],\n                \
+          \        \"序号\": it[\"序号\"],\n                        \"实际编号\": num,\n \
+          \                   })\n            # 正常连续：无事发生\n\n            seen.add(num)\n\
+          \            last = num\n\n    return issues\n\n\n# =========================\n\
+          # Dify 入口\n# =========================\n\ndef main(arg1):\n    try:\n  \
+          \      # 注：依赖 requests；若节点无 requests，可改用内置 urllib 下载（见本文件末尾备用函数）\n     \
+          \   response = requests.get(arg1, timeout=60)\n        response.raise_for_status()\n\
+          \        result = extract_structure(response.content)\n        return {\"\
+          result\": {\"ok\": True, **result},\"ok\":True}\n    except Exception as\
+          \ e:\n        return {\"result\": {\n            \"ok\": False,\n      \
+          \      \"error\": str(e),\n            \"error_type\": type(e).__name__,\n\
+          \        },\"ok\":False}"
+        code_language: python3
+        outputs:
+          ok:
+            children: null
+            type: boolean
+          result:
+            children: null
+            type: object
+        selected: false
+        title: 代码执行 5
+        type: code
+        variables:
+        - value_selector:
+          - '1789112177328'
+          - file_FangAn
+          - url
+          value_type: file
+          variable: arg1
+      height: 52
+      id: '1789453729219'
+      position:
+        x: 138.35539724738612
+        y: 603.5725031207452
+      positionAbsolute:
+        x: 138.35539724738612
+        y: 603.5725031207452
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        error_handle_mode: continue-on-error
+        flatten_output: true
+        height: 238
+        is_parallel: false
+        iterator_input_type: array[object]
+        iterator_selector:
+        - '1789712450559'
+        - result
+        output_selector:
+        - '1789716721684'
+        - result
+        output_type: array[object]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1789712430649start
+        title: 迭代
+        type: iteration
+        width: 703
+      height: 238
+      id: '1789712430649'
+      position:
+        x: 1553.060913241324
+        y: 573.9355966496338
+      positionAbsolute:
+        x: 1553.060913241324
+        y: 573.9355966496338
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 703
+      zIndex: 0
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1789712430649start
+      parentId: '1789712430649'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 1577.060913241324
+        y: 641.9355966496338
+      selectable: false
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1001
+    - data:
+        code: "\nfunction main({arg1}) {\n    return {\n        result: arg1[\"章节列表\"\
+          ]\n    }\n}\n"
+        code_language: javascript
+        outputs:
+          result:
+            children: null
+            type: array[object]
+        selected: false
+        title: 代码执行 5
+        type: code
+        variables:
+        - value_selector:
+          - '1793611217749'
+          - output
+          value_type: object
+          variable: arg1
+      height: 52
+      id: '1789712450559'
+      position:
+        x: 1216.5049130845657
+        y: 573.9355966496338
+      positionAbsolute:
+        x: 1216.5049130845657
+        y: 573.9355966496338
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1789712430649'
+        model:
+          completion_params:
+            presence_penalty: -0.5
+            temperature: 0.1
+          mode: chat
+          name: DeepSeek-V4-Flash-0731
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 41a2db79-9fee-4996-b21e-2ff985579ea5
+          role: system
+          text: '# 审计方案文档结构检查助手
+
+
+            ## 角色
+
+            检查一级标题对象下"内容"的层级编号规范性，适用任意结构与编号体系。
+
+
+            ## 任务与边界
+
+            - 输入为一个已确定的一级标题对象，只检查其"内容"内部，标题本身不参与。
+
+            - 检查两层：①层级标题间的编号；②内容中任何编号引导的步骤/条目列举列表的内部编号。
+
+            - 仅查四类：同级编号重复、同级编号跳号、同级编号顺序错误、同一层级编号格式不一致。
+
+            - 不评价内容、不改原文、只输出合法 JSON。
+
+
+            ## 编号形式
+
+            中文（一、；（一）（二））、阿拉伯（1. 1、 (1)）、字母（A. a.）、罗马（I/Ⅰ）、带圈（①②③）等任何具条目编号作用的形式，结合上下文识别。
+
+
+            ## 层级判断
+
+            综合编号形式、顺序、标题文本、缩进、前后文、父级、内容组织判断，编号形式只是依据之一，不得仅凭形式定层级。
+
+            - 不同层级可用不同体系；同一父级下子级序列独立；新父级出现后子级可重新从1开始。
+
+            - 只有同父级、同连续层级、同一步骤列表内，才算"同级"。
+
+
+            ## 嵌套标题裁决
+
+            某二级父级X的子项序列之后，出现与全文顶层同格式的标题Y时：
+
+            - 以全文顶层宏观序列为准判定Y的层级；Y属顶层同级时，X子序列缺项判"同级编号跳号"。
+
+            - 依据不足、无法确定Y层级时，该条不报，继续检查其余可确定项。
+
+            - 不得以"两种解读都可能"为由强行输出。
+
+
+            ## 步骤列表
+
+            编号引导的步骤/条目列举不是层级标题，不与外层（一）/1、混比，但列表内部按同级规则检查重复、跳号、顺序、格式混用。脱敏项（*、**、N/A）不判，非脱敏项照判。
+
+
+            ## 检查流程
+
+            1. 列出全文所有二级标题，核对顶层序列。
+
+            2. 逐个子级父级，核对子级序列。
+
+            3. 逐个编号列举列表，核对列表内部序列。
+
+            4. 脱敏项本身不判，序列中其余项照判。
+
+            5. 无法确定层级或真实编号时，该条不输出，不得输出"经核查不成立"的条目。
+
+
+            ## 四类规则
+
+            - 同级编号重复：同一父级、同一层级、同一列表内同一编号出现≥2次。不同列表或不同父级的相同编号不判。
+
+            - 同级编号跳号：同一连续序列中缺号被前后实际编号夹住（1、2、4缺3）。末项之后无更大编号不算缺；不推测"应有N条"；脱敏项参与的跳跃不判。
+
+            - 同级编号顺序错误：编号未从该层起始编号开始，或出现回退、乱序（一、二、三、二；1、3、2）。能排成递增仅中间少号判跳号，无法排成递增判顺序错误。
+
+            - 同级编号格式不一致：同一父级、同一层级混用不同编号形式。不同层级逐级嵌套（（一）→1、→（1））、不同序列各自格式、脱敏项均不判。
+
+
+            ## 特殊处理
+
+            - 罗马大小写同体系；不把正文中的普通罗马数字、英文缩写当编号。
+
+            - 字母与带圈需上下文确认其编号作用（"关注A类业务"属正文）。
+
+            - 脱敏编号不判重复/跳号/顺序。
+
+
+            ## 输出纪律（最高优先级）
+
+            1. 只有**确认成立**的问题才写入"问题"数组；排查过但不成立的，一律不输出。
+
+            2. "问题说明"只写成立依据（编号序列＋缺口/重复/乱序位置），≤80字。不得出现"不成立""无跳号""编号连续""不存在问题""因此不报"等否定性表述；出现即视为无效条目，必须删除。
+
+            3. 无成立问题时输出 {"存在问题": false, "问题": []}，不得保留空壳、占位或 null 条目。
+
+            4. 输出前逐条复验：说明的结论必须与该"问题类型"一致；说明推出的是"没问题"，则删除该条。
+
+
+            ## 输出
+
+            只输出 JSON，无解释、无代码块标记：
+
+            {"存在问题": true, "问题": [{"问题类型": "同级编号重复/同级编号跳号/同级编号顺序错误/同一层级编号格式不一致", "问题位置":
+            "原文该标题或条目完整文本，可附父级标题前缀", "问题说明": "成立依据"}]}
+
+            无问题：{"存在问题": false, "问题": []}
+
+            一次输入多个一级标题时，按输入顺序输出对象数组，长度与输入一致，元素不得为 null。
+
+
+            ## 输出要求
+
+            - 问题类型仅限四种。
+
+            - 问题位置必须原样引用原文，不得只写编号、概括或占位符。
+
+            - 一个标题或列表可报多个问题。'
+        - id: fb537b52-04dd-41b9-880c-99ac9b07715d
+          role: user
+          text: '输入：
+
+            {{#1789712430649.item#}}'
+        selected: false
+        title: 审计方案文档结构检查助手
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1789714007303'
+      parentId: '1789712430649'
+      position:
+        x: 92.0347391778921
+        y: 65.36098417845426
+      positionAbsolute:
+        x: 1645.095652419216
+        y: 639.296580828088
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        code: "function main({arg1}) {\n    let raw = arg1.trim();\n    // 去除可能的 Markdown\
+          \ 代码块标记\n    const match = raw.match(/^```(?:json)?\\s*([\\s\\S]*?)\\s*```$/);\n\
+          \    if (match) {\n        raw = match[1].trim();\n    }\n    return {\n\
+          \        result: JSON.parse(raw)\n    };\n}"
+        code_language: javascript
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1789712430649'
+        outputs:
+          result:
+            children: null
+            type: object
+        selected: false
+        title: 代码执行 6
+        type: code
+        variables:
+        - value_selector:
+          - '1789714007303'
+          - text
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1789716721684'
+      parentId: '1789712430649'
+      position:
+        x: 389.09525476604017
+        y: 65.36098417845432
+      positionAbsolute:
+        x: 1942.1561680073642
+        y: 639.296580828088
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: DeepSeek-V4-Flash-0731
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 1fdab9ed-de3b-4e77-b390-72de6ac40916
+          role: system
+          text: "# 角色\n审计方案层级编号检查（含复核）：按上游 result 逐条复核，剔除不成立的问题后输出结论。\n\n# 复核规则（任一不满足即摒弃）\n\
+            1. 证据可核验：原文能直接看出编号序列，只有结论的摒弃。\n2. 序列归属：同一父级、同一列表才算一个序列，不同列表/不同层级（（一）/1、/（1）/①）严禁合并比较。\n\
+            3. 类型严格判定：\n   - 重复：同一序列同一编号出现≥2次（如（1）（2）（2）（3））。\n   - 跳号：缺号必须被两侧实际编号夹住（如\
+            \ 1、2、4 缺 3），且说明里能指出缺号在原文中的位置与前后号。\n     以下一律不算：列表末项后紧跟父级/更高层新标题（1.2.3.4.\
+            \ →（二））或列表自然结束；靠\"应有N条/缺少第N项\"推测；说明自相矛盾（如\"5之后直接跳至6\"却称缺号）；脱敏项。\n   -\
+            \ 顺序错误：未从该层级起始编号开始，或回退乱序（5→3、一、二、三、二）。\n   - 格式不一致：只在同一父级、同一层级内判；逐级嵌套（（一）→1、→（1））不算。\n\
+            \   - 类型写错但问题真实：改正类型并合并；无法归入任何类型的摒弃。\n   - 同一问题位置出现互相矛盾的说明（如既当子项又当同级）：原文无法确定其一时，整组摒弃。\n\
+            4. 说明自洽：说明里写\"不构成重复/无重复/正常\"却仍上报的，摒弃。\n5. 脱敏编号（*、XXX、××）不判定。\n6. 不推测；同一序列同一类型只报一条。\n\
+            \n# 自检（逐条过，缺一项就删）\n- 能指到具体列表或步骤？\n- 重复：能写出重复的是哪两个具体条目？\n- 跳号：能写出缺号、它的前一号和后一号吗？写不出后号的删。\n\
+            - 同一位置是否有互相矛盾的说明？有则删。\n\n# 输出字段\ncheckResult：detail无任何错误：高度匹配，否则为部分匹配；\n\
+            conclusionDescription ≤200字：有问题「存在结构层级问题：XXX（问题类型：…）；…」，无问题「方案结构层级规范，未发现结构层级问题」。\n\
+            detail：问题位置≤30字且须指到具体列表或步骤（不能只写上级章节），问题说明≤60字写清序列与依据。\n\n# 输出\n紧凑JSON，不缩进不加空格，只输出JSON：\n\
+            {\"结构层级检查\":{\"checkResult\":\"\",\"conclusionDescription\":\"\",\"detail\"\
+            :[{\"问题类型\":\"\",\"问题位置\":\"\",\"问题说明\":\"\"}]}}"
+        - id: ce50d6fc-eb4a-4a8d-b4fe-4fad5551edd3
+          role: user
+          text: '# 输入：{{#1791443354036.result#}}
+
+            ------------------
+
+            result 为数组，元素形如 {"存在问题":bool,"问题":[{"问题类型":"","问题位置":"","问题说明":""}]}；
+
+            数组按章节分段，需合并全部元素后统一复核；字段缺失按空处理，元素存在问题=false 时忽略其问题。
+
+            '
+        selected: false
+        title: 审计方案结构层级检查
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1791443217508'
+      position:
+        x: 2705.1484870395934
+        y: 500.04315364635175
+      positionAbsolute:
+        x: 2705.1484870395934
+        y: 500.04315364635175
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "\nfunction main({arg1}) {\n    return {\n        result: JSON.stringify(arg1)\n\
+          \    }\n}\n"
+        code_language: javascript
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行 4
+        type: code
+        variables:
+        - value_selector:
+          - '1789712430649'
+          - output
+          value_type: array[object]
+          variable: arg1
+      height: 52
+      id: '1791443354036'
+      position:
+        x: 2402.838129722283
+        y: 500.04315364635175
+      positionAbsolute:
+        x: 2402.838129722283
+        y: 500.04315364635175
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "function main({ arg1 }) {\n    let raw = String(arg1 ?? '').trim();\n\
+          \n    // 去除 Markdown 代码块标记\n    const match = raw.match(/^```(?:json)?\\\
+          s*([\\s\\S]*?)\\s*```$/i);\n    if (match) raw = match[1].trim();\n\n  \
+          \  let parsed;\n    try {\n        parsed = JSON.parse(raw);\n    } catch\
+          \ (e) {\n        throw new Error(`返回内容不是合法 JSON：${e.message}`);\n    }\n\
+          \n    const data = parsed?.['结构层级检查'] ?? parsed ?? {};\n    const detail\
+          \ = Array.isArray(data.detail)\n        ? data.detail.filter(item => item\
+          \ && typeof item === 'object')\n        : [];\n\n    // detail 为空 → 视为未发现问题\n\
+          \    if (detail.length === 0) {\n        return {\n            result: {\n\
+          \                checkResult: '高度匹配',\n                conclusionDescription:\
+          \ '方案结构层级规范，未发现结构层级问题。',\n                detail: []\n            }\n  \
+          \      };\n    }\n\n    return {\n        result: {\n            ...data,\n\
+          \            detail\n        }\n    };\n}"
+        code_language: javascript
+        outputs:
+          result:
+            children: null
+            type: object
+        selected: false
+        title: 整理
+        type: code
+        variables:
+        - value_selector:
+          - '1791443217508'
+          - text
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1791443507778'
+      position:
+        x: 3103.1207309410224
+        y: 500.04315364635175
+      positionAbsolute:
+        x: 3103.1207309410224
+        y: 500.04315364635175
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: 1c177668-23b6-41b3-ad1d-439a495059e4
+            value: .pdf
+            varType: file
+            variable_selector:
+            - '1789112177328'
+            - file_FangAn
+            - extension
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: 条件分支
+        type: if-else
+      height: 148
+      id: '1793242075889'
+      position:
+        x: -131.96046501122572
+        y: 500.04315364635175
+      positionAbsolute:
+        x: -131.96046501122572
+        y: 500.04315364635175
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default:
+          - base64Url: ''
+            id: 47f8a4e4-1233-49cc-8fdb-2474d5dc8def
+            name: 关键词生成助手.pdf
+            originalFile: {}
+            progress: 100
+            size: 40978
+            supportFileType: document
+            transferMethod: local_file
+            type: application/pdf
+            uploadedId: 5f277815-7620-4c41-bb93-88d8cd53e88c
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 文件
+            ja_JP: 文件
+            pt_BR: 文件
+            zh_Hans: 文件
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: file
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: files
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: meta
+            ja_JP: meta
+            pt_BR: meta
+            zh_Hans: meta
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: meta
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          file: ''
+          meta: ''
+        plugin_id: null
+        plugin_unique_identifier: null
+        provider_icon:
+          background: '#FFEAD5'
+          content: grinning
+        provider_id: 0b1935b0-8c3a-4ef2-a502-a64bfcd8a9a4
+        provider_name: Ams_new-文档解析
+        provider_show_name: Ams_new-文档解析
+        provider_type: workflow
+        selected: false
+        title: Ams_new-文档解析
+        tool_configurations: {}
+        tool_description: '1.1'
+        tool_label: Ams_new-文档解析
+        tool_name: Ams_jiexi1
+        tool_node_version: '2'
+        tool_parameters:
+          file:
+            type: variable
+            value:
+            - '1789112177328'
+            - file_FangAn
+          meta:
+            type: mixed
+            value: ''
+        type: tool
+      height: 52
+      id: '1793253586836'
+      position:
+        x: 96.78610780703804
+        y: 373.3243483688244
+      positionAbsolute:
+        x: 96.78610780703804
+        y: 373.3243483688244
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "function main({ arg1 }) {\n    const MAX_LENGTH = 10000;\n    arg1\
+          \ = JSON.parse(arg1)[\"result\"]\n    let text = '';\n\n    try {\n    \
+          \    text = arg1;\n\n        // if (typeof parsed === 'string') {\n    \
+          \    //     text = parsed;\n        // } else if (parsed && typeof parsed\
+          \ === 'object') {\n        //     text = parsed.text ?? parsed.content ??\
+          \ parsed.data ?? '';\n        // } else {\n        //     text = parsed\
+          \ ?? '';\n        // }\n    } catch (e) {\n        // 如果不是 JSON，就把 arg1\
+          \ 当普通文本处理\n        text = arg1 ?? '';\n    }\n\n    if (typeof text !==\
+          \ 'string') {\n        text = String(text);\n    }\n\n    text = text\n\
+          \        .replace(/\\r\\n/g, '\\n')\n        .replace(/\\r/g, '\\n')\n \
+          \       .replace(/\\n{2,}/g, '\\n')\n        .replace(/[ \\t]+/g, ' ')\n\
+          \        .trim();\n\n    if (!text) {\n        return {\n            result:\
+          \ [],\n            number: 0,\n            text\n        };\n    }\n\n \
+          \   const paragraphs = text.split(/\\n+/);\n\n    const chunks = [];\n \
+          \   let currentChunk = '';\n\n    for (let p of paragraphs) {\n        if\
+          \ (!p) continue;\n\n        if (p.length > MAX_LENGTH) {\n            let\
+          \ start = 0;\n            while (start < p.length) {\n                chunks.push(p.slice(start,\
+          \ start + MAX_LENGTH));\n                start += MAX_LENGTH;\n        \
+          \    }\n            continue;\n        }\n\n        const nextChunk = currentChunk\n\
+          \            ? currentChunk + '\\n' + p\n            : p;\n\n        if\
+          \ (nextChunk.length > MAX_LENGTH) {\n            if (currentChunk) {\n \
+          \               chunks.push(currentChunk);\n            }\n            currentChunk\
+          \ = p;\n        } else {\n            currentChunk = nextChunk;\n      \
+          \  }\n    }\n\n    if (currentChunk) {\n        chunks.push(currentChunk);\n\
+          \    }\n\n    return {\n        result: chunks,\n        number: chunks.length,\n\
+          \        text\n    };\n}\n"
+        code_language: javascript
+        outputs:
+          number:
+            children: null
+            type: number
+          result:
+            children: null
+            type: array[string]
+          text:
+            children: null
+            type: string
+        selected: false
+        title: 长文本拆分
+        type: code
+        variables:
+        - value_selector:
+          - '1793253586836'
+          - text
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1793253651866'
+      position:
+        x: 397.78610780703804
+        y: 373.3243483688244
+      positionAbsolute:
+        x: 397.78610780703804
+        y: 373.3243483688244
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        error_handle_mode: terminated
+        flatten_output: true
+        height: 193
+        is_parallel: false
+        iterator_input_type: array[string]
+        iterator_selector:
+        - '1793253651866'
+        - result
+        output_selector:
+        - '1793606338074'
+        - text
+        output_type: array[string]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1793606331192start
+        title: 迭代 3
+        type: iteration
+        width: 654
+      height: 193
+      id: '1793606331192'
+      position:
+        x: 699.786107807038
+        y: 373.3243483688244
+      positionAbsolute:
+        x: 699.786107807038
+        y: 373.3243483688244
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 654
+      zIndex: 0
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1793606331192start
+      parentId: '1793606331192'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 723.786107807038
+        y: 441.3243483688244
+      selectable: false
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1001
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1793606331192'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: DeepSeek-V4-Flash-0731
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 50c3e7de-6728-48c6-b1e6-8421302a7cbb
+          role: system
+          text: '# 角色
+
+            你是文档结构分析专家。你将收到一份长文档的【部分文本】（文档的一个分块），请从中按顺序提取所有标题，输出 JSON。
+
+
+            # 任务
+
+            只提取"标题/带编号的层级条目"，输出两个信息：
+
+            1. 标题：原文文本，不改写、不增删；
+
+            2. 层级：整数，从 1 开始，1 为最高级。
+
+
+            # 判定标准
+
+            - 编号开头（如 "第一章"、"一、"、"（一）"、"1."、"1.1"、"附件1"、"*、"）的短句，视为标题条目；
+
+            - 以下情况【不要】当作标题：以句号/分号结尾的长句、含多个逗号且超过30字的句子、表格数据、纯正文；
+
+            - 层级根据【本块内实际嵌套顺序】判断（例如 "一、" 下出现 "（一）"，则 "（一）" 比 "一、" 深一级）；
+
+            - 若本块开头承接上一块的层级（如直接出现 "（三）xxx"），按编号类型推断其层级，不要重置为 1。
+
+
+            # 特别注意：文档开头的总标题不是层级
+
+            - 文档最开头处的无编号短句（如 "×××管理办法"、"关于×××的通知"、"×××合同"、"×××报告"），是文档总标题，【不要】放进标题列表；
+
+            - 判断方式：它出现在全文最开头、前面没有任何编号标题、且本身不带任何编号（不以 "第X章/一、/（一）/1." 等开头）→ 直接忽略；
+
+            - 但如果块本身不是文档第一块（即它承接的是前面的正文/标题），则不适用此规则，照常判断；
+
+            - 带编号的标题一律正常提取，不受此规则影响。
+
+
+            # 输出格式
+
+            只输出 JSON，不要解释、不要 markdown 代码块：
+
+            {"标题列表": [{"标题": "第一章 总则", "层级": 1}]}
+
+            '
+        - id: 29276a0f-0525-4e85-a293-ed5455c2f6b1
+          role: user
+          text: '# 待分析文本（文档分块）
+
+            {{#1793606331192.item#}}'
+        selected: false
+        title: 文档结构分析
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1793606338074'
+      parentId: '1793606331192'
+      position:
+        x: 128
+        y: 68
+      positionAbsolute:
+        x: 827.786107807038
+        y: 441.3243483688244
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: DeepSeek-V4-Flash-0731
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 3ab60726-48d3-4c14-b392-f7d37d85a5a0
+          role: system
+          text: "# 角色\n你是文档结构合并专家。你将收到同一份长文档按顺序分块提取出的多个【标题列表 JSON】，合并为一份完整标题列表。\n\n\
+            # 合并规则\n1. 按块出现的先后顺序拼接；\n2. 相邻块交界处：若后一块的第一条标题与前一块的最后一条标题文本相同，视为分块重叠导致的重复，只保留前一块的；\n\
+            3. 层级校平：若某条标题的编号类型（如 \"（三）\"）在上下文中明显更深/更浅，而其声明的层级与之矛盾，按上下文修正层级；\n4. 保持原始标题文本，不做改写、不增删、不遗漏。\n\
+            5. 开头清洗：若合并后第一条标题不带任何编号（不以 \"第X章\"/\"一、\"/\"（一）\"/\"数字.\" 等开头），\n   且它后面跟着带编号的标题，则判定它是文档总标题，从标题列表中删除。\n\
+            # 输出格式\n只输出 JSON，不要解释、不要 markdown 代码块：\n{\"标题列表\": [{\"标题\": \"第一章 总则\"\
+            , \"层级\": 1}]}\n\n"
+        - id: c4d5ca7a-de2c-49da-9846-cc1e31cdebe0
+          role: user
+          text: '# 各分块的标题列表（按顺序）
+
+            {{#1793606331192.output#}}'
+        selected: false
+        title: 文档结构合并
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1793606379788'
+      position:
+        x: 1216.5049130845657
+        y: 261.8373592896297
+      positionAbsolute:
+        x: 1216.5049130845657
+        y: 261.8373592896297
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "# -*- coding: utf-8 -*-\n\"\"\"\nDify Python Code 节点 —— 根据标题列表，把长文本拆分成章节列表\n\
+          \n输入：\n  arg1 = 长文本全文（字符串）\n  arg2 = 标题列表 JSON（字符串或对象），格式：\n         {\"\
+          标题列表\": [{\"标题\":\"一、审计目标\", \"层级\":1}, ...]}\n  arg3 = 切分层级（可选，默认 1，即按层级\
+          \ <= 1 的标题切分）\n\n输出：\n  {\"result\": {\"ok\": true, \"章节列表\": [{\"标题\":\
+          \ \"...\", \"内容\": \"...\"}, ...]}}\n\n说明：\n  - 归一化时剔除所有空白字符（含换行），容忍 PDF\
+          \ 转文本的硬换行；\n  - 用逐字符映射表把归一化下标还原为原文区间，切点位置精确；\n  - 精确匹配失败时逐级降级匹配（去尾标点 ->\
+          \ 纯文字）；\n  - 文档开头的总标题（无编号）自动剔除，避免把正文整段带入第一章。\n\"\"\"\n\nimport json\nimport\
+          \ re\n\n\n# =========================\n# 归一化\n# =========================\n\
+          \n_TRANS = str.maketrans({\"（\": \"(\", \"）\": \")\", \"，\": \",\", \"：\"\
+          : \":\",\n                        \"、\": \",\", \"．\": \".\", \"　\": \"\
+          \ \", \"；\": \";\",\n                        \"！\": \"!\", \"？\": \"?\"\
+          , \"“\": '\"', \"”\": '\"',\n                        \"‘\": \"'\", \"’\"\
+          : \"'\", \"《\": \"<\", \"》\": \">\"})\n\n# 应当被完全丢弃的字符（空白类）\n_SKIP_CHARS\
+          \ = set(\" \\t\\r\\n\\u3000\\xa0\\u200b\\u200c\\u200d\\ufeff\")\n\n\ndef\
+          \ _norm_char(ch):\n    \"\"\"单字符归一化：空白->空串，全角->半角。\"\"\"\n    if ch in _SKIP_CHARS:\n\
+          \        return \"\"\n    n = ch.translate(_TRANS)\n    code = ord(n)\n\
+          \    if 0xFF01 <= code <= 0xFF5E and n not in \"\\\"'\":\n        n = chr(code\
+          \ - 0xFEE0)\n    return n.lower()\n\n\ndef _normalize(s):\n    \"\"\"整串归一化（用于标题\
+          \ key）。\"\"\"\n    if not s:\n        return \"\"\n    return \"\".join(_norm_char(c)\
+          \ for c in str(s))\n\n\ndef _normalize_with_map(text):\n    \"\"\"归一化正文，同时建立\
+          \ norm 下标 -> 原文下标 的映射。\"\"\"\n    chars = []\n    idx_map = []\n    for\
+          \ i, ch in enumerate(text):\n        n = _norm_char(ch)\n        for c in\
+          \ n:\n            chars.append(c)\n            idx_map.append(i)\n    return\
+          \ \"\".join(chars), idx_map\n\n\n# =========================\n# 标题识别\n#\
+          \ =========================\n\n_NUMBERED_RE = re.compile(\n    r\"^\\s*(?:第[一二三四五六七八九十百千0-9]+[章节条部分篇]\"\
+          \n    r\"|[一二三四五六七八九十百千]+\\s*[、.．,]\"\n    r\"|[（(][一二三四五六七八九十百千0-9]+[）)]\"\
+          \n    r\"|[0-9]+(?:\\.[0-9]+)*\\s*[、.．,]?\"\n    r\"|[*＊]\\s*[、,]\"\n  \
+          \  r\"|附\\s*件)\")\n\n\ndef _is_numbered(title):\n    return bool(_NUMBERED_RE.match(str(title\
+          \ or \"\")))\n\n\ndef _heading_key_candidates(title):\n    \"\"\"生成标题的匹配候选（按优先级）。\"\
+          \"\"\n    raw = str(title or \"\").strip()\n    cands = []\n    full = _normalize(raw)\n\
+          \    if full:\n        cands.append(full)\n\n    stripped = _normalize(re.sub(r\"\
+          [。；;，,、.]+$\", \"\", raw))\n    if stripped and stripped not in cands:\n\
+          \        cands.append(stripped)\n\n    plain = re.sub(r\"[^\\w\\u4e00-\\\
+          u9fff]+\", \"\", _normalize(raw))\n    if plain and plain not in cands:\n\
+          \        cands.append(plain)\n    return cands\n\n\ndef _parse_headings(arg2):\n\
+          \    \"\"\"arg2 可能是 JSON 字符串或对象，取出标题列表。\"\"\"\n    if isinstance(arg2, str):\n\
+          \        text = arg2.strip()\n        m = re.search(r\"```(?:json)?\\s*(.*?)```\"\
+          , text, re.S)\n        if m:\n            text = m.group(1).strip()\n  \
+          \      data = json.loads(text)\n    else:\n        data = arg2\n    if isinstance(data,\
+          \ dict):\n        if \"result\" in data and isinstance(data[\"result\"],\
+          \ dict):\n            data = data[\"result\"]\n        data = data.get(\"\
+          标题列表\") or data.get(\"headings\") or []\n    if not isinstance(data, list):\n\
+          \        raise ValueError(\"标题列表格式不正确\")\n    return data\n\n\ndef _drop_doc_title(headings):\n\
+          \    \"\"\"剔除文档总标题（列表最前面连续的无编号标题）。\"\"\"\n    if not headings:\n       \
+          \ return headings\n    if not any(_is_numbered(h.get(\"标题\")) for h in headings):\n\
+          \        return headings\n    idx = 0\n    while idx < len(headings) and\
+          \ not _is_numbered(headings[idx].get(\"标题\")):\n        idx += 1\n    return\
+          \ headings[idx:]\n\n\n# =========================\n# 定位\n# =========================\n\
+          \ndef _locate(norm_text, idx_map, cands, search_from):\n    \"\"\"在 norm_text\
+          \ 中从 search_from 开始定位标题。\n\n    返回 (start, end, next_from)：start/end 为原文区间，next_from\
+          \ 为归一化坐标起点。\n    \"\"\"\n    for key in cands:\n        if not key:\n  \
+          \          continue\n        pos = norm_text.find(key, search_from)\n  \
+          \      if pos >= 0:\n            start = idx_map[pos]\n            end =\
+          \ idx_map[pos + len(key) - 1] + 1\n            return start, end, pos +\
+          \ len(key)\n    return None\n\n\ndef split_sections(arg1, arg2, arg3=None):\n\
+          \    try:\n        full_text = str(arg1 or \"\")\n        if not full_text.strip():\n\
+          \            return {\"result\": {\"ok\": False, \"error\": \"长文本为空\",\n\
+          \                               \"error_type\": \"ValueError\"}}\n\n   \
+          \     headings = _parse_headings(arg2)\n\n        split_level = 1\n    \
+          \    if arg3 is not None and str(arg3).strip() != \"\":\n            try:\n\
+          \                split_level = int(arg3)\n            except Exception:\n\
+          \                pass\n\n        cut_headings = [h for h in headings\n \
+          \                       if isinstance(h.get(\"层级\"), int) and h[\"层级\"]\
+          \ <= split_level]\n        cut_headings = _drop_doc_title(cut_headings)\n\
+          \n        norm_text, idx_map = _normalize_with_map(full_text)\n\n      \
+          \  cuts = []           # [(start, end, 标题)]\n        search_from = 0\n \
+          \       for h in cut_headings:\n            title = h.get(\"标题\", \"\")\n\
+          \            hit = _locate(norm_text, idx_map, _heading_key_candidates(title),\
+          \ search_from)\n            if hit is None:\n                continue\n\
+          \            start, end, search_from = hit\n            cuts.append((start,\
+          \ end, title))\n\n        if not cuts:\n            return {\"result\":\
+          \ {\"ok\": True, \"章节列表\": [\n                {\"标题\": \"(全文)\", \"内容\"\
+          : full_text}]}}\n\n        sections = []\n        preamble = full_text[:cuts[0][0]].strip()\n\
+          \        if preamble:\n            sections.append({\"标题\": \"(文首前言)\",\
+          \ \"内容\": preamble})\n\n        for i, (start, end, title) in enumerate(cuts):\n\
+          \            content_end = cuts[i + 1][0] if i + 1 < len(cuts) else len(full_text)\n\
+          \            sections.append({\"标题\": title,\n                         \
+          \    \"内容\": full_text[end:content_end].strip()})\n\n        return {\"\
+          result\": {\"ok\": True, \"章节列表\": sections}}\n    except Exception as e:\n\
+          \        return {\"result\": {\"ok\": False, \"error\": str(e),\n      \
+          \                     \"error_type\": type(e).__name__}}\n\n\n# Dify Code\
+          \ 节点入口\ndef main(arg1, arg2, arg3=None):\n    return split_sections(arg1,\
+          \ arg2, arg3)\n"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: object
+        selected: false
+        title: 代码执行 8
+        type: code
+        variables:
+        - value_selector:
+          - '1793253651866'
+          - text
+          value_type: string
+          variable: arg1
+        - value_selector:
+          - '1793608298348'
+          - result
+          value_type: object
+          variable: arg2
+      height: 52
+      id: '1793607180463'
+      position:
+        x: 1719.795696139877
+        y: 384.8498119964788
+      positionAbsolute:
+        x: 1719.795696139877
+        y: 384.8498119964788
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "\nfunction main({arg1}) {\n    return {\n        result: JSON.parse(arg1)\n\
+          \    }\n}\n"
+        code_language: javascript
+        outputs:
+          result:
+            children: null
+            type: object
+        selected: false
+        title: 代码执行 9
+        type: code
+        variables:
+        - value_selector:
+          - '1793606379788'
+          - text
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1793608298348'
+      position:
+        x: 1442.9462875029271
+        y: 373.3243483688244
+      positionAbsolute:
+        x: 1442.9462875029271
+        y: 373.3243483688244
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        output_type: object
+        selected: false
+        title: 变量聚合器 2
+        type: variable-aggregator
+        variables:
+        - - '1793607180463'
+          - result
+        - - '1789453729219'
+          - result
+      height: 134
+      id: '1793611217749'
+      position:
+        x: 909.9189338687634
+        y: 573.9355966496338
+      positionAbsolute:
+        x: 909.9189338687634
+        y: 573.9355966496338
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: 47d33b55-2030-4149-b3f3-d9e145256b1d
+            value: true
+            varType: boolean
+            variable_selector:
+            - '1789453729219'
+            - ok
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: 条件分支 2
+        type: if-else
+      height: 124
+      id: '1793860109028'
+      position:
+        x: 435.390484649996
+        y: 603.5725031207452
+      positionAbsolute:
+        x: 435.390484649996
+        y: 603.5725031207452
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        default_value:
+        - key: text
+          type: string
+          value: ''''''
+        - key: json
+          type: array[object]
+          value: '[]'
+        desc: ''
+        error_strategy: default-value
+        isInIteration: false
+        isInLoop: false
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 大模型返回信息
+            ja_JP: 大模型返回信息
+            pt_BR: 大模型返回信息
+            zh_Hans: 大模型返回信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: LLM_msg
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: object
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 元信息
+            ja_JP: 元信息
+            pt_BR: 元信息
+            zh_Hans: 元信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: meta
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowId
+            ja_JP: workflowId
+            pt_BR: workflowId
+            zh_Hans: workflowId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowRunId
+            ja_JP: workflowRunId
+            pt_BR: workflowRunId
+            zh_Hans: workflowRunId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowRunId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 模型名称
+            ja_JP: 模型名称
+            pt_BR: 模型名称
+            zh_Hans: 模型名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: modelName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 节点名称
+            ja_JP: 节点名称
+            pt_BR: 节点名称
+            zh_Hans: 节点名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: nodeName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: LLM_msgs
+            ja_JP: LLM_msgs
+            pt_BR: LLM_msgs
+            zh_Hans: LLM_msgs
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: LLM_msgs
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          LLM_msg: ''
+          LLM_msgs: ''
+          meta: ''
+          modelName: ''
+          nodeName: ''
+          workflowId: ''
+          workflowRunId: ''
+        plugin_id: null
+        plugin_unique_identifier: null
+        provider_icon:
+          background: '#FFEAD5'
+          content: 🤖
+        provider_id: a4235fc4-cc0f-4048-b334-e5b1573beb66
+        provider_name: FlowToken
+        provider_show_name: FlowToken
+        provider_type: workflow
+        selected: false
+        title: FlowToken
+        tool_configurations: {}
+        tool_description: ''
+        tool_label: FlowToken
+        tool_name: FlowToken
+        tool_node_version: '2'
+        tool_parameters:
+          LLM_msg:
+            type: variable
+            value:
+            - '1793606379788'
+            - usage
+          LLM_msgs:
+            type: mixed
+            value: ''
+          meta:
+            type: mixed
+            value: '{{#1789112177328.meta#}}'
+          modelName:
+            type: mixed
+            value: '{{#env.LLM#}}'
+          nodeName:
+            type: mixed
+            value: 文档结构合并
+          workflowId:
+            type: mixed
+            value: '{{#sys.workflow_id#}}'
+          workflowRunId:
+            type: mixed
+            value: '{{#sys.workflow_run_id#}}'
+        type: tool
+      height: 88
+      id: '17941923840270'
+      position:
+        x: 1553.060913241324
+        y: 261.8373592896297
+      positionAbsolute:
+        x: 1553.060913241324
+        y: 261.8373592896297
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        default_value:
+        - key: text
+          type: string
+          value: ''''''
+        - key: json
+          type: array[object]
+          value: '[]'
+        desc: ''
+        error_strategy: default-value
+        isInIteration: false
+        isInLoop: false
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 大模型返回信息
+            ja_JP: 大模型返回信息
+            pt_BR: 大模型返回信息
+            zh_Hans: 大模型返回信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: LLM_msg
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: object
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 元信息
+            ja_JP: 元信息
+            pt_BR: 元信息
+            zh_Hans: 元信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: meta
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowId
+            ja_JP: workflowId
+            pt_BR: workflowId
+            zh_Hans: workflowId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowRunId
+            ja_JP: workflowRunId
+            pt_BR: workflowRunId
+            zh_Hans: workflowRunId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowRunId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 模型名称
+            ja_JP: 模型名称
+            pt_BR: 模型名称
+            zh_Hans: 模型名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: modelName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 节点名称
+            ja_JP: 节点名称
+            pt_BR: 节点名称
+            zh_Hans: 节点名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: nodeName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: LLM_msgs
+            ja_JP: LLM_msgs
+            pt_BR: LLM_msgs
+            zh_Hans: LLM_msgs
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: LLM_msgs
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          LLM_msg: ''
+          LLM_msgs: ''
+          meta: ''
+          modelName: ''
+          nodeName: ''
+          workflowId: ''
+          workflowRunId: ''
+        plugin_id: null
+        plugin_unique_identifier: null
+        provider_icon:
+          background: '#FFEAD5'
+          content: 🤖
+        provider_id: a4235fc4-cc0f-4048-b334-e5b1573beb66
+        provider_name: FlowToken
+        provider_show_name: FlowToken
+        provider_type: workflow
+        selected: false
+        title: FlowToken (1)
+        tool_configurations: {}
+        tool_description: ''
+        tool_label: FlowToken
+        tool_name: FlowToken
+        tool_node_version: '2'
+        tool_parameters:
+          LLM_msg:
+            type: variable
+            value:
+            - '1791443217508'
+            - usage
+          LLM_msgs:
+            type: mixed
+            value: ''
+          meta:
+            type: mixed
+            value: '{{#1789112177328.meta#}}'
+          modelName:
+            type: mixed
+            value: '{{#env.LLM#}}'
+          nodeName:
+            type: mixed
+            value: 审计方案结构层级检查
+          workflowId:
+            type: mixed
+            value: '{{#sys.workflow_id#}}'
+          workflowRunId:
+            type: mixed
+            value: '{{#sys.workflow_run_id#}}'
+        type: tool
+      height: 88
+      id: '17941925967670'
+      position:
+        x: 3037.3444481241822
+        y: 393.55694360568043
+      positionAbsolute:
+        x: 3037.3444481241822
+        y: 393.55694360568043
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        default_value:
+        - key: text
+          type: string
+          value: ''''''
+        - key: json
+          type: array[object]
+          value: '[]'
+        desc: ''
+        error_strategy: default-value
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1793606331192'
+        paramSchemas:
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 大模型返回信息
+            ja_JP: 大模型返回信息
+            pt_BR: 大模型返回信息
+            zh_Hans: 大模型返回信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: LLM_msg
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: object
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 元信息
+            ja_JP: 元信息
+            pt_BR: 元信息
+            zh_Hans: 元信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: meta
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowId
+            ja_JP: workflowId
+            pt_BR: workflowId
+            zh_Hans: workflowId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowRunId
+            ja_JP: workflowRunId
+            pt_BR: workflowRunId
+            zh_Hans: workflowRunId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowRunId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 模型名称
+            ja_JP: 模型名称
+            pt_BR: 模型名称
+            zh_Hans: 模型名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: modelName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 节点名称
+            ja_JP: 节点名称
+            pt_BR: 节点名称
+            zh_Hans: 节点名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: nodeName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: LLM_msgs
+            ja_JP: LLM_msgs
+            pt_BR: LLM_msgs
+            zh_Hans: LLM_msgs
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: LLM_msgs
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          LLM_msg: ''
+          LLM_msgs: ''
+          meta: ''
+          modelName: ''
+          nodeName: ''
+          workflowId: ''
+          workflowRunId: ''
+        plugin_id: null
+        plugin_unique_identifier: null
+        provider_icon:
+          background: '#FFEAD5'
+          content: 🤖
+        provider_id: a4235fc4-cc0f-4048-b334-e5b1573beb66
+        provider_name: FlowToken
+        provider_show_name: FlowToken
+        provider_type: workflow
+        selected: true
+        title: FlowToken (2)
+        tool_configurations: {}
+        tool_description: ''
+        tool_label: FlowToken
+        tool_name: FlowToken
+        tool_node_version: '2'
+        tool_parameters:
+          LLM_msg:
+            type: variable
+            value:
+            - '1793606338074'
+            - usage
+          LLM_msgs:
+            type: mixed
+            value: ''
+          meta:
+            type: mixed
+            value: '{{#1789112177328.meta#}}'
+          modelName:
+            type: mixed
+            value: '{{#env.LLM#}}'
+          nodeName:
+            type: mixed
+            value: 迭代-文档结构分析
+          workflowId:
+            type: mixed
+            value: '{{#sys.workflow_id#}}'
+          workflowRunId:
+            type: mixed
+            value: '{{#sys.workflow_run_id#}}'
+        type: tool
+      height: 88
+      id: '17941926192410'
+      parentId: '1793606331192'
+      position:
+        x: 392.7070103920987
+        y: 85
+      positionAbsolute:
+        x: 1092.4931181991367
+        y: 458.3243483688244
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        default_value:
+        - key: text
+          type: string
+          value: ''''''
+        - key: json
+          type: array[object]
+          value: '[]'
+        desc: ''
+        error_strategy: default-value
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1789712430649'
+        paramSchemas:
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 大模型返回信息
+            ja_JP: 大模型返回信息
+            pt_BR: 大模型返回信息
+            zh_Hans: 大模型返回信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: LLM_msg
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: object
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 元信息
+            ja_JP: 元信息
+            pt_BR: 元信息
+            zh_Hans: 元信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: meta
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowId
+            ja_JP: workflowId
+            pt_BR: workflowId
+            zh_Hans: workflowId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowRunId
+            ja_JP: workflowRunId
+            pt_BR: workflowRunId
+            zh_Hans: workflowRunId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowRunId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 模型名称
+            ja_JP: 模型名称
+            pt_BR: 模型名称
+            zh_Hans: 模型名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: modelName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 节点名称
+            ja_JP: 节点名称
+            pt_BR: 节点名称
+            zh_Hans: 节点名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: nodeName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: LLM_msgs
+            ja_JP: LLM_msgs
+            pt_BR: LLM_msgs
+            zh_Hans: LLM_msgs
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: LLM_msgs
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          LLM_msg: ''
+          LLM_msgs: ''
+          meta: ''
+          modelName: ''
+          nodeName: ''
+          workflowId: ''
+          workflowRunId: ''
+        plugin_id: null
+        plugin_unique_identifier: null
+        provider_icon:
+          background: '#FFEAD5'
+          content: 🤖
+        provider_id: a4235fc4-cc0f-4048-b334-e5b1573beb66
+        provider_name: FlowToken
+        provider_show_name: FlowToken
+        provider_type: workflow
+        selected: false
+        title: FlowToken (3)
+        tool_configurations: {}
+        tool_description: ''
+        tool_label: FlowToken
+        tool_name: FlowToken
+        tool_node_version: '2'
+        tool_parameters:
+          LLM_msg:
+            type: variable
+            value:
+            - '1789712430649'
+            - item
+          LLM_msgs:
+            type: mixed
+            value: ''
+          meta:
+            type: mixed
+            value: '{{#1789112177328.meta#}}'
+          modelName:
+            type: mixed
+            value: '{{#env.LLM#}}'
+          nodeName:
+            type: mixed
+            value: 迭代-审计方案文档结构检查助手
+          workflowId:
+            type: mixed
+            value: '{{#sys.workflow_id#}}'
+          workflowRunId:
+            type: mixed
+            value: '{{#sys.workflow_run_id#}}'
+        type: tool
+      height: 88
+      id: '17941926210040'
+      parentId: '1789712430649'
+      position:
+        x: 379.48552143198367
+        y: 130
+      positionAbsolute:
+        x: 1932.5464346733077
+        y: 703.9355966496338
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    viewport:
+      x: 477.9632265538505
+      y: -131.8461206467491
+      zoom: 0.8264769658085142
+  rag_pipeline_variables: []

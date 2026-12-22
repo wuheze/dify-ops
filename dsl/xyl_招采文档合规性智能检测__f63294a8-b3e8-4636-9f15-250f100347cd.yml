@@ -1,0 +1,511 @@
+app:
+  description: '1'
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: xyl_招采文档合规性智能检测
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 50
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: document-extractor
+      id: 1770362146163-source-1770363026287-target
+      source: '1770362146163'
+      sourceHandle: source
+      target: '1770363026287'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: code
+      id: 1770363026287-source-1770364380363-target
+      source: '1770363026287'
+      sourceHandle: source
+      target: '1770364380363'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1770364380363-source-1770367626904-target
+      source: '1770364380363'
+      sourceHandle: source
+      target: '1770367626904'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1770367626904-source-1770368475953-target
+      source: '1770367626904'
+      sourceHandle: source
+      target: '1770368475953'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: 1770368475953-source-1770369109641-target
+      source: '1770368475953'
+      sourceHandle: source
+      target: '1770369109641'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1770369109641'
+        sourceType: iteration-start
+        targetType: llm
+      id: 1770369109641start-source-1770369114667-target
+      source: 1770369109641start
+      sourceHandle: source
+      target: '1770369114667'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          label: 上传文件
+          max_length: 48
+          options: []
+          required: true
+          type: file
+          variable: file
+      height: 89
+      id: '1770362146163'
+      position:
+        x: 80
+        y: 282
+      positionAbsolute:
+        x: 80
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: 将文本转换成大模型识别的格式
+        is_array_file: false
+        selected: false
+        title: 文档提取器
+        type: document-extractor
+        variable_selector:
+        - '1770362146163'
+        - file
+      height: 121
+      id: '1770363026287'
+      position:
+        x: 385.3195079107728
+        y: 282
+      positionAbsolute:
+        x: 385.3195079107728
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        code: "import re\n\ndef main(text_content: str) -> dict:\n    \"\"\"\n   \
+          \ Dify 代码节点：双换行 + 标题混合切分策略\n    适用于：合同、标书、 structured 文档\n    \"\"\"\n \
+          \   \n    # --- 1. 定义正则表达式 ---\n    \n    # 标题模式：匹配常见的中英文标题格式\n    # 例如:\
+          \ 1.1.1, 第一章, 1、, (1), # Heading\n    # 解释:\n    # \\n\\s*          : 换行符后可能有空格\n\
+          \    # (?:...)        : 非捕获组，包含多种标题形式\n    # \\d+\\.\\d+       : 数字.数字 (如\
+          \ 1.1)\n    # 第[零一二三四五六七八九十百千]+章 : 第X章\n    # \\d+[、.]       : 数字顿号或点 (如\
+          \ 1、或 1.)\n    # #\\s+           : Markdown标题\n    HEADING_PATTERN = r'\\\
+          n\\s*(?:\\d+\\.\\d+|第[零一二三四五六七八九十百千]+章|\\d+[、.]|#\\s+\\S)'\n    \n    #\
+          \ 段落模式：匹配双换行（中间可以有任意空格）\n    # 解释:\n    # \\n\\s*\\n        : 最基本的两个换行\n\
+          \    # \\n\\s{3,}\\n     : 中间有大量空格的情况（也是一种视觉分段）\n    PARAGRAPH_PATTERN =\
+          \ r'\\n\\s*\\n'\n\n    # --- 2. 策略性切分 ---\n\n    # 方法：将标题替换为特殊的段落标记，统一按双换行处理\n\
+          \    # 这样做的好处是保留了标题作为新段落的开始，同时逻辑统一\n    normalized_text = re.sub(HEADING_PATTERN,\
+          \ r'\\n\\n\\g<0>', text_content)\n\n    # 统一按双换行符进行切分\n    # re.split 会根据我们的标记将文本打散\n\
+          \    raw_chunks = re.split(PARAGRAPH_PATTERN, normalized_text)\n    \n \
+          \   # --- 3. 数据清洗与过滤 ---\n    \n    cleaned_segments = []\n    for chunk\
+          \ in raw_chunks:\n        # 去除首尾空白，并将段落内部多余的换行/空格压缩为单个空格\n        # 这样可以避免段落中间因为换行符导致句子断裂\n\
+          \        clean_chunk = re.sub(r'\\s+', ' ', chunk).strip()\n        \n \
+          \       # 过滤掉空段落\n        if clean_chunk:\n            cleaned_segments.append(clean_chunk)\n\
+          \            \n    # --- 4. 输出结果 ---\n    return {\n        \"segments\"\
+          : cleaned_segments\n    }\n"
+        code_language: python3
+        desc: 文本分割器，按照双换行+标题混合切割
+        outputs:
+          segments:
+            children: null
+            type: array[string]
+        selected: false
+        title: 原始文本分段
+        type: code
+        variables:
+        - value_selector:
+          - '1770363026287'
+          - text
+          value_type: string
+          variable: text_content
+      height: 81
+      id: '1770364380363'
+      position:
+        x: 688
+        y: 282
+      positionAbsolute:
+        x: 688
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        code: "def main(segments: list) -> dict:\n    \"\"\"\n    预过滤节点：只保留包含关键词的段落\n\
+          \    \"\"\"\n    # 定义 11 条规则相关的核心关键词\n    keywords = [\n        \"营业执照\"\
+          , \"经营范围\", \"专利\", \"商标\", \"品牌\", \"原产地\", \"供应商\",\n        \"区域\", \"\
+          业绩\", \"奖项\",\n        \"保证金\", \"投标\", \"退还\", \"没收\", \"无息\", \"限额\",\
+          \ \"比例\", \"开标\", \"截止\",\n        \"商务\", \"条款\"\n    ]\n    \n    valid_segments\
+          \ = []\n    skipped_count = 0\n    \n    for seg in segments:\n        #\
+          \ 简单清洗，避免全角半角符号影响匹配\n        text_lower = seg.lower()\n        \n      \
+          \  # 检查是否包含任意一个关键词\n        # 使用 any() 函数，只要匹配到一个就保留\n        if any(keyword\
+          \ in seg for keyword in keywords):\n            valid_segments.append(seg)\n\
+          \        else:\n            skipped_count += 1\n            \n    return\
+          \ {\n    \"filtered_segments\": valid_segments \n    }\n"
+        code_language: python3
+        desc: 压缩分段，过滤不必要的检测
+        outputs:
+          filtered_segments:
+            children: null
+            type: array[string]
+        selected: false
+        title: 段落根据关键词压缩
+        type: code
+        variables:
+        - value_selector:
+          - '1770364380363'
+          - segments
+          value_type: array[string]
+          variable: segments
+      height: 81
+      id: '1770367626904'
+      position:
+        x: 960.6601797213395
+        y: 282
+      positionAbsolute:
+        x: 960.6601797213395
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        code: "def main(filtered_segments: list) -> dict:\n    \"\"\"\n    批量聚合节点：将小段落打包成大批次\n\
+          \    \"\"\"\n    MAX_TOKENS_PER_BATCH = 3000  # 设定每批的安全阈值\n    # 假设平均 1\
+          \ 个汉字约等于 1.5 Token（估算值，Dify按字符数算更保险）\n    # 这里我们按字符数粗略控制，比如 2000 字符一批\n\
+          \    CHARS_LIMIT = 2000 \n    \n    batches = []\n    current_batch = \"\
+          \"\n    \n    for seg in filtered_segments:\n        # 如果加上这一段超过了限制\n  \
+          \      if len(current_batch) + len(seg) > CHARS_LIMIT:\n            if current_batch:\n\
+          \                batches.append(current_batch)\n                current_batch\
+          \ = seg # 开始新批次\n            else:\n                # 如果单段就超限（极长段落），单独作为一批\n\
+          \                batches.append(seg)\n        else:\n            # 累加到当前批次\n\
+          \            if current_batch:\n                current_batch += \"\\n\\\
+          n---\\n\\n\" + seg # 用分隔符隔开\n            else:\n                current_batch\
+          \ = seg\n                \n    if current_batch:\n        batches.append(current_batch)\n\
+          \        \n    return {\n        \"segment_batches\": batches\n    }\n"
+        code_language: python3
+        desc: 按照token上限分段
+        outputs:
+          segment_batches:
+            children: null
+            type: array[string]
+        selected: false
+        title: token分段
+        type: code
+        variables:
+        - value_selector:
+          - '1770367626904'
+          - filtered_segments
+          value_type: array[string]
+          variable: filtered_segments
+      height: 81
+      id: '1770368475953'
+      position:
+        x: 1264.6601797213395
+        y: 282
+      positionAbsolute:
+        x: 1264.6601797213395
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: ''
+        error_handle_mode: terminated
+        height: 178
+        is_parallel: false
+        iterator_input_type: array[string]
+        iterator_selector:
+        - '1770368475953'
+        - segment_batches
+        output_selector:
+        - '1770369114667'
+        - text
+        output_type: array[string]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1770369109641start
+        title: 迭代
+        type: iteration
+        width: 388
+      height: 178
+      id: '1770369109641'
+      position:
+        x: 1635.692573095141
+        y: 282
+      positionAbsolute:
+        x: 1635.692573095141
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 388
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1770369109641start
+      parentId: '1770369109641'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 1659.692573095141
+        y: 350
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1770369109641'
+          - item
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1770369109641'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: a5082b0c-5107-4755-bee4-0831d8acb4c2
+          role: system
+          text: 'Role
+
+            你是一位采购合规审查专家。你的任务是分析提供的文本片段合集，并根据指定的11条规则检测违规项。
+
+            Context
+
+            输入文本包含多个被 “—” 分隔的段落。请对每个段落逐一进行分析，不要遗漏。
+
+            Detection Rules (11条)
+
+            限定营业执照经营范围
+
+            限定指定特定专利、商标、品牌、原产地或者供应商
+
+            限定区域、特定行业业绩或奖项
+
+            退还投标保证金时间不合规
+
+            无息退还投标保证金 (必须明确写出"无息")
+
+            以不合理理由没收投标保证金
+
+            投标保证金金额超限额 (需提取具体金额)
+
+            质量保证金超过3% (需提取具体比例)
+
+            随意设定保证金种类
+
+            开标时间与递交截止时间不一致
+
+            设置不合理商务条款
+
+            Output Requirements
+
+            请以 JSON 格式输出检测结果。输出必须是一个对象数组。
+
+            对象结构定义：
+
+            segment_content: 原始段落内容（原文引用）
+
+            violations: 数组，包含该段落触发的违规项对象。如果没有违规，数组为空。
+
+            rule_index: 规则序号 (1-11)
+
+            rule_name: 规则名称
+
+            status: 状态 (“Non-Compliant”, “Uncertain”)
+
+            content: 具体的违规内容原文片段
+
+            Example Output
+
+            [
+
+            {
+
+            “segment_content”: “投标人需具备ISO9001认证…”,
+
+            “violations”: [
+
+            {
+
+            “rule_index”: 3,
+
+            “rule_name”: “限定区域、特定行业业绩或奖项”,
+
+            “status”: “Non-Compliant”,
+
+            “content”: “需具备ISO9001认证”
+
+            }
+
+            ]
+
+            },
+
+            {
+
+            “segment_content”: “本项目投标保证金为10万元…”,
+
+            “violations”: []
+
+            }
+
+            ]'
+        selected: true
+        title: LLM
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 95
+      id: '1770369114667'
+      parentId: '1770369109641'
+      position:
+        x: 128
+        y: 68
+      positionAbsolute:
+        x: 1763.692573095141
+        y: 350
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+      zIndex: 1002
+    viewport:
+      x: -276.82033183482554
+      y: 76.35765416160757
+      zoom: 0.6597539553864472
+  rag_pipeline_variables: []

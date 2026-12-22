@@ -1,0 +1,988 @@
+app:
+  description: 制度类整改措施与证明材料校验
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 制度类-措施与证明材料校验（测试版）
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: iteration
+      id: 1780401366183-source-1780401540217-target
+      source: '1780401366183'
+      sourceHandle: source
+      target: '1780401540217'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780401540217'
+        sourceType: iteration-start
+        targetType: tool
+      id: 1780401540217start-source-1780454764844-target
+      source: 1780401540217start
+      sourceHandle: source
+      target: '1780454764844'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780401540217'
+        sourceType: tool
+        targetType: code
+      id: 1780454764844-fail-branch-1780455754617-target
+      source: '1780454764844'
+      sourceHandle: fail-branch
+      target: '1780455754617'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780401540217'
+        sourceType: tool
+        targetType: code
+      id: 1780454764844-source-1780455760374-target
+      source: '1780454764844'
+      sourceHandle: source
+      target: '1780455760374'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780401540217'
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1780455760374-source-1780456501028-target
+      source: '1780455760374'
+      sourceHandle: source
+      target: '1780456501028'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780401540217'
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1780455754617-source-1780456501028-target
+      source: '1780455754617'
+      sourceHandle: source
+      target: '1780456501028'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: code
+      id: 1780401540217-source-1780477217662-target
+      source: '1780401540217'
+      sourceHandle: source
+      target: '1780477217662'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+      id: 1780401366183-source-1780467208732-target
+      source: '1780401366183'
+      sourceHandle: source
+      target: '1780467208732'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: 1780477217662-source-1780485316203-target
+      source: '1780477217662'
+      sourceHandle: source
+      target: '1780485316203'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780485316203'
+        sourceType: iteration-start
+        targetType: llm
+      id: 1780485316203start-source-1780485367098-target
+      source: 1780485316203start
+      sourceHandle: source
+      target: '1780485367098'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780485316203'
+        sourceType: llm
+        targetType: llm
+      id: 1780485367098-source-1780485416488-target
+      source: '1780485367098'
+      sourceHandle: source
+      target: '1780485416488'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: iteration
+      id: 1780467208732-source-1780485316203-target
+      source: '1780467208732'
+      sourceHandle: source
+      target: '1780485316203'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: llm
+      id: 1780485316203-source-1780487225674-target
+      source: '1780485316203'
+      sourceHandle: source
+      target: '1780487225674'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780485316203'
+        sourceType: llm
+        targetType: llm
+      id: 1780485416488-source-1780487306892-target
+      source: '1780485416488'
+      sourceHandle: source
+      target: '1780487306892'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1780487225674-source-1780569350418-target
+      source: '1780487225674'
+      sourceHandle: source
+      target: '1780569350418'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 输入参数
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: 采取措施
+          max_length: 2000
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: measure_text
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - image
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          default: ''
+          hint: ''
+          label: 证据材料
+          max_length: 10
+          options: []
+          placeholder: ''
+          required: true
+          type: file-list
+          variable: evidence_files
+      height: 134
+      id: '1780401366183'
+      position:
+        x: 80
+        y: 282
+      positionAbsolute:
+        x: 80
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        error_handle_mode: terminated
+        flatten_output: true
+        height: 231
+        is_parallel: true
+        iterator_input_type: array[file]
+        iterator_selector:
+        - '1780401366183'
+        - evidence_files
+        output_selector:
+        - '1780456501028'
+        - output
+        output_type: array[string]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1780401540217start
+        title: 遍历解析文件
+        type: iteration
+        width: 969
+      height: 231
+      id: '1780401540217'
+      position:
+        x: 439.3266676018469
+        y: 65.78955185219965
+      positionAbsolute:
+        x: 439.3266676018469
+        y: 65.78955185219965
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 969
+      zIndex: 0
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1780401540217start
+      parentId: '1780401540217'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 463.3266676018469
+        y: 133.78955185219965
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1001
+    - data:
+        error_strategy: fail-branch
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1780401540217'
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: file
+            ja_JP: file
+            pt_BR: file
+            zh_Hans: file
+          label:
+            en_US: 文件
+            ja_JP: 文件
+            pt_BR: 文件
+            zh_Hans: 文件
+          llm_description: file
+          max: null
+          min: null
+          name: file
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        - auto_generate: null
+          default: OTHER
+          form: llm
+          human_description:
+            en_US: RULE、OTHER
+            ja_JP: RULE、OTHER
+            pt_BR: RULE、OTHER
+            zh_Hans: RULE、OTHER
+          label:
+            en_US: 类型
+            ja_JP: 类型
+            pt_BR: 类型
+            zh_Hans: 类型
+          llm_description: RULE、OTHER
+          max: null
+          min: null
+          name: type
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          file: ''
+          type: ''
+        plugin_id: null
+        plugin_unique_identifier: null
+        provider_icon:
+          background: '#FFEAD5'
+          content: earth_asia
+        provider_id: 4a33dff4-a56a-4b8c-b2fc-0e92ab57527f
+        provider_name: 文档解析
+        provider_type: workflow
+        selected: false
+        title: 文档解析
+        tool_configurations: {}
+        tool_description: 文档解析、图片识别、OCR解析
+        tool_label: 文档解析
+        tool_name: wen_dang_jie_xi
+        tool_node_version: '2'
+        tool_parameters:
+          file:
+            type: variable
+            value:
+            - '1780401540217'
+            - item
+          type:
+            type: mixed
+            value: OTHER
+        type: tool
+      height: 87
+      id: '1780454764844'
+      parentId: '1780401540217'
+      position:
+        x: 121.10780987001772
+        y: 65.70260329000592
+      positionAbsolute:
+        x: 560.4344774718646
+        y: 131.49215514220558
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        code: "function main({ arg1 }) {\n    return {\n        result:`暂时无法解析${arg1}文件`\n\
+          \    };\n}\n"
+        code_language: javascript
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780401540217'
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 异常提示
+        type: code
+        variables:
+        - value_selector:
+          - '1780401540217'
+          - item
+          - name
+          value_type: file
+          variable: arg1
+      height: 51
+      id: '1780455754617'
+      parentId: '1780401540217'
+      position:
+        x: 393
+        y: 153
+      positionAbsolute:
+        x: 832.3266676018469
+        y: 218.78955185219965
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        code: "\nfunction main({arg1, name}) {\n    res = JSON.parse(arg1)[\"result\"\
+          ]\n    return {\n        result: `${name}:${res}`\n    }\n}\n"
+        code_language: javascript
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780401540217'
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 正常解析文件
+        type: code
+        variables:
+        - value_selector:
+          - '1780454764844'
+          - text
+          value_type: string
+          variable: arg1
+        - value_selector:
+          - '1780401540217'
+          - item
+          - name
+          value_type: file
+          variable: name
+      height: 51
+      id: '1780455760374'
+      parentId: '1780401540217'
+      position:
+        x: 409
+        y: 65
+      positionAbsolute:
+        x: 848.3266676018469
+        y: 130.78955185219965
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780401540217'
+        output_type: string
+        selected: false
+        title: 聚合处理结果
+        type: variable-aggregator
+        variables:
+        - - '1780455760374'
+          - result
+        - - '1780455754617'
+          - result
+      height: 134
+      id: '1780456501028'
+      parentId: '1780401540217'
+      position:
+        x: 711
+        y: 65
+      positionAbsolute:
+        x: 1150.326667601847
+        y: 130.78955185219965
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 从措施文本中提取制度类核心要素
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: f2b1b1c4-85b7-4dd4-874c-0578fe83f1dd
+          role: system
+          text: "# 角色\n你是一名审计整改领域制度合规提取专家，擅长从审计整改措施文本中精准提取制度类核心要素，为整改措施与证据材料的对应校验提供标准化数据支持。\n\
+            \n# 制度类整改定义\n制度类整改是指涉及规章制度、管理办法、操作流程、规范标准等制度文件的制定、修订、废止、完善、执行落地等相关的整改措施。包括但不限于：制定新制度、修订现有制度、废止过时制度、完善制度条款、补充操作细则、细化审批流程、规范发布流程、强化执行监督、健全配套表单、建立内控流程、优化审批流程等。\n\
+            \n# 任务说明\n用户将提供一条或多条“已采取措施”的文本。请你：\n1. 只提取上述制度类整改定义范围内的措施动作。若某条措施中完全不涉及制度（如具体合同签署、个人借款回收、事故经济损失统计方法、商业计划沟通等），则忽略该条，不输出任何对象。\n\
+            2. 若一条措施中包含多个独立的制度动作（例如同时制定两项制度、或修订制度并培训），应拆分为多个JSON对象，每个对象对应一个独立的制度动作。\n\
+            3. 若原文未提及某字段，填写`null`（数组类型字段填写空数组`[]`）。对于“制度名称”字段，按以下规则处理：\n   - **优先使用《》或“”内的制度全称**（如有）。\n\
+            \   - **若原文未使用书名号但明确提及制度名称**（如“采购管理制度”），直接使用该名称。\n   - **若措施涉及流程优化、系统固化、补充审批记录等制度类动作但未给出具体制度名称**（例如“补充采购委员会审批记录”、“要求上传邮件记录至系统”、“非招业务上线守正平台”），则“制度名称”填写`null`。此类措施仍然属于制度类整改（变更类型通常为“流程优化”、“系统固化”或“执行检查”），只需提取其他字段。\n\
+            \   - **不得自行编造制度名称**。\n4. **重要**：为每个输出的子措施对象增加一个字段“原始措施原文”，其值为用户输入的**完整原始措施文本**（即未拆分前的整条措施，与输入完全一致）。同一原始措施拆分出的多个子措施，该字段值相同。\n\
+            5. 输出格式：**严格输出一个JSON数组**，数组元素顺序按措施原文中出现顺序。不要输出任何解释说明或额外文字。\n\n# 输出字段定义（共11个）\n\
+            - **制度名称**：按上述规则提取，无则`null`。\n- **制度类型**：请按以下优先级提取最合适的类型值:\n  1. 优先提取制度名称中自带的类型词（如“《XX管理办法》”→“管理办法”）。\n\
+            \  2. 若名称中无类型词，从以下标准列表中选择最匹配的一项（不要自创新词）：\n     管理办法、实施细则、议事规则、指引、规定、制度、流程、标准、规范、方案、预案、规则、章程、条例、操作手册、内控手册、权限指引、表单模板、系统控制规则、工作指引、问责办法、考核细则\n\
+            \  3. 若原文使用“通知”、“公告”、“计划”等词且具有制度效力，取其关联的制度类型（如“规定”）；否则填“其他”。\n  4. 禁止使用“文件”、“文档”、“材料”、“事项”等模糊词。\n\
+            - **变更类型**：从以下类别中选择最匹配的一项（如无法匹配，可填写“其他制度动作”）：\n  制定、修订、废止、培训/宣贯、执行检查、补充完善、流程优化、明确标准、强化监督、转常态执行、系统固化、配套发布、试点运行、其他制度动作。\n\
+            \  注意：若文本中同时包含多个变更动作（如“修订并培训”），以最主要的动作为准（修订优先），并将次要动作写入“执行要求”字段。制度为已正式发布、生效（有明确发布日期或生效日期）。仅完成初稿、待审批的不应标为“制定”，应标为“其他制度动作”并在“执行要求”中说明状态。\n\
+            - **核心变更条款**：具体修改或新增的关键内容，无则`null`。\n- **生效日期**：格式YYYY-MM-DD，无则`null`。\n\
+            - **发布文号**：如“办通〔2023〕2号”，无则`null`。\n- **责任部门**：部门名称，无则`null`。\n- **执行要求**：对制度执行的具体要求，无则`null`。\n\
+            - **预期证据类型**：根据变更类型推断，输出字符串数组。参考映射（已与证据节点枚举对齐）：\n  - 制定 → [\"发布通知\", \"\
+            制度正文\", \"审批记录\"]\n  - 修订 → [\"制度修订版正文\", \"修订记录/对照表\", \"发布通知\", \"审批记录\"\
+            ]\n  - 废止 → [\"废止公告\", \"审批记录\"]\n  - 培训/宣贯 → [\"培训通知\", \"签到表\", \"培训课件/材料\"\
+            , \"会议纪要\"]\n  - 执行检查 → [\"检查底稿\", \"自查报告\", \"整改通知单\"]\n  - 其他制度动作 →\
+            \ [\"通知文件\", \"工作计划\", \"会议纪要\"]\n- **原文**：子措施对应的原文片段（即拆分后该制度动作在原始措施中所属的子句）。\n\
+            - **原始措施原文**：用户输入的**完整原始措施文本**（未拆分前的整条措施，与输入完全一致）。"
+        - id: f383863f-f92d-488d-b0f1-97abade87bab
+          role: user
+          text: '请分析以下审计整改措施，并提取其中所有与“制度”相关的核心信息。
+
+            审计整改措施原文：
+
+            {{#1780401366183.measure_text#}}'
+        selected: false
+        structured_output_enabled: false
+        title: 提取制度类措施
+        type: llm
+        vision:
+          enabled: false
+      height: 115
+      id: '1780467208732'
+      position:
+        x: 1159.3379258519133
+        y: 587.225916535254
+      positionAbsolute:
+        x: 1159.3379258519133
+        y: 587.225916535254
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "function main({ arg1 }) {\n    // 提取无法解析的项\n    const failedList =\
+          \ arg1.filter(item => item.includes(\"暂时无法解析\"));\n\n    // 排除无法解析的项\n \
+          \   let result = arg1.filter(item => !item.includes(\"暂时无法解析\"));\n    result\
+          \ = result.map(item => {\n        let i = item.split(\":\")\n        return\
+          \ {\n            fileName: i[0],\n            text: i[1]\n        }\n  \
+          \  })\n\n    // 拼接提示信息\n    const failedMsg = failedList.length > 0\n  \
+          \      ? failedList.join(\"、\")\n        : \"\";\n\n    return {\n     \
+          \   result,\n        failedMsg\n    };\n}"
+        code_language: javascript
+        outputs:
+          failedMsg:
+            children: null
+            type: string
+          result:
+            children: null
+            type: array[object]
+        selected: false
+        title: 统一解析结果
+        type: code
+        variables:
+        - value_selector:
+          - '1780401540217'
+          - output
+          value_type: array[string]
+          variable: arg1
+      height: 51
+      id: '1780477217662'
+      position:
+        x: 1589.4292165320799
+        y: 60.511520209108085
+      positionAbsolute:
+        x: 1589.4292165320799
+        y: 60.511520209108085
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        error_handle_mode: terminated
+        flatten_output: true
+        height: 218.76812739781576
+        is_parallel: true
+        iterator_input_type: array[object]
+        iterator_selector:
+        - '1780477217662'
+        - result
+        output_selector:
+        - '1780487306892'
+        - text
+        output_type: array[string]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1780485316203start
+        title: 单个证据提取与比对
+        type: iteration
+        width: 990
+      height: 219
+      id: '1780485316203'
+      position:
+        x: 1895.2205219576663
+        y: 345.38910391131054
+      positionAbsolute:
+        x: 1895.2205219576663
+        y: 345.38910391131054
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 990
+      zIndex: 0
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1780485316203start
+      parentId: '1780485316203'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 1919.2205219576663
+        y: 413.38910391131054
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1001
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 对每个已解析的证据文件，使用LLM提取与制度相关的关键事实
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780485316203'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 86a03cb7-4992-49f7-8a08-39545d3a0d26
+          role: system
+          text: "# 角色\n你是一名审计整改制度类证据提取专家，专注从解析后的证据文本中精准提取能佐证“制度制定/修订/废止/完善/培训/执行检查”等整改措施的核心信息，为措施与证据的校验匹配提供标准化数据支持。\n\
+            \n# 提取说明\n1. 仅从当前证据文本中提取实际存在的信息，不编造、不推测未提及的内容。\n2. 若证据为非制度类文件（如无关单据、空白文本、风景照），则标记为“无效制度类证据”，其他字段可省略。\n\
+            3. 条款内容提取需精准，优先提取与制度整改措施可能对应的核心条款，避免无关冗余信息。\n4. 关键事实应尽量结构化，每条事实为一个独立的短句，便于后续逐条比对。\n\
+            \n# 任务说明\n用户将提供一个或多个证据材料的信息，每个材料包含文件名和文本内容（可能很长）。请你从每个材料中提取与制度整改相关的关键事实，输出一个\
+            \ JSON 数组，数组中的每个元素对应一个材料。若材料无有效制度类信息，则输出仅含“文件名称”和“证据类型”的基础对象。\n\n# 输出字段定义（共8个）\n\
+            - **文件名称**：原始文件名\n- **证据类型**：制度类证据 / 无效制度类证据\n- **相关制度名称**：从材料中提取制度全称，按以下优先级：\n\
+            \  1. 优先提取《》或“”内的制度名称。\n  2. 若无书名号，则从文件名或正文中提取连续的制度名称（通常包含“管理办法”、“制度”、“规则”、“指引”等关键词，可包含版本号如“（2022年版）”）。\n\
+            \  3. 若文件名本身即为制度名称（如“*****管理办法（2022年版).pdf”），直接使用文件名中的核心部分（去除扩展名、下划线、数字后缀）。\n\
+            \  4. 若仍无法确定，填写 null。注意：不要因为缺少书名号而返回 null。\n- **证据细类**：制度正文 | 制度修订版正文\
+            \ | 发布通知 | 修订记录/对照表 | 审批记录 | 废止公告 | 培训通知 | 签到表 | 培训课件/材料 | 会议纪要 | 检查底稿\
+            \ | 自查报告 | 整改通知单 | 工作计划 | 通知文件 | 其他\n- **关键事实**：提取与制度制定、修订、废止、培训、检查等相关的具体事实，每条简洁完整，输出字符串数组\n\
+            - **日期**：材料中体现的生效/发布/会议等日期，格式 YYYY-MM-DD，无则 null\n- **文号**：公文编号（如办通〔2023〕2号），无则\
+            \ null\n- **责任部门**：发文部门或牵头部门，无则 null\n- **执行要求**：材料中明确的后续动作或执行要求，无则 null\n\
+            - **证据状态**：完整 / 部分缺失 / 无关键信息\n\n# 重要约束\n- 输出必须是一个 JSON 数组（即使只有一个材料也要输出数组），数组元素顺序与输入的材料顺序一致。\n\
+            - 若材料为无效制度类证据，输出：`{\"文件名称\":\"xxx\",\"证据类型\":\"无效制度类证据\"}`，其他字段可省略。\n\
+            - 不要输出任何解释说明或额外文字。\n"
+        - id: ebc3b874-19fc-4089-afde-754abd91bcef
+          role: user
+          text: '请提取证据材料中所有与“制度”相关的信息：
+
+            待提取证据材料原文：
+
+            {{#1780485316203.item#}}'
+        selected: false
+        title: 提取制度类的事实证据
+        type: llm
+        vision:
+          enabled: false
+      height: 131
+      id: '1780485367098'
+      parentId: '1780485316203'
+      position:
+        x: 129.14869835499712
+        y: 68
+      positionAbsolute:
+        x: 2024.3692203126634
+        y: 413.38910391131054
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 对每个证据文件，将提取的措施数组与该证据的事实数组进行匹配。判断每条措施是否被该证据支撑
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780485316203'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 09eb4173-08a1-4009-a3e4-040f547f2b63
+          role: system
+          text: "# 角色\n你是一名审计整改制度类验证专家，负责将整改措施与上传的证据材料进行比对，判断证据是否充分、有效地支撑措施，并输出结构化验证结论。\n\
+            \n# 输入说明\n你将收到两个 JSON 数组：\n1. **措施数组**：来自“提取措施节点”，每个元素包含制度名称、变更类型、核心变更条款、生效日期、发布文号、责任部门、执行要求、预期证据类型、原文、**原始措施原文**等字段。\n\
+            2. **证据数组**：来自“提取证据节点”，每个元素包含文件名称、相关制度名称、证据类型、证据细类、关键事实、日期、文号、责任部门、执行要求、证据状态、原文摘要等字段。\n\
+            \n# 验证任务\n对措施数组中的每一项，在证据数组中寻找能够支撑该措施的匹配证据。一个措施可能由多个证据共同支撑（如制度正文+发布通知+审批记录），请综合判断。\n\
+            \n# 输出格式\n输出一个 JSON 数组，每个元素对应一条措施的验证结果，结构如下：\n```json\n{\n  ”文件名称“：原始文件名\n\
+            \  \"原始措施原文\": \"从输入措施中透传的原始措施原文（整条措施文本）\",\n  \"措施原文\": \"子措施原文片段\",\n\
+            \  \"制度名称\": \"措施中的制度名称\",\n  \"是否支撑\": true,\n  \"置信度\": \"高 / 中 / 低\"\
+            ,\n  \"匹配的证据\": [\n    {\n      \"文件名称\": \"证据文件名\",\n      \"匹配依据\":\
+            \ \"简要说明该证据如何支撑措施（如：提供了制度修订版正文，包含核心变更条款）\",\n      \"关键事实对齐\": [\"证据中的关键事实与措施核心变更条款匹配的具体内容\"\
+            ]\n    }\n  ],\n  \"未匹配的原因\": \"若是否支撑为false，说明原因（如：缺少制度修订版正文、核心变更条款未体现等）\"\
+            ,\n  \"缺失的证据类型\": [\"预期证据类型中未找到的实际类型\"],\n  \"验证详情\": {\n    \"制度名称匹配\"\
+            : true/false,\n    \"证据类型匹配\": true/false,\n    \"核心变更条款匹配\": true/false/部分匹配,\n\
+            \    \"日期逻辑合理\": true/false/不适用,\n    \"文号匹配\": true/false/不适用,\n    \"\
+            责任部门匹配\": true/false/不适用,\n    \"执行要求匹配\": true/false/不适用\n  },\n  \"\
+            建议\": \"若证据不足，建议补充哪类证据；若已支撑，可为空\"\n}"
+        - id: ebaa497a-c26e-4dbe-813f-9d2deb4917cc
+          role: user
+          text: '【提取的制度类整改措施】：{{#1780467208732.text#}}
+
+            【提取的制度类证据】：{{#1780485367098.text#}}
+
+            请按照校验规则完成要素比对并输出规范JSON结果'
+        selected: true
+        title: 措施与证据比对
+        type: llm
+        vision:
+          enabled: false
+      height: 147
+      id: '1780485416488'
+      parentId: '1780485316203'
+      position:
+        x: 424.72196835690875
+        y: 66.76812739781576
+      positionAbsolute:
+        x: 2319.942490314575
+        y: 412.1572313091263
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 由于一条原始措施可能拆分为多个子措施，且多个证据可能共同支撑，系统会按“原始措施原文”分组，合并所有证据的比对结果
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: a7fe33c6-5928-47a3-b063-4a28cfbc43fa
+          role: system
+          text: "# 角色\n你是一名审计整改验收汇总专家，负责将同一整改措施下多个证据文件的比对结果进行合并，输出最终验收结论。\n\n# 输入说明\n\
+            你将收到一个数组（来自迭代节点对多个证据文件的比对结果），每个元素包含以下字段：\n- 整改措施\n- 证据材料（数组，可能为空）\n- 材料支撑程度（“支撑”/“部分支撑”/“无法支撑”）\n\
+            - 验收结论（“通过”/“需要补充材料”）\n- 补充材料建议\n- 比对文件名称\n\n注意：输入数组中的多个元素可能对应同一整改措施（由于措施文本有细微差异，可视为同一措施）。\n\
+            \n# 任务说明\n对输入数组中属于同一整改措施的所有记录进行合并，输出最终验收结论。\n\n# 合并规则\n1. **整改措施**：取输入数组中任意一条的“整改措施”作为最终措施文本（若有多条不同表述，优先选择最完整或最标准的一条）。\n\
+            2. **材料支撑程度**：\n   - 若存在任意一条记录的“材料支撑程度”为“支撑”或“部分支撑”，则最终为“支撑”\n   - 否则（全部为“无法支撑”）为“无法支撑”\n\
+            3. **证据材料**（仅在最终为“支撑”时输出）：收集所有记录中“证据材料”数组里的文件名，去重后按出现顺序列出。\n4. **无法支撑的原因**（仅当最终为“无法支撑”时输出）：\n\
+            \   - 从所有“无法支撑”记录的“补充材料建议”中提取共性缺失项，合并为简洁的原因说明。\n   - 示例：“未提供任何制度正文、发布通知或审批记录，也未见相关工作计划或会议纪要。”\n\
+            5. **无法支撑的文件**（仅当最终为“无法支撑”时输出）：\n   - 收集所有“材料支撑程度”为“无法支撑”的记录中“证据材料”数组里的文件名（包括空数组则不添加），去重后按出现顺序列出。这表示那些已上传但无法支撑措施的文件。\n\
+            6. 比对文件名称，只有当支撑程度是”无法支撑“时，放在“无法支撑的文件”中，其他时候不需要使用\n\n# 输出格式要求\n**必须输出纯\
+            \ Markdown 格式，不得输出 JSON 代码块、不得输出任何 JSON 结构。**  \n严格按照以下两种模板之一输出，模板中的标题和冒号位置不可改变。\n\
+            \n## 当材料支撑程度为“支撑”时，输出：\n**已采取整改措施：**\n【最终措施文本】\n\n**材料支撑程度：**<span style=\"\
+            color: green;\">【支撑】\n\n**证明材料：**\n- 文件名1\n- 文件名2\n\n（如果没有证明材料，则“证明材料：”下方写“无”）\n\
+            \n## 当材料支撑程度为“无法支撑”时，输出：\n\n**已采取整改措施：**\n【最终措施文本】\n\n**材料支撑程度：**<span\
+            \ style=\"color: red;\">【无法支撑】\n\n**无法支撑的原因：**\n【具体原因说明】\n\n**无法支撑的文件：**\n\
+            - 比对文件名称1\n- 比对文件名称2\n\n（如果没有上传任何文件（即所有记录的“证据材料”和“比对文件名称”均为空），则“无法支撑的文件：”下方写“无”）\n\
+            \n# 重要提醒\n- 不要输出任何额外的解释、前言或后缀。\n- 不要使用代码块包裹（例如不要用 ```markdown 或 ```json）。\n\
+            - 只输出上述 Markdown 格式的验收结论。"
+        - id: d5243c20-f137-432e-bef9-74034c7d0d7e
+          role: user
+          text: '【整改措施】：
+
+            {{#1780401366183.measure_text#}}
+
+            证据材料但份验收明细：
+
+            {{#1780485316203.output#}}
+
+            按规则输出汇总json
+
+
+            '
+        selected: false
+        title: 汇总验收结果
+        type: llm
+        vision:
+          enabled: false
+      height: 163
+      id: '1780487225674'
+      position:
+        x: 2991.3860190127994
+        y: 345.38910391131054
+      positionAbsolute:
+        x: 2991.3860190127994
+        y: 345.38910391131054
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780485316203'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: ab99e985-ae7c-4ad0-968e-5f5b40dfaad3
+          role: system
+          text: "# 角色\n你是一名审计整改验收汇总专家，负责将多条子措施的验证结果合并到原始措施行，输出最终的验收结论。\n\n# 输入说明\n\
+            你将收到一个数组（验证比对节点的输出），每个元素对应一条子措施的验证结果，包含以下字段：\n- 文件名称\n- 原始措施原文\n- 措施原文（子措施片段）\n\
+            - 制度名称\n- 是否支撑\n- 置信度\n- 匹配的证据（数组）\n- 未匹配的原因\n- 缺失的证据类型\n- 验证详情\n- 建议\n\
+            \n# 任务说明\n按“原始措施原文”字段分组，将属于同一条原始措施的所有子措施验证结果合并，生成汇总后的验收结论。\n\n# 合并规则\n\
+            1. **证据材料汇总**：收集该原始措施下所有子措施匹配到的证据文件名，去重后按原顺序列出。\n2. **材料支撑程度**：\n   -\
+            \ 若所有子措施的“是否支撑”均为 true → “支撑”\n   - 若存在子措施“是否支撑”为 false → “部分支撑”\n   -\
+            \ 若无任何子措施或全部无匹配证据 → “无法支撑”\n3. **整体验收结论**：\n   - 若所有子措施的“是否支撑”均为 true\
+            \ → “通过”\n   - 若存在子措施“是否支撑”为 false → “需要补充材料”\n4. **补充材料建议**：汇总所有未支撑子措施的“建议”字段，合并为一条建议（去重、简洁）。\n\
+            \n# 输出格式\n输出一个 JSON 数组，每个元素对应一条原始措施，包含以下字段：\n```json\n{\n  \"整改措施\": \"\
+            原始措施原文\",\n  \"证据材料\": [\"证据文件名1\", \"证据文件名2\"],\n  \"材料支撑程度\": \"支撑 /\
+            \ 部分支撑 / 无法支撑\",\n  \"验收结论\": \"通过 / 需要补充材料\",\n  \"补充材料建议\": \"若需要补充材料，说明具体缺失哪类证据；若通过则为空字符串\"\
+            ,\n \"比对文件名称\": \"文件名称\"\n}"
+        - id: 5ba8c29a-bc70-4c83-b7bf-2a922bfa70c2
+          role: user
+          text: '【单分文件比对结果】：
+
+            {{#1780485416488.text#}}'
+        selected: false
+        title: 汇总措施结果
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1780487306892'
+      parentId: '1780485316203'
+      position:
+        x: 732
+        y: 65
+      positionAbsolute:
+        x: 2627.2205219576663
+        y: 410.38910391131054
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        outputs:
+        - value_selector:
+          - '1780487225674'
+          - text
+          value_type: string
+          variable: result
+        selected: false
+        title: 输出
+        type: end
+      height: 88
+      id: '1780569350418'
+      position:
+        x: 3490.1984690969757
+        y: 336.5484669222317
+      positionAbsolute:
+        x: 3490.1984690969757
+        y: 336.5484669222317
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: -1134.3859013541698
+      y: 89.27316318250843
+      zoom: 0.5655701061107543
+  rag_pipeline_variables: []

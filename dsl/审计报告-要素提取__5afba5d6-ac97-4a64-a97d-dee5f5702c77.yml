@@ -1,0 +1,3138 @@
+app:
+  description: 统一提取审计报告元数据、章节结构、审计发现、附件索引、整改建议、证据引用、法规制度引用、履职情况及指标事实，供各专项核查工作流复用。
+  icon: 🧩
+  icon_background: '#E0F2FE'
+  icon_type: emoji
+  mode: workflow
+  name: 审计报告-要素提取
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables:
+  - description: ''
+    id: c1da5506-ffc2-496c-bf35-fc562afce073
+    name: LLM
+    selector:
+    - env
+    - LLM
+    value: DeepSeek-V4-Flash-0731
+    value_type: string
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: tool
+      id: 5100000000001-source-5100000000002-target
+      source: '5100000000001'
+      sourceHandle: source
+      target: '5100000000002'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 5100000000002-source-5100000000003-target
+      source: '5100000000002'
+      sourceHandle: source
+      target: '5100000000003'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '5100000000004'
+        sourceType: llm
+        targetType: code
+      id: 17931866400640-source-17931867171420-target
+      source: '17931866400640'
+      sourceHandle: source
+      target: '17931867171420'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 5100000000003-source-17931957993320-target
+      source: '5100000000003'
+      sourceHandle: source
+      target: '17931957993320'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 17931957993320-source-1793195824235-target
+      source: '17931957993320'
+      sourceHandle: source
+      target: '1793195824235'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: 1793195824235-source-5100000000004-target
+      source: '1793195824235'
+      sourceHandle: source
+      target: '5100000000004'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1793196928355-source-1793189836004-target
+      source: '1793196928355'
+      sourceHandle: source
+      target: '1793189836004'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '5100000000004'
+        sourceType: iteration-start
+        targetType: llm
+      id: 5100000000004start-source-17931866400640-target
+      source: 5100000000004start
+      sourceHandle: source
+      target: '17931866400640'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '5100000000004'
+        sourceType: iteration-start
+        targetType: llm
+      id: 5100000000004start-source-1793189279202-target
+      source: 5100000000004start
+      sourceHandle: source
+      target: '1793189279202'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '5100000000004'
+        sourceType: iteration-start
+        targetType: llm
+      id: 5100000000004start-source-17931961863990-target
+      source: 5100000000004start
+      sourceHandle: source
+      target: '17931961863990'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '5100000000004'
+        sourceType: code
+        targetType: code
+      id: 17931867171420-source-1793198912360-target
+      source: '17931867171420'
+      sourceHandle: source
+      target: '1793198912360'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '5100000000004'
+        sourceType: llm
+        targetType: code
+      id: 1793189279202-source-1793198912360-target
+      source: '1793189279202'
+      sourceHandle: source
+      target: '1793198912360'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '5100000000004'
+        sourceType: llm
+        targetType: code
+      id: 17931961863990-source-1793198912360-target
+      source: '17931961863990'
+      sourceHandle: source
+      target: '1793198912360'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: code
+      id: 5100000000004-source-1793199058426-target
+      source: '5100000000004'
+      sourceHandle: source
+      target: '1793199058426'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1793199058426-source-17931977934290-target
+      source: '1793199058426'
+      sourceHandle: source
+      target: '17931977934290'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1793199058426-source-1793196928355-target
+      source: '1793199058426'
+      sourceHandle: source
+      target: '1793196928355'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1793199058426-source-1793189757265-target
+      source: '1793199058426'
+      sourceHandle: source
+      target: '1793189757265'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1793189757265-source-1793189836004-target
+      source: '1793189757265'
+      sourceHandle: source
+      target: '1793189836004'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1793189836004-source-1793189821219-target
+      source: '1793189836004'
+      sourceHandle: source
+      target: '1793189821219'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 17931977934290-source-1793189821219-target
+      source: '17931977934290'
+      sourceHandle: source
+      target: '1793189821219'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: tool
+      id: 17931957993320-source-17942091477660-target
+      source: '17931957993320'
+      sourceHandle: source
+      target: '17942091477660'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '5100000000004'
+        sourceType: llm
+        targetType: tool
+      id: 17931866400640-source-17942094924410-target
+      source: '17931866400640'
+      sourceHandle: source
+      target: '17942094924410'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '5100000000004'
+        sourceType: llm
+        targetType: tool
+      id: 1793189279202-source-17942094928430-target
+      source: '1793189279202'
+      sourceHandle: source
+      target: '17942094928430'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '5100000000004'
+        sourceType: llm
+        targetType: tool
+      id: 17931961863990-source-17942094930720-target
+      source: '17931961863990'
+      sourceHandle: source
+      target: '17942094930720'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: tool
+      id: 1793196928355-source-17942096208910-target
+      source: '1793196928355'
+      sourceHandle: source
+      target: '17942096208910'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: tool
+      id: 1793189757265-source-17942096202110-target
+      source: '1793189757265'
+      sourceHandle: source
+      target: '17942096202110'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          default: ''
+          hide: false
+          hint: 上传 Word/PDF 等审计报告；输出可供其他专项核查工作流复用。
+          label: 审计报告
+          options: []
+          placeholder: ''
+          required: true
+          type: file
+          variable: file_BaoGao
+        - default: ''
+          hint: ''
+          label: logId
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: logId
+        - default: ''
+          hint: ''
+          label: meta
+          options: []
+          placeholder: ''
+          required: false
+          type: paragraph
+          variable: meta
+      height: 161
+      id: '5100000000001'
+      position:
+        x: 64.28571428571433
+        y: 319
+      positionAbsolute:
+        x: 64.28571428571433
+        y: 319
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        is_team_authorization: true
+        paramSchemas: []
+        params:
+          file: ''
+        plugin_id: null
+        plugin_unique_identifier: null
+        provider_icon:
+          background: '#FFEAD5'
+          content: grinning
+        provider_id: bde475dc-57c8-4e8c-82cf-ba0802750402
+        provider_name: new-文档解析
+        provider_show_name: new-文档解析
+        provider_type: workflow
+        selected: false
+        title: 文档解析-审计报告
+        tool_configurations: {}
+        tool_description: ''
+        tool_label: new-文档解析
+        tool_name: wendangjiexi
+        tool_node_version: '2'
+        tool_parameters:
+          file:
+            type: variable
+            value:
+            - '5100000000001'
+            - file_BaoGao
+          meta:
+            type: mixed
+            value: '{{#5100000000001.meta#}}'
+        type: tool
+      height: 52
+      id: '5100000000002'
+      position:
+        x: 340
+        y: 340
+      positionAbsolute:
+        x: 340
+        y: 340
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "\nfunction main({ text }) {\n    const MAX_LENGTH = 10000;\n    let\
+          \ t = (typeof text === 'string') ? text : String(text ?? '');\n    try {\n\
+          \        const p = JSON.parse(t);\n        if (p && typeof p === 'object')\
+          \ t = p.result ?? p.text ?? p.content ?? p.data ?? t;\n    } catch (e) {}\n\
+          \    if (typeof t !== 'string') t = String(t);\n    t = t.replace(/\\r\\\
+          n/g, '\\n').replace(/\\r/g, '\\n')\n         .replace(/[ \\t]+/g, ' ').replace(/\\\
+          n{2,}/g, '\\n').trim();\n    if (!t) return { result: [], number: 0,res0:''\
+          \ };\n    const paras = t.split(/\\n+/).filter(Boolean);\n    const chunks\
+          \ = []; let cur = '';\n    for (const p of paras) {\n        if (p.length\
+          \ > MAX_LENGTH) {\n            if (cur) { chunks.push(cur); cur = ''; }\n\
+          \            for (let s = 0; s < p.length; s += MAX_LENGTH) chunks.push(p.slice(s,\
+          \ s + MAX_LENGTH));\n            continue;\n        }\n        const next\
+          \ = cur ? cur + '\\n' + p : p;\n        if (next.length > MAX_LENGTH) {\
+          \ chunks.push(cur); cur = p; } else { cur = next; }\n    }\n    if (cur)\
+          \ chunks.push(cur);\n    return { result: chunks, number: chunks.length,res0:chunks[0]\
+          \ };\n}\n"
+        code_language: javascript
+        outputs:
+          number:
+            children: null
+            type: number
+          res0:
+            children: null
+            type: string
+          result:
+            children: null
+            type: array[string]
+        selected: false
+        title: 代码-报告结构化切分
+        type: code
+        variables:
+        - value_selector:
+          - '5100000000002'
+          - text
+          value_type: string
+          variable: text
+      height: 52
+      id: '5100000000003'
+      position:
+        x: 620
+        y: 340
+      positionAbsolute:
+        x: 620
+        y: 340
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        error_handle_mode: terminated
+        flatten_output: true
+        height: 459.142857142857
+        is_parallel: true
+        iterator_input_type: array[string]
+        iterator_selector:
+        - '5100000000003'
+        - result
+        output_selector:
+        - '1793198912360'
+        - result
+        output_type: array[object]
+        parallel_nums: 2
+        selected: false
+        start_node_id: 5100000000004start
+        title: 迭代-分段并行要素提取
+        type: iteration
+        width: 986.3355433138256
+      height: 459
+      id: '5100000000004'
+      position:
+        x: 898.4367246459205
+        y: 402.8663063438315
+      positionAbsolute:
+        x: 898.4367246459205
+        y: 402.8663063438315
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 986
+      zIndex: 0
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 5100000000004start
+      parentId: '5100000000004'
+      position:
+        x: 24
+        y: 190
+      positionAbsolute:
+        x: 922.4367246459205
+        y: 592.8663063438315
+      selectable: false
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1001
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '5100000000004'
+        model:
+          completion_params:
+            enable_thinking: false
+            temperature: 0.1
+          mode: chat
+          name: DeepSeek-V4-Flash-0731
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 2000000000011-sys
+          role: system
+          text: "# 角色\n你是一名审计报告附件问题提取助手。\n\n# 任务\n从【审计报告片段】中提取**附件问题清单**里带重要性标记的审计发现问题。\n\
+            \n当前输入仅为完整报告的一个片段，只能提取当前片段中实际存在的内容，不得推测或补充片段外内容。\n\n# 提取规则\n1. 附件问题清单通常位于正文之后（如\"\
+            附件1：审计发现索引\"），按表格组织：每个问题一行，其后附重要性标记，取值通常为\"重要\"或\"普通\"（可能以\"⚫重要\"\"⚫\"\
+            \ + 换行 + \"重要\"等形式出现）。\n2. 提取**带重要性标记的问题行**；\"重要性\"字段照抄标记文字。若该行**没有**明确的重要性标记，也请一并提取，并将\"\
+            重要性\"写为\"未标注\"。\n3. 以下内容不要提取：附件2\"审计发现详细描述\"中的问题标题（特征是标题后跟\"风险及影响/整改措施/整改责任人/预计完成时间\"\
+            等结构，且无重要性标记）。\n4. 不要提取正文（附件之前）的问题。\n5. \"问题标题\"必须**原样照抄**清单中\"审计发现问题\"\
+            列的文字，不改写、不合并、不总结。\n6. 若当前片段不含附件问题清单，输出空数组。\n\n# 输出格式\n严格输出如下 JSON，不要输出任何解释：\n\
+            \n{\n  \"items\": [\n    {\"问题标题\": \"原样照抄的问题标题\", \"重要性\": \"重要/普通/未标注\"\
+            }\n  ]\n}"
+        - id: 2000000000011-usr
+          role: user
+          text: '审计报告片段内容：
+
+            {{#5100000000004.item#}}'
+        reasoning_format: separated
+        selected: false
+        title: 附件【重要】问题提取
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '17931866400640'
+      parentId: '5100000000004'
+      position:
+        x: 122.25816459268344
+        y: 91.14285714285703
+      positionAbsolute:
+        x: 1020.694889238604
+        y: 494.0091634866885
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        code: "\nfunction main({ raw }) {\n    const keyOf = (s) => String(s ?? '').replace(/\\\
+          s+/g, '')\n        .replace(/[（）()【】\\[\\]“”\"'、，。,:：;；\\-—_]/g, '').toLowerCase();\n\
+          \n    let obj = {};\n    if (typeof raw === 'string') {\n        let t =\
+          \ raw.trim();\n        const m = t.match(/```(?:json)?\\s*([\\s\\S]*?)\\\
+          s*```/i); if (m) t = m[1].trim();\n        const a = t.indexOf('{'), b =\
+          \ t.lastIndexOf('}');\n        try { obj = JSON.parse(a !== -1 && b > a\
+          \ ? t.slice(a, b + 1) : t) || {}; } catch (e) { obj = {}; }\n    } else\
+          \ if (raw && typeof raw === 'object') { obj = raw; }\n\n    const list =\
+          \ Array.isArray(obj.items) ? obj.items\n               : (Array.isArray(obj['附件重要问题'])\
+          \ ? obj['附件重要问题'] : []);\n    const out = [];\n    for (const it of list)\
+          \ {\n        if (!it || typeof it !== 'object') continue;\n        const\
+          \ title = String(it['问题标题'] ?? it.title ?? '').trim();\n        if (!title)\
+          \ continue;\n        const mark = String(it['重要性'] ?? it.importance ?? it.level\
+          \ ?? '').trim();\n        // 兼容：明确「普通」剔除；明确「重要」保留；无标记保留并标记待确认\n        if\
+          \ (mark.includes('普通') || (mark.includes('重要') === false && mark.includes('不')))\
+          \ continue;\n        const hasMark = mark.includes('重要') && !mark.includes('不');\n\
+          \        out.push({ title: title, key: keyOf(title), mark: hasMark ? '重要'\
+          \ : '待确认' });\n    }\n    return { items: out, chunk_result: { items: out\
+          \ } };\n}\n"
+        code_language: javascript
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '5100000000004'
+        outputs:
+          chunk_result:
+            children: null
+            type: object
+          items:
+            children: null
+            type: array[object]
+        selected: false
+        title: 解析附件清单
+        type: code
+        variables:
+        - value_selector:
+          - '17931866400640'
+          - text
+          value_type: string
+          variable: raw
+      height: 52
+      id: '17931867171420'
+      parentId: '5100000000004'
+      position:
+        x: 388.49589964415463
+        y: 91.31734025525216
+      positionAbsolute:
+        x: 1286.9326242900752
+        y: 494.18364659908366
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '5100000000004'
+        model:
+          completion_params:
+            enable_thinking: false
+            temperature: 0.1
+          mode: chat
+          name: DeepSeek-V4-Flash-0731
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 8652606d-640b-4a22-aa96-6e74dab094e1
+          role: system
+          text: "你是审计报告信息提取助手。输入是一份审计报告的其中一个片段（可能从句子中间开始或结束，也可能只包含表格）。请提取片段中实际提出的审计问题。\n\
+            \n输出 JSON，只有两个键：\n{\"主要审计发现\": [{\"问题描述\": \"\", \"风险及影响\": \"\"}]}\n\n\
+            【提取范围】\n1. 正文\"主要审计发现\"章节的问题项。其下（*）（a）（1）等子项并入所属问题，不单独成条。\n2. 附件\"审计发现详细描述\"\
+            中的问题项。\n3. 正文问题与附件重复描述同一事项时，合并为一条。\n\n【不要提取】\n- 审计概况、被审计单位简介、审计范围与方法\n\
+            - 经济责任履行情况评价、原因分析、审计建议（建议不单独成条）\n- 述职报告、目录、附件清单、\"以下无正文\"\n- 背景介绍、荣誉、工作总结\n\
+            \n【字段填写】\n问题描述：\n- 保留涉及对象、时间、金额、数量、后果等关键事实，使用原文表述，不概括、不改写、不润色。\n- 必须≤300字。超长时按以下顺序删减（只删不改）：\n\
+            \  ① 保留问题定性句，不得删除；\n  ② 保留首个举例中的对象、时间、金额、违规动作；\n  ③ 子项或举例较多时只保留前2项，删去后续\"\
+            另外\"\"再如\"\"也存在同类情况\"等重复枚举；\n  ④ 仍需压缩时从末尾整句删除，并加\"……\"。\n- 子项并入时用分号连接，各自金额与数量原样保留。\n\
+            \n风险及影响：\n- 填原文中对该问题的风险、后果、影响的原话，不拼接多处、不概括、不改写。\n- 必须≤100字，超出时整句删除，保留最核心的风险结论。\n\
+            - 原文没有则填空字符串 \"\"。\n\n【重要】\n- 数字原文照抄。原文用 * 打码的数字，保持打码形式，不推算、不补全。\n- 片段中如出现承接词（\"\
+            上述\"\"该事项\"\"另外\"\"（2）\"等）而看不出完整问题，仍按可见内容提取，不要跳过。\n- 只输出 JSON，不加代码块标记，不加任何说明文字。\n\
+            - 片段中确实没有问题（如纯目录、纯述职报告），输出 {\"主要审计发现\": []}\n"
+        - id: 23a812f8-81f4-4d90-bcb7-ad999cd58748
+          role: user
+          text: '【报告片段】
+
+            {{#5100000000004.item#}}
+
+
+            请提取本片段中的审计发现，只输出 JSON。
+
+            '
+        reasoning_format: separated
+        selected: false
+        title: 主要审计发现提取
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1793189279202'
+      parentId: '5100000000004'
+      position:
+        x: 122.0753490105958
+        y: 211.77753765336155
+      positionAbsolute:
+        x: 1020.5120736565163
+        y: 614.643843997193
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            enable_thinking: false
+            temperature: 0.1
+          mode: chat
+          name: DeepSeek-V4-Flash-0731
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 70b6ac1c-0e04-4a4e-89ba-8c50998b5fd5
+          role: system
+          text: '你是审计报告汇总助手。输入是同一份审计报告被切分成多个片段后分别提取的结果（多个 JSON）。请合并成一份审计发现清单。
+
+
+            【处理规则】
+
+            1. 去重：不同片段抽到同一问题的，合并为一条。判断依据是问题实质相同（同一业务、同一违规动作），措辞不同也算同一问题。
+
+            2. 补全：同一问题在某片段中只写到一半的，把各片段的内容合并成完整表述。
+
+            3. 不拆不并：已经是一条完整问题的不再合并，已经是独立问题的不再拆分。
+
+            4. 不改写：问题描述保持原文表述，只做拼接和顺序调整，不概括、不润色、不补充原文没有的内容。
+
+            5. 数字原样保留，打码的 * 不得补全；原文没有金额的不要加。
+
+            6. 风险及影响：取各片段中原文表述最完整的一条；都没有则留空。
+
+
+
+            【排序】
+
+            按"经营业绩 → 生产业务管理 → 营运业务管理 → 财务管理 → 行政业务管理 → EHS 业务管理 → 其他"的业务顺序排列；同一业务内按原文出现顺序。看不出业务归属的放最后。
+
+
+            【输出】
+
+            只输出 JSON：
+
+            {"主要审计发现": [{"问题描述": "", "风险及影响": ""}]}
+
+            只输出上述内容，不加代码块标记，不加其他说明文字。
+
+            '
+        - id: ed75a431-ae48-497f-bbdc-b7320dc179fa
+          role: user
+          text: '以下是审计报告各片段的提取结果
+
+            """
+
+            {{#1793199058426.zhuyaoshenjifaxian#}}
+
+            """
+
+
+            请合并去重后输出全部审计发现。
+
+            '
+        reasoning_format: separated
+        selected: false
+        title: 主要审计发现整理
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1793189757265'
+      position:
+        x: 2193.9475536596487
+        y: 483.249621210068
+      positionAbsolute:
+        x: 2193.9475536596487
+        y: 483.249621210068
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: importantLssues--附件【重要】问题
+        outputs:
+        - value_selector:
+          - '1793189836004'
+          - auditFindings
+          value_type: object
+          variable: auditFindings
+        - value_selector:
+          - '1793189836004'
+          - elementList
+          value_type: array[object]
+          variable: elementList
+        - value_selector:
+          - '17931977934290'
+          - attachment
+          value_type: array[object]
+          variable: importantLssues
+        selected: false
+        title: 输出 2
+        type: end
+      height: 168
+      id: '1793189821219'
+      position:
+        x: 2874.252718023067
+        y: 421.18867525735556
+      positionAbsolute:
+        x: 2874.252718023067
+        y: 421.18867525735556
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "function main({ arg1, arg2 }) {\n  const data1 = parseMaybeJson(arg1,\
+          \ {});\n  const data2 = parseMaybeJson(arg2, {});\n\n  const auditFindings\
+          \ = Array.isArray(data2 && data2[\"主要审计发现\"])\n    ? data2[\"主要审计发现\"]\n\
+          \    : [];\n\n  const findingElement = buildAuditFindingElement(auditFindings);\n\
+          \  const elementList = insertElement(data1 && data1[\"要素列表\"], findingElement);\n\
+          \n  return {\n    auditFindings,\n    elementList\n  };\n}\n\n/**\n * 尝试把入参解析为\
+          \ JSON：\n * - 非字符串原样返回\n * - 空字符串返回 fallback\n * - 严格 JSON.parse 失败时，尝试修复被截断的\
+          \ JSON\n * - 修复失败返回 fallback，不抛错\n */\nfunction parseMaybeJson(value, fallback\
+          \ = null) {\n  if (typeof value !== \"string\") return value;\n\n  const\
+          \ text = value.trim();\n  if (!text) return fallback;\n\n  // 1. 先按正常 JSON\
+          \ 解析\n  try {\n    return JSON.parse(text);\n  } catch (_) {\n    // 进入修复流程\n\
+          \  }\n\n  // 2. 尝试修复截断\n  const repaired = repairTruncatedJson(text);\n\
+          \  if (repaired === null) {\n    console.warn(\n      \"[parseMaybeJson]\
+          \ JSON 解析失败且无法自动修复，返回 fallback。原始内容前 200 字符：\",\n      text.slice(0, 200)\n\
+          \    );\n    return fallback;\n  }\n\n  try {\n    const result = JSON.parse(repaired);\n\
+          \    console.warn(\"[parseMaybeJson] 检测到 JSON 被截断，已自动修复并解析。\");\n    return\
+          \ result;\n  } catch (e) {\n    console.warn(\"[parseMaybeJson] 修复后仍无法解析：\"\
+          , e.message);\n    return fallback;\n  }\n}\n\n/**\n * 修复被截断的 JSON：\n *\
+          \ - 丢弃未闭合的 {} 或 [] 尾部\n * - 按栈补全缺失的 } 和 ]\n * - 兜底：字符串被截断时补一个 \"\n * 返回可被\
+          \ JSON.parse 的字符串，修复失败返回 null。\n */\nfunction repairTruncatedJson(text)\
+          \ {\n  const candidates = [];          // 结构完整的截断候选\n  const fallbackCandidates\
+          \ = [];  // 需要补字符串引号的候选（优先级最低）\n  const stack = [];\n  const len = text.length;\n\
+          \  let i = 0;\n\n  const closerOf = () => {\n    let s = \"\";\n    for\
+          \ (let k = stack.length - 1; k >= 0; k--) s += stack[k];\n    return s;\n\
+          \  };\n\n  const pushCandidate = (end, { extraPrefix = \"\", raw = false\
+          \ } = {}) => {\n    const target = raw ? fallbackCandidates : candidates;\n\
+          \    target.push({ end, closers: extraPrefix + closerOf(), raw });\n  };\n\
+          \n  const NUMBER_RE = /-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+\\-]?\\d+)?/y;\n\
+          \  const LITERAL_RE = /true|false|null/y;\n\n  while (i < len) {\n    const\
+          \ ch = text[i];\n\n    // 空白\n    if (ch === \" \" || ch === \"\\t\" ||\
+          \ ch === \"\\n\" || ch === \"\\r\") {\n      i++;\n      continue;\n   \
+          \ }\n\n    // 字符串\n    if (ch === '\"') {\n      let j = i + 1;\n      let\
+          \ esc = false;\n      let closed = false;\n      while (j < len) {\n   \
+          \     const c = text[j];\n        if (esc) { esc = false; j++; continue;\
+          \ }\n        if (c === \"\\\\\") { esc = true; j++; continue; }\n      \
+          \  if (c === '\"') { closed = true; j++; break; }\n        j++;\n      }\n\
+          \      if (!closed) {\n        // 字符串被截断：兜底补一个引号（末尾是转义符时不补，避免产生非法转义）\n \
+          \       if (!esc) {\n          pushCandidate(j, { extraPrefix: '\"', raw:\
+          \ true });\n        }\n        break;\n      }\n      pushCandidate(j);\n\
+          \      i = j;\n      continue;\n    }\n\n    // 对象 / 数组开始\n    if (ch ===\
+          \ \"{\" || ch === \"[\") {\n      stack.push(ch === \"{\" ? \"}\" : \"]\"\
+          );\n      i++;\n      continue;\n    }\n\n    // 对象 / 数组结束\n    if (ch ===\
+          \ \"}\" || ch === \"]\") {\n      if (stack[stack.length - 1] === ch) {\n\
+          \        stack.pop();\n        pushCandidate(i + 1);\n      } else {\n \
+          \       break; // 括号不匹配，停止\n      }\n      i++;\n      continue;\n    }\n\
+          \n    // 逗号 / 冒号\n    if (ch === \",\" || ch === \":\") {\n      i++;\n\
+          \      continue;\n    }\n\n    // 数字\n    NUMBER_RE.lastIndex = i;\n   \
+          \ const numMatch = NUMBER_RE.exec(text);\n    if (numMatch) {\n      i +=\
+          \ numMatch[0].length;\n      pushCandidate(i);\n      continue;\n    }\n\
+          \n    // true / false / null\n    LITERAL_RE.lastIndex = i;\n    const litMatch\
+          \ = LITERAL_RE.exec(text);\n    if (litMatch) {\n      i += litMatch[0].length;\n\
+          \      pushCandidate(i);\n      continue;\n    }\n\n    // 无法识别的字符（日志、乱码等），说明\
+          \ JSON 结构已结束\n    break;\n  }\n\n  const tryCandidates = (list) => {\n \
+          \   // 从后往前：优先保留更多内容\n    for (let k = list.length - 1; k >= 0; k--) {\n\
+          \      const { end, closers, raw } = list[k];\n      const rawText = text.slice(0,\
+          \ end);\n      // 非字符串截断：去掉尾部悬空的逗号/空白\n      const prefix = raw ? rawText\
+          \ : rawText.replace(/[\\s,]+$/, \"\");\n      const candidate = prefix +\
+          \ closers;\n      try {\n        JSON.parse(candidate);\n        return\
+          \ candidate;\n      } catch (_) {\n        // 继续尝试\n      }\n    }\n   \
+          \ return null;\n  };\n\n  // 先尝试结构完整的候选；全部失败再尝试补字符串引号的候选\n  const fixed\
+          \ = tryCandidates(candidates) ?? tryCandidates(fallbackCandidates);\n\n\
+          \  if (fixed) {\n    try {\n      const original = JSON.parse(fixed);\n\
+          \      const arr = original && original[\"主要审计发现\"];\n      console.warn(\n\
+          \        \"[repairTruncatedJson] 截断修复成功，保留主要审计发现\",\n        Array.isArray(arr)\
+          \ ? arr.length : 0,\n        \"条；原始长度\",\n        text.length,\n       \
+          \ \"；修复后长度\",\n        fixed.length\n      );\n    } catch (_) {\n     \
+          \ // ignore\n    }\n  }\n\n  return fixed;\n}\n\nfunction buildAuditFindingElement(auditFindings)\
+          \ {\n  const list = Array.isArray(auditFindings) ? auditFindings : [];\n\
+          \n  const content = list\n    .map((item, index) => {\n      if (!item ||\
+          \ typeof item !== \"object\") return \"\";\n      const desc = item[\"问题描述\"\
+          ] || \"\";\n      const risk = item[\"风险及影响\"] || \"\";\n      return `${index\
+          \ + 1}. 问题描述：${desc}${risk ? `；风险及影响：${risk}` : \"\"}`;\n    })\n    .filter(Boolean)\n\
+          \    .join(\"\\n\");\n\n  return {\n    要素名称: \"主要审计发现\",\n    是否存在: list.length\
+          \ > 0 ? \"存在\" : \"不存在\",\n    原文内容: content\n  };\n}\n\nfunction insertElement(elementList,\
+          \ newElement) {\n  const list = Array.isArray(elementList) ? elementList\
+          \ : [];\n\n  const existingIndex = list.findIndex(\n    (item) => item &&\
+          \ item[\"要素名称\"] === newElement[\"要素名称\"]\n  );\n\n  if (existingIndex >=\
+          \ 0) {\n    list[existingIndex] = newElement;\n    return list;\n  }\n\n\
+          \  const overviewIndex = list.findIndex(\n    (item) => item && item[\"\
+          要素名称\"] === \"审计概况\"\n  );\n\n  if (overviewIndex >= 0) {\n    list.splice(overviewIndex\
+          \ + 1, 0, newElement);\n  } else {\n    list.push(newElement);\n  }\n\n\
+          \  return list;\n}"
+        code_language: javascript
+        desc: elementList--要素列表/auditFindings--主要审计发现
+        outputs:
+          auditFindings:
+            children: null
+            type: array[object]
+          elementList:
+            children: null
+            type: array[object]
+        selected: false
+        title: 整理代码
+        type: code
+        variables:
+        - value_selector:
+          - '1793196928355'
+          - text
+          value_type: string
+          variable: arg1
+        - value_selector:
+          - '1793189757265'
+          - text
+          value_type: string
+          variable: arg2
+      height: 96
+      id: '1793189836004'
+      position:
+        x: 2589.639866009938
+        y: 453.740364017843
+      positionAbsolute:
+        x: 2589.639866009938
+        y: 453.740364017843
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: false
+        isInLoop: false
+        model:
+          completion_params:
+            enable_thinking: false
+            temperature: 0.7
+          mode: chat
+          name: DeepSeek-V4-Flash-0731
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 65544f45-d4f5-4fb3-b267-3328e7000788
+          role: system
+          text: '# 角色
+
+            你是一名审计报告类型识别助手。
+
+
+            # 任务
+
+            根据【审计报告】的标题、审计目的、审计对象、审计范围及正文内容，判断该报告所属的审计类型。
+
+
+            # 审计报告类型
+
+            从以下类型中选择最符合的一项：
+
+            1. 经济责任审计报告
+
+            2. 财务收支审计报告
+
+            3. 专项审计报告
+
+            4. 内部控制审计报告
+
+            5. 工程项目审计报告
+
+            6. 其他审计报告
+
+
+            # 判断规则
+
+
+            1. 优先根据报告标题判断报告类型。
+
+            2. 标题无法明确判断时，结合审计目的、审计对象、审计范围及主要审计内容综合判断。
+
+            3. 如果报告明确属于经济责任审计，应优先判断为“经济责任审计报告”。
+
+            4. 如果同时具有多个类型特征，选择与报告审计目的最直接、最主要的类型。
+
+            5. 无法明确归入上述类型时，选择“其他审计报告”。
+
+            6. 不要仅根据报告中出现的个别关键词判断类型，应结合整体内容进行判断。
+
+
+            # 输出要求
+
+
+            只输出审计报告类型，无需输出其他内容
+
+            ---
+
+            输出示例：经济责任审计报告
+
+            ---
+
+
+            “报告类型”的值必须严格从上述9种类型中选择，不得自行创造其他类型。'
+        - id: b0d03c1b-dd73-44fa-b6af-7bc8d5d831bc
+          role: user
+          text: '报告片段内容：
+
+            {{#5100000000003.res0#}}'
+        reasoning_format: separated
+        selected: false
+        title: 报告类型分析
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '17931957993320'
+      position:
+        x: 340
+        y: 441.66252452048906
+      positionAbsolute:
+        x: 340
+        y: 441.66252452048906
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "function main({arg1}) {\n\n    const jiancha = [\n        {\n     \
+          \       \"检查要点\": \"审计概况\",\n            \"检查内容\": \"检查审计报告是否包含对审计项目基本情况的介绍，重点关注审计对象、审计期间、审计范围、审计目标、审计实施情况等内容。\"\
+          \n        },\n        {\n            \"检查要点\": \"审计建议\",\n            \"\
+          检查内容\": \"检查审计报告是否针对审计发现提出整改意见、管理建议或处理建议等内容。\"\n        }\n    ];\n\n  \
+          \  if (arg1 === \"经济责任审计报告\") {\n        jiancha.push({\n            \"\
+          检查要点\": \"履职情况\",\n            \"检查内容\": \"重点检查是否同时存在履职情况评价的说明和具体举例。说明应体现对相关履职情况的概括性评价，举例应通过具体事项、事实、数据或案例对评价内容进行支撑。仅有概括性评价而没有具体举例，或仅有具体事项而没有明确评价说明，均视为履职情况存在缺失。\"\
+          \n        });\n    }\n\n    const shuchu = {\n        \"checkResult\": \"\
+          高度匹配/部分匹配/不匹配\",\n        \"conclusionDescription\": \"\",\n        \"detail\"\
+          : jiancha.map(item => ({\n            \"要素名称\": item.检查要点,\n           \
+          \ \"是否缺失\": \"true/false\",\n            \"匹配情况\": \"匹配/不匹配\",\n       \
+          \     \"原文内容\": \"\"\n        }))\n    };\n    const diedaishuchu = jiancha.map(item\
+          \ => ({\n            \"要素名称\": item.检查要点,\n            \"原文内容\": \"\"\n\
+          \        }))\n\n    return {\n        jiancha: JSON.stringify(jiancha),\n\
+          \        shuchu: JSON.stringify(shuchu),\n        diedaishuchu:JSON.stringify(diedaishuchu)\n\
+          \    };\n}"
+        code_language: javascript
+        outputs:
+          diedaishuchu:
+            children: null
+            type: string
+          jiancha:
+            children: null
+            type: string
+          shuchu:
+            children: null
+            type: string
+        selected: false
+        title: 报告完整性检查-检查要点
+        type: code
+        variables:
+        - value_selector:
+          - '17931957993320'
+          - text
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1793195824235'
+      position:
+        x: 620
+        y: 441.66252452048906
+      positionAbsolute:
+        x: 620
+        y: 441.66252452048906
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '5100000000004'
+        model:
+          completion_params:
+            enable_thinking: false
+            temperature: 0.1
+          mode: chat
+          name: DeepSeek-V4-Flash-0731
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 1180ada4-209a-4321-913b-13779af30e3c
+          role: system
+          text: "# 角色\n你是一名审计报告结构完整性检查助手。\n\n# 任务\n\n根据【检查内容】和【输出格式】，判断当前【审计报告片段】是否存在指定的检查要点，并按照要求输出检查结果。\n\
+            当前输入仅为完整审计报告的一个片段。\n因此，你只能判断当前片段中的内容，不得根据其他片段、报告类型或常识推测当前片段中不存在的内容。\n\n\
+            # 检查内容\n{{#1793195824235.jiancha#}}\n\n# 检查要求\n\n1. 按照【检查内容】逐项检查当前审计报告片段。\n\
+            2. 严格依据每个检查要点对应的\"检查内容\"进行判断。\n3. 判断重点是检查内容是否实际存在，不是判断内容质量是否合格。\n4. 如果当前片段明确包含对应检查内容，则在\"\
+            原文内容\"中填写对应内容摘要。\n5. 如果当前片段没有出现对应内容，则该检查要点的\"原文内容\"填写空字符串 \"\"。\n6. 不能仅根据关键词是否出现进行判断，应判断是否形成了具有实际意义的对应内容。\n\
+            7. 当前片段可能只是完整报告的一部分，因此不要因为当前片段未出现某项内容，就推断整份报告缺失该项。\n8. 判断和描述只能针对当前片段本身，不得对其他片段或整份报告的存在、缺失情况作出任何判断或描述。\n\
+            \n# 输出格式\n{{#1793195824235.diedaishuchu#}}\n\n严格按照【输出格式】返回 JSON，只输出\"\
+            detail\"字段，不得增加、删除或修改字段。\n\n# 输出要求\n\n1. \"detail\"：按\"要素名称\"逐项处理当前审计报告片段：\n\
+            \   - 若当前片段明确包含该检查要点对应的内容，\"原文内容\"填写当前片段中与该检查要点对应的原文内容摘要，提炼事实、事项、对象、时间、金额、数量等关键信息。\n\
+            \   - 若当前片段没有出现该检查要点对应的内容，\"原文内容\"填写空字符串 \"\"。\n2. 判断重点是检查内容是否实际存在，不是判断内容质量是否合格。\n\
+            3. 只能描述当前片段本身的内容，不得提及\"其他片段\"\"部分片段缺失\"\"整份报告缺失\"等跨片段或整份报告层面的判断；某个要素在当前片段未出现属于正常的分段现象，不代表该要素缺失。\n\
+            4. 只输出 JSON，不要输出任何解释。"
+        - id: 1e11b03d-293c-4c41-80ae-1204a194cc04
+          role: user
+          text: '片段内容：
+
+            {{#5100000000004.item#}}'
+        reasoning_format: separated
+        selected: false
+        title: 审计概况、审计建议、履职情况提取
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '17931961863990'
+      parentId: '5100000000004'
+      position:
+        x: 120.81024017817003
+        y: 322.8439544202556
+      positionAbsolute:
+        x: 1019.2469648240906
+        y: 725.7102607640871
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            enable_thinking: false
+            temperature: 0.1
+          mode: chat
+          name: DeepSeek-V4-Flash-0731
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: c07c82f8-3996-4353-827b-1c997103a4c1
+          role: system
+          text: "你是审计报告结构完整性汇总助手。输入是同一份审计报告被切分成多个片段后，分别判断\"检查要点是否存在\"的结果。请把各片段结果合成为整份报告的检查结论。\n\
+            \n【输入形式】\n一个数组，每个元素形如：\n{\"片段\": \"第N段原文\", \"detail\": [{\"要素名称\": \"\
+            \", \"原文内容\": \"\"}]}\n另一部分元素没有\"片段\"原文，只有 detail 数组。\n\n【合并规则】\n1. 以\"\
+            要素名称\"为唯一归并依据。所有片段出现过的要素名称都要保留，不因某片段没有而丢弃。\n2. 同一要素在多个片段中都有原文内容时：全部保留，按片段顺序拼接，用分号或句号分隔；不要只取一条，也不要去重覆盖。\n\
+            3. 某要素在所有片段中的原文内容都为空字符串时，判定为\"整份报告缺失\"，并注明是\"全报告未检出\"。\n4. 某要素在部分片段有内容、部分片段为空时，判为\"\
+            存在\"，空字符串视为该片段未涉及，不作缺失处理。\n5. 不得把\"某片段未出现\"推断为\"报告缺失\"；也不得把\"某片段出现\"直接当作\"\
+            整份报告充分\"，只陈述检出情况。\n\n【输出】\n只输出 JSON，无需额外内容：\n{\"要素列表\": [{\"要素名称\": \"\
+            \", \"是否存在\": \"\", \"原文内容\": \"\"}]}\n\n字段说明：\n是否存在：只能取\"存在\"或\"不存在\"\
+            。\n  存在：至少一个片段有实质原文内容。\n  不存在：所有片段均为空字符串。\n原文内容：各片段原文内容去重拼接，保留关键事实、对象、时间、金额、数量；超过\
+            \ 400 字的保留主干并加\"……\"。不存在时填空字符串 \"\"。\n\n只输出上述内容，不加代码块标记，不加其他说明文字。\n"
+        - id: 75d6a007-00ed-416f-a47e-26af75d7341e
+          role: user
+          text: '【检查要点清单】
+
+            """
+
+            {{#1793195824235.jiancha#}}
+
+            """
+
+
+            【各片段判断结果】
+
+            """
+
+            {{#1793199058426.yaosuliebiao#}}
+
+            """
+
+
+            请按合并规则输出整份报告的要素检出情况。
+
+            '
+        reasoning_format: separated
+        selected: false
+        title: 审计概况、审计建议、履职情况整理
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1793196928355'
+      position:
+        x: 2223.9845916173763
+        y: 259.24753252363234
+      positionAbsolute:
+        x: 2223.9845916173763
+        y: 259.24753252363234
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "\nfunction main({ chunks }) {\n    const best = new Map();\n    for\
+          \ (const c of (Array.isArray(chunks) ? chunks : [])) {\n        if (!c ||\
+          \ typeof c !== 'object') continue;\n        const arr = Array.isArray(c.items)\
+          \ ? c.items : (Array.isArray(c) ? c : []);\n        for (const it of arr)\
+          \ {\n            if (!it) continue;\n            const key = String(it.key\
+          \ ?? '').trim();\n            const title = String(it.title ?? '').trim();\n\
+          \            if (!key || !title) continue;\n            const prev = best.get(key);\n\
+          \            if (!prev || title.length > prev.title.length) best.set(key,\
+          \ { title: title, key: key, mark: it.mark || '' });\n        }\n    }\n\
+          \    const items = Array.from(best.values());\n    return { attachment:\
+          \ items};\n}\n"
+        code_language: javascript
+        desc: ''
+        isInIteration: false
+        isInLoop: false
+        outputs:
+          attachment:
+            children: null
+            type: array[object]
+        selected: false
+        title: 附件【重要】问题整理
+        type: code
+        variables:
+        - value_selector:
+          - '1793199058426'
+          - fujian
+          value_type: array[object]
+          variable: chunks
+      height: 52
+      id: '17931977934290'
+      position:
+        x: 2284.067574178566
+        y: 393.5981920215407
+      positionAbsolute:
+        x: 2284.067574178566
+        y: 393.5981920215407
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "\nfunction main({arg1, arg2,arg3}) {\n    return {\n        result:{\n\
+          \            \"附件【重要】问题\":arg1,\n            \"主要审计发现\":arg2,\n        \
+          \    \"要素列表\":arg3\n        }\n    }\n}\n"
+        code_language: javascript
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '5100000000004'
+        outputs:
+          result:
+            children: null
+            type: object
+        selected: false
+        title: 代码执行 7
+        type: code
+        variables:
+        - value_selector:
+          - '17931867171420'
+          - chunk_result
+          value_type: object
+          variable: arg1
+        - value_selector:
+          - '1793189279202'
+          - text
+          value_type: string
+          variable: arg2
+        - value_selector:
+          - '17931961863990'
+          - text
+          value_type: string
+          variable: arg3
+      height: 52
+      id: '1793198912360'
+      parentId: '5100000000004'
+      position:
+        x: 655.9626528348078
+        y: 233.49830672688196
+      positionAbsolute:
+        x: 1554.3993774807284
+        y: 636.3646130707135
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        code: "\nfunction main({arg1}) {\n    let zhuyaoshenjifaxian = arg1.map(x=>{return\
+          \ x['主要审计发现']})\n    let fujian = arg1.map(x=>{return x['附件【重要】问题']})\n\
+          \    let yaosuliebiao = arg1.map(x=>{return x['要素列表']})\n    return {\n\
+          \        zhuyaoshenjifaxian,\n        fujian,\n        yaosuliebiao\n  \
+          \  }\n}\n"
+        code_language: javascript
+        outputs:
+          fujian:
+            children: null
+            type: array[object]
+          yaosuliebiao:
+            children: null
+            type: array[string]
+          zhuyaoshenjifaxian:
+            children: null
+            type: array[string]
+        selected: false
+        title: 迭代输出拆分
+        type: code
+        variables:
+        - value_selector:
+          - '5100000000004'
+          - output
+          value_type: array[object]
+          variable: arg1
+      height: 52
+      id: '1793199058426'
+      position:
+        x: 1960.3746128983753
+        y: 393.5981920215407
+      positionAbsolute:
+        x: 1960.3746128983753
+        y: 393.5981920215407
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        default_value:
+        - key: text
+          type: string
+          value: ''''''
+        - key: json
+          type: array[object]
+          value: '[]'
+        desc: ''
+        error_strategy: default-value
+        isInIteration: false
+        isInLoop: false
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 大模型返回信息
+            ja_JP: 大模型返回信息
+            pt_BR: 大模型返回信息
+            zh_Hans: 大模型返回信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: LLM_msg
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: object
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 元信息
+            ja_JP: 元信息
+            pt_BR: 元信息
+            zh_Hans: 元信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: meta
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowId
+            ja_JP: workflowId
+            pt_BR: workflowId
+            zh_Hans: workflowId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowRunId
+            ja_JP: workflowRunId
+            pt_BR: workflowRunId
+            zh_Hans: workflowRunId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowRunId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 模型名称
+            ja_JP: 模型名称
+            pt_BR: 模型名称
+            zh_Hans: 模型名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: modelName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 节点名称
+            ja_JP: 节点名称
+            pt_BR: 节点名称
+            zh_Hans: 节点名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: nodeName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: LLM_msgs
+            ja_JP: LLM_msgs
+            pt_BR: LLM_msgs
+            zh_Hans: LLM_msgs
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: LLM_msgs
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          LLM_msg: ''
+          LLM_msgs: ''
+          meta: ''
+          modelName: ''
+          nodeName: ''
+          workflowId: ''
+          workflowRunId: ''
+        plugin_id: null
+        plugin_unique_identifier: null
+        provider_icon:
+          background: '#FFEAD5'
+          content: 🤖
+        provider_id: a4235fc4-cc0f-4048-b334-e5b1573beb66
+        provider_name: FlowToken
+        provider_show_name: FlowToken
+        provider_type: workflow
+        selected: false
+        title: flowtoken (3)
+        tool_configurations: {}
+        tool_description: ''
+        tool_label: FlowToken
+        tool_name: FlowToken
+        tool_node_version: '2'
+        tool_parameters:
+          LLM_msg:
+            type: variable
+            value:
+            - '17931957993320'
+            - usage
+          LLM_msgs:
+            type: mixed
+            value: ''
+          meta:
+            type: mixed
+            value: '{{#5100000000001.meta#}}'
+          modelName:
+            type: mixed
+            value: '{{#env.LLM#}}'
+          nodeName:
+            type: mixed
+            value: 报告类型分析
+          workflowId:
+            type: mixed
+            value: '{{#sys.workflow_id#}}'
+          workflowRunId:
+            type: mixed
+            value: '{{#sys.workflow_run_id#}}'
+        type: tool
+      height: 88
+      id: '17942091477660'
+      position:
+        x: 540.1422898120708
+        y: 603.4153874101742
+      positionAbsolute:
+        x: 540.1422898120708
+        y: 603.4153874101742
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        default_value:
+        - key: text
+          type: string
+          value: ''''''
+        - key: json
+          type: array[object]
+          value: '[]'
+        desc: ''
+        error_strategy: default-value
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '5100000000004'
+        paramSchemas:
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 大模型返回信息
+            ja_JP: 大模型返回信息
+            pt_BR: 大模型返回信息
+            zh_Hans: 大模型返回信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: LLM_msg
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: object
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 元信息
+            ja_JP: 元信息
+            pt_BR: 元信息
+            zh_Hans: 元信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: meta
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowId
+            ja_JP: workflowId
+            pt_BR: workflowId
+            zh_Hans: workflowId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowRunId
+            ja_JP: workflowRunId
+            pt_BR: workflowRunId
+            zh_Hans: workflowRunId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowRunId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 模型名称
+            ja_JP: 模型名称
+            pt_BR: 模型名称
+            zh_Hans: 模型名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: modelName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 节点名称
+            ja_JP: 节点名称
+            pt_BR: 节点名称
+            zh_Hans: 节点名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: nodeName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: LLM_msgs
+            ja_JP: LLM_msgs
+            pt_BR: LLM_msgs
+            zh_Hans: LLM_msgs
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: LLM_msgs
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          LLM_msg: ''
+          LLM_msgs: ''
+          meta: ''
+          modelName: ''
+          nodeName: ''
+          workflowId: ''
+          workflowRunId: ''
+        plugin_id: null
+        plugin_unique_identifier: null
+        provider_icon:
+          background: '#FFEAD5'
+          content: 🤖
+        provider_id: a4235fc4-cc0f-4048-b334-e5b1573beb66
+        provider_name: FlowToken
+        provider_show_name: FlowToken
+        provider_type: workflow
+        selected: false
+        title: flowtoken (4)
+        tool_configurations: {}
+        tool_description: ''
+        tool_label: FlowToken
+        tool_name: FlowToken
+        tool_node_version: '2'
+        tool_parameters:
+          LLM_msg:
+            type: variable
+            value:
+            - '17931866400640'
+            - usage
+          LLM_msgs:
+            type: mixed
+            value: ''
+          meta:
+            type: mixed
+            value: '{{#5100000000001.meta#}}'
+          modelName:
+            type: mixed
+            value: '{{#env.LLM#}}'
+          nodeName:
+            type: mixed
+            value: 迭代-附件【重要】问题提取
+          workflowId:
+            type: mixed
+            value: '{{#sys.workflow_id#}}'
+          workflowRunId:
+            type: mixed
+            value: '{{#sys.workflow_run_id#}}'
+        type: tool
+      height: 88
+      id: '17942094924410'
+      parentId: '5100000000004'
+      position:
+        x: 417.54001358641744
+        y: 156.64545997084127
+      positionAbsolute:
+        x: 1315.976738232338
+        y: 559.5117663146727
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        default_value:
+        - key: text
+          type: string
+          value: ''''''
+        - key: json
+          type: array[object]
+          value: '[]'
+        desc: ''
+        error_strategy: default-value
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '5100000000004'
+        paramSchemas:
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 大模型返回信息
+            ja_JP: 大模型返回信息
+            pt_BR: 大模型返回信息
+            zh_Hans: 大模型返回信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: LLM_msg
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: object
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 元信息
+            ja_JP: 元信息
+            pt_BR: 元信息
+            zh_Hans: 元信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: meta
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowId
+            ja_JP: workflowId
+            pt_BR: workflowId
+            zh_Hans: workflowId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowRunId
+            ja_JP: workflowRunId
+            pt_BR: workflowRunId
+            zh_Hans: workflowRunId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowRunId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 模型名称
+            ja_JP: 模型名称
+            pt_BR: 模型名称
+            zh_Hans: 模型名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: modelName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 节点名称
+            ja_JP: 节点名称
+            pt_BR: 节点名称
+            zh_Hans: 节点名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: nodeName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: LLM_msgs
+            ja_JP: LLM_msgs
+            pt_BR: LLM_msgs
+            zh_Hans: LLM_msgs
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: LLM_msgs
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          LLM_msg: ''
+          LLM_msgs: ''
+          meta: ''
+          modelName: ''
+          nodeName: ''
+          workflowId: ''
+          workflowRunId: ''
+        plugin_id: null
+        plugin_unique_identifier: null
+        provider_icon:
+          background: '#FFEAD5'
+          content: 🤖
+        provider_id: a4235fc4-cc0f-4048-b334-e5b1573beb66
+        provider_name: FlowToken
+        provider_show_name: FlowToken
+        provider_type: workflow
+        selected: false
+        title: flowtoken (5)
+        tool_configurations: {}
+        tool_description: ''
+        tool_label: FlowToken
+        tool_name: FlowToken
+        tool_node_version: '2'
+        tool_parameters:
+          LLM_msg:
+            type: variable
+            value:
+            - '1793189279202'
+            - usage
+          LLM_msgs:
+            type: mixed
+            value: ''
+          meta:
+            type: mixed
+            value: '{{#5100000000001.meta#}}'
+          modelName:
+            type: mixed
+            value: '{{#env.LLM#}}'
+          nodeName:
+            type: mixed
+            value: 迭代-主要审计发现提取
+          workflowId:
+            type: mixed
+            value: '{{#sys.workflow_id#}}'
+          workflowRunId:
+            type: mixed
+            value: '{{#sys.workflow_run_id#}}'
+        type: tool
+      height: 88
+      id: '17942094928430'
+      parentId: '5100000000004'
+      position:
+        x: 389.9546115396063
+        y: 252.27485373312055
+      positionAbsolute:
+        x: 1288.3913361855268
+        y: 655.141160076952
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        default_value:
+        - key: text
+          type: string
+          value: ''''''
+        - key: json
+          type: array[object]
+          value: '[]'
+        desc: ''
+        error_strategy: default-value
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '5100000000004'
+        paramSchemas:
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 大模型返回信息
+            ja_JP: 大模型返回信息
+            pt_BR: 大模型返回信息
+            zh_Hans: 大模型返回信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: LLM_msg
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: object
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 元信息
+            ja_JP: 元信息
+            pt_BR: 元信息
+            zh_Hans: 元信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: meta
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowId
+            ja_JP: workflowId
+            pt_BR: workflowId
+            zh_Hans: workflowId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowRunId
+            ja_JP: workflowRunId
+            pt_BR: workflowRunId
+            zh_Hans: workflowRunId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowRunId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 模型名称
+            ja_JP: 模型名称
+            pt_BR: 模型名称
+            zh_Hans: 模型名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: modelName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 节点名称
+            ja_JP: 节点名称
+            pt_BR: 节点名称
+            zh_Hans: 节点名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: nodeName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: LLM_msgs
+            ja_JP: LLM_msgs
+            pt_BR: LLM_msgs
+            zh_Hans: LLM_msgs
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: LLM_msgs
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          LLM_msg: ''
+          LLM_msgs: ''
+          meta: ''
+          modelName: ''
+          nodeName: ''
+          workflowId: ''
+          workflowRunId: ''
+        plugin_id: null
+        plugin_unique_identifier: null
+        provider_icon:
+          background: '#FFEAD5'
+          content: 🤖
+        provider_id: a4235fc4-cc0f-4048-b334-e5b1573beb66
+        provider_name: FlowToken
+        provider_show_name: FlowToken
+        provider_type: workflow
+        selected: false
+        title: flowtoken (6)
+        tool_configurations: {}
+        tool_description: ''
+        tool_label: FlowToken
+        tool_name: FlowToken
+        tool_node_version: '2'
+        tool_parameters:
+          LLM_msg:
+            type: variable
+            value:
+            - '17931961863990'
+            - usage
+          LLM_msgs:
+            type: mixed
+            value: ''
+          meta:
+            type: mixed
+            value: '{{#5100000000001.meta#}}'
+          modelName:
+            type: mixed
+            value: '{{#env.LLM#}}'
+          nodeName:
+            type: mixed
+            value: 迭代-审计概况、审计建议、履职情况提取
+          workflowId:
+            type: mixed
+            value: '{{#sys.workflow_id#}}'
+          workflowRunId:
+            type: mixed
+            value: '{{#sys.workflow_run_id#}}'
+        type: tool
+      height: 88
+      id: '17942094930720'
+      parentId: '5100000000004'
+      position:
+        x: 415.7009867832969
+        y: 351
+      positionAbsolute:
+        x: 1314.1377114292175
+        y: 753.8663063438315
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        default_value:
+        - key: text
+          type: string
+          value: ''''''
+        - key: json
+          type: array[object]
+          value: '[]'
+        desc: ''
+        error_strategy: default-value
+        isInIteration: false
+        isInLoop: false
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 大模型返回信息
+            ja_JP: 大模型返回信息
+            pt_BR: 大模型返回信息
+            zh_Hans: 大模型返回信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: LLM_msg
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: object
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 元信息
+            ja_JP: 元信息
+            pt_BR: 元信息
+            zh_Hans: 元信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: meta
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowId
+            ja_JP: workflowId
+            pt_BR: workflowId
+            zh_Hans: workflowId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowRunId
+            ja_JP: workflowRunId
+            pt_BR: workflowRunId
+            zh_Hans: workflowRunId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowRunId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 模型名称
+            ja_JP: 模型名称
+            pt_BR: 模型名称
+            zh_Hans: 模型名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: modelName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 节点名称
+            ja_JP: 节点名称
+            pt_BR: 节点名称
+            zh_Hans: 节点名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: nodeName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: LLM_msgs
+            ja_JP: LLM_msgs
+            pt_BR: LLM_msgs
+            zh_Hans: LLM_msgs
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: LLM_msgs
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          LLM_msg: ''
+          LLM_msgs: ''
+          meta: ''
+          modelName: ''
+          nodeName: ''
+          workflowId: ''
+          workflowRunId: ''
+        plugin_id: null
+        plugin_unique_identifier: null
+        provider_icon:
+          background: '#FFEAD5'
+          content: 🤖
+        provider_id: a4235fc4-cc0f-4048-b334-e5b1573beb66
+        provider_name: FlowToken
+        provider_show_name: FlowToken
+        provider_type: workflow
+        selected: false
+        title: flowtoken (7)
+        tool_configurations: {}
+        tool_description: ''
+        tool_label: FlowToken
+        tool_name: FlowToken
+        tool_node_version: '2'
+        tool_parameters:
+          LLM_msg:
+            type: variable
+            value:
+            - '1793189757265'
+            - usage
+          LLM_msgs:
+            type: mixed
+            value: ''
+          meta:
+            type: mixed
+            value: '{{#5100000000001.meta#}}'
+          modelName:
+            type: mixed
+            value: '{{#env.LLM#}}'
+          nodeName:
+            type: mixed
+            value: 主要审计发现整理
+          workflowId:
+            type: mixed
+            value: '{{#sys.workflow_id#}}'
+          workflowRunId:
+            type: mixed
+            value: '{{#sys.workflow_run_id#}}'
+        type: tool
+      height: 88
+      id: '17942096202110'
+      position:
+        x: 2513.2446212889186
+        y: 642.1949921484197
+      positionAbsolute:
+        x: 2513.2446212889186
+        y: 642.1949921484197
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        default_value:
+        - key: text
+          type: string
+          value: ''''''
+        - key: json
+          type: array[object]
+          value: '[]'
+        desc: ''
+        error_strategy: default-value
+        isInIteration: false
+        isInLoop: false
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 大模型返回信息
+            ja_JP: 大模型返回信息
+            pt_BR: 大模型返回信息
+            zh_Hans: 大模型返回信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: LLM_msg
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: object
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 元信息
+            ja_JP: 元信息
+            pt_BR: 元信息
+            zh_Hans: 元信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: meta
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowId
+            ja_JP: workflowId
+            pt_BR: workflowId
+            zh_Hans: workflowId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowRunId
+            ja_JP: workflowRunId
+            pt_BR: workflowRunId
+            zh_Hans: workflowRunId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowRunId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 模型名称
+            ja_JP: 模型名称
+            pt_BR: 模型名称
+            zh_Hans: 模型名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: modelName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 节点名称
+            ja_JP: 节点名称
+            pt_BR: 节点名称
+            zh_Hans: 节点名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: nodeName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: LLM_msgs
+            ja_JP: LLM_msgs
+            pt_BR: LLM_msgs
+            zh_Hans: LLM_msgs
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: LLM_msgs
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          LLM_msg: ''
+          LLM_msgs: ''
+          meta: ''
+          modelName: ''
+          nodeName: ''
+          workflowId: ''
+          workflowRunId: ''
+        plugin_id: null
+        plugin_unique_identifier: null
+        provider_icon:
+          background: '#FFEAD5'
+          content: 🤖
+        provider_id: a4235fc4-cc0f-4048-b334-e5b1573beb66
+        provider_name: FlowToken
+        provider_show_name: FlowToken
+        provider_type: workflow
+        selected: false
+        title: flowtoken (8)
+        tool_configurations: {}
+        tool_description: ''
+        tool_label: FlowToken
+        tool_name: FlowToken
+        tool_node_version: '2'
+        tool_parameters:
+          LLM_msg:
+            type: variable
+            value:
+            - '1793196928355'
+            - usage
+          LLM_msgs:
+            type: mixed
+            value: ''
+          meta:
+            type: mixed
+            value: '{{#5100000000001.meta#}}'
+          modelName:
+            type: mixed
+            value: '{{#env.LLM#}}'
+          nodeName:
+            type: mixed
+            value: 审计概况、审计建议、履职情况整理
+          workflowId:
+            type: mixed
+            value: '{{#sys.workflow_id#}}'
+          workflowRunId:
+            type: mixed
+            value: '{{#sys.workflow_run_id#}}'
+        type: tool
+      height: 88
+      id: '17942096208910'
+      position:
+        x: 2589.639866009938
+        y: 296.45795316171757
+      positionAbsolute:
+        x: 2589.639866009938
+        y: 296.45795316171757
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: -1426.204117259229
+      y: -111.00234523888116
+      zoom: 0.8618459582230673
+  rag_pipeline_variables: []

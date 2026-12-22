@@ -1,0 +1,340 @@
+app:
+  description: ''
+  icon: bookmark_tabs
+  icon_background: '#E0EAFF'
+  icon_type: emoji
+  mode: workflow
+  name: 学习作业-审计报告格式智能检查员
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: document-extractor
+      id: 1776943691344-source-1776944427057-target
+      source: '1776943691344'
+      sourceHandle: source
+      target: '1776944427057'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: document-extractor
+      id: 1776943691344-source-1776943711014-target
+      source: '1776943691344'
+      sourceHandle: source
+      target: '1776943711014'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: llm
+      id: 1776944427057-source-1776944047506-target
+      source: '1776944427057'
+      sourceHandle: source
+      target: '1776944047506'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1776944047506-source-1776944628655-target
+      source: '1776944047506'
+      sourceHandle: source
+      target: '1776944628655'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1776944628655-source-1776944067406-target
+      source: '1776944628655'
+      sourceHandle: source
+      target: '1776944067406'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: llm
+      id: 1776943711014-source-1776944628655-target
+      source: '1776943711014'
+      sourceHandle: source
+      target: '1776944628655'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          label: 审计报告内容
+          max_length: 2
+          options: []
+          required: true
+          type: file
+          variable: report_text
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          label: 报告标准格式
+          max_length: 48
+          options: []
+          required: true
+          type: file
+          variable: format_rules
+      height: 114
+      id: '1776943691344'
+      position:
+        x: 81.51571656651038
+        y: 278.9685668669792
+      positionAbsolute:
+        x: 81.51571656651038
+        y: 278.9685668669792
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: 待检查的审计报告
+        is_array_file: false
+        selected: false
+        title: 文档提取器
+        type: document-extractor
+        variable_selector:
+        - '1776943691344'
+        - report_text
+      height: 121
+      id: '1776943711014'
+      position:
+        x: 490.8514441508006
+        y: 202.7398135052046
+      positionAbsolute:
+        x: 490.8514441508006
+        y: 202.7398135052046
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 提取格式规范数据
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Qwen2.5-72B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 4512d502-94af-4a56-9c53-3cd67f51c648
+          role: system
+          text: 你是一个资深的审计质量检查人员，现在你接受到一个格式规范文档，请将其中的内容解析为结构化规则，以MarkDown格式分别输出段落、编号、缩进、行距的格式要求。
+        - id: 7f7274cc-3520-4cd4-ac92-ad9cfa38dca5
+          role: user
+          text: '{{#1776944427057.text#}}'
+        selected: true
+        title: LLM
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 116
+      id: '1776944047506'
+      position:
+        x: 829.6794130122253
+        y: 361.7398135052046
+      positionAbsolute:
+        x: 829.6794130122253
+        y: 361.7398135052046
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1776944628655'
+          - text
+          value_type: string
+          variable: text
+        selected: false
+        title: 结束
+        type: end
+      height: 89
+      id: '1776944067406'
+      position:
+        x: 1493.5413726173533
+        y: 271.8470022940356
+      positionAbsolute:
+        x: 1493.5413726173533
+        y: 271.8470022940356
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: 格式规范文件
+        is_array_file: false
+        selected: false
+        title: 文档提取器 2
+        type: document-extractor
+        variable_selector:
+        - '1776943691344'
+        - format_rules
+      height: 121
+      id: '1776944427057'
+      position:
+        x: 490.8514441508006
+        y: 361.7398135052046
+      positionAbsolute:
+        x: 490.8514441508006
+        y: 361.7398135052046
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1776944047506'
+          - text
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.2
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: e05fbe59-9f53-4229-b9f8-8dcf1d17e038
+          role: system
+          text: '你是一个资深的审计质量检查人员，请根据{{#context#}}中段落、编号、缩进、行距的格式规则逐一检查{{#1776943711014.text#}}中的审计报告文本格式是否标准。
+
+
+            请以MarkDown格式将错误位置、错误类型、修改建议分列输出。
+
+
+            严格根据输入内容检查，不得杜撰。'
+        selected: false
+        title: LLM 2
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 88
+      id: '1776944628655'
+      position:
+        x: 1120.5814254548304
+        y: 271.8470022940356
+      positionAbsolute:
+        x: 1120.5814254548304
+        y: 271.8470022940356
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: -172.87387992883976
+      y: 74.8710175688941
+      zoom: 1.080059760928081
+  rag_pipeline_variables: []

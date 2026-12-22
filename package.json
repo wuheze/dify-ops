@@ -1,13 +1,18 @@
 {
-  "name": "dify-ops",
-  "private": true,
-  "version": "0.1.0",
   "type": "module",
-  "description": "Dify 工作流运营台：运行日志可视化、节点级输入输出下钻、看板2 输入/输出统计（workflow + chatflow）",
   "scripts": {
-    "mock": "node --no-warnings mock/dify-mock.mjs",
     "start": "node --no-warnings src/server.mjs",
-    "sync": "node --no-warnings -e \"import('./src/sync.mjs').then(m=>m.syncAll({days:30,log:console.log})).then(r=>console.log(r))\""
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "mock": "node --no-warnings mock/dify-mock.mjs",
+    "sync": "node --no-warnings tools/sync.mjs"
   },
-  "engines": { "node": ">=22.5" }
+  "dependencies": {
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "vite": "^6.0.7"
+  }
 }

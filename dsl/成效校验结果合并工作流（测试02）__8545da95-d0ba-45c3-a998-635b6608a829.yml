@@ -1,0 +1,781 @@
+app:
+  description: ''
+  icon: compass
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 成效校验结果合并工作流（测试02）
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1782209575193-source-1782209820027-target
+      source: '1782209575193'
+      sourceHandle: source
+      target: '1782209820027'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1782212721182-source-1782209575193-target
+      source: '1782212721182'
+      sourceHandle: source
+      target: '1782209575193'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1782209820027-source-1792061940649-target
+      source: '1782209820027'
+      sourceHandle: source
+      target: '1792061940649'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1792061940649-source-1792064267045-target
+      source: '1792061940649'
+      sourceHandle: source
+      target: '1792064267045'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1782209820027-source-1792064267045-target
+      source: '1782209820027'
+      sourceHandle: source
+      target: '1792064267045'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1792064267045-source-1782210117138-target
+      source: '1792064267045'
+      sourceHandle: source
+      target: '1782210117138'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: tool
+      id: 1792061940649-source-1792994490825-target
+      source: '1792061940649'
+      sourceHandle: source
+      target: '1792994490825'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        code: "import json\n\ndef main(report_batches_json):\n    \"\"\"\n    解析输入的字符串为字典，提取并合并\
+          \ reports 数组\n    \n    参数:\n    report_batches_json (str): 字符串形式的 JSON，格式为\
+          \ {\"reports\": [[数组A], [数组B], ...]}\n    \n    返回:\n    dict: 包含合并后报告列表的字典，格式为\
+          \ {\"raw_reports\": [合并后的对象列表]}\n    \"\"\"\n    try:\n        # 1. 将字符串解析为字典\n\
+          \        data = json.loads(report_batches_json)\n        \n        # 2.\
+          \ 提取 reports 数组（注意：reports 是二维数组，如 [[数组A], [数组B]]）\n        reports_array\
+          \ = data.get(\"reports\", [])\n        \n        # 3. 初始化结果列表\n        raw_reports\
+          \ = []\n        \n        # 4. 遍历 reports 中的每个子数组，合并为一维数组\n        for sub_array\
+          \ in reports_array:\n            if isinstance(sub_array, list):\n     \
+          \           raw_reports.extend(sub_array)\n        \n        return {\"\
+          raw_reports\": raw_reports}\n        \n    except (json.JSONDecodeError,\
+          \ AttributeError):\n        # 处理解析失败的情况\n        return {\"raw_reports\"\
+          : []}\n"
+        code_language: python3
+        outputs:
+          raw_reports:
+            children: null
+            type: array[object]
+        selected: false
+        title: 结果解析
+        type: code
+        variables:
+        - value_selector:
+          - '1782212721182'
+          - report_batches_json
+          value_type: string
+          variable: report_batches_json
+      height: 52
+      id: '1782209575193'
+      position:
+        x: 382
+        y: 282
+      positionAbsolute:
+        x: 382
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "def main(raw_reports):\n    \"\"\"\n    按指标类型合并，合并策略（按优先级）：\n    1.\
+          \ 任一批次完全匹配(matching_result==\"匹配\") → 采用该批次完整结果，结果=\"匹配\"\n    2. 无完全匹配，但有批次携带实际材料(部分匹配)\
+          \ → 材料=并集去重，\n       原因取材料条数最多的批次；若材料数超过原因描述的匹配数，追加汇总说明\n    3. 所有批次均无材料(完全未匹配)\
+          \ → 结果=\"不匹配\"，材料=\"无\"，原因去重拼接\n\n    附加处理：\n    - matching_reason 统一清洗：去除\"\
+          清单包括：xxx\"片段\n    - 部分匹配代表批次按\"材料条数\"比较（而非字符串长度）\n    \"\"\"\n    def clean_reason(reason):\n\
+          \        \"\"\"去掉'清单包括：xxx'片段及其残留分隔符\"\"\"\n        if not reason:\n   \
+          \         return reason\n        # 删除 \"清单包括：xxx\" 到下一个\"；\"/句号或结尾之间的内容\n\
+          \        while \"清单包括\" in reason:\n            start = reason.find(\"清单包括\"\
+          )\n            end = len(reason)\n            for sep in [\"；\", \"。\",\
+          \ \";\", \".\"]:\n                pos = reason.find(sep, start)\n      \
+          \          if pos != -1:\n                    end = min(end, pos)\n    \
+          \        reason = reason[:start] + reason[end:]\n        # 清理残留的连续分隔符/空白\n\
+          \        while any(reason.endswith(c) for c in \"；、，, \"):\n           \
+          \ reason = reason[:-1]\n        while any(reason.startswith(c) for c in\
+          \ \"；、，, \"):\n            reason = reason[1:]\n        return reason\n\n\
+          \    def count_materials(materials):\n        \"\"\"统计材料字符串中的实际条数\"\"\"\n\
+          \        if not materials or materials.strip() in (\"\", \"无\"):\n     \
+          \       return 0\n        return len([m for m in str(materials).replace(\"\
+          ；\", \"、\").split(\"、\")\n                    if m.strip() and m.strip()\
+          \ != \"无\"])\n\n    type_matched = {}       # 完全匹配的条目（取第一个）\n    type_materials\
+          \ = {}     # 材料并集（去重集合）\n    type_partial = {}       # 部分匹配代表条目（材料条数最多者）\n\
+          \    type_partial_count = {} # 部分匹配代表条目的材料条数\n    type_all_missed = {} \
+          \   # 完全未匹配的原因列表\n    type_status = {}        # 第一次出现的状态信息（兜底）\n    all_types\
+          \ = []          # 类型出现顺序\n\n    for item in raw_reports:\n        r_type\
+          \ = item.get(\"type\")\n        r_result = item.get(\"matching_result\"\
+          )\n        materials = item.get(\"evidence_materials\", \"\")\n        matching_reason\
+          \ = item.get(\"matching_reason\", \"\")\n\n        # 记录类型顺序 & 兜底状态（第一次出现）\n\
+          \        if r_type not in all_types:\n            all_types.append(r_type)\n\
+          \        if r_type not in type_status:\n            type_status[r_type]\
+          \ = item\n\n        # 1. 完全匹配：取第一个完全匹配的条目\n        if r_result == \"匹配\"\
+          \ and r_type not in type_matched:\n            type_matched[r_type] = item\n\
+          \n        has_material = bool(materials) and str(materials).strip() != \"\
+          无\"\n\n        if has_material:\n            # 收集材料并集（兼容\"；\"和\"、\"分隔）\n\
+          \            type_materials.setdefault(r_type, set())\n            for raw\
+          \ in str(materials).replace(\"；\", \"、\").split(\"、\"):\n              \
+          \  clean_name = raw.strip()\n                if clean_name and clean_name\
+          \ != \"无\":\n                    type_materials[r_type].add(clean_name)\n\
+          \n            # 2. 部分匹配：按\"材料条数\"选代表批次\n            if r_result != \"匹配\"\
+          :\n                cur_count = count_materials(materials)\n            \
+          \    if r_type not in type_partial or cur_count > type_partial_count[r_type]:\n\
+          \                    type_partial[r_type] = item\n                    type_partial_count[r_type]\
+          \ = cur_count\n        else:\n            # 3. 完全未匹配：收集原因用于拼接\n        \
+          \    if matching_reason and matching_reason not in type_all_missed.get(r_type,\
+          \ []):\n                type_all_missed.setdefault(r_type, []).append(matching_reason)\n\
+          \n    # ===== 生成最终结果 =====\n    final_list = []\n    for r_type in all_types:\n\
+          \        default_item = type_status.get(r_type, {})\n\n        # --- 优先级1：完全匹配\
+          \ ---\n        if r_type in type_matched:\n            src = type_matched[r_type]\n\
+          \            result = \"匹配\"\n            reason = src.get(\"matching_reason\"\
+          , \"\")\n        # --- 优先级2：部分匹配（有材料） ---\n        elif r_type in type_partial:\n\
+          \            src = type_partial[r_type]\n            result = \"不匹配\"\n\
+          \            reason = src.get(\"matching_reason\", \"\")\n        # ---\
+          \ 优先级3：全部未匹配 ---\n        else:\n            src = default_item\n      \
+          \      result = \"不匹配\"\n            reason = \"；\".join(type_all_missed.get(r_type,\
+          \ []))\n\n        # 清洗原因：去掉\"清单包括\"片段\n        reason = clean_reason(reason)\n\
+          \n        # 材料并集输出\n        materials_set = type_materials.get(r_type, set())\n\
+          \        materials_str = \"；\".join(sorted(materials_set)) if materials_set\
+          \ else \"无\"\n\n        # 优先级2场景的\"原因与材料数对齐\"兜底：\n        # 若材料并集条数多于代表批次原因所述匹配数，追加汇总句，\n\
+          \        # 避免出现\"原因说匹配2项，材料却列4个\"的自相矛盾\n        if r_type in type_partial\
+          \ and result == \"不匹配\":\n            total_materials = len(materials_set)\n\
+          \            rep_count = type_partial_count.get(r_type, 0)\n           \
+          \ if total_materials > rep_count and total_materials > 0:\n            \
+          \    summary = \"（多次校验合并后，证明材料共匹配到{}项，详见证据材料字段）\".format(total_materials)\n\
+          \                if summary not in reason:\n                    reason =\
+          \ reason + summary if reason else summary.lstrip(\"（）\")\n\n        final_list.append({\n\
+          \            \"measure_number\": src.get(\"measure_number\", \"\"),\n  \
+          \          \"project_start_time\": src.get(\"project_start_time\", \"\"\
+          ),\n            \"type\": r_type,\n            \"value\": src.get(\"value\"\
+          , 0),\n            \"matching_result\": result,\n            \"evidence_materials\"\
+          : materials_str,\n            \"matching_reason\": reason,\n           \
+          \ \"is_evidence_time_valid\": src.get(\"is_evidence_time_valid\", True),\n\
+          \            \"invalid_evidence_list\": src.get(\"invalid_evidence_list\"\
+          , \"\"),\n            \"overall_status\": src.get(\"overall_status\", \"\
+          异常\")\n        })\n\n    json_str = json.dumps(final_list, ensure_ascii=False,\
+          \ indent=2)\n    return {\n        \"final_merged_list\": final_list,  \
+          \ # 结构化数组（给兜底节点）\n        \"merged_json\": json_str            # JSON字符串（给LLM节点）\n\
+          \    }"
+        code_language: python3
+        outputs:
+          final_merged_list:
+            children: null
+            type: array[object]
+          merged_json:
+            children: null
+            type: string
+        selected: false
+        title: 指标聚合与逻辑判断
+        type: code
+        variables:
+        - value_selector:
+          - '1782209575193'
+          - raw_reports
+          value_type: array[object]
+          variable: raw_reports
+      height: 52
+      id: '1782209820027'
+      position:
+        x: 685
+        y: 282
+      positionAbsolute:
+        x: 685
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1792064267045'
+          - final_result
+          value_type: array[object]
+          variable: output
+        selected: false
+        title: 输出
+        type: end
+      height: 88
+      id: '1782210117138'
+      position:
+        x: 1716.5721537781144
+        y: 564.5797953292706
+      positionAbsolute:
+        x: 1716.5721537781144
+        y: 564.5797953292706
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: report_batches_json
+          max_length: 100000000
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: report_batches_json
+        - default: ''
+          hint: ''
+          label: logId
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: logId
+        - default: ''
+          hint: ''
+          label: meta
+          options: []
+          placeholder: ''
+          required: false
+          type: paragraph
+          variable: meta
+      height: 161
+      id: '1782212721182'
+      position:
+        x: 0
+        y: 329
+      positionAbsolute:
+        x: 0
+        y: 329
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: DeepSeek-V4-Flash-0731
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 190583c7-67fd-45de-b0f3-d2eed21857a1
+          role: system
+          text: "你是审计整改成效校验报告的\"原因对齐与优化\"助手。输入是合并后的校验结果 JSON 数组。\n\n背景：每条记录的 evidence_materials\
+            \ 是多个校验批次匹配材料的并集，\n而 matching_reason 可能只描述了其中一个批次的匹配情况。\n\n你的任务：只优化 matching_reason\
+            \ 字段，其余字段一律原样保留。\n\n优化规则：\n1. 对 matching_result 为\"不匹配\"且 evidence_materials\
+            \ 非\"无\"的记录：\n   核对原因中描述的匹配项数与 evidence_materials 的材料数量，\n   如不一致，重写原因使其如实反映材料数量。\n\
+            2. 对 matching_result 为\"不匹配\"且 evidence_materials 为\"无\"的记录：\n   如原因由多段\"\
+            ；\"拼接（来自不同批次），去除各段间重复的信息，合并语义相同的句子。\n3. 原因中已包含\"（多次校验合并后，证明材料共匹配到N项，详见证据材料字段）\"\
+            这类\n   汇总说明时，优先依据该汇总说明对齐匹配数量。\n4. 保留所有关键信息：金额、数量、文件名、制度名、人名、未匹配项，一个都不能丢。\n\
+            5. 使用客观、简洁的审计用语风格，不得添加原文中不存在的结论或判断。\n6. 如原因包含\"清单包括\"字样及其后的清单内容，保持其被清除后的状态，不要恢复。\n\
+            \n严禁修改的字段（必须与输入完全一致）：\nmeasure_number、project_start_time、type、value、matching_result、\n\
+            evidence_materials、is_evidence_time_valid、invalid_evidence_list、overall_status\n\
+            \n输出要求：\n- 仅输出 JSON 数组，格式与输入完全一致，无任何解释、markdown 代码块标记\n- 字段名、字段数量、条目顺序必须与输入一致\n"
+        - id: 05dab4a5-ec41-4e41-8c1d-d00608af90f5
+          role: user
+          text: '以下是待优化的校验结果列表：{{#1782209820027.merged_json#}}
+
+            '
+        reasoning_format: tagged
+        selected: false
+        structured_output_enabled: false
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1792061940649'
+      position:
+        x: 952.6152641387994
+        y: 664.0428827639489
+      positionAbsolute:
+        x: 952.6152641387994
+        y: 664.0428827639489
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import json\n\ndef main(llm_output, merged_list):\n    \"\"\"\n   \
+          \ 1. 校验 LLM 优化结果，异常则回退到聚合节点原始输出\n    2. 将最终结果组装为 Markdown 格式报表输出\n    \"\
+          \"\"\n    final_data = merged_list\n\n    try:\n        text = str(llm_output)\n\
+          \n        # 定位 JSON 边界提取内容（兼容代码块包裹、前后多余文字）\n        start = text.find(\"\
+          [\")\n        end = text.rfind(\"]\")\n        assert start != -1 and end\
+          \ != -1 and end > start, \"未找到JSON数组边界\"\n\n        optimized = json.loads(text[start:end\
+          \ + 1])\n        assert isinstance(optimized, list), \"输出不是数组\"\n      \
+          \  assert len(optimized) == len(merged_list), \"条数不一致\"\n\n        key_fields\
+          \ = [\n            \"measure_number\", \"project_start_time\", \"type\"\
+          , \"value\",\n            \"matching_result\", \"evidence_materials\",\n\
+          \            \"is_evidence_time_valid\", \"invalid_evidence_list\", \"overall_status\"\
+          \n        ]\n        orig_map = {item.get(\"type\"): item for item in merged_list}\n\
+          \n        valid = True\n        for opt in optimized:\n            t = opt.get(\"\
+          type\")\n            orig = orig_map.get(t)\n            if orig is None\
+          \ or not opt.get(\"matching_reason\"):\n                valid = False\n\
+          \                break\n            for f in key_fields:\n             \
+          \   ov, nv = opt.get(f), orig.get(f)\n                if isinstance(ov,\
+          \ (int, float)) and isinstance(nv, (int, float)):\n                    if\
+          \ abs(ov - nv) >= 1e-9:\n                        valid = False\n       \
+          \                 break\n                elif ov != nv:\n              \
+          \      valid = False\n                    break\n            if not valid:\n\
+          \                break\n\n        if valid:\n            opt_map = {o.get(\"\
+          type\"): o for o in optimized}\n            final_data = []\n          \
+          \  for item in merged_list:\n                new_item = dict(item)\n   \
+          \             opt_reason = opt_map.get(item.get(\"type\"), {}).get(\"matching_reason\"\
+          )\n                if opt_reason:\n                    new_item[\"matching_reason\"\
+          ] = opt_reason\n                final_data.append(new_item)\n    except\
+          \ Exception:\n        final_data = merged_list\n\n    # ========== 组装 Markdown\
+          \ 报表 ==========\n    md_lines = []\n    first = final_data[0] if final_data\
+          \ else {}\n    md_lines.append(\"# 审计整改成效校验报告\")\n    md_lines.append(\"\
+          \")\n    md_lines.append(\"- **整改措施编号**：{}\".format(first.get(\"measure_number\"\
+          , \"\")))\n    md_lines.append(\"- **项目启动时间**：{}\".format(first.get(\"project_start_time\"\
+          , \"\")))\n    total = len(final_data)\n    matched = sum(1 for x in final_data\
+          \ if x.get(\"matching_result\") == \"匹配\")\n    md_lines.append(\"- **校验指标数**：{}（匹配\
+          \ {} 项，不匹配 {} 项）\".format(total, matched, total - matched))\n    md_lines.append(\"\
+          \")\n\n    md_lines.append(\"## 一、校验结果汇总\")\n    md_lines.append(\"\")\n\
+          \    md_lines.append(\"| 指标类型 | 填报值 | 匹配结果 | 证明材料 | 整体状态 |\")\n    md_lines.append(\"\
+          | --- | --- | --- | --- | --- |\")\n    for item in final_data:\n      \
+          \  materials = str(item.get(\"evidence_materials\", \"无\"))\n        display_materials\
+          \ = materials if len(materials) <= 50 else materials[:47] + \"...\"\n  \
+          \      md_lines.append(\"| {} | {} | {} | {} | {} |\".format(\n        \
+          \    item.get(\"type\", \"\"),\n            item.get(\"value\", \"\"),\n\
+          \            item.get(\"matching_result\", \"\"),\n            display_materials.replace(\"\
+          |\", \"／\"),\n            item.get(\"overall_status\", \"\")\n        ))\n\
+          \    md_lines.append(\"\")\n\n    md_lines.append(\"## 二、逐项校验明细\")\n   \
+          \ md_lines.append(\"\")\n    for idx, item in enumerate(final_data, 1):\n\
+          \        md_lines.append(\"### {}. {}\".format(idx, item.get(\"type\", \"\
+          \")))\n        md_lines.append(\"\")\n        result_flag = \"✅ 匹配\" if\
+          \ item.get(\"matching_result\") == \"匹配\" else \"❌ 不匹配\"\n        md_lines.append(\"\
+          - **匹配结果**：{}\".format(result_flag))\n        md_lines.append(\"- **填报值**：{}\"\
+          .format(item.get(\"value\", \"\")))\n        md_lines.append(\"- **整体状态**：{}\"\
+          .format(item.get(\"overall_status\", \"\")))\n        time_valid = item.get(\"\
+          is_evidence_time_valid\", True)\n        md_lines.append(\"- **证据时间有效性**：{}\"\
+          .format(\"✅ 有效\" if time_valid else \"⚠️ 存在无效证据\"))\n        invalid_list\
+          \ = str(item.get(\"invalid_evidence_list\", \"\") or \"\").strip()\n   \
+          \     if invalid_list:\n            md_lines.append(\"- **无效证据清单**：{}\"\
+          .format(invalid_list))\n        md_lines.append(\"- **证明材料**：{}\".format(item.get(\"\
+          evidence_materials\", \"无\")))\n        md_lines.append(\"\")\n        md_lines.append(\"\
+          **匹配理由**：\")\n        md_lines.append(\"\")\n        reason = str(item.get(\"\
+          matching_reason\", \"\") or \"\")\n        if reason:\n            for seg\
+          \ in reason.split(\"；\"):\n                seg = seg.strip()\n         \
+          \       if seg:\n                    md_lines.append(\"- {}\".format(seg))\n\
+          \        else:\n            md_lines.append(\"- （无）\")\n        md_lines.append(\"\
+          \")\n\n    return {\n        \"final_result\": final_data,\n        \"final_markdown\"\
+          : \"\\n\".join(md_lines)\n    }\n"
+        code_language: python3
+        outputs:
+          final_markdown:
+            children: null
+            type: string
+          final_result:
+            children: null
+            type: array[object]
+        selected: false
+        title: 兜底校验节点
+        type: code
+        variables:
+        - value_selector:
+          - '1792061940649'
+          - text
+          value_type: string
+          variable: llm_output
+        - value_selector:
+          - '1782209820027'
+          - final_merged_list
+          value_type: array[object]
+          variable: merged_list
+      height: 52
+      id: '1792064267045'
+      position:
+        x: 1286.4314058965945
+        y: 425.6754670408155
+      positionAbsolute:
+        x: 1286.4314058965945
+        y: 425.6754670408155
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        default_value:
+        - key: text
+          type: string
+          value: ''''''
+        - key: json
+          type: array[object]
+          value: '[]'
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: ''
+          form: form
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 大模型返回信息
+            ja_JP: 大模型返回信息
+            pt_BR: 大模型返回信息
+            zh_Hans: 大模型返回信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: LLM_msg
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: object
+        - auto_generate: null
+          default: ''
+          form: form
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 元信息
+            ja_JP: 元信息
+            pt_BR: 元信息
+            zh_Hans: 元信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: meta
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: form
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowId
+            ja_JP: workflowId
+            pt_BR: workflowId
+            zh_Hans: workflowId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: form
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowRunId
+            ja_JP: workflowRunId
+            pt_BR: workflowRunId
+            zh_Hans: workflowRunId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowRunId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: form
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 模型名称
+            ja_JP: 模型名称
+            pt_BR: 模型名称
+            zh_Hans: 模型名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: modelName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: form
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 节点名称
+            ja_JP: 节点名称
+            pt_BR: 节点名称
+            zh_Hans: 节点名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: nodeName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          LLM_msg: ''
+          meta: ''
+          modelName: ''
+          nodeName: ''
+          workflowId: ''
+          workflowRunId: ''
+        plugin_id: null
+        plugin_unique_identifier: null
+        provider_icon:
+          background: '#FFEAD5'
+          content: 🤖
+        provider_id: 9387767d-74b7-4383-b244-7cf1671f3cb2
+        provider_name: AMS_FlowToken
+        provider_show_name: AMS_FlowToken
+        provider_type: workflow
+        selected: true
+        title: AMS_FlowToken
+        tool_configurations:
+          LLM_msg:
+            type: variable
+            value:
+            - '1792061940649'
+            - usage
+          meta:
+            type: mixed
+            value: '{{#1782212721182.meta#}}'
+          modelName:
+            type: mixed
+            value: DeepSeek-V4-Flash-0731
+          nodeName:
+            type: mixed
+            value: 成效指标聚合逻辑判断
+          workflowId:
+            type: mixed
+            value: '{{#sys.workflow_id#}}'
+          workflowRunId:
+            type: mixed
+            value: '{{#sys.workflow_run_id#}}'
+        tool_description: 智能整改审核token保存V1.1
+        tool_label: AMS_FlowToken
+        tool_name: ams_save_token
+        tool_node_version: '2'
+        tool_parameters:
+          LLM_msgs:
+            type: mixed
+            value: ''
+        type: tool
+      height: 254
+      id: '1792994490825'
+      position:
+        x: 1286.4314058965945
+        y: 516.6754670408154
+      positionAbsolute:
+        x: 1286.4314058965945
+        y: 516.6754670408154
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: -323.17268035933876
+      y: 183.54237466309314
+      zoom: 0.5743491774985179
+  rag_pipeline_variables: []

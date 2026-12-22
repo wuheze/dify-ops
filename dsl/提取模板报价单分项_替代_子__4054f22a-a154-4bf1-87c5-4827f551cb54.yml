@@ -1,0 +1,409 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 提取模板报价单分项_替代_子
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 100
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: document-extractor
+      id: 1777432538327-source-1777432585541-target
+      source: '1777432538327'
+      sourceHandle: source
+      target: '1777432585541'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: code
+      id: 1777432585541-source-1777432592680-target
+      source: '1777432585541'
+      sourceHandle: source
+      target: '1777432592680'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: 1777432592680-source-1777446349699-target
+      source: '1777432592680'
+      sourceHandle: source
+      target: '1777446349699'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1777446349699'
+        sourceType: iteration-start
+        targetType: llm
+      id: 1777446349699start-source-1777446377001-target
+      source: 1777446349699start
+      sourceHandle: source
+      target: '1777446377001'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInLoop: false
+        sourceType: iteration
+        targetType: end
+      id: 1777446349699-source-1777446463922-target
+      source: '1777446349699'
+      sourceHandle: source
+      target: '1777446463922'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          label: template_file
+          max_length: 48
+          options: []
+          required: true
+          type: file
+          variable: template_file
+        - default: ''
+          hint: ''
+          label: logId
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: logId
+      height: 135
+      id: '1777432538327'
+      position:
+        x: 80
+        y: 282
+      positionAbsolute:
+        x: 80
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: ''
+        is_array_file: false
+        selected: false
+        title: 文档提取器
+        type: document-extractor
+        variable_selector:
+        - '1777432538327'
+        - template_file
+      height: 104
+      id: '1777432585541'
+      position:
+        x: 382
+        y: 282
+      positionAbsolute:
+        x: 382
+        y: 282
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import os\ndef main(arg1: str,name: str):\n    text = arg1\n    file_name\
+          \ = os.path.splitext(name)[0] if name else \"\"\n    if not text:\n    \
+          \    return {\"result\": [],\"name\" : file_name}\n    \n    base = 20000\n\
+          \    max_extra = 50\n    max_len = base + max_extra\n    result = []\n \
+          \   start = 0\n    total = len(text)\n\n    while start < total:\n     \
+          \   # 默认结束位置：基础长度\n        end = start + base\n        if end >= total:\n\
+          \            result.append(text[start:])\n            break\n\n        #\
+          \ 在 [end, end + max_extra] 范围内寻找最佳分割点\n        search_end = min(end + max_extra,\
+          \ total)\n        best_cut = end  # 默认硬切在 base 处（但我们会尝试向后找）\n\n        #\
+          \ 从 end 开始向后扫描，找第一个空格或常见标点\n        for i in range(end, search_end):\n \
+          \           ch = text[i]\n            if ch in ' \\t\\n\\r.,;:!?。！？；：、\\\
+          u3000':\n                best_cut = i + 1  # 切在分隔符之后\n                break\n\
+          \        else:\n            # 没找到分隔符，则切在最大允许位置\n            best_cut = search_end\n\
+          \n        result.append(text[start:best_cut])\n        start = best_cut\n\
+          \n    return {\n            \"result\": result,\n            \"name\" :\
+          \ file_name\n                            }"
+        code_language: python3
+        desc: ''
+        outputs:
+          name:
+            children: null
+            type: string
+          result:
+            children: null
+            type: array[string]
+        selected: false
+        title: 代码执行
+        type: code
+        variables:
+        - value_selector:
+          - '1777432585541'
+          - text
+          value_type: string
+          variable: arg1
+        - value_selector:
+          - '1777432538327'
+          - template_file
+          - name
+          value_type: file
+          variable: name
+      height: 52
+      id: '1777432592680'
+      position:
+        x: 684
+        y: 282
+      positionAbsolute:
+        x: 684
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: ''
+        error_handle_mode: remove-abnormal-output
+        height: 176
+        is_parallel: false
+        iterator_input_type: array[string]
+        iterator_selector:
+        - '1777432592680'
+        - result
+        output_selector:
+        - '1777446377001'
+        - text
+        output_type: array[string]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1777446349699start
+        title: 迭代
+        type: iteration
+        width: 386
+      height: 176
+      id: '1777446349699'
+      position:
+        x: 986
+        y: 282
+      positionAbsolute:
+        x: 986
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 386
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1777446349699start
+      parentId: '1777446349699'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 1010
+        y: 350
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1777446349699'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: DeepSeek-V4-Flash
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 43ecc8b7-8303-4ff3-8694-024899e022ea
+          role: system
+          text: '# 角色
+
+            你是一个专业的招投标文件信息提取专家，擅长从碎片化、切分后的文本中精准定位并提取结构化数据。
+
+
+            # 任务
+
+            从输入的文本片段中，判断是否包含“价格表”（或报价单、预算表、计价表等相关表格）。如果包含，请提取该表格中的“分项名称”。
+
+            #前置判断
+
+            需要判断输入的文本中是否存在真正的表格，表格是否真实是一个报价单或者计价表，如果确定是，执行任务，否则结束任务，输出空白
+
+
+            # 提取规则（严格遵守）
+
+            1. **精准定位列**：提取的通常是表格中代表具体服务/产品类目的那一列（如“类型”、“分项名称”、“项目名称”等）。**绝对不能**提取“内容”列中的描述性文字。
+
+            2. **排除表头**：不要提取表格的表头（如“序号”、“类型”、“内容”、“单位”、“单价”、“合价”等字样）。
+
+            3. **处理切片机制**：由于输入是按固定大小切分的文本片段，如果该片段中**没有**出现价格表，或者**只有**价格表的表头而没有具体分项数据，你必须直接输出空值，严禁猜测或编造。
+
+            4. **清洗格式**：提取出的名称去除首尾多余空格，不要包含任何换行符。
+
+
+            # 输出格式
+
+            - 如果提取到了有效分项名称，请严格按照以下格式输出（不要有任何前言、后缀、 markdown代码块符）：
+
+            ["名称1","名称2"]
+
+            - 如果当前片段中没有价格表或没有具体分项，请直接输出：
+
+            （即保持完全空白，不要输出任何字符）
+
+
+
+            '
+        - id: 45d5c8f6-b8fb-4098-acc3-8784e2d9a257
+          role: user
+          text: '# 输入文本
+
+            {{#1777446349699.item#}}'
+        reasoning_format: separated
+        selected: false
+        title: LLM 2
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 88
+      id: '1777446377001'
+      parentId: '1777446349699'
+      position:
+        x: 128
+        y: 68
+      positionAbsolute:
+        x: 1114
+        y: 350
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1777446349699'
+          - output
+          value_type: array[string]
+          variable: items
+        selected: false
+        title: 结束
+        type: end
+      height: 88
+      id: '1777446463922'
+      position:
+        x: 1643.2735981952464
+        y: 282
+      positionAbsolute:
+        x: 1643.2735981952464
+        y: 282
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: -15.006869958643847
+      y: 126.93327971416863
+      zoom: 0.7348672401405871
+  rag_pipeline_variables: []

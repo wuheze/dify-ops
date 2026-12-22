@@ -1,0 +1,607 @@
+app:
+  description: 需求&&审计单位=结果
+  icon: joystick
+  icon_background: '#EFF1F5'
+  icon_type: emoji
+  mode: workflow
+  name: 表信息查询--dp
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: crc/crc_tools:0.0.4@6f4524334b5478fea4f91cf9c5b171fb8c14bb2e630377563ed8a912b5e7e183
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1757060894981-source-1757059724768-target
+      source: '1757060894981'
+      sourceHandle: source
+      target: '1757059724768'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1757058194008-source-1757324914338-target
+      source: '1757058194008'
+      sourceHandle: source
+      target: '1757324914338'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1766991188835-source-1757060894981-target
+      selected: false
+      source: '1766991188835'
+      sourceHandle: source
+      target: '1757060894981'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 1757324914338-source-1766991188835-target
+      selected: false
+      source: '1757324914338'
+      sourceHandle: source
+      target: '1766991188835'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - label: 需求
+          max_length: 9999
+          options: []
+          required: true
+          type: paragraph
+          variable: Demand
+        - label: 业务单元
+          max_length: 256
+          options: []
+          required: true
+          type: text-input
+          variable: BusinessUnit
+      height: 134
+      id: '1757058194008'
+      position:
+        x: 80
+        y: 282
+      positionAbsolute:
+        x: 80
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1757060894981'
+          - result
+          value_type: array[string]
+          variable: result
+        - value_selector:
+          - '1757060894981'
+          - idList
+          value_type: array[string]
+          variable: idList
+        - value_selector:
+          - '1757324914338'
+          - hdsCode
+          value_type: string
+          variable: hdsCode
+        - value_selector:
+          - '1757324914338'
+          - crCode
+          value_type: string
+          variable: crCode
+        selected: false
+        title: 结束
+        type: end
+      height: 167
+      id: '1757059724768'
+      position:
+        x: 1251.242392040252
+        y: 282
+      positionAbsolute:
+        x: 1251.242392040252
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "function main({arg1, yewudanyuan}) {\n  let result = JSON.parse(arg1).map(item\
+          \ => buildKeyValueParam(item['content']));\n\n  const tableNames = result.map(item\
+          \ =>\n    (typeof item === 'string' && item !== '解析失败') ?\n      (item.match(/表英文名称[:：]\\\
+          s*([^,，]+)/)?.[1] || '') : ''\n  );\n\n  return {\n    result: result.slice(0,5),\
+          \ // 不用 splice 改变原数组\n    idList: tableNames\n  };\n}\n\nfunction parseMarkdownTable(text)\
+          \ {\n  const lines = text.split(/\\r?\\n/);\n  // 找到第一个看起来像表头的行：以 '|' 开始且下一行包含\
+          \ ---（分隔行）\n  let headerIndex = -1;\n  for (let i = 0; i < lines.length\
+          \ - 1; i++) {\n    const a = lines[i].trim();\n    const b = lines[i+1].trim();\n\
+          \    if (a.startsWith('|') && b.includes('---')) {\n      headerIndex =\
+          \ i;\n      break;\n    }\n  }\n  if (headerIndex === -1) return { headers:\
+          \ [], dataRow: [] };\n\n  // 提取 headers（去掉首尾的 '|' 再 split）\n  const headerLine\
+          \ = lines[headerIndex].trim().replace(/^\\||\\|$/g, '');\n  const headers\
+          \ = headerLine.split('|').map(h => h.trim());\n\n  // 找到第一条数据行（分隔行之后第一个以\
+          \ '|' 开头的行）\n  let dataIndex = -1;\n  for (let i = headerIndex + 2; i <\
+          \ lines.length; i++) {\n    const ln = lines[i].trim();\n    if (ln.startsWith('|'))\
+          \ { dataIndex = i; break; }\n    // 有时候表格被折行到同一行，这里也可以尝试在一段连续非空文本中寻找 '|'，但先以常见格式为主\n\
+          \  }\n  if (dataIndex === -1) return { headers: [], dataRow: [] };\n\n \
+          \ const dataLine = lines[dataIndex].trim().replace(/^\\||\\|$/g, '');\n\
+          \  let cells = dataLine.split('|').map(c => c.trim());\n\n  // 如果单元格比 headers\
+          \ 少，用空字符串补齐\n  while (cells.length < headers.length) cells.push('');\n\n\
+          \  // 清理每个单元格（去掉 HTML <br>、多余换行）\n  cells = cells.map(c => c.replace(/<br\\\
+          s*\\/?>/gi, ' ').replace(/(\\r\\n|\\n|\\r)/g, ' ').replace(/\\s{2,}/g, '\
+          \ ').trim());\n\n  return { headers, dataRow: cells };\n}\n\nfunction buildKeyValueParam(text)\
+          \ {\n  const { headers, dataRow } = parseMarkdownTable(text);\n  if (!headers.length\
+          \ || !dataRow.length) return \"解析失败\";\n\n  const kv = [];\n  const len\
+          \ = Math.min(headers.length, dataRow.length);\n  for (let i = 0; i < len;\
+          \ i++) {\n    const key = headers[i] ? headers[i].trim() : '';\n    if (!key)\
+          \ continue;\n    const value = (dataRow[i] || '').trim();\n    kv.push(`${key}：${value}`);\n\
+          \  }\n  return kv.join(',');\n}\n"
+        code_language: javascript
+        desc: ''
+        outputs:
+          idList:
+            children: null
+            type: array[string]
+          result:
+            children: null
+            type: array[string]
+        selected: false
+        title: 格式化返回数据
+        type: code
+        variables:
+        - value_selector:
+          - '1766991188835'
+          - text
+          value_type: string
+          variable: arg1
+        - value_selector:
+          - '1757324914338'
+          - result
+          value_type: string
+          variable: yewudanyuan
+      height: 51
+      id: '1757060894981'
+      position:
+        x: 953.6760662619852
+        y: 282
+      positionAbsolute:
+        x: 953.6760662619852
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "\nfunction main({Demand,BusinessUnit}) {\n    let result = getAuditDept(BusinessUnit)\n\
+          \    let params = getDeptCoreParams(result)\n    let hdsCode = params['hdsCode']\n\
+          \    let crCode = params['crCode']\n    let list = Demand.split('&&&')\n\
+          \    let meta =  [{\"key\":\"ye_wu_dan_yuan\",\"operator\":\"eq\",\"value\"\
+          :crCode},{\"key\":\"wen_dang_lai_yuan\",\"operator\":\"eq\",\"value\":'表信息'}]\n\
+          \    return {\n        result: BusinessUnit,\n        hdsCode: hdsCode,\n\
+          \        crCode: crCode,\n        list: list,\n        listLen: list.length,\n\
+          \        meta:JSON.stringify(meta)\n    }\n}\nfunction getDeptCoreParams(deptName)\
+          \ {\n    const deptCoreParamDict = {\n        '雪花审计部': ['HDS_CRB', 'CR012'],\n\
+          \        '医商审计部': ['HDS_BIYA', 'CR058'],\n        '怡宝审计部': ['HDS_CRBR',\
+          \ 'CR015'],\n        '金控审计部': ['HDS_CRCA', 'CR009'],\n        '建材审计部': ['HDS_CRCM',\
+          \ 'CR006'],\n        '数科审计部': ['HDS_CRDG', 'CR039'],\n        '华创审计部': ['HDS_CRE',\
+          \ 'CR002'],\n        '燃气审计部': ['HDS_CRGA', 'CR007'],\n        '置地审计部': ['HDS_CRLD',\
+          \ 'CR005'],\n        '微电子审计部': ['HDS_CRMC', 'CR019'],\n        '五丰审计部':\
+          \ ['HDS_CRNF', 'CR013'],\n        '电力审计部': ['HDS_CRP', 'CR003'], \n    \
+          \    '医药审计部': ['HDS_CRPH', 'CR008'],\n        '三九审计部': ['HDS_CRSJ', 'CR016'],\n\
+          \        '万家审计部': ['HDS_CRV', 'CR011'],\n        '化材审计部': ['HDS_HG', 'CR022'],\n\
+          \        '集团审计部': ['HDS_CRC', 'CR001'],\n        '江中审计部': ['HDS_CRJZ', 'CR057'],\n\
+          \        '健康审计部': ['HDS_CRHC', 'CR037'],\n        '隆地审计部': ['HDS_CRRPO',\
+          \ 'CR025'],\n        '双鹤审计部': ['HDS_DCPC', 'CR032']\n    };\n    // 匹配参数\n\
+          \    const coreParams = deptCoreParamDict[deptName];\n    // 返回仅含核心参数的结果\n\
+          \    return {\n        hdsCode: coreParams[0], \n        crCode: coreParams[1]\n\
+          \    };\n}\nfunction getAuditDept(input) {\n    \n    const allBusinessAuditMap\
+          \ = [\n    [['华润集团', 'V5_PROD_GP', 'CR001'], '集团审计部'],\n    [['华润置地', 'V5_PROD_LAND',\
+          \ 'CR005'], '置地审计部'],\n    [['华润五丰', 'V5_PROD_CRNF', 'CR013'], '五丰审计部'],\n\
+          \    [['华润江中', 'V5_PROD_CRJZ', 'CR057'], '江中审计部'],\n    [['华润数科', 'V5_PROD_CRDG',\
+          \ 'CR039'], '数科审计部'],\n    [['华润电力', 'V5_PROD_CRP', 'CR003'], '电力审计部'],\n\
+          \    [['华润万家', 'V5_PROD_CRV', 'CR011'], '万家审计部'],\n    [['华润医药', 'V5_PROD_CRPH',\
+          \ 'CR008'], '医药审计部'],\n    [['华润金控', 'V5_PROD_CRCAP', 'CR009'], '金控审计部'],\n\
+          \    [['华润雪花', 'V5_PROD_CRB', 'CR012'], '雪花审计部'],\n    [['华润医商', 'V5_PROD_BIYA',\
+          \ 'CR058'], '医商审计部'],\n    [['华润健康', 'V5_PROD_CRHC', 'CR037'], '健康审计部'],\n\
+          \    [['华润化学材料', 'V5_PROD_HG', 'CR022'], '化材审计部'],\n    [['华润三九', 'V5_PROD_CRSJ',\
+          \ 'CR016'], '三九审计部'],\n    [['华润隆地', 'V5_PROD_CRPRO', 'CR025'], '隆地审计部'],\n\
+          \    [['华润微电子', 'V5_PROD_MICRO', 'CR019'], '微电子审计部'],\n    [['华润双鹤', 'V5_PROD_DCPC',\
+          \ 'CR032'], '双鹤审计部'],\n    [['华润饮料', 'V5_PROD_CRBR', 'CR015'], '怡宝审计部'],\n\
+          \    [['华润华创', 'V5_PROD_CRE', 'CR002'], '华创审计部'],\n    [['华润建材', 'V5_PROD_CRCM',\
+          \ 'CR006'], '建材审计部'],\n    [['华润燃气', 'V5_PROD_GAS', 'CR007'],'燃气审计部']\n\
+          ];\n    const processedInput = input.trim().toLowerCase();\n\n    for (const\
+          \ [keywords, targetDept] of allBusinessAuditMap) {\n        if (keywords.some(key\
+          \ => key.toLowerCase() === processedInput)) {\n            return targetDept;\n\
+          \        }\n    }\n\n    // 未匹配时返回原输入提示\n    return input;\n}"
+        code_language: javascript
+        desc: ''
+        outputs:
+          crCode:
+            children: null
+            type: string
+          hdsCode:
+            children: null
+            type: string
+          list:
+            children: null
+            type: array[string]
+          listLen:
+            children: null
+            type: number
+          meta:
+            children: null
+            type: string
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 处理数据
+        type: code
+        variables:
+        - value_selector:
+          - '1757058194008'
+          - BusinessUnit
+          value_type: string
+          variable: BusinessUnit
+        - value_selector:
+          - '1757058194008'
+          - Demand
+          value_type: string
+          variable: Demand
+      height: 51
+      id: '1757324914338'
+      position:
+        x: 366.5889887340775
+        y: 282
+      positionAbsolute:
+        x: 366.5889887340775
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Query string
+            ja_JP: Query string
+            pt_BR: Query string
+            zh_Hans: 所要查询的问题
+          label:
+            en_US: Query string
+            ja_JP: クエリ文字列
+            pt_BR: Query string
+            zh_Hans: 查询语句
+          llm_description: user_query string
+          max: null
+          min: null
+          name: query
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Knowledge base id
+            ja_JP: 要检索的知识库 ID
+            pt_BR: 要检索的知识库 ID
+            zh_Hans: 要检索的知识库 ID
+          label:
+            en_US: Knowledge Base ID
+            ja_JP: Knowledge Base ID
+            pt_BR: Knowledge Base ID
+            zh_Hans: 知识库ID
+          llm_description: knowledge base id
+          max: null
+          min: null
+          name: knowledge_id
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Top K results
+            ja_JP: 最多返回多少条检索结果，默认 6
+            pt_BR: 最多返回多少条检索结果，默认 6
+            zh_Hans: 最多返回多少条检索结果，默认 6
+          label:
+            en_US: Top K
+            ja_JP: Top K
+            pt_BR: Top K
+            zh_Hans: 返回条数
+          llm_description: top k retrieval count
+          max: null
+          min: null
+          name: top_k
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: score threshold
+            ja_JP: 相似度阈值，0~1，默认 0.3
+            pt_BR: 相似度阈值，0~1，默认 0.3
+            zh_Hans: 相似度阈值，0~1，默认 0.3
+          label:
+            en_US: Score Threshold
+            ja_JP: Score Threshold
+            pt_BR: Score Threshold
+            zh_Hans: 相似度阈值
+          llm_description: similarity threshold
+          max: null
+          min: null
+          name: score_threshold
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 用元数据过滤标签对知识库进行权限区分
+            ja_JP: 用元数据过滤标签对知识库进行权限区分
+            pt_BR: 用元数据过滤标签对知识库进行权限区分
+            zh_Hans: 用元数据过滤标签对知识库进行权限区分
+          label:
+            en_US: Metadata filters list
+            ja_JP: Metadata filters list
+            pt_BR: Metadata filters list
+            zh_Hans: 元数据过滤条件列表
+          llm_description: metadata filters list
+          max: null
+          min: null
+          name: metadata
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: user email
+            ja_JP: user email
+            pt_BR: user email
+            zh_Hans: 用户邮箱
+          label:
+            en_US: user email
+            ja_JP: user email
+            pt_BR: user email
+            zh_Hans: 用户邮箱
+          llm_description: user email
+          max: null
+          min: null
+          name: email
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: user token
+            ja_JP: user token
+            pt_BR: user token
+            zh_Hans: 用户token
+          label:
+            en_US: user token
+            ja_JP: user token
+            pt_BR: user token
+            zh_Hans: 用户token
+          llm_description: user token
+          max: null
+          min: null
+          name: token
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          email: ''
+          knowledge_id: ''
+          metadata: ''
+          query: ''
+          score_threshold: ''
+          token: ''
+          top_k: ''
+        provider_id: crc/crc_tools/crc-tools
+        provider_name: crc/crc_tools/crc-tools
+        provider_type: builtin
+        selected: false
+        title: 智能知识库检索_crc
+        tool_configurations: {}
+        tool_description: 智能知识库检索，可实现根据问题自主选取知识库，并返回结果
+        tool_label: 智能知识库检索_crc
+        tool_name: knowledgebase_retrieve_crc
+        tool_node_version: '2'
+        tool_parameters:
+          email:
+            type: mixed
+            value: wuheze@crdigital.com.cn
+          knowledge_id:
+            type: mixed
+            value: 6968523047a5788c6517d514
+          metadata:
+            type: mixed
+            value: '{{#1757324914338.meta#}}'
+          query:
+            type: mixed
+            value: '{{#1757058194008.Demand#}}'
+          score_threshold:
+            type: constant
+            value: 0.3
+          token:
+            type: mixed
+            value: eee
+          top_k:
+            type: constant
+            value: 5
+        type: tool
+      height: 51
+      id: '1766991188835'
+      position:
+        x: 644.3396689363051
+        y: 261.6711803500725
+      positionAbsolute:
+        x: 644.3396689363051
+        y: 261.6711803500725
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        author: wuheze
+        desc: ''
+        height: 399
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"当前生产表信息ID---68edb39043dd7f03744280cc","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[],"direction":"ltr","format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"测试环境知识库ID--69366dde8edb1314f481a9e8","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[],"direction":"ltr","format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"生产表信息--6968523047a5788c6517d514","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""}],"direction":"ltr","format":"","indent":0,"type":"root","version":1}}'
+        theme: blue
+        title: ''
+        type: ''
+        width: 449
+      height: 399
+      id: '1768552214720'
+      position:
+        x: 528.6348461375385
+        y: 371.7434917749852
+      positionAbsolute:
+        x: 528.6348461375385
+        y: 371.7434917749852
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 449
+      zIndex: 0
+    viewport:
+      x: 68.52960499845358
+      y: 54.56282298686931
+      zoom: 0.7870599609582881
+  rag_pipeline_variables: []

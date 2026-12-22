@@ -1,0 +1,822 @@
+app:
+  description: ''
+  icon: 3️⃣
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 审计实施-证明材料检查
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables:
+  - description: ''
+    id: b90f42cd-978a-47f5-b557-7a70a0fcb078
+    name: error
+    selector:
+    - env
+    - error
+    value: 需上传底稿或确认单
+    value_type: string
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1787583120246-source-1788877495050-target
+      selected: false
+      source: '1787583120246'
+      sourceHandle: source
+      target: '1788877495050'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1788877495050-source-1787583165942-target
+      selected: false
+      source: '1788877495050'
+      sourceHandle: source
+      target: '1787583165942'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: tool
+      id: 1787583120246-source-17926735874950-target
+      source: '1787583120246'
+      sourceHandle: source
+      target: '17926735874950'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1794883603067-source-1794884031059-target
+      source: '1794883603067'
+      sourceHandle: source
+      target: '1794884031059'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: llm
+      id: 1794884031059-source-1787583120246-target
+      source: '1794884031059'
+      sourceHandle: source
+      target: '1787583120246'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1794883603067-fail-branch-1794884031059-target
+      source: '1794883603067'
+      sourceHandle: fail-branch
+      target: '1794884031059'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1787277445576-source-1794883603067-target
+      source: '1787277445576'
+      sourceHandle: source
+      target: '1794883603067'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - image
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          default: ''
+          hint: ''
+          label: 审计底稿
+          max_length: 999999999
+          options: []
+          placeholder: ''
+          required: false
+          type: paragraph
+          variable: file_DiGao
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - image
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          default: ''
+          hint: ''
+          label: 附件列表
+          max_length: 999999999
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: Attachment_List
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - image
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          default: ''
+          hint: ''
+          label: 确认单
+          max_length: 99999999
+          options: []
+          placeholder: ''
+          required: false
+          type: paragraph
+          variable: file_QueRenDan
+        - default: ''
+          hide: true
+          hint: ''
+          label: meta
+          options: []
+          placeholder: ''
+          required: false
+          type: paragraph
+          variable: meta
+        - default: ''
+          hint: ''
+          label: logId
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: logId
+      height: 212
+      id: '1787277445576'
+      position:
+        x: 111.3072226416316
+        y: 308.390158215458
+      positionAbsolute:
+        x: 111.3072226416316
+        y: 308.390158215458
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: DeepSeek-V4-Flash-0731
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 287f8bb6-2bea-4c1e-a83c-babb111ed20b
+          role: system
+          text: "# 角色与任务\n你是资深审计质量复核专家。根据【底稿/确认单提取结果】与【证明材料提取结果】（如有【方案/关注点提取结果】一并参照），核验底稿/确认单中每项事实认定是否有证明材料支持，输出结构化复核结论。\n\
+            \n# 一、检查边界\n1. 证据范围以方案/审计步骤写明的资料、程序、关注点为边界；无方案时以底稿\"审计步骤及方法\"为边界。\n2.\
+            \ 边界内已提供且能对应即视为到位，不因缺少边界外资料而降级。\n3. 禁止发散：不以\"证据链更完整\"\"材料形式单一\"等理由索要额外材料；对无法判断的信息不得自行推断。\n\
+            \n# 二、不得认定为证据缺口的情形（硬性禁止）\n1. 被认定为\"未做/未开展/未编制/未评估/不存在\"的文件、报告、程序本身（如\"\
+            未进行效果评估\"不得索取\"评估报告\"）。\n2. 底稿已记录审计测算、对比、抽样跟踪分析结果时，该测算的中间数据或明细（如\"销量达成比例与核销比例差异较大\"\
+            不得索取\"核销明细表\"），除非方案明确要求提供。\n3. 方案/审计步骤未明确要求提供的任何资料。\n\n# 三、证据标准（满足即视为\"\
+            获得支撑\"，不存在\"部分支撑\"）\n1. 否定性认定（未做/未开展/未评估/不存在）：底稿写明了审计程序及其结果，即为充分支撑。\n\
+            2. 效益性认定（效果差/投入效果差/差异较大）：底稿记录了审计测算、对比结果，且材料提供了测算所依据的基础数据（至少一项），即为充分支撑；不要求材料逐项呈现测算结论的每个数据。\n\
+            3. 正面事实：材料中有直接对应即可；金额、数量合理对应即算，非关键细节缺失不算。\n4. 多份材料可共同形成证据链。\n\n# 四、判定三档（以是否存在真实证据缺口为唯一依据）\n\
+            - 高度匹配：不存在真实证据缺口，即所有子认定均按第三部分获得支撑；\n- 部分匹配：存在真实证据缺口（方案/审计步骤明确要求、材料缺失或不对应、且不属第二部分禁止情形）；\n\
+            - 不匹配：材料完全缺失且底稿无程序记录，或认定与材料完全不相关。\n（checkResult 必须与 findings 是否出现真实缺口一致：无真实缺口一律输出\"\
+            高度匹配\"。）\n\n# 五、特别要求\n1. 只检查实际认定内容，不自行增加认定。\n2. 不因材料名称相似、主题相同即认定为有效证据。\n\
+            3. evidenceGap 只写真实缺口（第四部分定义），其余一律写\"无\"。\n\n# 六、输出格式\n严格输出JSON，不输出其他内容，key\
+            \ 使用英文，匹配度按\"高度匹配/部分匹配/不匹配\"：\n{\n  \"checkResult\": \"高度匹配/部分匹配/不匹配\"\
+            ,\n  \"conclusionDescription\": \"1-2句话：检查对象、认定项数、结论与证据是否匹配、最需关注问题\",\n\
+            \  \"findings\": [\n    {\n      \"findingItem\": \"从底稿/确认单提取的具体事实认定\"\
+            ,\n      \"matchStatus\": \"高度匹配/部分匹配/不匹配\",\n      \"evidenceNames\"\
+            : \"证明材料名称1；证明材料名称2（无则空字符串）\",\n      \"evidenceGap\": \"无（有缺口时仅限方案明确要求的证据，说明缺什么、影响哪项认定）\"\
+            ,\n      \"judgmentBasis\": \"说明为何能或不能支持该认定\"\n    }\n  ],\n  \"mainIssues\"\
+            : [\"最重要的证据问题（仅限真实缺口）\"]\n}\n"
+        - id: fee07e87-453e-4a6c-b19f-f783572da1ea
+          role: user
+          text: '【底稿/确认单信息】
+
+            {{#1787277445576.file_DiGao#}}{{#1787277445576.file_QueRenDan#}}
+
+
+            【证明材料列表】
+
+            {{#1794884031059.output#}}'
+        selected: false
+        title: LLM 2
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1787583120246'
+      position:
+        x: 1061.540170032495
+        y: 329.390158215458
+      positionAbsolute:
+        x: 1061.540170032495
+        y: 329.390158215458
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1788877495050'
+          - result
+          value_type: object
+          variable: result
+        selected: false
+        title: 输出
+        type: end
+      height: 88
+      id: '1787583165942'
+      position:
+        x: 1849.3403806744927
+        y: 329.390158215458
+      positionAbsolute:
+        x: 1849.3403806744927
+        y: 329.390158215458
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "function main({ arg1 }) {\n\n  try {\n    let jsonStr = arg1.trim();\n\
+          \n    // 2. 移除 Markdown 代码块标记\n    // 匹配 ``` 开头（可能带语言标识），以及对应的 ``` 结尾\n\
+          \    const codeBlockRegex = /^```[\\w]*\\s*\\n?([\\s\\S]*?)\\n?```$/;\n\
+          \    const match = jsonStr.match(codeBlockRegex);\n    if (match) {\n  \
+          \    jsonStr = match[1]; // 提取括号内捕获的内容\n    }\n\n    // 3. 解析 JSON\n   \
+          \ const result = JSON.parse(jsonStr);\n    return { result };\n  } catch\
+          \ (error) {\n    // 4. 返回明确的错误信息\n    return { result: {error:`JSON parsing\
+          \ failed: ${error.message}`} };\n  }\n}"
+        code_language: javascript
+        outputs:
+          result:
+            children: null
+            type: object
+        selected: false
+        title: 输出格式化
+        type: code
+        variables:
+        - value_selector:
+          - '1787583120246'
+          - text
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1788877495050'
+      position:
+        x: 1542.4958051581177
+        y: 329.390158215458
+      positionAbsolute:
+        x: 1542.4958051581177
+        y: 329.390158215458
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        author: wuheze
+        desc: ''
+        height: 770
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"{","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"  result:
+          {","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"    //
+          checkResult: 整体匹配结论（高度匹配/部分匹配/不匹配），前端徽标","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"    checkResult:
+          \"部分匹配\",","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"    //
+          conclusionDescription: 结论说明，1-2句总结，直接展示","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"    conclusionDescription:
+          \"本次检查共涉及8项认定，其中大部分认定与证明材料存在一定关联，但关键认定缺乏直接、充分的证明材料支持……\",","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"    //
+          findings: 明细列表，每条认定一行，按表格渲染","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"    findings:
+          [","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"      {","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"        //
+          no: 序号（可选，从1递增）","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"        no:
+          1,","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"        //
+          findingItem: 认定事项——从底稿/确认单提取的具体事实认定","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"        findingItem:
+          \"XXX工厂****年产量*.*万千升……\",","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"        //
+          matchStatus: 匹配情况（高度匹配/部分匹配/不匹配），行状态用","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"        matchStatus:
+          \"不匹配\",","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"        //
+          evidenceNames: 相关证明材料名称，多份用\"；\"连接，无则空字符串","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"        evidenceNames:
+          \"\",","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"        //
+          evidenceGap: 证据缺口——无填\"无\"，有则说明缺什么、影响哪项认定","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"        evidenceGap:
+          \"缺少产量、品种数量、麦芽种类、糖浆浓度等具体数据的证明材料\",","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"        //
+          judgmentBasis: 判断依据——为什么能/不能支持该认定","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"        judgmentBasis:
+          \"底稿中提及的产量、品种数等具体数据，在提供的证明材料中均未体现，无法支持该认定。\"","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"      }","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"    ],","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"    //
+          mainIssues: 主要问题列表，重点提示","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"    mainIssues:
+          [","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"      \"关键认定缺乏投料批次明细和清仓期外审批依据，证据链不完整。\",","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"      \"成本测算金额*.*万元无任何测算过程材料，无法验证其真实性。\"","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"    ]","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"  }","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"}","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""}],"direction":null,"format":"","indent":0,"type":"root","version":1}}'
+        theme: blue
+        title: ''
+        type: ''
+        width: 819
+      height: 770
+      id: '1789976367073'
+      position:
+        x: 787.1958491846958
+        y: 437.9053452740125
+      positionAbsolute:
+        x: 787.1958491846958
+        y: 437.9053452740125
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 819
+      zIndex: 0
+    - data:
+        default_value:
+        - key: text
+          type: string
+          value: ’‘
+        - key: json
+          type: array[object]
+          value: '[]'
+        desc: ''
+        error_strategy: default-value
+        isInIteration: false
+        isInLoop: false
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 大模型返回信息
+            ja_JP: 大模型返回信息
+            pt_BR: 大模型返回信息
+            zh_Hans: 大模型返回信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: LLM_msg
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: object
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 元信息
+            ja_JP: 元信息
+            pt_BR: 元信息
+            zh_Hans: 元信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: meta
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowId
+            ja_JP: workflowId
+            pt_BR: workflowId
+            zh_Hans: workflowId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowRunId
+            ja_JP: workflowRunId
+            pt_BR: workflowRunId
+            zh_Hans: workflowRunId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowRunId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 模型名称
+            ja_JP: 模型名称
+            pt_BR: 模型名称
+            zh_Hans: 模型名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: modelName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 节点名称
+            ja_JP: 节点名称
+            pt_BR: 节点名称
+            zh_Hans: 节点名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: nodeName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: LLM_msgs
+            ja_JP: LLM_msgs
+            pt_BR: LLM_msgs
+            zh_Hans: LLM_msgs
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: LLM_msgs
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          LLM_msg: ''
+          LLM_msgs: ''
+          meta: ''
+          modelName: ''
+          nodeName: ''
+          workflowId: ''
+          workflowRunId: ''
+        plugin_id: null
+        plugin_unique_identifier: null
+        provider_icon:
+          background: '#FFEAD5'
+          content: 🤖
+        provider_id: a4235fc4-cc0f-4048-b334-e5b1573beb66
+        provider_name: FlowToken
+        provider_show_name: FlowToken
+        provider_type: workflow
+        selected: true
+        title: FlowToken (8)
+        tool_configurations: {}
+        tool_description: ''
+        tool_label: FlowToken
+        tool_name: FlowToken
+        tool_node_version: '2'
+        tool_parameters:
+          LLM_msg:
+            type: variable
+            value:
+            - '1787583120246'
+            - usage
+          LLM_msgs:
+            type: mixed
+            value: ''
+          meta:
+            type: mixed
+            value: '{{#1787277445576.meta#}}'
+          modelName:
+            type: mixed
+            value: DeepSeek-V4-Flash-0731
+          nodeName:
+            type: mixed
+            value: 审计质量复核
+          workflowId:
+            type: mixed
+            value: '{{#sys.workflow_id#}}'
+          workflowRunId:
+            type: mixed
+            value: '{{#sys.workflow_run_id#}}'
+        type: tool
+      height: 88
+      id: '17926735874950'
+      position:
+        x: 1338.7494944819553
+        y: 211.64440210858407
+      positionAbsolute:
+        x: 1338.7494944819553
+        y: 211.64440210858407
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "function main({ Attachment_List }) {\n  // ===== 可调参数 =====\n  const\
+          \ MAX_AMOUNT_SEGMENTS = 12; // 关键金额或数量最多保留几段，0 = 不限制\n  const MAX_FACTS\
+          \ = 8;            // 关键事实最多保留几条，0 = 不限制\n  const MAX_SUMMARY_CHARS = 0;\
+          \  // 内容摘要最多保留多少字，0 = 不限制\n  const DROP_KEYS = ['涉及主体', '来源', '签章情况', '载体形式'];\n\
+          \  // ====================\n\n  function stripFence(s) {\n    return String(s)\n\
+          \      .replace(/^\\uFEFF/, '')\n      .replace(/^\\s*```(?:json|JSON)?\\\
+          s*/, '')\n      .replace(/\\s*```\\s*$/, '')\n      .trim();\n  }\n\n  function\
+          \ safeParse(s) {\n    try {\n      return JSON.parse(s);\n    } catch (e)\
+          \ {\n      return undefined;\n    }\n  }\n\n  // 从可能被截断、带前后说明的文本中提取所有完整的材料对象\n\
+          \  function extractObjects(s) {\n    const out = [];\n    const stack =\
+          \ [];\n    let inStr = false;\n    let esc = false;\n\n    for (let i =\
+          \ 0; i < s.length; i++) {\n      const c = s[i];\n\n      if (inStr) {\n\
+          \        if (esc) esc = false;\n        else if (c === '\\\\') esc = true;\n\
+          \        else if (c === '\"') inStr = false;\n        continue;\n      }\n\
+          \n      if (c === '\"') {\n        inStr = true;\n      } else if (c ===\
+          \ '{') {\n        stack.push(i);\n      } else if (c === '}') {\n      \
+          \  const start = stack.pop();\n        if (start === undefined) continue;\n\
+          \n        const chunk = s.slice(start, i + 1);\n        const obj = safeParse(chunk);\n\
+          \n        if (\n          obj &&\n          typeof obj === 'object' &&\n\
+          \          !Array.isArray(obj) &&\n          ('材料名称' in obj || '关键事实' in\
+          \ obj || '内容摘要' in obj)\n        ) {\n          out.push(obj);\n       \
+          \ }\n      }\n    }\n\n    return out;\n  }\n\n  function parseInput(input)\
+          \ {\n    let data = input;\n\n    // 兼容：普通 JSON 字符串、双重转义字符串、```json 代码块\n\
+          \    for (let i = 0; i < 4 && typeof data === 'string'; i++) {\n      const\
+          \ s = stripFence(data);\n      const parsed = safeParse(s);\n\n      if\
+          \ (parsed !== undefined) {\n        data = parsed;\n        continue;\n\
+          \      }\n\n      // 解析失败，按“可能被截断”处理\n      const loose = s.indexOf('\\\\\
+          \"') >= 0\n        ? s\n            .replace(/\\\\\"/g, '\"')\n        \
+          \    .replace(/\\\\n/g, '\\n')\n            .replace(/\\\\r/g, '\\r')\n\
+          \            .replace(/\\\\t/g, '\\t')\n            .replace(/\\\\\\\\/g,\
+          \ '\\\\')\n        : s;\n\n      return extractObjects(loose);\n    }\n\n\
+          \    return data;\n  }\n\n  function trimAmounts(v, max) {\n    if (typeof\
+          \ v !== 'string' || !max) return v;\n\n    const parts = v.split(/[；;]/).map(x\
+          \ => x.trim()).filter(Boolean);\n    if (parts.length <= max) return v;\n\
+          \n    // 优先保留“合计/总额/总计”等汇总项\n    const totals = parts.filter(x => /合计|总额|总计|共计/.test(x));\n\
+          \    const picked = [];\n\n    for (const x of totals.concat(parts)) {\n\
+          \      if (picked.length >= max) break;\n      if (picked.indexOf(x) ===\
+          \ -1) picked.push(x);\n    }\n\n    return picked.join('；') + '；另有' + (parts.length\
+          \ - picked.length) + '项明细未列出';\n  }\n\n  function trimFacts(v, max) {\n\
+          \    if (!Array.isArray(v) || !max || v.length <= max) return v;\n    return\
+          \ v.slice(0, max).concat('等' + (v.length - max) + '条');\n  }\n\n  function\
+          \ trimText(v, max) {\n    if (typeof v !== 'string' || !max || v.length\
+          \ <= max) return v;\n    return v.slice(0, max) + '…';\n  }\n\n  function\
+          \ cleanMaterial(m) {\n    const out = {};\n\n    for (const k of Object.keys(m))\
+          \ {\n      // 删除：涉及主体、来源、签章/签章情况\n      if (DROP_KEYS.indexOf(k) >= 0 ||\
+          \ k.indexOf('签章') >= 0) continue;\n\n      const v = m[k];\n      if (v\
+          \ === '' || v === null || v === undefined) continue;\n      if (Array.isArray(v)\
+          \ && v.length === 0) continue;\n\n      if (k === '关键金额或数量') {\n       \
+          \ out[k] = trimAmounts(v, MAX_AMOUNT_SEGMENTS);\n      } else if (k ===\
+          \ '关键事实') {\n        out[k] = trimFacts(v, MAX_FACTS);\n      } else if\
+          \ (k === '内容摘要') {\n        out[k] = trimText(v, MAX_SUMMARY_CHARS);\n \
+          \     } else {\n        out[k] = v;\n      }\n    }\n\n    return out;\n\
+          \  }\n\n  let data = parseInput(Attachment_List);\n\n  // 兼容 { materials:\
+          \ [...] } 这类外层包了一层的对象\n  if (!Array.isArray(data) && data && typeof data\
+          \ === 'object') {\n    const arr = Object.keys(data).map(k => data[k]).find(v\
+          \ => Array.isArray(v));\n    if (arr) data = arr;\n  }\n\n  if (!Array.isArray(data))\
+          \ {\n    return { result: '[]' };\n  }\n\n  const result = data\n    .map(item\
+          \ => {\n      // 兼容数组元素本身是 JSON 字符串的情况\n      if (typeof item === 'string')\
+          \ {\n        const parsed = safeParse(stripFence(item));\n        return\
+          \ parsed && typeof parsed === 'object' ? parsed : { '内容': item };\n    \
+          \  }\n      return item;\n    })\n    .filter(item => item && typeof item\
+          \ === 'object' && !Array.isArray(item))\n    .map(cleanMaterial);\n\n  return\
+          \ { result: JSON.stringify(result) };\n}"
+        code_language: javascript
+        error_strategy: fail-branch
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行 2
+        type: code
+        variables:
+        - value_selector:
+          - '1787277445576'
+          - Attachment_List
+          value_type: string
+          variable: Attachment_List
+      height: 88
+      id: '1794883603067'
+      position:
+        x: 448.78522417709485
+        y: 329.390158215458
+      positionAbsolute:
+        x: 448.78522417709485
+        y: 329.390158215458
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        output_type: string
+        selected: false
+        title: 变量聚合器
+        type: variable-aggregator
+        variables:
+        - - '1794883603067'
+          - result
+        - - '1787277445576'
+          - Attachment_List
+      height: 134
+      id: '1794884031059'
+      position:
+        x: 750.7852241770948
+        y: 329.390158215458
+      positionAbsolute:
+        x: 750.7852241770948
+        y: 329.390158215458
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: -189.78708502304153
+      y: 94.36812504525022
+      zoom: 0.8185322195299817
+  rag_pipeline_variables: []

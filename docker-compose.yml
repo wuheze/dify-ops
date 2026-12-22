@@ -1,0 +1,29 @@
+services:
+  dify-ops:
+    build: .
+    image: dify-ops:latest
+    container_name: dify-ops
+    restart: unless-stopped
+    ports:
+      - "4190:4190"
+    environment:
+      TZ: Asia/Shanghai
+      HOST: 0.0.0.0
+      PORT: 4190
+      # 首次启动自动创建的管理员（已有管理员后不再生效）
+      ADMIN_USER: ${ADMIN_USER:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?请在 .env 或环境变量中设置 ADMIN_PASSWORD}
+      # 可选：首次启动时默认产品线的 Dify 连接（之后可在管理后台修改）
+      DIFY_BASE_URL: ${DIFY_BASE_URL:-}
+      DIFY_EMAIL: ${DIFY_EMAIL:-}
+      DIFY_PASSWORD: ${DIFY_PASSWORD:-}
+      # 可选：未单独配置告警通道的产品线默认使用的群机器人
+      ALERT_WEBHOOK_URL: ${ALERT_WEBHOOK_URL:-}
+      ALERT_WEBHOOK_TYPE: ${ALERT_WEBHOOK_TYPE:-}
+      ALERT_WEBHOOK_SECRET: ${ALERT_WEBHOOK_SECRET:-}
+      # 定时同步 / 预警策略
+      SYNC_SCHEDULE: ${SYNC_SCHEDULE:-07:00,12:00,17:00}
+      SYNC_DAYS: ${SYNC_DAYS:-2}
+      RISK_CHECK_MIN: ${RISK_CHECK_MIN:-10}
+    volumes:
+      - ./data:/app/data

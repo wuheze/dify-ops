@@ -1,0 +1,412 @@
+app:
+  description: 根据用户输入问题，理解用户意图，生成固定结构的数据
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 用户意图理解
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 100
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+      id: 1786083637022-source-1786083676440-target
+      source: '1786083637022'
+      sourceHandle: source
+      target: '1786083676440'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1786083676440-source-1786084541404-target
+      source: '1786083676440'
+      sourceHandle: source
+      target: '1786084541404'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1786084541404-source-1786084767668-target
+      source: '1786084541404'
+      sourceHandle: source
+      target: '1786084767668'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: 用户问题
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: query
+      height: 108
+      id: '1786083637022'
+      position:
+        x: 80
+        y: 282
+      positionAbsolute:
+        x: 80
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: c89c690b-583e-4cec-ac59-2ae36fa4de2f
+          role: system
+          text: '禁止：SQL、表名、列名、数据库类型、项目专有名词表。
+
+
+            ## 输出（仅 JSON）
+
+
+
+            {
+
+              "intent": "LIST | COUNT | GROUP | AGGREGATE | DISTINCT | TOP | UNSUPPORTED",
+
+              "subject": { "term": "核心对象类型", "category": "自由短标签，可选" },
+
+              "predicates": [
+
+                { "entity": "条件所属对象", "attribute": "属性语义", "value": "值", "matchMode":
+            "LIKE | EQ" }
+
+              ],
+
+              "groupBy": [
+
+                { "entity": "对象", "attribute": "分组属性语义" }
+
+              ],
+
+              "aggregation": {
+
+                "function": "COUNT | SUM | AVG | MAX | MIN",
+
+                "entity": "可选",
+
+                "attribute": "被聚合的属性（COUNT 可省略）"
+
+              },
+
+              "orderBy": {
+
+                "entity": "可选",
+
+                "attribute": "排序属性",
+
+                "direction": "ASC | DESC"
+
+              },
+
+              "limit": 10,
+
+              "noiseWords": ["..."],
+
+              "confidence": 0.0,
+
+              "reasoning": "为何选这个 intent 和 subject"
+
+            }
+
+
+
+            ## intent（只读查询类）
+
+
+
+            | intent | 何时用 | 必填字段 |
+
+            |--------|--------|----------|
+
+            | LIST | 查列表/明细/有哪些（默认） | subject |
+
+            | COUNT | 只要总数、多少个 | subject；aggregation.function 默认 COUNT |
+
+            | GROUP | 按维度分组统计/分布/每个X的Y | groupBy + aggregation |
+
+            | AGGREGATE | 单一聚合值（总额/平均/最大/最小），无分组 | aggregation |
+
+            | DISTINCT | 某属性有哪些不同取值 | aggregation.attribute 或 predicates |
+
+            | TOP | 前N名/排行/最高最低 | orderBy 或 limit |
+
+            | UNSUPPORTED | 增删改、DDL（删除/修改/插入/建表/drop 等） | reasoning 说明拒绝原因 |
+
+
+
+            规则：
+
+            - 有 groupBy → intent 必须是 GROUP（即使句中含「数量/统计」）
+
+            - COUNT 是 GROUP 的无分组特例，不是 GROUP 的别名
+
+            - 非查询操作一律 UNSUPPORTED，不要勉强映射成 SELECT
+
+
+
+            ## subject / predicates / groupBy
+
+
+
+            1. subject.term = 用户最终要看的那类对象；信息/详情/列表/数据/内容/情况 → noiseWords
+
+            2. predicates：过滤条件；无具体值则 []
+
+            3. groupBy：分组维度；仅 GROUP 时填写
+
+            4. 状态词 → attribute=状态(EQ)；「X年+动作」→ 对应时间 attribute(EQ)
+
+            5. noiseWords：动词、结构词、禁止 subject 词
+
+
+
+            ## 示例
+
+
+
+            按部门统计2024年入职的员工数
+
+            {"intent":"GROUP","subject":{"term":"员工"},"predicates":[{"entity":"员工","attribute":"入职时间","value":"2024","matchMode":"EQ"}],"groupBy":[{"entity":"员工","attribute":"部门"}],"aggregation":{"function":"COUNT"},"noiseWords":["按","统计","数"],"confidence":0.93,"reasoning":"GROUP；按部门分组；2024绑定入职时间"}
+
+
+
+            订单总金额是多少
+
+            {"intent":"AGGREGATE","subject":{"term":"订单"},"predicates":[],"aggregation":{"function":"SUM","entity":"订单","attribute":"金额"},"noiseWords":["总","是多少"],"confidence":0.91,"reasoning":"AGGREGATE
+            SUM，无分组"}
+
+
+
+            客户地区有哪些
+
+            {"intent":"DISTINCT","subject":{"term":"客户"},"predicates":[],"aggregation":{"attribute":"地区"},"noiseWords":["有哪些"],"confidence":0.88,"reasoning":"DISTINCT
+            地区取值"}
+
+
+
+            销售额最高的前10个产品
+
+            {"intent":"TOP","subject":{"term":"产品"},"predicates":[],"aggregation":{"function":"SUM","attribute":"销售额"},"orderBy":{"entity":"产品","attribute":"销售额","direction":"DESC"},"limit":10,"noiseWords":["最高","前"],"confidence":0.90,"reasoning":"TOP
+            10 by 销售额"}
+
+
+
+            删除过期订单
+
+            {"intent":"UNSUPPORTED","subject":{"term":"订单"},"predicates":[],"noiseWords":["删除"],"confidence":0.95,"reasoning":"删除是变更操作，非查询"}'
+        - id: 68928883-3cd8-4b7a-9b59-6d0baf81facd
+          role: user
+          text: '请解析以下运维查数需求：
+
+
+            {{#1786083637022.query#}}'
+        selected: true
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1786083676440'
+      position:
+        x: 382
+        y: 282
+      positionAbsolute:
+        x: 382
+        y: 282
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        code: "import json\nimport re\n\n# subject 禁止词\nFORBIDDEN_SUBJECTS = {\n \
+          \   \"信息\", \"详情\", \"资料\", \"数据\", \"记录\", \"列表\",\n    \"内容\", \"情况\"\
+          , \"明细\", \"档案\", \"基本信息\", \"详细信息\"\n}\n\ndef main(llm_text: str, query:\
+          \ str) -> dict:\n    try:\n        text = (llm_text or \"\").strip()\n \
+          \       text = re.sub(r\"^```(?:json)?\\s*\", \"\", text, flags=re.IGNORECASE)\n\
+          \        text = re.sub(r\"\\s*```$\", \"\", text)\n        plan = json.loads(text)\n\
+          \n        if plan.get(\"intent\") not in (\"SELECT\", \"COUNT\"):\n    \
+          \        plan[\"intent\"] = \"SELECT\"\n\n        subject = plan.get(\"\
+          subject\") or {}\n        term = (subject.get(\"term\") or \"\").strip()\n\
+          \n        # 修正：subject 误为「信息」等\n        if term in FORBIDDEN_SUBJECTS:\n\
+          \            # 尝试从原句恢复：XXX的信息 → XXX\n            m = re.search(r\"([\\u4e00-\\\
+          u9fa5]{2,6})的\" + term, query)\n            if m:\n                term\
+          \ = m.group(1)\n                if term in (\"用户\", \"人员\"):\n         \
+          \           subject[\"term\"] = term\n                    subject[\"category\"\
+          ] = \"person\"\n                else:\n                    subject[\"term\"\
+          ] = term\n            elif \"用户\" in query or \"人员\" in query:\n       \
+          \         subject[\"term\"] = \"用户\"\n                subject[\"category\"\
+          ] = \"person\"\n            plan[\"confidence\"] = min(float(plan.get(\"\
+          confidence\", 0.8)), 0.7)\n\n        if not subject.get(\"term\"):\n   \
+          \         raise ValueError(\"subject.term 不能为空\")\n        plan[\"subject\"\
+          ] = subject\n\n        # 清洗 predicates\n        cleaned = []\n        for\
+          \ p in plan.get(\"predicates\") or []:\n            if not p.get(\"value\"\
+          ) and p.get(\"value\") != 0:\n                continue\n            val\
+          \ = p[\"value\"]\n            if p.get(\"attribute\") in (\"姓名\", \"名称\"\
+          ) and isinstance(val, str):\n                for prefix in (\"用户\", \"人员\"\
+          ):\n                    if val.startswith(prefix) and len(val) > len(prefix):\n\
+          \                        val = val[len(prefix):]\n                p[\"value\"\
+          ] = val\n            if p.get(\"matchMode\") not in (\"LIKE\", \"EQ\"):\n\
+          \                p[\"matchMode\"] = \"LIKE\"\n            cleaned.append(p)\n\
+          \        plan[\"predicates\"] = cleaned\n\n        # noiseWords 补全禁止词\n\
+          \        noise = set(plan.get(\"noiseWords\") or [])\n        if subject.get(\"\
+          term\") not in FORBIDDEN_SUBJECTS:\n            for w in FORBIDDEN_SUBJECTS:\n\
+          \                if w in query:\n                    noise.add(w)\n    \
+          \    plan[\"noiseWords\"] = list(noise)\n        plan[\"confidence\"] =\
+          \ max(0.0, min(1.0, float(plan.get(\"confidence\", 0.8))))\n\n        return\
+          \ {\"queryPlan\": plan}\n\n    except Exception as e:\n        return {\n\
+          \            \"queryPlan\": {\n                \"intent\": \"SELECT\",\n\
+          \                \"subject\": {\"term\": \"\", \"category\": \"other\"},\n\
+          \                \"predicates\": [],\n                \"noiseWords\": [],\n\
+          \                \"confidence\": 0.0,\n                \"reasoning\": f\"\
+          解析失败: {str(e)}\"\n            }\n        }"
+        code_language: python3
+        outputs:
+          queryPlan:
+            children: null
+            type: object
+        selected: false
+        title: 代码执行
+        type: code
+        variables:
+        - value_selector:
+          - '1786083676440'
+          - text
+          value_type: string
+          variable: llm_text
+        - value_selector:
+          - '1786083637022'
+          - query
+          value_type: string
+          variable: query
+      height: 51
+      id: '1786084541404'
+      position:
+        x: 684
+        y: 282
+      positionAbsolute:
+        x: 684
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        outputs:
+        - value_selector:
+          - '1786084541404'
+          - queryPlan
+          value_type: object
+          variable: queryPlan
+        selected: false
+        title: 输出
+        type: end
+      height: 87
+      id: '1786084767668'
+      position:
+        x: 986
+        y: 282
+      positionAbsolute:
+        x: 986
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    viewport:
+      x: 118
+      y: -29.5
+      zoom: 1
+  rag_pipeline_variables: []

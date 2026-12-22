@@ -1,0 +1,662 @@
+app:
+  description: ''
+  icon: world_map
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 统一文件解析层
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 100
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1782464439857-source-1782464602709-target
+      source: '1782464439857'
+      sourceHandle: source
+      target: '1782464602709'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: 1782464602709-source-1782464670653-target
+      source: '1782464602709'
+      sourceHandle: source
+      target: '1782464670653'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1782464670653'
+        sourceType: iteration-start
+        targetType: code
+      id: 1782464670653start-source-1782464691885-target
+      source: 1782464670653start
+      sourceHandle: source
+      target: '1782464691885'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1782464670653'
+        sourceType: code
+        targetType: llm
+      id: 1782464691885-source-1782464839807-target
+      selected: false
+      source: '1782464691885'
+      sourceHandle: source
+      target: '1782464839807'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1782464670653'
+        sourceType: llm
+        targetType: code
+      id: 1782464839807-source-1782465966245-target
+      source: '1782464839807'
+      sourceHandle: source
+      target: '1782465966245'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1782464670653'
+        sourceType: iteration-start
+        targetType: tool
+      id: 1782464670653start-source-1782721203304-target
+      source: 1782464670653start
+      sourceHandle: source
+      target: '1782721203304'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1782464670653'
+        sourceType: tool
+        targetType: code
+      id: 1782721203304-fail-branch-1782722204416-target
+      source: '1782721203304'
+      sourceHandle: fail-branch
+      target: '1782722204416'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1782464670653'
+        sourceType: tool
+        targetType: code
+      id: 1782721203304-source-1782722344104-target
+      source: '1782721203304'
+      sourceHandle: source
+      target: '1782722344104'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - image
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          default: ''
+          hint: ''
+          label: 证据材料
+          max_length: 10
+          options: []
+          placeholder: ''
+          required: true
+          type: file-list
+          variable: evidence_files
+        - default: ''
+          hint: ''
+          label: 项目进场时间
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: project_start_time
+      height: 135
+      id: '1782464439857'
+      position:
+        x: -43
+        y: 286
+      positionAbsolute:
+        x: -43
+        y: 286
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "def main(evidence_files):\n    excel_files = []\n    non_excel_files\
+          \ = []\n    \n    for f in evidence_files:\n        name = f.get(\"filename\"\
+          , \"\").lower()\n        if name.endswith((\".xlsx\", \".xls\", \".csv\"\
+          )):\n            excel_files.append(f)\n        else:\n            non_excel_files.append(f)\n\
+          \            \n    return {\n        \"excel_files\": excel_files,\n   \
+          \     \"non_excel_files\": non_excel_files\n    }"
+        code_language: python3
+        outputs:
+          excel_files:
+            children: null
+            type: array[object]
+          non_excel_files:
+            children: null
+            type: array[object]
+        selected: false
+        title: 获取 Excel
+        type: code
+        variables:
+        - value_selector:
+          - '1782464439857'
+          - evidence_files
+          value_type: array[file]
+          variable: evidence_files
+      height: 52
+      id: '1782464602709'
+      position:
+        x: 219
+        y: 175
+      positionAbsolute:
+        x: 219
+        y: 175
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        error_handle_mode: terminated
+        flatten_output: true
+        height: 359
+        is_parallel: true
+        iterator_input_type: array[object]
+        iterator_selector:
+        - '1782464602709'
+        - excel_files
+        output_selector: []
+        parallel_nums: 10
+        selected: true
+        start_node_id: 1782464670653start
+        title: 迭代解析 Excel
+        type: iteration
+        width: 990
+      height: 359
+      id: '1782464670653'
+      position:
+        x: 474
+        y: 295
+      positionAbsolute:
+        x: 474
+        y: 295
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 990
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1782464670653start
+      parentId: '1782464670653'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 498
+        y: 363
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        code: "import pandas as pd\nimport io\nimport requests\nimport urllib3\nimport\
+          \ warnings\n\n# 1. 环境配置：抑制 Pandas 和 SSL 警告\npd.set_option('future.no_silent_downcasting',\
+          \ True)\nwarnings.filterwarnings('ignore', category=FutureWarning)\nurllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)\n\
+          \ndef main(item):\n    file_name = item.get(\"filename\", \"\")\n    file_url\
+          \ = item.get(\"url\") or item.get(\"path\")\n\n    # 存储所有 Sheet 的结构化数据\n\
+          \    all_sheets_data = []\n\n    try:\n        # 2. 下载文件\n        response\
+          \ = requests.get(file_url, verify=False, timeout=60)\n        excel_data\
+          \ = io.BytesIO(response.content)\n        xl_file = pd.ExcelFile(excel_data)\n\
+          \n        # 3. 遍历每个 Sheet 进行结构提取\n        for sheet_name in xl_file.sheet_names:\n\
+          \            # 先读取原始数据，用于寻找表头\n            df_raw = pd.read_excel(excel_data,\
+          \ sheet_name=sheet_name, header=None)\n\n            # --- 智能表头寻找逻辑 ---\n\
+          \            # 默认第一行是表头\n            header_idx = 0\n            # 扫描前5行，寻找包含典型审计关键词的行作为真正的表头\n\
+          \            # 这能解决 Excel 前几行是标题、空行或说明文字的问题\n            for i in range(min(5,\
+          \ len(df_raw))):\n                row_str = \" \".join(df_raw.iloc[i].astype(str))\n\
+          \                # 关键词列表：编号、金额、日期、名称等是典型表头字段\n                if any(kw\
+          \ in row_str for kw in [\"编号\", \"序号\", \"金额\", \"名称\", \"日期\", \"项目\",\
+          \ \"合计\", \"总计\", \"类型\", \"单位\"]):\n                    header_idx = i\n\
+          \                    break\n\n            # 重新以正确的表头行读取数据\n            df\
+          \ = pd.read_excel(excel_data, sheet_name=sheet_name, header=header_idx)\n\
+          \n            # --- 数据清洗与标准化 ---\n            # 处理空值：将 NaN 替换为空字符串，防止 JSON\
+          \ 序列化出错\n            df = df.infer_objects(copy=False).fillna('')\n\n  \
+          \          # 清洗列名：去除列名中的空格和换行符，防止映射失败\n            df.columns = [str(c).strip()\
+          \ for c in df.columns]\n\n            # --- 核心提取 ---\n            # 转换为字典列表格式，这是成效智能体最容易处理的格式\n\
+          \            # 例如: [{'金额': 100, '项目': '整改'}, ...]\n            rows = df.to_dict(orient='records')\n\
+          \n            # 将该 Sheet 的数据存入结果列表\n            all_sheets_data.append({\n\
+          \                \"sheet_name\": sheet_name,\n                \"rows\":\
+          \ rows,\n                \"total_rows\": len(df)  # 记录总行数，供下游参考\n      \
+          \      })\n\n        # 4. 返回结构化结果\n        return {\n            \"results\"\
+          : all_sheets_data,\n            \"error\": \"\"\n        }\n\n    except\
+          \ Exception as e:\n        # 异常处理：如果解析失败，返回空数据和错误信息\n        return {\n\
+          \            \"results\": [],\n            \"error\": str(e)\n        }"
+        code_language: python3
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1782464670653'
+        outputs:
+          error:
+            children: null
+            type: string
+          results:
+            children: null
+            type: array[object]
+        selected: false
+        title: 提取结构化数据
+        type: code
+        variables:
+        - value_selector:
+          - '1782464670653'
+          - item
+          value_type: object
+          variable: item
+      height: 52
+      id: '1782464691885'
+      parentId: '1782464670653'
+      position:
+        x: 128
+        y: 69
+      positionAbsolute:
+        x: 602
+        y: 364
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1782464670653'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: DeepSeek-V4-Flash
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 626885d3-5199-45f2-9e2c-b176f03d7c06
+          role: system
+          text: '你是一个材料分类助手。请判断以下 Excel 文本内容是否属于“党委会批复等证明材料”。
+
+
+            判断条件：
+
+            1. 文本包含“党委会”、“党组会”、“审议通过”、“批复”等关键词。
+
+            2. 文本格式较为正式，体现决策性质。
+
+
+            如果满足，输出 JSON: {"is_committee_material": true}
+
+            如果不满足，输出 JSON: {"is_committee_material": false}
+
+            '
+        - id: e458ef69-d5db-4fa2-b81f-7a8a246e7ea8
+          role: user
+          text: 文本内容：{{#1782464691885.full_text#}}
+        selected: false
+        title: 判断是否党委会材料
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1782464839807'
+      parentId: '1782464670653'
+      position:
+        x: 430
+        y: 68
+      positionAbsolute:
+        x: 904
+        y: 363
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "def main(parsed_data, is_committee_material):\n    # parsed_data 包含\
+          \ 4.1 节点输出的 file_name, structured_data, full_text\n    \n    # 构建统一输出结构\n\
+          \    return {\n        \"file_name\": parsed_data.get(\"file_name\", \"\"\
+          ),\n        \"structured_data\": parsed_data.get(\"structured_data\", []),\
+          \  # Excel 专有数据\n        \"full_text\": parsed_data.get(\"full_text\", \"\
+          \"),\n        \"text_chunks\": [],  # Excel 不做分片，置空\n        \n        #\
+          \ 构建元数据对象\n        \"metadata\": {\n            \"is_committee_material\"\
+          : is_committee_material,\n            \"file_type\": \"excel\"  # 打上文件类型标签，方便下游判断\n\
+          \        }\n    }\n"
+        code_language: python3
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1782464670653'
+        outputs:
+          file_name:
+            children: null
+            type: string
+          full_text:
+            children: null
+            type: string
+          metadata:
+            children: null
+            type: string
+          structured_data:
+            children: null
+            type: string
+          text_chunks:
+            children: null
+            type: string
+        selected: false
+        title: 组装 Excel 结果
+        type: code
+        variables:
+        - value_selector:
+          - '1782464691885'
+          - structured_data
+          value_type: array[object]
+          variable: parsed_data
+        - value_selector:
+          - '1782464839807'
+          - text
+          value_type: string
+          variable: is_committee_material
+      height: 52
+      id: '1782465966245'
+      parentId: '1782464670653'
+      position:
+        x: 732
+        y: 68
+      positionAbsolute:
+        x: 1206
+        y: 363
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        error_strategy: fail-branch
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1782464670653'
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: file
+            ja_JP: file
+            pt_BR: file
+            zh_Hans: file
+          label:
+            en_US: 文件
+            ja_JP: 文件
+            pt_BR: 文件
+            zh_Hans: 文件
+          llm_description: file
+          max: null
+          min: null
+          name: file
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        - auto_generate: null
+          default: OTHER
+          form: llm
+          human_description:
+            en_US: RULE、OTHER、AuditRectification
+            ja_JP: RULE、OTHER、AuditRectification
+            pt_BR: RULE、OTHER、AuditRectification
+            zh_Hans: RULE、OTHER、AuditRectification
+          label:
+            en_US: 类型
+            ja_JP: 类型
+            pt_BR: 类型
+            zh_Hans: 类型
+          llm_description: RULE、OTHER、AuditRectification
+          max: null
+          min: null
+          name: type
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          file: ''
+          type: ''
+        plugin_id: null
+        plugin_unique_identifier: null
+        provider_icon:
+          background: '#FFEAD5'
+          content: earth_asia
+        provider_id: 4a33dff4-a56a-4b8c-b2fc-0e92ab57527f
+        provider_name: 文档解析
+        provider_type: workflow
+        selected: false
+        title: 提取文本内容
+        tool_configurations: {}
+        tool_description: 文档解析、图片识别、OCR解析
+        tool_label: 文档解析
+        tool_name: wen_dang_jie_xi
+        tool_node_version: '2'
+        tool_parameters:
+          file:
+            type: variable
+            value:
+            - '1782464670653'
+            - item
+          type:
+            type: mixed
+            value: OTHER
+        type: tool
+      height: 88
+      id: '1782721203304'
+      parentId: '1782464670653'
+      position:
+        x: 128
+        y: 160
+      positionAbsolute:
+        x: 602
+        y: 455
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "def main(arg1: str):\n    return {\n        \"result\": f\"暂时无法解析{arg1}文件\"\
+          ,\n    }\n"
+        code_language: python3
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1782464670653'
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 异常提示
+        type: code
+        variables:
+        - value_selector:
+          - '1782464670653'
+          - item
+          value_type: object
+          variable: arg1
+      height: 52
+      id: '1782722204416'
+      parentId: '1782464670653'
+      position:
+        x: 427
+        y: 286
+      positionAbsolute:
+        x: 901
+        y: 581
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "\ndef main(arg1: str, arg2: str):\n    return {\n        \"result\"\
+          : arg1 + arg2,\n    }\n"
+        code_language: python3
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1782464670653'
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行 5
+        type: code
+        variables:
+        - value_selector: []
+          variable: arg1
+        - value_selector: []
+          variable: arg2
+      height: 52
+      id: '1782722344104'
+      parentId: '1782464670653'
+      position:
+        x: 425
+        y: 179
+      positionAbsolute:
+        x: 899
+        y: 474
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    viewport:
+      x: 355.79248919081624
+      y: 62.94426857766109
+      zoom: 0.757858283255199
+  rag_pipeline_variables: []

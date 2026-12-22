@@ -1,0 +1,573 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 审计建议与计划措施匹配_测试
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1782109371862-source-1782112820763-target
+      source: '1782109371862'
+      sourceHandle: source
+      target: '1782112820763'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: template-transform
+        targetType: llm
+      id: 1782113028450-source-1782109371862-target
+      source: '1782113028450'
+      sourceHandle: source
+      target: '1782109371862'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: if-else
+      id: 1782108113424-source-1784770449574-target
+      source: '1782108113424'
+      sourceHandle: source
+      target: '1784770449574'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: template-transform
+      id: 1784770449574-true-1782113028450-target
+      source: '1784770449574'
+      sourceHandle: 'true'
+      target: '1782113028450'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: tool
+      id: 1782109371862-source-1792984994829-target
+      source: '1782109371862'
+      sourceHandle: source
+      target: '1792984994829'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: 审计建议
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: audit_msg
+        - default: ''
+          hint: ''
+          label: 计划措施
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: plan_measure
+        - default: ''
+          hint: ''
+          label: 提示词
+          options: []
+          placeholder: ''
+          required: false
+          type: paragraph
+          variable: prompt
+        - default: ''
+          hint: ''
+          label: meta
+          options: []
+          placeholder: ''
+          required: false
+          type: paragraph
+          variable: meta
+      height: 187
+      id: '1782108113424'
+      position:
+        x: 80
+        y: 282
+      positionAbsolute:
+        x: 80
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: DeepSeek-V4-Flash-0731
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: b57bc153-e47f-4f1a-86d8-a3af3a91fc53
+          role: system
+          text: "你是一个审计领域的专家,接收审计建议以及计划整改措施的列表,判断审计建议的建议内容是否能够被计划措施所覆盖,输出判断结果,以及理由（遵循大原则，只要问题描述中的内容，在措施中有对应的动作，没必要细化到非常严格的地步）\n\
+            # 判断逻辑:\n高度匹配: 审计建议的内容在计划措施中都可以针对性的找到对应的措施（应该注意的一些场景：1对应的计划整改措施只需体现追问责这个举措即可，无须点明具体人员姓名，只要体现追责问责的行为即可；2：计划整改措施只需要与审计问题相对应，体现处理机制、方法和跟进手段即可，无须体现修订制度、完善制度、解决制度漏洞等相关字眼）\n\
+            部分匹配:审计建议的内容在计划措施中可以找到部分针对性的措施,但是还有一部分建议内容没有被措施覆盖，描述\n不匹配:审计建议的内容完全在计划措施中和找不到针对性的措施\n\
+            输出要求:\n{\n  \"result\": \"高度匹配/部分匹配/不匹配\",\n  \"reason\": \"判断匹配的原因\"\
+            ,\n}\n严格按照输出要求输出,禁止输出其他内容,以及md标签"
+        - id: d47565f7-5e82-4ca5-b4b1-e8b4ff785e09
+          role: user
+          text: 输入参数:{{#1782113028450.output#}}
+        selected: true
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1782109371862'
+      position:
+        x: 1036
+        y: 287
+      positionAbsolute:
+        x: 1036
+        y: 287
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1782109371862'
+          - text
+          value_type: string
+          variable: audit_msg_res
+        selected: false
+        title: 输出
+        type: end
+      height: 88
+      id: '1782112820763'
+      position:
+        x: 1338
+        y: 287
+      positionAbsolute:
+        x: 1338
+        y: 287
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        selected: false
+        template: "计划措施:{{ plan}}\r\n审计建议:{{ audit_msg }}"
+        title: 参数汇总
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1782108113424'
+          - plan_measure
+          value_type: object
+          variable: plan
+        - value_selector:
+          - '1782108113424'
+          - audit_msg
+          value_type: string
+          variable: audit_msg
+      height: 52
+      id: '1782113028450'
+      position:
+        x: 736
+        y: 287
+      positionAbsolute:
+        x: 736
+        y: 287
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: empty
+            id: 87e552a0-d592-4f95-a640-87d594b00ba9
+            value: ''
+            varType: string
+            variable_selector:
+            - '1782108113424'
+            - prompt
+          id: 'true'
+          logical_operator: and
+        - case_id: 16202bda-8ff4-4c5a-b220-44bad6f536be
+          conditions:
+          - comparison_operator: not empty
+            id: 3bd31c98-47a3-467a-ae5c-23f562657f78
+            value: ''
+            varType: string
+            variable_selector:
+            - '1782108113424'
+            - prompt
+          id: 16202bda-8ff4-4c5a-b220-44bad6f536be
+          logical_operator: and
+        selected: false
+        title: 条件分支
+        type: if-else
+      height: 172
+      id: '1784770449574'
+      position:
+        x: 436
+        y: 287
+      positionAbsolute:
+        x: 436
+        y: 287
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        default_value:
+        - key: text
+          type: string
+          value: ‘’
+        - key: json
+          type: array[object]
+          value: '[]'
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: ''
+          form: form
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 大模型返回信息
+            ja_JP: 大模型返回信息
+            pt_BR: 大模型返回信息
+            zh_Hans: 大模型返回信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: LLM_msg
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: object
+        - auto_generate: null
+          default: ''
+          form: form
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 元信息
+            ja_JP: 元信息
+            pt_BR: 元信息
+            zh_Hans: 元信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: meta
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: form
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowId
+            ja_JP: workflowId
+            pt_BR: workflowId
+            zh_Hans: workflowId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: form
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowRunId
+            ja_JP: workflowRunId
+            pt_BR: workflowRunId
+            zh_Hans: workflowRunId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowRunId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: form
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 模型名称
+            ja_JP: 模型名称
+            pt_BR: 模型名称
+            zh_Hans: 模型名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: modelName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: form
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 节点名称
+            ja_JP: 节点名称
+            pt_BR: 节点名称
+            zh_Hans: 节点名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: nodeName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          LLM_msg: ''
+          meta: ''
+          modelName: ''
+          nodeName: ''
+          workflowId: ''
+          workflowRunId: ''
+        plugin_id: null
+        plugin_unique_identifier: null
+        provider_icon:
+          background: '#FFEAD5'
+          content: 🤖
+        provider_id: 9387767d-74b7-4383-b244-7cf1671f3cb2
+        provider_name: AMS_FlowToken
+        provider_show_name: AMS_FlowToken
+        provider_type: workflow
+        selected: false
+        title: AMS_FlowToken
+        tool_configurations:
+          LLM_msg:
+            type: variable
+            value:
+            - '1782109371862'
+            - usage
+          meta:
+            type: mixed
+            value: '{{#1782108113424.meta#}}'
+          modelName:
+            type: mixed
+            value: DeepSeek-V4-Flash-0731
+          nodeName:
+            type: mixed
+            value: 审计建议与计划措施匹配
+          workflowId:
+            type: mixed
+            value: '{{#sys.workflow_id#}}'
+          workflowRunId:
+            type: mixed
+            value: '{{#sys.workflow_run_id#}}'
+        tool_description: 智能整改审核token保存V1.1
+        tool_label: AMS_FlowToken
+        tool_name: ams_save_token
+        tool_node_version: '2'
+        tool_parameters:
+          LLM_msgs:
+            type: mixed
+            value: ''
+        type: tool
+      height: 254
+      id: '1792984994829'
+      position:
+        x: 1300.6098417845421
+        y: -20.780316430915775
+      positionAbsolute:
+        x: 1300.6098417845421
+        y: -20.780316430915775
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: 151.21843537386678
+      y: 159.25186536848184
+      zoom: 0.757858283255199
+  rag_pipeline_variables: []

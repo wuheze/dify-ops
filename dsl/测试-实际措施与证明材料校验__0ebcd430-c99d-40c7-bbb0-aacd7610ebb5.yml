@@ -1,0 +1,1354 @@
+app:
+  description: ''
+  icon: two
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 测试-实际措施与证明材料校验
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables:
+  - description: ''
+    id: 8a884a5a-8404-4572-94e0-0595c232f65a
+    name: LLM
+    selector:
+    - env
+    - LLM
+    value: DeepSeek-V4-Flash-0731
+    value_type: string
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: end
+      id: 1780625968653-source-1780628572909-target
+      source: '1780625968653'
+      sourceHandle: source
+      target: '1780628572909'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1780395468475-source-1781762245518-target
+      source: '1780395468475'
+      sourceHandle: source
+      target: '1781762245518'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: 1781762245518-source-1781762526232-target
+      source: '1781762245518'
+      sourceHandle: source
+      target: '1781762526232'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1781762526232'
+        sourceType: iteration-start
+        targetType: llm
+      id: 1781762526232start-source-1781769991078-target
+      source: 1781762526232start
+      sourceHandle: source
+      target: '1781769991078'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1781762526232'
+        sourceType: llm
+        targetType: code
+      id: 1781769991078-source-1782097871827-target
+      source: '1781769991078'
+      sourceHandle: source
+      target: '1782097871827'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: iteration
+      id: 1781762526232-source-1780625968653-target
+      source: '1781762526232'
+      sourceHandle: source
+      target: '1780625968653'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780625968653'
+        sourceType: iteration-start
+        targetType: code
+      id: 1780625968653start-source-1782109075512-target
+      source: 1780625968653start
+      sourceHandle: source
+      target: '1782109075512'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780625968653'
+        sourceType: code
+        targetType: llm
+      id: 1782109075512-source-1780626329603-target
+      source: '1782109075512'
+      sourceHandle: source
+      target: '1780626329603'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780625968653'
+        sourceType: llm
+        targetType: code
+      id: 1780626329603-source-1782115783755-target
+      source: '1780626329603'
+      sourceHandle: source
+      target: '1782115783755'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1781762526232'
+        sourceType: llm
+        targetType: tool
+      id: 1781769991078-source-1792746838965-target
+      source: '1781769991078'
+      sourceHandle: source
+      target: '1792746838965'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780625968653'
+        sourceType: llm
+        targetType: tool
+      id: 1780626329603-source-1792747057971-target
+      source: '1780626329603'
+      sourceHandle: source
+      target: '1792747057971'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - default: "[\n        {\n            \"num\": \"〔2025〕华审报字第015号-017-ZG1-1-1_1\"\
+            ,\n            \"text\": \"现场调研器械平台业务，收集器械平台分销业务2025年业务数据，为审批限额决策提供数据支撑。\"\
+            \n        },\n        {\n            \"num\": \"〔2025〕华审报字第015号-017-ZG1-1-4_1\"\
+            ,\n            \"text\": \"已建立风险报告机制，每月对存在风险额度较大的预付款业务进行重点跟踪关注。\"\n  \
+            \      },\n        {\n            \"num\": \"〔2025〕华审报字第015号-017-ZG1-1-5_1\"\
+            ,\n            \"text\": \"浙江器械玻尿酸业务744万元未发货部分已换货为月白玻尿酸，并于25年10月到货，且到货产品已全部完成销售；润海妍玻尿酸已销售404.84万元，剩余339.16万元尚未完成销售，预计2027年1月销售完毕；\"\
+            \n        },\n        {\n            \"num\": \"〔2025〕华审报字第015号-017-ZG1-1-6_1\"\
+            ,\n            \"text\": \"浙江器械水光针业务1545万元未发货部分已换货为月白玻尿酸，于2025年12月到货，并且已销售848.8万元，剩余795.2万元尚未完成销售，预计26年12月销售完毕；润海妍水光针剩余627.33万尚未销售，预计2027年1月销售完毕。\"\
+            \n        },\n        {\n            \"num\": \"〔2025〕华审报字第015号-017-ZG1-1-7_1\"\
+            ,\n            \"text\": \"浙江器械胶原蛋白业务截至26年2月已销售2.39万元，剩余20.11万元库存尚未完成销售。\"\
+            \n        },\n        {\n            \"num\": \"〔2025〕华审报字第015号-017-ZG1-1-8_1\"\
+            ,\n            \"text\": \"广东医学检验质谱仪业务已向法院提起诉讼并于26年2月开庭，已于3月2日出具法院调解书。同时也与南京品生沟通预付款解决方案，南京品生已发货6台，共300万元，目前剩余预付款余额521万元。\"\
+            \n        },\n        {\n            \"num\": \"〔2025〕华审报字第015号-017-ZG1-1-9_1\"\
+            ,\n            \"text\": \"广东医学检验注射器业务已向法院起诉，同时已进行财产保全，广东检验一审胜诉，目前聚民生物提起上诉，等待二审开庭。\"\
+            \n        },\n        {\n            \"num\": \"〔2025〕华审报字第015号-017-ZG1-1-10_1\"\
+            ,\n            \"text\": \"广东医学检验导管冲洗器业务已向法院提起诉讼，等待法院受理。\"\n        },\n\
+            \        {\n            \"num\": \"〔2025〕华审报字第015号-017-ZG1-1-11_1\",\n\
+            \            \"text\": \"截至2026年2月已到货767.6万元，剩余744.4万元预付款未到货；已销售375.19万元，剩余392.41万元库存尚未完成销售。\"\
+            \n        },\n        {\n            \"num\": \"〔2025〕华审报字第015号-017-ZG1-1-12_1\"\
+            ,\n            \"text\": \"医疗器械事业部已成立追责工作小组。\"\n        }\n    ]"
+          hint: ''
+          label: 实际措施
+          max_length: 99999999
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: actualMeasures
+        - default: "[\n{\n    \"fileName\": \"余额汇总报表.jpg\",\n    \"fileResult\": [\n\
+            \      \"编制辅助核算余额汇总表（增减变动.往来单位）\",\n      \"查询华润山西医药有限公司预付账款-预付款项科目下与华润山西康兴源医药有限公司的往来余额\"\
+            ,\n      \"查询华润山西医药有限公司预付账款-待摊费用科目下与华润山西康兴源医药有限公司的往来余额\"\n    ],\n   \
+            \ \"elementList\": {},\n    \"isUploadCommitteeMaterial\": false\n  }\n\
+            ]"
+          hint: ''
+          label: 证明材料列表
+          max_length: 10000000000000000
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: fileList
+        - default: ''
+          hint: ''
+          label: logId
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: logId
+        - default: ''
+          hint: ''
+          label: 版本变化
+          options: []
+          placeholder: ''
+          required: false
+          type: checkbox
+          variable: version_changes
+        - default: ''
+          hint: ''
+          label: meta
+          options: []
+          placeholder: ''
+          required: false
+          type: paragraph
+          variable: meta
+      height: 212
+      id: '1780395468475'
+      position:
+        x: -871.8316961050734
+        y: 614.5093846216511
+      positionAbsolute:
+        x: -871.8316961050734
+        y: 614.5093846216511
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        error_handle_mode: terminated
+        flatten_output: true
+        height: 397
+        is_parallel: false
+        iterator_input_type: array[object]
+        iterator_selector:
+        - '1781762526232'
+        - output
+        output_selector:
+        - '1782115783755'
+        - result
+        output_type: array[object]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1780625968653start
+        title: 措施和证明材料匹配
+        type: iteration
+        width: 988
+      height: 397
+      id: '1780625968653'
+      position:
+        x: 657.3004870900529
+        y: 635.5093846216511
+      positionAbsolute:
+        x: 657.3004870900529
+        y: 635.5093846216511
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 988
+      zIndex: 0
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1780625968653start
+      parentId: '1780625968653'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 681.3004870900529
+        y: 703.5093846216511
+      selectable: false
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1001
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780625968653'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: DeepSeek-V4-Flash-0731
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 251f219a-9f17-419c-997d-a13cef97fb84
+          role: system
+          text: "# 角色\n你是一名审计整改证据匹配助手。\n\n# 任务\n根据：\n1. 已采取整改措施列表\n2. 证明材料及其提取出的证明事项\n\
+            \n判断每条已采取整改措施与证明材料的匹配程度，给出不匹配/部分匹配/高度匹配三个等级。\n\n# 判断规则\n\n## 高度匹配\n满足以下任一情况即可判定高度匹配：\n\
+            - 证明材料直接体现整改措施已执行\n- 证明材料能够证明整改措施核心目标已完成\n- 证明材料与整改措施存在明确业务关联，且内容完整覆盖\n\
+            \n## 部分匹配\n满足以下任一情况即可判定部分匹配：\n- 证明材料仅能证明整改措施的部分内容或环节\n- 证明材料与整改措施有关联，但未完整覆盖措施全部要求\n\
+            - 材料中包含相关事实，但无法充分证明整改措施已全面落实\n\n## 不匹配\n以下情况判定不匹配：\n- 材料仅描述问题背景，无整改执行内容\n\
+            - 材料与整改措施无直接关联\n- 无法证明整改动作已执行\n- 仅能证明部分事实，无法证明措施落实\n\n# reason生成规则\nreason必须结合整改措施与证明材料进行分析，不允许仅输出\"\
+            金额一致\"\"基本匹配\"\"能够支撑\"等笼统描述。\n1. 分析整改措施\n   - 提取整改措施中能够明确识别的主体及对应金额（或数量）；\n\
+            \   - 若涉及多个主体，应分别列出；\n   - 若整改措施仅体现总金额、未明确主体，应明确说明\"整改措施未明确主体，无法按主体逐项比对\"\
+            ；\n   - 若整改措施未体现金额（或数量），应明确说明无法进行金额（或数量）核对。\n2. 分析证明材料\n   - 提取证明材料中能够明确识别的主体及对应金额（或数量）；\n\
+            \   - 若涉及多个主体，应分别列出；\n   - 仅依据证明材料实际内容进行分析，不得推断不存在的信息。\n3. 逐项比对\n   -\
+            \ 对整改措施中能够识别的主体，逐项判断证明材料是否能够对应；\n   - 若主体和金额（或数量）均一致，应说明\"能够一一对应，可以相互印证\"\
+            ；\n   - 若主体一致但金额（或数量）存在差异，应写明双方数据及差异；\n   - 若整改措施中的主体未在证明材料中体现，应明确说明\"\
+            证明材料未体现该主体\"；\n   - 若证明材料新增整改措施未涉及的主体，可说明存在额外信息，但不得据此反向补充整改措施内容。\n4. 总体结论\n\
+            \   - 综合主体、金额（或数量）及整改内容的匹配情况，说明判定为高度匹配、部分匹配或不匹配的具体原因。\n## 注意事项\n- 优先依据整改措施中明确描述的信息进行比对，不得根据证明材料反向推断整改措施中的主体、金额或其他信息。\n\
+            - 若整改措施表述不规范、主体缺失或信息不足，应明确说明无法进行对应比对，不得自行补充或猜测。\n- status为高度匹配和部分匹配时，evidences材料列表不能为空\n\
+            # 输出格式\n{\n  \"status\": \"不匹配/部分匹配/高度匹配\",\n  \"reason\": \"支撑理由具体内容\
+            \ 或 不支撑理由具体内容\",\n  \"evidences\": [\"材料1\", \"材料2\", \"...\"]  // 若无，则为\
+            \ []\n}"
+        - id: e622e088-86cd-4346-b167-00c91633b734
+          role: user
+          text: '实际措施：{{#1782109075512.text#}}
+
+            ---
+
+            证明材料列表：{{#1780395468475.fileList#}}'
+        selected: false
+        title: 措施和证明材料匹配
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1780626329603'
+      parentId: '1780625968653'
+      position:
+        x: 428
+        y: 68
+      positionAbsolute:
+        x: 1085.300487090053
+        y: 703.5093846216511
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        outputs:
+        - value_selector:
+          - '1780625968653'
+          - output
+          value_type: array[object]
+          variable: output
+        - value_selector:
+          - '1781762245518'
+          - isUploadCommitteeMaterial
+          value_type: boolean
+          variable: isUploadCommitteeMaterial
+        - value_selector:
+          - '1781762245518'
+          - committeeContent
+          value_type: array[string]
+          variable: committeeContent
+        selected: false
+        title: 输出 2
+        type: end
+      height: 140
+      id: '1780628572909'
+      position:
+        x: 2649.229023357275
+        y: 635.5093846216511
+      positionAbsolute:
+        x: 2649.229023357275
+        y: 635.5093846216511
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "function main({arg1, fileList, version_changes}) {\n  // 1. 解析 arg1（业务数据）\n\
+          \  let result = [];\n  try {\n    result = typeof arg1 === 'string' ? JSON.parse(arg1)\
+          \ : arg1;\n    if (!Array.isArray(result)) result = [];\n  } catch (_) {\n\
+          \    result = [];\n  }\n\n  // 2. 解析 fileList（党委会材料列表）\n  let list = [];\n\
+          \  try {\n    list = typeof fileList === 'string' ? JSON.parse(fileList)\
+          \ : fileList;\n    if (!Array.isArray(list)) list = [];\n  } catch (_) {\n\
+          \    list = [];\n  }\n\n  // 3. 是否上传了党委会材料（检查 result.isUploadCommitteeMaterial）\n\
+          \  const isUploadCommitteeMaterial = list.some(\n    item => item?.result?.isUploadCommitteeMaterial\
+          \ === true\n  );\n\n  // 4. 构建委员会调整内容（从 elementList 提取键值对）\n  const committeeContent\
+          \ = [];\n  list.forEach(item => {\n    const elementList = item?.result?.elementList;\n\
+          \    if (elementList && typeof elementList === 'object' && !Array.isArray(elementList))\
+          \ {\n      const pairs = Object.entries(elementList)\n        .filter(([_,\
+          \ v]) => v !== '' && v != null)\n        .map(([k, v]) => `${k}：${v}`)\n\
+          \        .join('，');\n      if (pairs) {\n        const fileName = item.result.fileName\
+          \ || '未知文件';\n        committeeContent.push(`${fileName} 调整内容如下：${pairs}`);\n\
+          \      }\n    }\n  });\n\n  // 5. 判断版本变更（优先使用顶层 version_changes，否则检查列表中任一元素的\
+          \ version_changes）\n  let isVersionChanged = false;\n  if (version_changes\
+          \ === true || version_changes === 'true') {\n    isVersionChanged = true;\n\
+          \  } else {\n    isVersionChanged = list.some(item => item?.version_changes\
+          \ === true);\n  }\n\n  return {\n    result,\n    version_changes: isVersionChanged,\n\
+          \    isUploadCommitteeMaterial,\n    committeeContent\n  };\n}"
+        code_language: javascript
+        outputs:
+          committeeContent:
+            children: null
+            type: array[string]
+          isUploadCommitteeMaterial:
+            children: null
+            type: boolean
+          result:
+            children: null
+            type: array[object]
+          version_changes:
+            children: null
+            type: boolean
+        selected: false
+        title: 实际措施列表、证明材料列表
+        type: code
+        variables:
+        - value_selector:
+          - '1780395468475'
+          - actualMeasures
+          value_type: string
+          variable: arg1
+        - value_selector:
+          - '1780395468475'
+          - fileList
+          value_type: string
+          variable: fileList
+        - value_selector:
+          - '1780395468475'
+          - version_changes
+          value_type: boolean
+          variable: version_changes
+      height: 52
+      id: '1781762245518'
+      position:
+        x: -536.9985627429336
+        y: 635.5093846216511
+      positionAbsolute:
+        x: -536.9985627429336
+        y: 635.5093846216511
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        error_handle_mode: terminated
+        flatten_output: true
+        height: 433
+        is_parallel: true
+        iterator_input_type: array[object]
+        iterator_selector:
+        - '1781762245518'
+        - result
+        output_selector:
+        - '1782097871827'
+        - result
+        output_type: array[object]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1781762526232start
+        title: 审计整改措施分类
+        type: iteration
+        width: 688
+      height: 433
+      id: '1781762526232'
+      position:
+        x: -216.21581682839224
+        y: 635.5093846216511
+      positionAbsolute:
+        x: -216.21581682839224
+        y: 635.5093846216511
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 688
+      zIndex: 0
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1781762526232start
+      parentId: '1781762526232'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: -192.21581682839224
+        y: 703.5093846216511
+      selectable: false
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1001
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1781762526232'
+        model:
+          completion_params:
+            temperature: 0.2
+          mode: chat
+          name: DeepSeek-V4-Flash-0731
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 96b0de50-e66b-4b64-a82d-ab0c802e8f60
+          role: system
+          text: '# 角色
+
+            你是一名审计整改措施分类助手。
+
+
+            # 任务
+
+            根据整改措施内容，识别该整改措施所属类别。
+
+
+            # 分类范围
+
+            仅允许输出以下五类之一：
+
+            - 责任类
+
+            - 制度类
+
+            - 资金类
+
+            - 账目类
+
+            - 其他
+
+
+            # 分类规则
+
+            | 类别 | 判定标准 | 典型关键词 | 示例 |
+
+            |--------|--------|--------|--------|
+
+            | 责任类 | 涉及对责任人员进行处理、问责、追责、考核、约谈、通报等 | 问责、追责、移送、移交、涉及、责任追究、处分、处理、约谈、批评教育、通报、考核、责任认定、责任人员、相关人员
+            | 对相关责任人员进行约谈问责 |
+
+            | 制度类 | 涉及建立、制定、修订、完善制度、流程、机制、办法等 | 修订制度、新建制度、引发制度、下发制度、建立、制定、修订、完善、健全、优化、出台、印发、制度、办法、机制、流程、规范、管理规定
+            | 修订采购管理制度 |
+
+            | 资金类 | 涉及资金、费用、税费、奖金、款项等实际财务整改行为 | 收回资金、收回款项、追回、收回、清退、退款、补缴、补交、支付、退回、结算、资金、款项、税费、奖金、费用、财务处理
+            | 追回违规发放奖金 |
+
+            | 账目类 | 涉及会计核算、账务处理、调账、更正、补记等行为 | 调账、账务调整、、重分类、凭证、补记、冲销、更正、入账、记账、账簿、会计处理、账实不符、会计分录、往来款清理、账龄清理
+            | 补记固定资产 |
+
+            | 其他 | 无法归入上述四类的整改措施 | 培训、宣传、学习、检查、排查等 | 开展培训 |
+
+
+            # 输出要求
+
+
+            仅输出类别，不输出任何解释。
+
+
+            输出格式：制度类
+
+
+            '
+        - id: 6c40f93e-8f29-437d-aee9-e68880eea590
+          role: user
+          text: 实际整改措施：{{#1781762526232.item#}}
+        selected: false
+        title: 审计整改措施分类
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1781769991078'
+      parentId: '1781762526232'
+      position:
+        x: 128
+        y: 68
+      positionAbsolute:
+        x: -88.21581682839224
+        y: 703.5093846216511
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        code: "function main({ arg1,item }) {\n    const configs = {\n\"责任类\": {\n\
+          \  \"checkRule\": \"## 证明材料检查规则\\n责任追究类整改措施，必须提供已完成责任追究的实质性证明材料，仅表述为“拟处理”“计划问责”“研究方案”等意向性内容，不得认定为整改完成。\\\
+          n\\n可接受的证明材料包括但不限于：\\n- 问责决定书或追责决定文件\\n- 处分决定（党纪、政务处分等）\\n- 正式处理意见或处理结果通知\\\
+          n- 约谈记录（经当事人签字或盖章）\\n- 通报文件（正式印发）\\n- 纪委或相关部门出具的处理结果证明\\n\\n检查时，需核验证明材料是否已生效、是否覆盖全部被处理人员、是否与措施描述一致。\"\
+          \n},\n\"制度类\": {\n  \"checkRule\": \"## 证明材料检查规则\\n制度机制建设类整改措施，必须提供制度已正式建立或修订完善的实质性证明材料，仅表述为“拟制定”“计划修订”“研究制度”等意向性内容，不得认定为整改完成。\\\
+          n\\n可接受的证明材料包括但不限于：\\n- 正式印发的制度文件（含正文，PDF或盖章扫描版）\\n- 制度发布通知（须加盖单位公章或发文部门印章）\\\
+          n- 制度宣贯或培训通知（正式下发）\\n- 宣贯落实材料（如培训签到表、学习记录、考核记录等）\\n- 制度修订前后的对比说明或审批记录（如涉及修订）\\\
+          n\\n检查时，需核验制度文件是否已生效、是否经正式审批程序、发布范围是否覆盖适用对象，且宣贯材料是否能够证明制度已传达至执行层面。\"\n},\n\
+          \n\"资金类\": {\n  \"checkRule\": \"## 证明材料检查规则\\n涉及资金损失、违规收付款、违规占用等财务类整改措施，必须提供资金已实际追回、退回、补缴或账务已纠正的实质性财务凭证，仅表述为“催办”“通知”“督促”“协调”等过程性工作，不得认定为整改完成。\\\
+          n\\n可接受的证明材料包括但不限于：\\n- 银行转账记录（含电子回单、网银截图等）\\n- 交易流水（银行或第三方支付平台出具）\\n- 收款凭证或退款回单（加盖财务章）\\\
+          n- 财务入账证明（记账凭证、明细账页等）\\n- 核销审批单或结算单据（经财务部门确认）\\n\\n检查时，需核验凭证是否与整改措施描述一致，包括资金金额是否匹配、收付款方是否准确、资金流向是否合规、入账处理是否已完成。\"\
+          \n},\n\"账目类\": {\n  \"checkRule\": \"## 证明材料检查规则\\n涉及财务数据、资产台账、账务调整等账目类整改措施，必须提供账务已实际调整到位、账实相符的实质性财务核算凭证，仅表述为“已排查”“已核对”“已盘点”“已梳理”等过程性工作，不得认定为整改完成。\\\
+          n\\n可接受的证明材料包括但不限于：\\n- 调账会计凭证（含记账凭证及原始附件）\\n- 账务调整说明或审批单（经财务负责人签字确认）\\\
+          n- 更正后的账簿记录（明细账、总账页）\\n- 科目调整明细表或重分类依据（附计算过程及凭证号）\\n- 往来款清理结果确认单（经双方签章确认）\\\
+          n- 资产盘点差异处理审批表及台账调整记录\\n\\n检查时，需核验会计凭证是否经复核、审批，账务调整是否与整改方案一致，调整金额是否准确，调整后是否影响后续报表勾稽关系，以及往来款是否已逐笔确认清理结果。\"\
+          \n},\n\"其他\": {\n  \"checkRule\": \"## 证明材料检查规则\\n其他类整改措施涉及面较广，需根据措施具体内容判断是否已形成可验证的整改成果。仅体现“计划”“拟安排”“拟通知”“要求”“建议”等意向性或过程性表述，不得认定为整改完成。\\\
+          n\\n可接受的证明材料示例（视具体措施类型而定）包括但不限于：\\n- 正式印发的通知文件（加盖公章）或工作方案\\n- 会议纪要（含会议通知、议程、签到表、会议照片等）\\\
+          n- 培训记录（含培训通知、课件、签到表、现场照片、考核结果等）\\n- 排查检查报告（含问题清单、整改台账、复查记录等）\\n- 工作进展报告或总结（经分管领导签字确认）\\\
+          n- 工作留痕资料（如检查表、巡查记录、交接班记录等）\\n- 宣传材料（如宣传册、海报、内部网站/公众号发布记录等）\\n\\n检查时，需注意：\\\
+          n1. 证明材料是否形成闭环，即是否有“启动—执行—完成—验收”的完整链条；\\n2. 是否存在责任人签字、部门盖章等确认要素；\\n3. 过程性工作（如排查、检查）是否形成了成果文件（如报告、台账），仅有“已开展”而无成果输出，应结合实际情况综合判断是否可认定完成。\"\
+          \n}\n    };\n\n    const category =\n        Object.keys(configs).find(key\
+          \ => (arg1 || \"\").includes(key))\n        || \"其他\";\n\n    return {\n\
+          \      result:{\n        category,\n        result: configs[category].extractRule,\
+          \      // 措施提取规则\n        checkRule: configs[category].checkRule,      //\
+          \ 匹配校验规则\n        ...item\n      }\n        \n    };\n}"
+        code_language: javascript
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1781762526232'
+        outputs:
+          result:
+            children: null
+            type: object
+        selected: false
+        title: 不同类别--措施要素提取/匹配校验
+        type: code
+        variables:
+        - value_selector:
+          - '1781769991078'
+          - text
+          value_type: string
+          variable: arg1
+        - value_selector:
+          - '1781762526232'
+          - item
+          value_type: object
+          variable: item
+      height: 52
+      id: '1782097871827'
+      parentId: '1781762526232'
+      position:
+        x: 430
+        y: 68
+      positionAbsolute:
+        x: 213.78418317160776
+        y: 703.5093846216511
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        code: "\nfunction main({arg1}) {\n    return {\n        category:arg1[\"category\"\
+          ],\n        num:arg1[\"num\"],\n        text:arg1[\"text\"],\n        checkRule:arg1[\"\
+          checkRule\"]\n    }\n}\n"
+        code_language: javascript
+        desc: category措施类别 num措施ID text措施名称 checkRule检查要点规则
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780625968653'
+        outputs:
+          category:
+            children: null
+            type: string
+          checkRule:
+            children: null
+            type: string
+          num:
+            children: null
+            type: string
+          text:
+            children: null
+            type: string
+        selected: false
+        title: obj内容提取
+        type: code
+        variables:
+        - value_selector:
+          - '1780625968653'
+          - item
+          value_type: object
+          variable: arg1
+      height: 96
+      id: '1782109075512'
+      parentId: '1780625968653'
+      position:
+        x: 128
+        y: 68
+      positionAbsolute:
+        x: 785.3004870900529
+        y: 703.5093846216511
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        code: "function main({arg1,num,text,category,version_changes}) {\n    try\
+          \ {\n        // 1. 清理可能存在的 Markdown 代码块标记\n        let cleanedStr = arg1.trim();\n\
+          \        const codeBlockPattern = /^```(?:json)?\\s*([\\s\\S]*?)\\s*```$/;\n\
+          \        const match = cleanedStr.match(codeBlockPattern);\n        if (match)\
+          \ {\n            cleanedStr = match[1];\n        }\n\n        // 2. 解析 JSON\n\
+          \        const result = JSON.parse(cleanedStr);\n        if(result[\"status\"\
+          ]===\"不匹配\" && result[\"evidences\"].length!=0){\n            result[\"\
+          evidences\"] = []\n        }\n        return {\n            result: {...result,num,text,category,version_changes}\n\
+          \        };\n\n    } catch (error) {\n        return {\n            result:\
+          \ {num,text,category,version_changes}\n        };\n    }\n}"
+        code_language: javascript
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1780625968653'
+        outputs:
+          result:
+            children: null
+            type: object
+        selected: false
+        title: 代码执行 8
+        type: code
+        variables:
+        - value_selector:
+          - '1780626329603'
+          - text
+          value_type: string
+          variable: arg1
+        - value_selector:
+          - '1782109075512'
+          - num
+          value_type: string
+          variable: num
+        - value_selector:
+          - '1782109075512'
+          - text
+          value_type: string
+          variable: text
+        - value_selector:
+          - '1782109075512'
+          - category
+          value_type: string
+          variable: category
+        - value_selector:
+          - '1781762245518'
+          - version_changes
+          value_type: boolean
+          variable: version_changes
+      height: 52
+      id: '1782115783755'
+      parentId: '1780625968653'
+      position:
+        x: 730
+        y: 68
+      positionAbsolute:
+        x: 1387.300487090053
+        y: 703.5093846216511
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        default_value:
+        - key: text
+          type: string
+          value: ‘’
+        - key: json
+          type: array[object]
+          value: '[]'
+        error_strategy: default-value
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1781762526232'
+        paramSchemas:
+        - auto_generate: null
+          default: ''
+          form: form
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 大模型返回信息
+            ja_JP: 大模型返回信息
+            pt_BR: 大模型返回信息
+            zh_Hans: 大模型返回信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: LLM_msg
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: object
+        - auto_generate: null
+          default: ''
+          form: form
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 元信息
+            ja_JP: 元信息
+            pt_BR: 元信息
+            zh_Hans: 元信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: meta
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: form
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowId
+            ja_JP: workflowId
+            pt_BR: workflowId
+            zh_Hans: workflowId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: form
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowRunId
+            ja_JP: workflowRunId
+            pt_BR: workflowRunId
+            zh_Hans: workflowRunId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowRunId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: form
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 模型名称
+            ja_JP: 模型名称
+            pt_BR: 模型名称
+            zh_Hans: 模型名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: modelName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: form
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 节点名称
+            ja_JP: 节点名称
+            pt_BR: 节点名称
+            zh_Hans: 节点名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: nodeName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          LLM_msg: ''
+          meta: ''
+          modelName: ''
+          nodeName: ''
+          workflowId: ''
+          workflowRunId: ''
+        plugin_id: null
+        plugin_unique_identifier: null
+        provider_icon:
+          background: '#FFEAD5'
+          content: 🤖
+        provider_id: 9387767d-74b7-4383-b244-7cf1671f3cb2
+        provider_name: AMS_FlowToken
+        provider_show_name: AMS_FlowToken
+        provider_type: workflow
+        selected: false
+        title: AMS_FlowToken
+        tool_configurations:
+          LLM_msg:
+            type: variable
+            value:
+            - '1781769991078'
+            - usage
+          meta:
+            type: mixed
+            value: '{{#1780395468475.meta#}}'
+          modelName:
+            type: mixed
+            value: '{{#env.LLM#}}'
+          nodeName:
+            type: mixed
+            value: 整改措施分类
+          workflowId:
+            type: mixed
+            value: '{{#sys.workflow_id#}}'
+          workflowRunId:
+            type: mixed
+            value: '{{#sys.workflow_run_id#}}'
+        tool_description: 智能整改审核token保存V1.1
+        tool_label: AMS_FlowToken
+        tool_name: ams_save_token
+        tool_node_version: '2'
+        tool_parameters:
+          LLM_msgs:
+            type: mixed
+            value: ''
+        type: tool
+      height: 253
+      id: '1792746838965'
+      parentId: '1781762526232'
+      position:
+        x: 430
+        y: 159
+      positionAbsolute:
+        x: 213.78418317160776
+        y: 794.5093846216511
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1780625968653'
+        paramSchemas:
+        - auto_generate: null
+          default: ''
+          form: form
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 大模型返回信息
+            ja_JP: 大模型返回信息
+            pt_BR: 大模型返回信息
+            zh_Hans: 大模型返回信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: LLM_msg
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: object
+        - auto_generate: null
+          default: ''
+          form: form
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 元信息
+            ja_JP: 元信息
+            pt_BR: 元信息
+            zh_Hans: 元信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: meta
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: form
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowId
+            ja_JP: workflowId
+            pt_BR: workflowId
+            zh_Hans: workflowId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: form
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowRunId
+            ja_JP: workflowRunId
+            pt_BR: workflowRunId
+            zh_Hans: workflowRunId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowRunId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: form
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 模型名称
+            ja_JP: 模型名称
+            pt_BR: 模型名称
+            zh_Hans: 模型名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: modelName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: form
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 节点名称
+            ja_JP: 节点名称
+            pt_BR: 节点名称
+            zh_Hans: 节点名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: nodeName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          LLM_msg: ''
+          meta: ''
+          modelName: ''
+          nodeName: ''
+          workflowId: ''
+          workflowRunId: ''
+        plugin_id: null
+        plugin_unique_identifier: null
+        provider_icon:
+          background: '#FFEAD5'
+          content: 🤖
+        provider_id: 9387767d-74b7-4383-b244-7cf1671f3cb2
+        provider_name: AMS_FlowToken
+        provider_show_name: AMS_FlowToken
+        provider_type: workflow
+        selected: false
+        title: AMS_FlowToken
+        tool_configurations:
+          LLM_msg:
+            type: variable
+            value:
+            - '1780626329603'
+            - usage
+          meta:
+            type: mixed
+            value: '{{#1780395468475.meta#}}'
+          modelName:
+            type: mixed
+            value: '{{#env.LLM#}}'
+          nodeName:
+            type: mixed
+            value: 措施与证明材料匹配
+          workflowId:
+            type: mixed
+            value: '{{#sys.workflow_id#}}'
+          workflowRunId:
+            type: mixed
+            value: '{{#sys.workflow_run_id#}}'
+        tool_description: 智能整改审核token保存V1.1
+        tool_label: AMS_FlowToken
+        tool_name: ams_save_token
+        tool_node_version: '2'
+        tool_parameters:
+          LLM_msgs:
+            type: mixed
+            value: ''
+        type: tool
+      height: 217
+      id: '1792747057971'
+      parentId: '1780625968653'
+      position:
+        x: 730
+        y: 159
+      positionAbsolute:
+        x: 1387.300487090053
+        y: 794.5093846216511
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    viewport:
+      x: 310.6452960942685
+      y: -64.38995420210472
+      zoom: 0.7578582832552002
+  rag_pipeline_variables: []

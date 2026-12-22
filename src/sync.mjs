@@ -1,11 +1,9 @@
 /**
  * Incremental sync: apps + DSL graph + run metadata.
  * Node-level traces are NOT synced here — they are fetched lazily per run.
+ * source / store 由调用方按产品线传入，互不共享。
  */
-import { source } from './source.mjs';
-import { saveApp, saveRuns, counts, setMeta } from './store.mjs';
-
-export async function syncAll({ days = 30, maxPagesPerApp = 40, log = () => {}, appIds = null } = {}) {
+export async function syncAll({ source, store, days = 30, maxPagesPerApp = 40, log = () => {}, appIds = null, skipGraph = false, touchMeta = true } = {}) {
   const started = Date.now();
   const cutoff = new Date(Date.now() - days * 86400000).toISOString();
   const all = await source.apps();
@@ -16,8 +14,11 @@ export async function syncAll({ days = 30, maxPagesPerApp = 40, log = () => {}, 
   let runs = 0;
   for (const app of apps) {
     let graph = null;
-    try { graph = await source.graph(app.id); } catch (e) { log(`graph ${app.name}: ${e.message}`); }
-    saveApp({ ...app, graph });
+    // 高频增量检测只需要运行日志，跳过 DSL 拉取（saveApp 的 COALESCE 会保留已有 graph）
+    if (!skipGraph) {
+      try { graph = await source.graph(app.id); } catch (e) { log(`graph ${app.name}: ${e.message}`); }
+    }
+    store.saveApp({ ...app, graph });
 
     let page = 1;
     let appRuns = 0;
@@ -27,7 +28,7 @@ export async function syncAll({ days = 30, maxPagesPerApp = 40, log = () => {}, 
         if (!data.length) break;
         const fresh = data.filter((r) => r.created_at >= cutoff);
         if (fresh.length) {
-          saveRuns(app.id, fresh);
+          store.saveRuns(app.id, fresh);
           appRuns += fresh.length;
         }
         const oldest = data[data.length - 1]?.created_at;
@@ -43,7 +44,10 @@ export async function syncAll({ days = 30, maxPagesPerApp = 40, log = () => {}, 
   }
 
   const took = Date.now() - started;
-  setMeta('last_sync', new Date().toISOString());
-  setMeta('last_sync_runs', String(runs));
-  return { ...counts(), apps: apps.length, runs, took_ms: took };
+  // 高频检测不写 last_sync，避免每 10 分钟把前端列表刷新回第一页；预警页用 last_risk_check 感知更新
+  if (touchMeta) {
+    store.setMeta('last_sync', new Date().toISOString());
+    store.setMeta('last_sync_runs', String(runs));
+  }
+  return { ...store.counts(), apps: apps.length, runs, took_ms: took };
 }

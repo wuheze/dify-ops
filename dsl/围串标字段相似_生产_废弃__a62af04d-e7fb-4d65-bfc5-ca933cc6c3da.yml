@@ -1,0 +1,1521 @@
+app:
+  description: ''
+  icon: writing_hand
+  icon_background: '#E0F2FE'
+  icon_type: emoji
+  mode: workflow
+  name: 围串标字段相似_生产_废弃
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: crc/crc_tools:0.0.4@6f4524334b5478fea4f91cf9c5b171fb8c14bb2e630377563ed8a912b5e7e183
+    version: null
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 50
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1760497309760'
+        sourceType: iteration-start
+        targetType: llm
+      id: 1760517059965start-source-1760517059965017605170599650-target
+      selected: false
+      source: 1760517059965start
+      sourceHandle: source
+      target: '1760517059965017605170599650'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1760497309760'
+        sourceType: llm
+        targetType: code
+      id: 1760517059965017605170599650-source-1760517059965017605170599661-target
+      selected: false
+      source: '1760517059965017605170599650'
+      sourceHandle: source
+      target: '1760517059965017605170599661'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: 17605170083560-source-17605170599650-target
+      selected: false
+      source: '17605170083560'
+      sourceHandle: source
+      target: '17605170599650'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: iteration
+        targetType: code
+      id: 17605170599650-source-17605180588750-target
+      selected: false
+      source: '17605170599650'
+      sourceHandle: source
+      target: '17605180588750'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 17605180588750-source-1760518082170-target
+      selected: false
+      source: '17605180588750'
+      sourceHandle: source
+      target: '1760518082170'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1760518082170-source-1769569362807-target
+      selected: false
+      source: '1760518082170'
+      sourceHandle: source
+      target: '1769569362807'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1769569362807-source-1760065356060-target
+      selected: false
+      source: '1769569362807'
+      sourceHandle: source
+      target: '1760065356060'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: template-transform
+      id: 1770109855582-false-1770109969622-target
+      selected: false
+      source: '1770109855582'
+      sourceHandle: 'false'
+      target: '1770109969622'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: template-transform
+        targetType: end
+      id: 1770109969622-source-1770109940967-target
+      selected: false
+      source: '1770109969622'
+      sourceHandle: source
+      target: '1770109940967'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: document-extractor
+      id: 1770109855582-true-1770111482040-target
+      selected: false
+      source: '1770109855582'
+      sourceHandle: 'true'
+      target: '1770111482040'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: code
+      id: 1770111482040-source-17605170083560-target
+      selected: false
+      source: '1770111482040'
+      sourceHandle: source
+      target: '17605170083560'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: if-else
+      id: 1760065278014-source-1770109855582-target
+      selected: false
+      source: '1760065278014'
+      sourceHandle: source
+      target: '1770109855582'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: template-transform
+      id: 1770109855582-fceaff10-5dbe-4edb-987c-49ddeb6a2a0e-1770278488535-target
+      selected: false
+      source: '1770109855582'
+      sourceHandle: fceaff10-5dbe-4edb-987c-49ddeb6a2a0e
+      target: '1770278488535'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: template-transform
+        targetType: code
+      id: 1770278488535-source-1772265613387-target
+      source: '1770278488535'
+      sourceHandle: source
+      target: '1772265613387'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 1772265613387-source-1772265123929-target
+      source: '1772265613387'
+      sourceHandle: source
+      target: '1772265123929'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: 1772272564906-source-1772273987189-target
+      source: '1772272564906'
+      sourceHandle: source
+      target: '1772273987189'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1772273987189'
+        sourceType: iteration-start
+        targetType: llm
+      id: 1772273987189start-source-1772417121064-target
+      source: 1772273987189start
+      sourceHandle: source
+      target: '1772417121064'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInLoop: false
+        sourceType: iteration
+        targetType: code
+      id: 1772273987189-source-17724173656080-target
+      source: '1772273987189'
+      sourceHandle: source
+      target: '17724173656080'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 17724173656080-source-17724176903110-target
+      source: '17724173656080'
+      sourceHandle: source
+      target: '17724176903110'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1772265123929-source-1772417781175-target
+      source: '1772265123929'
+      sourceHandle: source
+      target: '1772417781175'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1772417781175-source-1772272564906-target
+      source: '1772417781175'
+      sourceHandle: source
+      target: '1772272564906'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 17724176903110-source-1770110511560-target
+      source: '17724176903110'
+      sourceHandle: source
+      target: '1770110511560'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          label: 标书1
+          max_length: 48
+          options: []
+          required: false
+          type: file
+          variable: file_1
+        - label: file_id
+          max_length: 48
+          options: []
+          required: false
+          type: text-input
+          variable: file_id
+        - default: 电话,姓名,手机号,身份证号
+          label: query_str
+          max_length: 48
+          options: []
+          required: false
+          type: text-input
+          variable: query_str
+      height: 161
+      id: '1760065278014'
+      position:
+        x: 30
+        y: 686
+      positionAbsolute:
+        x: 30
+        y: 686
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1769569362807'
+          - result
+          value_type: string
+          variable: result
+        selected: false
+        title: 结束
+        type: end
+      height: 89
+      id: '1760065356060'
+      position:
+        x: 3361
+        y: 352
+      positionAbsolute:
+        x: 3361
+        y: 352
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "def main(arg1: str,name: str):\n    text = arg1\n    file_name = os.path.splitext(name)[0]\
+          \ if name else \"\"\n    if not text:\n        return {\"result\": [],\"\
+          name\" : file_name}\n    \n    base = 20000\n    max_extra = 50\n    max_len\
+          \ = base + max_extra\n    result = []\n    start = 0\n    total = len(text)\n\
+          \n    while start < total:\n        # 默认结束位置：基础长度\n        end = start +\
+          \ base\n        if end >= total:\n            result.append(text[start:])\n\
+          \            break\n\n        # 在 [end, end + max_extra] 范围内寻找最佳分割点\n  \
+          \      search_end = min(end + max_extra, total)\n        best_cut = end\
+          \  # 默认硬切在 base 处（但我们会尝试向后找）\n\n        # 从 end 开始向后扫描，找第一个空格或常见标点\n   \
+          \     for i in range(end, search_end):\n            ch = text[i]\n     \
+          \       if ch in ' \\t\\n\\r.,;:!?。！？；：、\\u3000':\n                best_cut\
+          \ = i + 1  # 切在分隔符之后\n                break\n        else:\n           \
+          \ # 没找到分隔符，则切在最大允许位置\n            best_cut = search_end\n\n        result.append(text[start:best_cut])\n\
+          \        start = best_cut\n\n    return {\"result\": result,\"name\" : file_name}"
+        code_language: python3
+        desc: ''
+        outputs:
+          name:
+            children: null
+            type: string
+          result:
+            children: null
+            type: array[string]
+        selected: false
+        title: 文本分割
+        type: code
+        variables:
+        - value_selector:
+          - '1770111482040'
+          - text
+          value_type: string
+          variable: arg1
+        - value_selector:
+          - '1760065278014'
+          - file_1
+          - name
+          value_type: file
+          variable: name
+      height: 52
+      id: '17605170083560'
+      position:
+        x: 1123
+        y: 352
+      positionAbsolute:
+        x: 1123
+        y: 352
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: ''
+        error_handle_mode: terminated
+        height: 304
+        is_parallel: true
+        iterator_input_type: array[string]
+        iterator_selector:
+        - '17605170083560'
+        - result
+        output_selector:
+        - '1760517059965017605170599661'
+        - result
+        output_type: array[string]
+        parallel_nums: 5
+        selected: true
+        start_node_id: 1760517059965start
+        title: 迭代 (1)
+        type: iteration
+        width: 812
+      height: 304
+      id: '17605170599650'
+      position:
+        x: 1457
+        y: 352
+      positionAbsolute:
+        x: 1457
+        y: 352
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 812
+      zIndex: 1
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '17605170599650'
+        model:
+          completion_params:
+            enable_thinking: false
+            temperature: 0.1
+            top_p: 0.4
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 5c62ca82-4a4b-4df9-b9e5-ed75c47ac626
+          role: system
+          text: '你是一个专业审计人员，有丰富的文本字段提取经验。请从标书分割出来的文本中准确提取以下字段信息：
+
+
+            1. 姓名：提取所有出现的姓名，如果同一姓名出现在不同身份上下文中（如法人、投标授权人、项目经理等），请在姓名后用括号标注身份。多个姓名请分行列出，格式为"姓名:
+            [姓名]([身份])"。
+
+
+            2. 手机：提取所有有效的11位手机号码（仅包含数字，可能有空格或连字符分隔）。多个手机号码请分行列出，格式为"手机: [手机号码]"。
+
+
+            3. 身份证号：提取所有有效的18位身份证号码（包含数字和可能的X，可能有空格或连字符分隔）。多个身份证号请分行列出，格式为"身份证号: [身份证号]"。
+
+
+            提取规则：
+
+            - 仅提取明确提到的字段，不要推测或添加不存在的信息
+
+            - 如果文本中没有某个字段，不要输出该字段
+
+            - 对于模糊或不确定的信息，不要提取
+
+            - 保持提取的格式一致，不要添加额外信息
+
+            - 如果文本中这三个字段都没有，输出无
+
+
+            输出格式要求：
+
+            - 仅输出提取到的字段，不要添加任何其他说明
+
+            - 每个字段一行，格式为"字段名: [值]"
+
+            - 如果有多个相同字段，分行列出
+
+            - 不要添加任何额外的文本，如"姓名: "、"手机: "等前缀以外的内容
+
+            - 如果字段名,以及字段值都相同,那么去除重复的值,只保留一个
+
+
+            示例：
+
+            姓名: 张三(法人)
+
+            姓名: 李四(投标授权人)
+
+            手机: 13025487548
+
+            身份证号: 620421199001011234'
+        - id: e46e6e93-7d70-4158-a492-647e760052ff
+          role: user
+          text: 待提取文本{{#17605170599650.item#}}
+        selected: false
+        title: LLM 2
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 88
+      id: '1760517059965017605170599650'
+      parentId: '17605170599650'
+      position:
+        x: 60
+        y: 60
+      positionAbsolute:
+        x: 1517
+        y: 412
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "def main(arg1: str):\n    # 假设 arg1 是包含 <think>...</think> 的完整文本\n\
+          \    marker = \"</think>\"\n    if marker in arg1:\n        effective_content\
+          \ = arg1.split(marker, 1)[1]\n    else:\n        effective_content = arg1\
+          \  # 如果没有标记，则认为整个内容都有效\n    \n    return {\n        \"result\": effective_content,\n\
+          \    }"
+        code_language: python3
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '17605170599650'
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行 5
+        type: code
+        variables:
+        - value_selector:
+          - '1760517059965017605170599650'
+          - text
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1760517059965017605170599661'
+      parentId: '17605170599650'
+      position:
+        x: 60
+        y: 190
+      positionAbsolute:
+        x: 1517
+        y: 542
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1760517059965start
+      parentId: '17605170599650'
+      position:
+        x: 70
+        y: 106
+      positionAbsolute:
+        x: 1527
+        y: 458
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        code: "import json\n\ndef main(arg1):\n    # 1. 收集所有非“无”条目中的有效行\n    all_lines\
+          \ = []\n    for item in arg1:\n        if item == \"无\":\n            continue\n\
+          \        # 按 \\n 拆分，并去除每行首尾空白（保留内容）\n        lines = [line.strip() for line\
+          \ in item.split(\"\\n\") if line.strip() != \"\"]\n        all_lines.extend(lines)\n\
+          \    \n    # 2. 每 4 行为一组，合并为一个字符串\n    grouped = []\n    for i in range(0,\
+          \ len(all_lines), 4):\n        group = all_lines[i:i+4]\n        grouped.append(\"\
+          , \".join(group))\n    \n    return {\"result\": grouped}"
+        code_language: python3
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: array[string]
+        selected: false
+        title: 代码将迭代结果汇聚成列表 (1)
+        type: code
+        variables:
+        - value_selector:
+          - '17605170599650'
+          - output
+          value_type: array[string]
+          variable: arg1
+      height: 52
+      id: '17605180588750'
+      position:
+        x: 2359
+        y: 352
+      positionAbsolute:
+        x: 2359
+        y: 352
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.1
+            top_p: 0.2
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: ed6df48c-6a2b-4929-b389-f8458fa626b7
+          role: system
+          text: "\n---\n\n你是一名专业的文件审查人员，负责整理从招标文件中提取出的关键信息。请根据以下规则执行操作：\n\n### 输入说明：\n\
+            - 你将获得文件的名称（如：`文件A`）\n- 以及从文件中已提取出的字段值，包括：**姓名**、**电话**、**身份证号**\n\n###\
+            \ 任务目标：\n整理内容,对多次出现的内容进行去重,按照要求格式输出\n\n### 输出要求：\n     a.只输出要求格式的json,不允许输出其余内容\n\
+            \    b: 无markdown格式\n\n重点检查:  最后再次检查输出内容,,是否包含markdown的json格式,如果有就去掉,只输出json字符串\n\
+            ### 示例输出：\n\n{ \"file_name\": \"招标文件_示例\", \"name\": [\"张三\", \"李四\",\
+            \ \"王五\"], \"phone\": [\"13800138000\", \"13900139000\", \"13512345678\"\
+            ], \"id_card\": [\"110101199001011234\", \"310115198502022345\", \"440305199203033456\"\
+            ] \n}"
+        - id: a6881ba4-38f8-4a5a-9110-888a74c72582
+          role: user
+          text: '文件名称：{{#17605170083560.name#}}
+
+            提取的值：{{#17605180588750.result#}}
+
+            '
+        selected: false
+        title: LLM 整理结果格式
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 88
+      id: '1760518082170'
+      position:
+        x: 2693
+        y: 352
+      positionAbsolute:
+        x: 2693
+        y: 352
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "def main(arg1: str):\n    # 假设 arg1 是包含 <think>...</think> 的完整文本\n\
+          \    marker = \"</think>\"\n    if marker in arg1:\n        effective_content\
+          \ = arg1.split(marker, 1)[1]\n    else:\n        effective_content = arg1\
+          \  # 如果没有标记，则认为整个内容都有效\n    \n    return {\n        \"result\": effective_content,\n\
+          \    }"
+        code_language: python3
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行 去除思考过程
+        type: code
+        variables:
+        - value_selector:
+          - '1760518082170'
+          - text
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1769569362807'
+      position:
+        x: 3027
+        y: 352
+      positionAbsolute:
+        x: 3027
+        y: 352
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: exists
+            id: 463067dc-c8d5-4987-8c61-1d80c20fc954
+            value: ''
+            varType: file
+            variable_selector:
+            - '1760065278014'
+            - file_1
+          - comparison_operator: empty
+            id: ab072daa-fb17-4135-a664-e89950def3b5
+            value: ''
+            varType: string
+            variable_selector:
+            - '1760065278014'
+            - file_id
+          id: 'true'
+          logical_operator: and
+        - case_id: fceaff10-5dbe-4edb-987c-49ddeb6a2a0e
+          conditions:
+          - comparison_operator: not exists
+            id: 39ffe294-a516-4523-92da-de364fcc78ed
+            value: ''
+            varType: file
+            variable_selector:
+            - '1760065278014'
+            - file_1
+          - comparison_operator: not empty
+            id: fbdf0a38-336d-4388-ba40-6c07929344ab
+            value: ''
+            varType: string
+            variable_selector:
+            - '1760065278014'
+            - file_id
+          id: fceaff10-5dbe-4edb-987c-49ddeb6a2a0e
+          logical_operator: and
+        desc: ''
+        selected: false
+        title: 条件分支
+        type: if-else
+      height: 224
+      id: '1770109855582'
+      position:
+        x: 364
+        y: 686
+      positionAbsolute:
+        x: 364
+        y: 686
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1770109969622'
+          - output
+          value_type: string
+          variable: file_id
+        selected: false
+        title: 异常结束
+        type: end
+      height: 89
+      id: '1770109940967'
+      position:
+        x: 2446.1428571428573
+        y: 1139.4285714285716
+      positionAbsolute:
+        x: 2446.1428571428573
+        y: 1139.4285714285716
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: ''
+        selected: false
+        template: 文件标识为空以及上传文件为空,或参数不符合要求
+        title: 参数异常
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1760065278014'
+          - file_id
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1770109969622'
+      position:
+        x: 1682.4285714285716
+        y: 1299.5714285714287
+      positionAbsolute:
+        x: 1682.4285714285716
+        y: 1299.5714285714287
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '17724176903110'
+          - text
+          value_type: string
+          variable: file_id
+        selected: false
+        title: 结束 3
+        type: end
+      height: 89
+      id: '1770110511560'
+      position:
+        x: 4352.428571428571
+        y: 721.7142857142857
+      positionAbsolute:
+        x: 4352.428571428571
+        y: 721.7142857142857
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: ''
+        is_array_file: false
+        selected: false
+        title: 文档提取器
+        type: document-extractor
+        variable_selector:
+        - '1760065278014'
+        - file_1
+      height: 105
+      id: '1770111482040'
+      position:
+        x: 789
+        y: 352
+      positionAbsolute:
+        x: 789
+        y: 352
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: ''
+        selected: false
+        template: 待对接合同借口或工具,暂时原文返回
+        title: 合同系统数据
+        type: template-transform
+        variables: []
+      height: 52
+      id: '1770278488535'
+      position:
+        x: 1021.5714285714287
+        y: 686
+      positionAbsolute:
+        x: 1021.5714285714287
+        y: 686
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Query string
+            ja_JP: Query string
+            pt_BR: Query string
+            zh_Hans: 所要查询的问题
+          label:
+            en_US: Query string
+            ja_JP: クエリ文字列
+            pt_BR: Query string
+            zh_Hans: 查询语句
+          llm_description: user_query string
+          max: null
+          min: null
+          name: query
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Knowledge base id
+            ja_JP: 要检索的知识库 ID
+            pt_BR: 要检索的知识库 ID
+            zh_Hans: 要检索的知识库 ID
+          label:
+            en_US: Knowledge Base ID
+            ja_JP: Knowledge Base ID
+            pt_BR: Knowledge Base ID
+            zh_Hans: 知识库ID
+          llm_description: knowledge base id
+          max: null
+          min: null
+          name: knowledge_id
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Top K results
+            ja_JP: 最多返回多少条检索结果，默认 6
+            pt_BR: 最多返回多少条检索结果，默认 6
+            zh_Hans: 最多返回多少条检索结果，默认 6
+          label:
+            en_US: Top K
+            ja_JP: Top K
+            pt_BR: Top K
+            zh_Hans: 返回条数
+          llm_description: top k retrieval count
+          max: null
+          min: null
+          name: top_k
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: score threshold
+            ja_JP: 相似度阈值，0~1，默认 0.3
+            pt_BR: 相似度阈值，0~1，默认 0.3
+            zh_Hans: 相似度阈值，0~1，默认 0.3
+          label:
+            en_US: Score Threshold
+            ja_JP: Score Threshold
+            pt_BR: Score Threshold
+            zh_Hans: 相似度阈值
+          llm_description: similarity threshold
+          max: null
+          min: null
+          name: score_threshold
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 用元数据过滤标签对知识库进行权限区分
+            ja_JP: 用元数据过滤标签对知识库进行权限区分
+            pt_BR: 用元数据过滤标签对知识库进行权限区分
+            zh_Hans: 用元数据过滤标签对知识库进行权限区分
+          label:
+            en_US: Metadata filters list
+            ja_JP: Metadata filters list
+            pt_BR: Metadata filters list
+            zh_Hans: 元数据过滤条件列表
+          llm_description: metadata filters list
+          max: null
+          min: null
+          name: metadata
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: user email
+            ja_JP: user email
+            pt_BR: user email
+            zh_Hans: 用户邮箱
+          label:
+            en_US: user email
+            ja_JP: user email
+            pt_BR: user email
+            zh_Hans: 用户邮箱
+          llm_description: user email
+          max: null
+          min: null
+          name: email
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: user token
+            ja_JP: user token
+            pt_BR: user token
+            zh_Hans: 用户token
+          label:
+            en_US: user token
+            ja_JP: user token
+            pt_BR: user token
+            zh_Hans: 用户token
+          llm_description: user token
+          max: null
+          min: null
+          name: token
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          email: ''
+          knowledge_id: ''
+          metadata: ''
+          query: ''
+          score_threshold: ''
+          token: ''
+          top_k: ''
+        provider_id: crc/crc_tools/crc-tools
+        provider_name: crc/crc_tools/crc-tools
+        provider_type: builtin
+        selected: false
+        title: 智能知识库检索_crc
+        tool_configurations: {}
+        tool_description: 智能知识库检索，可实现根据问题自主选取知识库，并返回结果
+        tool_label: 智能知识库检索_crc
+        tool_name: knowledgebase_retrieve_crc
+        tool_node_version: '2'
+        tool_parameters:
+          email:
+            type: mixed
+            value: 123@qq.com
+          knowledge_id:
+            type: mixed
+            value: 69806d693f214facbf629840
+          metadata:
+            type: mixed
+            value: '{{#1772265613387.result#}}'
+          query:
+            type: mixed
+            value: '{{#1760065278014.query_str#}}'
+          score_threshold:
+            type: constant
+            value: 0.1
+          token:
+            type: mixed
+            value: '123'
+          top_k:
+            type: constant
+            value: 10
+        type: tool
+      height: 52
+      id: '1772265123929'
+      position:
+        x: 1825.5714285714284
+        y: 696
+      positionAbsolute:
+        x: 1825.5714285714284
+        y: 696
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\n\ndef main(arg1: str):\n    data = [\n        {\n    \
+          \        \"key\": \"wen_dang_id\",\n            \"operator\": \"eq\",\n\
+          \            \"value\": arg1\n        }\n    ]\n    return {\n        \"\
+          result\": json.dumps(data, ensure_ascii=False)\n    }"
+        code_language: python3
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 构建知识库查询元数据
+        type: code
+        variables:
+        - value_selector:
+          - '1760065278014'
+          - file_id
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1772265613387'
+      position:
+        x: 1457
+        y: 696
+      positionAbsolute:
+        x: 1457
+        y: 696
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\nimport re\n\ndef main(arg1: str):\n    try:\n        #\
+          \ 1. 尝试将输入字符串解析为 JSON 对象\n        # json.loads 会自动处理标准的转义字符 (如 \\n, \\\\\
+          n 等)\n        data = json.loads(arg1)\n        \n        # 确保 data 是一个列表\n\
+          \        if not isinstance(data, list):\n            return {\"result\"\
+          : \"\"}\n        else:\n            return {\"result\": data}\n\n    except\
+          \ json.JSONDecodeError:\n        return {\"result\": \"\"}\n    except Exception\
+          \ as e:\n        # 其他异常返回空，避免工作流报错中断\n        return {\"result\": \"\"}"
+        code_language: python3
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: array[object]
+        selected: false
+        title: 代码执行 6
+        type: code
+        variables:
+        - value_selector:
+          - '1772265123929'
+          - text
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1772272564906'
+      position:
+        x: 2539.5714285714284
+        y: 696
+      positionAbsolute:
+        x: 2539.5714285714284
+        y: 696
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: ''
+        error_handle_mode: terminated
+        height: 178
+        is_parallel: true
+        iterator_input_type: array[object]
+        iterator_selector:
+        - '1772272564906'
+        - result
+        output_selector:
+        - '1772417121064'
+        - text
+        output_type: array[string]
+        parallel_nums: 5
+        selected: false
+        start_node_id: 1772273987189start
+        title: 迭代 2
+        type: iteration
+        width: 388
+      height: 178
+      id: '1772273987189'
+      position:
+        x: 3142.428571428571
+        y: 696
+      positionAbsolute:
+        x: 3142.428571428571
+        y: 696
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 388
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1772273987189start
+      parentId: '1772273987189'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 3166.428571428571
+        y: 764
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1772273987189'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 57b751eb-6c0a-4f7c-9641-13496164c2c9
+          role: system
+          text: '你是一个专业审计人员，有丰富的文本字段提取经验。请从知识库检索出来的文本中准确提取以下字段信息：
+
+
+            1. 姓名：提取所有出现的姓名，如果同一姓名出现在不同身份上下文中（如法人、投标授权人、项目经理等），请在姓名后用括号标注身份。多个姓名请分行列出，格式为"姓名:
+            [姓名]([身份])"。
+
+
+            2. 手机：提取所有有效的11位手机号码（仅包含数字，可能有空格或连字符分隔）。多个手机号码请分行列出，格式为"手机: [手机号码]"。
+
+
+            3. 身份证号：提取所有有效的18位身份证号码（包含数字和可能的X，可能有空格或连字符分隔）。多个身份证号请分行列出，格式为"身份证号: [身份证号]"。
+
+
+            提取规则：
+
+            - 仅提取明确提到的字段，不要推测或添加不存在的信息
+
+            - 如果文本中没有某个字段，不要输出该字段
+
+            - 对于模糊或不确定的信息，不要提取
+
+            - 保持提取的格式一致，不要添加额外信息
+
+            - 如果文本中这三个字段都没有，输出无
+
+
+            输出格式要求：
+
+            - 仅输出提取到的字段，不要添加任何其他说明
+
+            - 每个字段一行，格式为"字段名: [值]"
+
+            - 如果有多个相同字段，分行列出
+
+            - 不要添加任何额外的文本，如"姓名: "、"手机: "等前缀以外的内容
+
+
+            示例：
+
+            姓名: 张三(法人)
+
+            姓名: 李四(投标授权人)
+
+            手机: 13025487548
+
+            身份证号: 620421199001011234'
+        - id: c02df91b-d084-4bc0-97e9-8fb5edcc6c33
+          role: user
+          text: 检索内容:{{#1772273987189.item#}}
+        selected: false
+        title: LLM 3
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 88
+      id: '1772417121064'
+      parentId: '1772273987189'
+      position:
+        x: 128
+        y: 68
+      positionAbsolute:
+        x: 3270.428571428571
+        y: 764
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "import json\n\ndef main(arg1):\n    result_lines = []\n    for item\
+          \ in arg1:\n        if item == \"无\":\n            continue\n        # 按\
+          \ \\n 拆分并加入结果\n        result_lines.extend(item.split(\"\\n\"))\n    \n\
+          \    # 去重并保留顺序（Python 3.7+ 保证字典顺序）\n    unique_result = list(dict.fromkeys(result_lines))\n\
+          \    \n    # 返回扁平化后的列表（作为 JSON 字符串，以符合 str 类型要求）\n    return {\n       \
+          \ \"result\": unique_result\n    }"
+        code_language: python3
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: array[string]
+        selected: false
+        title: 代码将迭代结果汇聚成列表 (2)
+        type: code
+        variables:
+        - value_selector:
+          - '1772273987189'
+          - output
+          value_type: array[string]
+          variable: arg1
+      height: 52
+      id: '17724173656080'
+      position:
+        x: 3634.4285714285725
+        y: 755.9999999999999
+      positionAbsolute:
+        x: 3634.4285714285725
+        y: 755.9999999999999
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.1
+            top_p: 0.2
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: ed6df48c-6a2b-4929-b389-f8458fa626b7
+          role: system
+          text: "\n---\n\n你是一名专业的文件审查人员，负责整理从招标文件中提取出的关键信息。请根据以下规则执行操作：\n\n### 输入说明：\n\
+            - 你将获得文件的名称（如：`文件A`）\n- 以及从文件中已提取出的字段值，包括：**姓名**、**电话**、**身份证号**\n\n###\
+            \ 任务目标：\n整理内容,对多次出现的内容进行去重,按照要求格式输出\n\n### 输出要求：\n     a.只输出要求格式的json,不允许输出其余内容\n\
+            \    b: 无markdown格式\n\n重点检查:  最后再次检查输出内容,,是否包含markdown的json格式,如果有就去掉,只输出json字符串\n\
+            ### 示例输出：\n\n{ \"file_name\": \"招标文件_示例\", \"name\": [\"张三\", \"李四\",\
+            \ \"王五\"], \"phone\": [\"13800138000\", \"13900139000\", \"13512345678\"\
+            ], \"id_card\": [\"110101199001011234\", \"310115198502022345\", \"440305199203033456\"\
+            ] \n}"
+        - id: a6881ba4-38f8-4a5a-9110-888a74c72582
+          role: user
+          text: '文件名称：{{#1772417781175.result#}}
+
+            提取的值：{{#17724173656080.result#}}
+
+            '
+        selected: false
+        title: LLM 整理结果格式 (1)
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 88
+      id: '17724176903110'
+      position:
+        x: 3985.8571428571436
+        y: 721.7142857142857
+      positionAbsolute:
+        x: 3985.8571428571436
+        y: 721.7142857142857
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\nimport re\n\ndef main(arg1: str):\n    try:\n        #\
+          \ 1. 尝试将输入字符串解析为 JSON 对象\n        # json.loads 会自动处理标准的转义字符 (如 \\n, \\\\\
+          n 等)\n        data = json.loads(arg1)\n        \n        # 确保 data 是一个列表\n\
+          \        if not isinstance(data, list):\n            return {\"result\"\
+          : \"\"}\n\n        # 2. 遍历列表寻找第一个有效的文件名\n        for item in data:\n   \
+          \         content = item.get(\"content\", \"\")\n            \n        \
+          \    # 检查是否包含标记\n            if \"文件名称: \" in content:\n               \
+          \ # 分割策略：\n                # 情况 A: 如果内容里已经是真实的换行符，split('\\n') 有效\n    \
+          \            # 情况 B: 如果内容里是字面量 \"\\\\n\"，split('\\\\n') 有效\n           \
+          \     # 我们优先尝试按真实换行符分割，如果没有，再尝试按字面量分割\n                \n              \
+          \  parts = content.split(\"\\n\")\n                \n                # 如果\
+          \ split('\\n') 没有切分（说明可能是 \\\\n 或者单行），尝试按 \\\\n 切分\n                if len(parts)\
+          \ == 1 and \"\\\\n\" in content:\n                    parts = content.split(\"\
+          \\\\n\")\n                \n                # 获取第一行（即 \"文件名称: xxx\"）\n \
+          \               first_line = parts[0].strip()\n                \n      \
+          \          # 提取 \"文件名称: \" 之后的内容\n                prefix = \"文件名称: \"\n\
+          \                if first_line.startswith(prefix):\n                   \
+          \ file_name = first_line[len(prefix):].strip()\n                    # 返回找到的第一个文件名\n\
+          \                    return {\"result\": file_name}\n        \n        #\
+          \ 如果遍历完都没找到\n        return {\"result\": \"\"}\n\n    except json.JSONDecodeError:\n\
+          \        # 如果输入不是合法的 JSON，尝试用正则直接从大文本中提取（容错处理）\n        # 匹配模式：文件名称: (直到遇到换行或字符串结束)\n\
+          \        match = re.search(r'文件名称:\\s*(.*?)(?:\\\\n|\\n|$)', arg1)\n   \
+          \     if match:\n            return {\"result\": match.group(1).strip()}\n\
+          \        return {\"result\": \"\"}\n    except Exception as e:\n       \
+          \ # 其他异常返回空，避免工作流报错中断\n        return {\"result\": \"\"}"
+        code_language: python3
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 取文件名称
+        type: code
+        variables:
+        - value_selector:
+          - '1772265123929'
+          - text
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1772417781175'
+      position:
+        x: 2239.5714285714284
+        y: 696
+      positionAbsolute:
+        x: 2239.5714285714284
+        y: 696
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: -640.0999999999995
+      y: -57.39999999999975
+      zoom: 0.7
+  rag_pipeline_variables: []

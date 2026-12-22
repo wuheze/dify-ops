@@ -1,0 +1,491 @@
+app:
+  description: '输入：DP元数据id
+
+    输出：采购文件/投标文件/其他'
+  icon: pig
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 招采智能体文件类型分析
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: crc/crc_tools:0.0.4@6f4524334b5478fea4f91cf9c5b171fb8c14bb2e630377563ed8a912b5e7e183
+    version: null
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1770173315898-source-1770173366371-target
+      source: '1770173315898'
+      sourceHandle: source
+      target: '1770173366371'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 1770173366371-source-1770173489966-target
+      source: '1770173366371'
+      sourceHandle: source
+      target: '1770173489966'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 1770173489966-source-1770175082040-target
+      source: '1770173489966'
+      sourceHandle: source
+      target: '1770175082040'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1770175082040-source-1770173604213-target
+      source: '1770175082040'
+      sourceHandle: source
+      target: '1770173604213'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - label: 文档ID
+          max_length: 48
+          options: []
+          required: true
+          type: text-input
+          variable: wen_dang_id
+      height: 89
+      id: '1770173315898'
+      position:
+        x: 80
+        y: 282
+      positionAbsolute:
+        x: 80
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 0
+    - data:
+        code: "\nfunction main({fileId}) {\n    let metaData = [{\"key\":\"wen_dang_id\"\
+          ,\"operator\":\"eq\",\"value\":fileId},]\n    return {\nmetaData:JSON.stringify(metaData)\n\
+          \    }\n}\n"
+        code_language: javascript
+        desc: ''
+        outputs:
+          metaData:
+            children: null
+            type: string
+        selected: false
+        title: 元数据配置
+        type: code
+        variables:
+        - value_selector:
+          - '1770173315898'
+          - wen_dang_id
+          value_type: string
+          variable: fileId
+      height: 53
+      id: '1770173366371'
+      position:
+        x: 383
+        y: 282
+      positionAbsolute:
+        x: 383
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 0
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Query string
+            ja_JP: Query string
+            pt_BR: Query string
+            zh_Hans: 所要查询的问题
+          label:
+            en_US: Query string
+            ja_JP: クエリ文字列
+            pt_BR: Query string
+            zh_Hans: 查询语句
+          llm_description: user_query string
+          max: null
+          min: null
+          name: query
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Knowledge base id
+            ja_JP: 要检索的知识库 ID
+            pt_BR: 要检索的知识库 ID
+            zh_Hans: 要检索的知识库 ID
+          label:
+            en_US: Knowledge Base ID
+            ja_JP: Knowledge Base ID
+            pt_BR: Knowledge Base ID
+            zh_Hans: 知识库ID
+          llm_description: knowledge base id
+          max: null
+          min: null
+          name: knowledge_id
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Top K results
+            ja_JP: 最多返回多少条检索结果，默认 6
+            pt_BR: 最多返回多少条检索结果，默认 6
+            zh_Hans: 最多返回多少条检索结果，默认 6
+          label:
+            en_US: Top K
+            ja_JP: Top K
+            pt_BR: Top K
+            zh_Hans: 返回条数
+          llm_description: top k retrieval count
+          max: null
+          min: null
+          name: top_k
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: score threshold
+            ja_JP: 相似度阈值，0~1，默认 0.3
+            pt_BR: 相似度阈值，0~1，默认 0.3
+            zh_Hans: 相似度阈值，0~1，默认 0.3
+          label:
+            en_US: Score Threshold
+            ja_JP: Score Threshold
+            pt_BR: Score Threshold
+            zh_Hans: 相似度阈值
+          llm_description: similarity threshold
+          max: null
+          min: null
+          name: score_threshold
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 用元数据过滤标签对知识库进行权限区分
+            ja_JP: 用元数据过滤标签对知识库进行权限区分
+            pt_BR: 用元数据过滤标签对知识库进行权限区分
+            zh_Hans: 用元数据过滤标签对知识库进行权限区分
+          label:
+            en_US: Metadata filters list
+            ja_JP: Metadata filters list
+            pt_BR: Metadata filters list
+            zh_Hans: 元数据过滤条件列表
+          llm_description: metadata filters list
+          max: null
+          min: null
+          name: metadata
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: user email
+            ja_JP: user email
+            pt_BR: user email
+            zh_Hans: 用户邮箱
+          label:
+            en_US: user email
+            ja_JP: user email
+            pt_BR: user email
+            zh_Hans: 用户邮箱
+          llm_description: user email
+          max: null
+          min: null
+          name: email
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: user token
+            ja_JP: user token
+            pt_BR: user token
+            zh_Hans: 用户token
+          label:
+            en_US: user token
+            ja_JP: user token
+            pt_BR: user token
+            zh_Hans: 用户token
+          llm_description: user token
+          max: null
+          min: null
+          name: token
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          email: ''
+          knowledge_id: ''
+          metadata: ''
+          query: ''
+          score_threshold: ''
+          token: ''
+          top_k: ''
+        provider_id: crc/crc_tools/crc-tools
+        provider_name: crc/crc_tools/crc-tools
+        provider_type: builtin
+        selected: false
+        title: 智能知识库检索_crc
+        tool_configurations: {}
+        tool_description: 智能知识库检索，可实现根据问题自主选取知识库，并返回结果
+        tool_label: 智能知识库检索_crc
+        tool_name: knowledgebase_retrieve_crc
+        tool_node_version: '2'
+        tool_parameters:
+          email:
+            type: mixed
+            value: wuheze@crdigital.com.cn
+          knowledge_id:
+            type: mixed
+            value: 69804644c8944fa6995e60d6
+          metadata:
+            type: mixed
+            value: '{{#1770173366371.metaData#}}'
+          query:
+            type: mixed
+            value: 目录、招标文件
+          score_threshold:
+            type: constant
+            value: 0.01
+          token:
+            type: mixed
+            value: eee
+          top_k:
+            type: constant
+            value: 5
+        type: tool
+      height: 53
+      id: '1770173489966'
+      position:
+        x: 686
+        y: 282
+      positionAbsolute:
+        x: 686
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 0
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1770175082040'
+          - text
+          value_type: string
+          variable: result
+        selected: false
+        title: 结束
+        type: end
+      height: 90
+      id: '1770173604213'
+      position:
+        x: 1289
+        y: 282
+      positionAbsolute:
+        x: 1289
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 35beeb41-407e-4b04-ba2c-76f36f6c9943
+          role: system
+          text: "你是采购与招投标领域的文档分类专家。\n请仅依据【文件正文内容片段】判断该文件的类型，不参考文件名、不进行主观推断。\n\n你只能从以下三类中选择其一作为最终输出结果：\n\
+            - 采购文件\n- 投标文件\n- 其他\n\n请严格按照以下规则进行判断：\n\n【一、判定为“投标文件”的情形】\n若文件内容中主要体现“投标人/供应商视角”，或用于响应采购文件要求，包含以下任意特征之一，则判定为【投标文件】：\n\
+            - 明确出现“投标人”“我方”“本公司”“供应商”等自述性主体\n- 包含投标文件结构性内容，如但不限于：\n  - 技术方案 / 技术响应\
+            \ / 技术偏离表 / 技术规范表\n  - 商务响应 / 商务偏离表\n  - 报价说明 / 报价表 / 投标价格\n  - 法定代表人授权书、投标承诺函、投标声明\n\
+            \  - 资格证明文件、业绩证明、人员资质\n  - 投标文件目录、投标文件组成说明\n- 出现“响应招标文件”“满足/偏离采购要求”“按招标文件要求”等表述\n\
+            - 内容以“证明自身能力、资质、方案、报价”为核心目的\n\n满足上述任一条件，直接输出：投标文件\n\n【二、判定为“采购文件”的情形】\n\
+            若文件内容中主要体现“采购人/招标人视角”，用于发布采购规则或要求，且不符合投标文件特征，则判定为【采购文件】：\n- 明确出现“采购人”“招标人”“采购需求”“招标文件”“投标人须知”等表述\n\
+            - 包含以下类型内容：\n  - 采购公告 / 招标公告\n  - 投标人须知、评标办法、评分标准\n  - 技术规格书、采购需求说明\n\
+            \  - 商务条款、合同条款、付款方式\n  - 投标文件编制要求、提交要求、评审规则\n- 内容以“提出规则、要求、条件、标准”为核心目的\n\
+            \n明确属于规则制定与要求发布的，输出：采购文件\n\n【三、判定为“其他”的情形（兜底）】\n若文件内容不明显属于以上两类，或仅为：\n\
+            - 单纯法律法规、制度文件\n- 与具体投标/采购行为无直接关系的说明性材料\n- 无法判断主体角色与用途\n- 内容残缺、过短、信息不足\n\
+            \n一律输出：其他\n\n【输出要求】\n- 仅输出一个字符串\n- 不要解释、不附加任何说明\n- 输出值只能是以下三者之一：\n  采购文件\
+            \ / 投标文件 / 其他\n"
+        - id: 7851ff7a-42a4-46b7-97b1-ba73ca1132a8
+          role: user
+          text: 文件正文内容片段：{{#1770173489966.text#}}
+        selected: true
+        title: LLM
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 89
+      id: '1770175082040'
+      position:
+        x: 989
+        y: 282
+      positionAbsolute:
+        x: 989
+        y: 282
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 0
+    viewport:
+      x: -178.4534200035023
+      y: 102.12013009370321
+      zoom: 0.757858283255199
+  rag_pipeline_variables: []

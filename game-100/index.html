@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>下一百层 · 是青铜还是王者</title>
+<style>
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 30%, #1c2436 0%, #0a0d14 70%);
+  }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas {
+    background: #141926;
+    touch-action: none;
+    border-radius: 10px;
+    border: 1px solid rgba(140,160,200,0.18);
+    box-shadow: 0 0 60px rgba(30,50,90,0.55), 0 0 8px rgba(0,0,0,0.8);
+  }
+</style>
+</head>
+<body>
+<canvas id="game" width="720" height="1280"></canvas>
+<script src="dist/game.js"></script>
+<script src="dist/browser.js"></script>
+</body>
+</html>

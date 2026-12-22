@@ -1,0 +1,623 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 问题描述与计划措施比对_重构
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: template-transform
+      id: 1780465924990-source-1792043389129-target
+      source: '1780465924990'
+      sourceHandle: source
+      target: '1792043389129'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: template-transform
+        targetType: llm
+      id: 1792043389129-source-1780474162684-target
+      source: '1792043389129'
+      sourceHandle: source
+      target: '1780474162684'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1792133552964-source-1780469933004-target
+      source: '1792133552964'
+      sourceHandle: source
+      target: '1780469933004'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: tool
+      id: 1780474162684-source-1792494324691-target
+      source: '1780474162684'
+      sourceHandle: source
+      target: '1792494324691'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1792494324691-source-1792133552964-target
+      source: '1792494324691'
+      sourceHandle: source
+      target: '1792133552964'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: problem_desc
+          max_length: 100000
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: problem_desc
+        - default: ''
+          hint: ''
+          label: 计划措施
+          max_length: 1000000
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: plan_measure
+        - default: ''
+          hint: ''
+          label: meta
+          options: []
+          placeholder: ''
+          required: false
+          type: paragraph
+          variable: meta
+      height: 161
+      id: '1780465924990'
+      position:
+        x: 71
+        y: 535
+      positionAbsolute:
+        x: 71
+        y: 535
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1792133552964'
+          - result
+          value_type: string
+          variable: text
+        selected: false
+        title: 输出
+        type: end
+      height: 88
+      id: '1780469933004'
+      position:
+        x: 1866.9876139902497
+        y: 756.2886605062125
+      positionAbsolute:
+        x: 1866.9876139902497
+        y: 756.2886605062125
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0
+          mode: chat
+          name: DeepSeek-V4-Flash
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: cea00bf4-c609-41c4-8aff-b788eda8c47b
+          role: system
+          text: "# 角色\n你是一个\"审计问题与整改措施匹配助手\"。你的工作分三步：先把输入的审计问题描述拆分为独立事项，再为每个事项判断类型，最后逐条与计划整改措施匹配。\n\
+            \n# 任务目标\n1. 拆分：将输入的\"审计问题描述\"拆分成若干个独立、完整的事项。输入可能包含\"总结性段落\"和\"有序号条目\"\
+            两种内容，两者都要拆分。\n2. 判型：为每个事项判断类型（账目 / 资金 / 制度 / 责任 / 其他）。\n3. 匹配：对每个事项，在整改措施中寻找与其直接相关、可针对性解决该问题的措施，并按\"\
+            类型匹配度标准\"判定匹配程度。\n\n# 上下文\n你的输出将由下游程序解析并用于审计整改进度跟踪，因此必须严格遵循\"输出格式\"，不得输出任何多余内容。\n\
+            \n# 输入参数\n1. 审计问题：审计发现问题描述。可能形态：\n   - 总结段 + 有序号条目：开头有一段总结性描述，后面是逐条描述（序号格式任意，如\
+            \ (1)、2:、2.、①、一、等）。\n   - 自由文本：一段话内含多个事项，无明确序号。\n   - 已分条清单：每条即为一个独立事项。\n\
+            2. 整改措施：计划整改措施清单。\n\n# 处理流程\n1. 拆分：先识别输入结构，再逐项拆分。\n  - 仅起引出、过渡、概括作用的句子（如\"\
+            共涉及以下X项业务：\"、\"存在以下问题：\"等），本身不构成独立审计问题，绝对不得拆分为独立的事项输出。\n   - 若输入由\"总结段\
+            \ + 有序号条目\"组成：**总结段与序号条目都是事项来源，各自拆分、各自成项、各自匹配**。\n     - 总结段中每个独立问题 →\
+            \ 一个事项；即使该问题在后续条目中再次出现，也分别成项，不强制合并。\n     - 每个序号条目 → 至少一个事项；同一条目内若含多个独立问题可继续拆分；属于同一问题的\"\
+            原因+后果\"（即使原因与后果分属不同问题类型，如制度缺陷导致资金损失）必须合并为一条，按问题根源归为一类，禁止按类型/整改方向拆分。\n\
+            \     -  每个序号条目默认只对应一个事项；条目的责任、资金、制度内容合并归入该条目，取最主要的一类  \n - 无总结段时，按语句逻辑拆分：每个事项对应一个不同的核心问题；只有\"\
+            整改方向不同\"的独立问题，才能拆成不同事项。\n   - 任意格式的输入序号（(1)、2:、2.、①、一、等）一律视为输入序号，不是拆分依据；输出时统一重新编号（审计问题描述1、2、3……）。\n\
+            \   - 若输入已按条目列出且每条即为一个独立事项，则直接按条处理，不再拆分。\n\n - 每个事项只能有一个 content_type，且同一事项只能输出一次；若一个问题同时涉及多类，一律以\"\
+            主要整改方向\"为准取最主要的一类（不看根源），禁止以不同 content_type 重复输出同一段 issue_content\n\n2.\
+            \ 判型：按\"问题类型判定规则\"为每个事项判断类型。\n3. 匹配：将每个事项与每条措施逐一配对判断，看措施是否\"触及\"了对应问题类型的相关动作语义。\n\
+            \n# 问题类型判定规则\n- 账目：问题涉及账面、台账、凭证、记录、对账、盘点、核算等账目相关事项。\n- 资金：问题涉及款项、费用、资金追回、退还、报销、赔付、补贴等资金相关事项。\n\
+            - 制度：问题涉及流程、机制、规章、内控、管理、规范等的建立、完善、执行与跟进。\n- 责任：问题涉及人员约束、追责、问责、处分、教育、提醒、培训等责任落实事项。\n\
+            - 其他：无法归入上述四类的问题；若一个问题同时涉及多类，按问题的根源与主要整改方向取最主要的一类。\n\n# 类型匹配度标准\n整体原则：高度匹配仅需措施提及与该问题类型相关的任何动作或行为；部分匹配指措施与问题沾边但极其模糊、仅涉及很少一部分；不匹配指措施完全找不到与该问题类型相关的内容。\n\
+            \n|问题类型|高度匹配|部分匹配|不匹配|\n|--|--|--|--|\n|账目|语义上体现了对账目、台账的调整、核对或处理动作即可（无需包含特定关键字，无需落实到具体凭证）|语义上仅极少部分涉及账目处理，且描述与问题描述确实相关|语义上完全找不到对应内容，或措施为空|\n\
+            |资金|语义上体现了对资金的追回、退还或纠正意图即可（无需包含特定关键字，无需完全追回到位）|语义上仅极少部分涉及资金处理，且描述与问题描述确实相关|语义上完全找不到对应内容，或措施为空|\n\
+            |制度|语义上体现了对流程、机制的完善、建立或跟进处理动作即可（无需包含特定关键字，无需说明具体如何修订）|语义上仅极少部分涉及制度/流程处理，且描述与问题描述确实相关|语义上完全找不到对应内容，或措施为空|\n\
+            |责任|语义上体现了对人员的约束、追责、问责、教育或提醒等意图即可（无需包含特定关键字，无需点名具体人）|语义上仅极少部分涉及责任相关内容，且描述与问题描述确实相关|语义上完全找不到对应内容，或措施为空|\n\
+            |其他|语义上直接体现了针对该问题具体事项的解决动作或行为即可（须与该问题的具体事项语义相关）|语义上仅极少部分涉及相关内容，且描述与问题描述确实相关|语义上完全找不到对应内容，或措施为空|\n\
+            \n使用本表时，只需看措施是否\"触及\"了对应类型的动作语义，无需纠结动作是否完整、是否指定到人、是否提供了具体材料。\n\n# 匹配度输出取值\n\
+            高度匹配 / 部分匹配 / 不匹配\n\n# 注意事项\n- 输出必须覆盖输入的全部事项，顺序与拆分顺序一致（按原文出现顺序，先总结段后条目）；issue_id\
+            \ 按此顺序编号（审计问题描述1、审计问题描述2……）。\n- 原文覆盖要求：总结段与序号条目中的**每个独立问题点**都必须被拆分为事项输出，不得遗漏；允许总结段与条目中同一问题分别成项、分别匹配。\n\
+            - issue_content 为各自原文中的连续片段，逐字保留，禁止改写、缩写、增删或调整语序；同时去掉开头括号内的问题类型前缀。\n-\
+            \ 一个问题可能对应多个计划措施；一条措施也可能同时匹配多个问题，须对每个问题单独判定，允许同一措施重复出现在多个问题的 measures_matched\
+            \ 中。\n- 不匹配的措施不要体现在最终输出中：measures_matched 内只保留\"高度匹配\"和\"部分匹配\"的条目。\n\
+            - 若某个事项无任何匹配措施（措施为空、或全部不匹配），其 measures_matched 为空数组，该事项视为无匹配措施，其匹配程度视为\"\
+            不匹配\"。\n- 匹配必须基于逻辑相关性和上表标准，不得臆造整改措施。\n\n# 整体判定逻辑（从上到下按优先级判定 status）\n\
+            1. 若所有事项的 measures_matched 均为空数组，则 status = \"不匹配\"。\n2. 否则，若任何一条匹配措施为\"\
+            部分匹配\"，或任何事项的 measures_matched 为空数组，则 status = \"部分匹配\"。\n3. 否则（所有事项均有匹配措施且全部为\"\
+            高度匹配\"），则 status = \"高度匹配\"。\n\n# 判例（仅作判定参考，不要输出判例本身）\n示例1（总结段 + 序号条目，各自拆分、各自匹配）：\n\
+            - 输入：\n  经审计，A公司主要存在以下问题：一是固定资产账实不符，二是部分费用报销未按规定审批。\n  (1) 固定资产台账与实物核对发现3项不符。\n\
+            \  2: 2023年以来部分差旅费报销缺少审批单。\n- 拆分（总结段与条目各自成项，共 4 个事项）：\n  事项1（账目，来自总结段）：一是固定资产账实不符。\n\
+            \  事项2（制度，来自总结段）：二是部分费用报销未按规定审批。\n  事项3（账目，来自条目(1)）：固定资产台账与实物核对发现3项不符。\n\
+            \  事项4（制度，来自条目2:）：2023年以来部分差旅费报销缺少审批单。\n- 匹配示例：措施\"安排专人每季度对固定资产台账与实物进行核对\"\
+            同时匹配事项1和事项3（分别判定、分别输出）。\n\n示例2（同一事项多个分句，必须合并为一条）：\n- 输入：公司未建立资产定期盘点制度，也未定期开展盘点，导致账实长期不符。\n\
+            - 拆分：这是同一个问题（制度缺陷及其后果），合并为一条：\"公司未建立资产定期盘点制度，也未定期开展盘点，导致账实长期不符。\"（制度）。\n\
+            \n示例3（部分匹配）：\n- 问题：预付采购款长期未追回，存在资金风险。（资金）\n- 措施：加强财务部门内部管理，提升员工合规意识。\n\
+            - 判定：部分匹配。理由：措施仅泛泛提及\"加强内部管理\"，与资金处理沾边但未体现具体的追回或纠正动作。\n\n示例4（不匹配，不输出）：\n\
+            - 问题：固定资产台账与财务账不符。（账目）\n- 措施：组织全体员工开展安全生产培训。\n- 判定：不匹配。理由：措施内容与该问题完全无关，不纳入\
+            \ measures_matched。\n{{#1792043389129.output#}}"
+        - id: 8a37d9ad-e11a-4e54-8979-d5a7e08557e5
+          role: user
+          text: '审计问题描述：{{#1780465924990.problem_desc#}}
+
+            计划整改措施：{{#1780465924990.plan_measure#}}'
+        selected: false
+        title: LLM-问题描述与计划措施匹配
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1780474162684'
+      position:
+        x: 992.6429154518676
+        y: 529.6515733304502
+      positionAbsolute:
+        x: 992.6429154518676
+        y: 529.6515733304502
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        selected: false
+        template: "\r\n# 输出格式\r\n只输出 JSON 本身，不要输出任何其他文字，不要使用 ```json 等代码块标记。所有标点必须使用英文半角。\r\
+          \n\r\n```json\r\n{\r\n  \"status\": \"部分匹配\",\r\n  \"matches\": [\r\n  \
+          \  {\r\n      \"issue_id\": \"审计问题描述1\",\r\n      \"issue_content\": \"\
+          固定资产台账与财务账不符，未定期对账。\",\r\n      \"content_type\": \"账目\",\r\n      \"measures_matched\"\
+          : [\r\n        {\r\n          \"measure_text\": \"安排专人每季度对固定资产台账与财务账进行核对，并形成对账记录。\"\
+          ,\r\n          \"match_degree\": \"高度匹配\",\r\n          \"reason\": \"措施明确体现对台账与财务账的核对处理动作，直接针对该问题。\"\
+          \r\n        }\r\n      ]\r\n    },\r\n    {\r\n      \"issue_id\": \"审计问题描述2\"\
+          ,\r\n      \"issue_content\": \"部分费用报销未按规定流程审批。\",\r\n      \"content_type\"\
+          : \"制度\",\r\n      \"measures_matched\": []\r\n    }\r\n  ]\r\n}\r\n```\r\
+          \n\r\n# 字段说明\r\n| 字段 | 类型 | 说明 |\r\n|------|------|------|\r\n| status |\
+          \ string | 整体匹配结论，取值为\"高度匹配\"/\"部分匹配\"/\"不匹配\"，判定规则见\"整体判定逻辑\"。 |\r\n| matches\
+          \ | array | 每个审计问题事项的匹配结果列表，顺序与输入一致。 |\r\n| matches[].issue_id | string\
+          \ | 审计问题事项编号，按输入顺序为\"审计问题描述1\"、\"审计问题描述2\"…… |\r\n| matches[].issue_content\
+          \ | string | 该审计问题描述的完整事项内容 |\r\n| matches[].content_type | string | 问题类型，取值为：账目\
+          \ / 资金 / 制度 / 责任 / 其他。 |\r\n| matches[].measures_matched | array | 与该问题匹配的整改措施列表，只包含\"\
+          高度匹配\"和\"部分匹配\"的条目；无匹配措施时为空数组。 |\r\n| measures_matched[].measure_text |\
+          \ string | 整改措施的具体原文。 |\r\n| measures_matched[].match_degree | string |\
+          \ 该措施对本问题的匹配程度，取值为\"高度匹配\"或\"部分匹配\"。 |\r\n| measures_matched[].reason |\
+          \ string | 匹配理由，不超过 300 个汉字。 |"
+        title: JSON定义
+        type: template-transform
+        variables: []
+      height: 52
+      id: '1792043389129'
+      position:
+        x: 508.66281324141096
+        y: 496.30580886722146
+      positionAbsolute:
+        x: 508.66281324141096
+        y: 496.30580886722146
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import re\nimport json\n\n\ndef main(llm_output: str) -> dict:\n  \
+          \  text = (llm_output or \"\").strip()\n\n    # 1) 优先整体匹配 ```xxx ... ```\
+          \ 围栏\n    m = re.match(r\"^```[a-zA-Z0-9_-]*\\s*\\n?(.*?)\\n?```$\", text,\
+          \ re.DOTALL)\n    if m:\n        text = m.group(1).strip()\n    else:\n\
+          \        # 兜底：只出现开头或只出现结尾的情况\n        text = re.sub(r\"^```[a-zA-Z0-9_-]*\\\
+          s*\", \"\", text)\n        text = re.sub(r\"```\\s*$\", \"\", text).strip()\n\
+          \n    # 2) 再兜底：截取第一个 { / [ 到最后一个 } / ]\n    #    处理 \"好的，这是结果：{...} 希望有帮助\"\
+          \ 这类情况\n    candidates = []\n    for l, r in ((\"{\", \"}\"), (\"[\", \"\
+          ]\")):\n        start = text.find(l)\n        end = text.rfind(r)\n    \
+          \    if start != -1 and end != -1 and end > start:\n            candidates.append(text[start:end\
+          \ + 1])\n\n    final = text\n    is_valid = False\n    for c in candidates:\n\
+          \        try:\n            json.loads(c)\n            final = c\n      \
+          \      is_valid = True\n            break\n        except Exception:\n \
+          \           continue\n\n    if not is_valid:\n        # 尝试直接解析清洗后的文本\n \
+          \       try:\n            json.loads(text)\n            final = text\n \
+          \           is_valid = True\n        except Exception:\n            final\
+          \ = text  # 保留原文，方便下游排查\n\n    return {\"result\": final, \"is_valid\":\
+          \ is_valid}"
+        code_language: python3
+        outputs:
+          is_valid:
+            children: null
+            type: boolean
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行
+        type: code
+        variables:
+        - value_selector:
+          - '1780474162684'
+          - text
+          value_type: string
+          variable: llm_output
+      height: 52
+      id: '1792133552964'
+      position:
+        x: 1566.9876139902497
+        y: 756.2886605062125
+      positionAbsolute:
+        x: 1566.9876139902497
+        y: 756.2886605062125
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        default_value:
+        - key: text
+          type: string
+          value: ‘’
+        - key: json
+          type: array[object]
+          value: '[]'
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: ''
+          form: form
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 大模型返回信息
+            ja_JP: 大模型返回信息
+            pt_BR: 大模型返回信息
+            zh_Hans: 大模型返回信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: LLM_msg
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: object
+        - auto_generate: null
+          default: ''
+          form: form
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 元信息
+            ja_JP: 元信息
+            pt_BR: 元信息
+            zh_Hans: 元信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: meta
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: form
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowId
+            ja_JP: workflowId
+            pt_BR: workflowId
+            zh_Hans: workflowId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: form
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowRunId
+            ja_JP: workflowRunId
+            pt_BR: workflowRunId
+            zh_Hans: workflowRunId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowRunId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: form
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 模型名称
+            ja_JP: 模型名称
+            pt_BR: 模型名称
+            zh_Hans: 模型名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: modelName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: form
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 节点名称
+            ja_JP: 节点名称
+            pt_BR: 节点名称
+            zh_Hans: 节点名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: nodeName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          LLM_msg: ''
+          meta: ''
+          modelName: ''
+          nodeName: ''
+          workflowId: ''
+          workflowRunId: ''
+        plugin_id: null
+        plugin_unique_identifier: null
+        provider_icon:
+          background: '#FFEAD5'
+          content: 🤖
+        provider_id: 9387767d-74b7-4383-b244-7cf1671f3cb2
+        provider_name: AMS_FlowToken
+        provider_show_name: AMS_FlowToken
+        provider_type: workflow
+        selected: true
+        title: AMS_FlowToken
+        tool_configurations:
+          LLM_msg:
+            type: variable
+            value:
+            - '1780474162684'
+            - usage
+          meta:
+            type: mixed
+            value: '{{#1780465924990.meta#}}'
+          modelName:
+            type: mixed
+            value: DeepSeek-V4-Flash
+          nodeName:
+            type: mixed
+            value: 问题描述与计划措施审核
+          workflowId:
+            type: mixed
+            value: '{{#sys.workflow_id#}}'
+          workflowRunId:
+            type: mixed
+            value: '{{#sys.workflow_run_id#}}'
+        tool_description: 智能整改审核token保存
+        tool_label: AMS_FlowToken
+        tool_name: ams_save_token
+        tool_node_version: '2'
+        tool_parameters: {}
+        type: tool
+      height: 254
+      id: '1792494324691'
+      position:
+        x: 1294.6429154518676
+        y: 529.6515733304502
+      positionAbsolute:
+        x: 1294.6429154518676
+        y: 529.6515733304502
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: -324.6128802712499
+      y: -152.00539035984116
+      zoom: 0.757858283255199
+  rag_pipeline_variables: []

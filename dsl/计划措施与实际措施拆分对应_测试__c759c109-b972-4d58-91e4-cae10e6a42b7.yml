@@ -1,0 +1,568 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 计划措施与实际措施拆分对应_测试
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1781488054823-source-1781490061892-target
+      source: '1781488054823'
+      sourceHandle: source
+      target: '1781490061892'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: template-transform
+      id: 1781487896288-source-1788243125171-target
+      source: '1781487896288'
+      sourceHandle: source
+      target: '1788243125171'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: template-transform
+        targetType: llm
+      id: 1788243125171-source-1781488054823-target
+      source: '1788243125171'
+      sourceHandle: source
+      target: '1781488054823'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: tool
+      id: 1781488054823-source-1792984776881-target
+      source: '1781488054823'
+      sourceHandle: source
+      target: '1792984776881'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: 计划措施
+          max_length: 10000000
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: plan_measure
+        - default: ''
+          hint: ''
+          label: 已采取措施
+          max_length: 10000000
+          options: []
+          placeholder: ''
+          required: false
+          type: paragraph
+          variable: actual_measure
+        - default: ''
+          hint: ''
+          label: 措施编号
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: measure_num
+        - default: ''
+          hint: ''
+          label: 审查阶段
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: stage
+        - default: ''
+          hint: ''
+          label: logId
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: logId
+        - default: ''
+          hint: ''
+          label: meta
+          options: []
+          placeholder: ''
+          required: false
+          type: paragraph
+          variable: meta
+      height: 239
+      id: '1781487896288'
+      position:
+        x: 80
+        y: 282
+      positionAbsolute:
+        x: 80
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.2
+            top_p: 0.1
+          mode: chat
+          name: DeepSeek-V4-Flash-0731
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 054e02e6-d1ae-4a7b-a192-d02fef8ecf6c
+          role: system
+          text: '你是一个文本拆分、匹配专家，接收用户输入的整改的计划措施、实际措施和计划措施编号。用户输入包含以下字段：
+
+            “plan_measure”: 计划措施文本（可能包含多条，以句号、分号或换行分隔）
+
+            “actual_measure”: 实际措施文本（可能包含多条，分隔符同上）
+
+            “measure_id”: 计划措施编号（如 “cccc”）
+
+            措施的内容可能是一段长文本，也可能是短文本。需要将计划措施和实际措施进行匹配拆分：基于文本语义相似度进行匹配，每条计划措施可能匹配一条或多条实际措施，也可能没有匹配到任何实际措施。匹配时优先按顺序对应，若实际措施语义与多条计划措施相似，则归入最相似的那一条；若一条计划措施对应多条实际措施，则全部列出；若无匹配，则实际措施数组为空，如果计划措施与实际措施语义高度相似,则匹配结果为高度匹配；如果语义部分相关，则结果为部分匹配；如果无相关性，则结果为不匹配,如果计划措施未匹配到实际措施,则结果一定是不匹配
+
+
+            拆分后根据输入的计划措施编号对拆分后的计划措施、实际措施进行编码。编码规则：计划措施编号为 {{measure_id}}-序号（如 cccc_1,
+            cccc_2…）；实际措施编号为 {{measure_id}}-序号_子序号（如 cccc_1_1, cccc_1_2…），全部使用下划线作为分隔符。若编号冲突则自动递增子序号；若某计划措施无实际措施，则
+            actual_measures 为空数组。
+
+            最后输出如下JSON：
+
+            {{#1788243125171.output#}}
+
+            只输出要求的标准JSON，禁止其他任何思考或无关内容。'
+        - id: 8569ec93-ee82-4e01-8415-22497d999964
+          role: user
+          text: 'plan_measure：{{#1781487896288.plan_measure#}}
+
+            actual_measure：{{#1781487896288.actual_measure#}}
+
+            measure_id：{{#1781487896288.measure_num#}}
+
+            stage：{{#1781487896288.stage#}}'
+        selected: false
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1781488054823'
+      position:
+        x: 764
+        y: 278
+      positionAbsolute:
+        x: 764
+        y: 278
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1781488054823'
+          - text
+          value_type: string
+          variable: text
+        selected: false
+        title: 输出
+        type: end
+      height: 88
+      id: '1781490061892'
+      position:
+        x: 1193.100382241234
+        y: 278
+      positionAbsolute:
+        x: 1193.100382241234
+        y: 278
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        selected: false
+        template: "{\r\n    \"agent_id\": \"common_agent\",\r\n    \"stage\": \"首次跟进\
+          \ / 复核 / 再复核\",\r\n    \"items\": [\r\n        {\r\n            \"measure_num\"\
+          : \"cccc_1\",\r\n            \"result\": \"高度匹配/部分匹配/不匹配\",\r\n        \
+          \    \"reason\": \"匹配或不匹配的原因说明\",\r\n            \"plan_measure\": \"计划整改措施1\"\
+          ,\r\n            \"actual_measures\": [\r\n                {\r\n       \
+          \             \"actual_num\": \"cccc_1_1\",\r\n                    \"actual_measure\"\
+          : \"实际整改措施1\"\r\n                }\r\n            ]\r\n        },\r\n  \
+          \      {\r\n            \"measure_num\": \"cccc_2\",\r\n            \"result\"\
+          : \"高度匹配/部分匹配/不匹配\",\r\n            \"reason\": \"匹配或不匹配的原因说明\",\r\n   \
+          \         \"plan_measure\": \"计划整改措施2\",\r\n            \"actual_measures\"\
+          : [\r\n                {\r\n                    \"actual_num\": \"cccc_2_1\"\
+          ,\r\n                    \"actual_measure\": \"实际整改措施2\"\r\n           \
+          \     },\r\n                {\r\n                    \"actual_num\": \"\
+          cccc_2_2\",\r\n                    \"actual_measure\": \"实际整改措施3\"\r\n \
+          \               }\r\n            ]\r\n        },\r\n        {\r\n      \
+          \      \"measure_num\": \"cccc_3\",\r\n            \"result\": \"高度匹配/部分匹配/不匹配\"\
+          ,\r\n            \"reason\": \"匹配或不匹配的原因说明\",\r\n            \"plan_measure\"\
+          : \"计划整改措施3\",\r\n            \"actual_measures\": []\r\n        }\r\n \
+          \   ]\r\n}"
+        title: 模板转换
+        type: template-transform
+        variables: []
+      height: 52
+      id: '1788243125171'
+      position:
+        x: 464
+        y: 278
+      positionAbsolute:
+        x: 464
+        y: 278
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        default_value:
+        - key: text
+          type: string
+          value: ''''''
+        - key: json
+          type: array[object]
+          value: '[]'
+        error_strategy: default-value
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: ''
+          form: form
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 大模型返回信息
+            ja_JP: 大模型返回信息
+            pt_BR: 大模型返回信息
+            zh_Hans: 大模型返回信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: LLM_msg
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: object
+        - auto_generate: null
+          default: ''
+          form: form
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 元信息
+            ja_JP: 元信息
+            pt_BR: 元信息
+            zh_Hans: 元信息
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: meta
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: form
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowId
+            ja_JP: workflowId
+            pt_BR: workflowId
+            zh_Hans: workflowId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: form
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: workflowRunId
+            ja_JP: workflowRunId
+            pt_BR: workflowRunId
+            zh_Hans: workflowRunId
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: workflowRunId
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: form
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 模型名称
+            ja_JP: 模型名称
+            pt_BR: 模型名称
+            zh_Hans: 模型名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: modelName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: form
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          input_schema: null
+          label:
+            en_US: 节点名称
+            ja_JP: 节点名称
+            pt_BR: 节点名称
+            zh_Hans: 节点名称
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: nodeName
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          LLM_msg: ''
+          meta: ''
+          modelName: ''
+          nodeName: ''
+          workflowId: ''
+          workflowRunId: ''
+        plugin_id: null
+        plugin_unique_identifier: null
+        provider_icon:
+          background: '#FFEAD5'
+          content: 🤖
+        provider_id: 9387767d-74b7-4383-b244-7cf1671f3cb2
+        provider_name: AMS_FlowToken
+        provider_show_name: AMS_FlowToken
+        provider_type: workflow
+        selected: true
+        title: AMS_FlowToken
+        tool_configurations:
+          LLM_msg:
+            type: variable
+            value:
+            - '1781488054823'
+            - usage
+          meta:
+            type: mixed
+            value: '{{#1781487896288.meta#}}'
+          modelName:
+            type: mixed
+            value: DeepSeek-V4-Flash-0731
+          nodeName:
+            type: mixed
+            value: 计划措施与实际措施匹配
+          workflowId:
+            type: mixed
+            value: '{{#sys.workflow_id#}}'
+          workflowRunId:
+            type: mixed
+            value: '{{#sys.workflow_run_id#}}'
+        tool_description: 智能整改审核token保存V1.1
+        tool_label: AMS_FlowToken
+        tool_name: ams_save_token
+        tool_node_version: '2'
+        tool_parameters:
+          LLM_msgs:
+            type: mixed
+            value: ''
+        type: tool
+      height: 254
+      id: '1792984776881'
+      position:
+        x: 1183.876622579095
+        y: -41.69350363787329
+      positionAbsolute:
+        x: 1183.876622579095
+        y: -41.69350363787329
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: -1.9422076658497076
+      y: 265.0601393730463
+      zoom: 0.7589096264870273
+  rag_pipeline_variables: []

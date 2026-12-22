@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>管理后台 · Dify 工作流运营台</title>
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    body { height: auto; overflow-y: auto; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 24px 60px; display: flex; flex-direction: column; gap: 16px; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .top-left { display: flex; align-items: center; gap: 12px; }
+    .top a { color: var(--accent); text-decoration: none; font-size: 12px; }
+    .form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+    .form label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+    .form label.full { grid-column: 1 / -1; }
+    .form input, .form select {
+      background: var(--panel-2); color: var(--text); border: 1px solid var(--line);
+      border-radius: 8px; padding: 7px 9px; font-size: 12.5px;
+    }
+    .form .hint { color: var(--muted); font-size: 11px; }
+    .actions { display: flex; gap: 8px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+    .btn { background: var(--panel-2); border: 1px solid var(--line); color: var(--text); border-radius: 8px; padding: 7px 12px; font-size: 12px; cursor: pointer; }
+    .btn.primary { border-color: var(--accent-dim); color: var(--accent); }
+    .btn.danger { border-color: var(--tint-bad-line); color: var(--bad); }
+    .btn:disabled { opacity: .5; cursor: not-allowed; }
+    .msg { font-size: 12px; color: var(--muted); }
+    .msg.ok { color: var(--ok); }
+    .msg.err { color: var(--bad); }
+    .tbl td, .tbl th { padding: 8px 10px; }
+    .row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .row-actions .btn { padding: 4px 8px; font-size: 11px; }
+    .mono { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 11.5px; }
+    @media (max-width: 900px) { .form { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="top-left">
+      <h2>管理后台</h2>
+      <span class="muted small">用户账号（登录后在侧边栏用自己 Dify 账号的工作空间切换和查看）</span>
+    </div>
+    <div class="top-left">
+      <a href="/">← 返回运营台</a>
+      <button id="logoutBtn" class="btn">退出登录</button>
+    </div>
+  </div>
+
+  <section class="card">
+    <div class="card-head">
+      <h3>用户</h3>
+      <span id="userMeta" class="muted small"></span>
+    </div>
+    <div class="table-wrap"><table class="tbl" id="userTable"></table></div>
+    <div class="actions">
+      <button id="newUserBtn" class="btn primary">新建用户</button>
+      <span id="userMsg" class="msg"></span>
+    </div>
+  </section>
+
+  <section class="card hidden" id="userEditor">
+    <div class="card-head">
+      <h3 id="ueTitle">新建用户</h3>
+      <span class="muted small">登录账号密码与 Dify 账号可以不同；Dify 账号用于拉取该账号可见的工作空间与日志（留空则使用系统默认 Dify 账号）</span>
+    </div>
+    <div class="form">
+      <label>用户名<input id="uName" maxlength="64" placeholder="小写字母 / 数字 / 邮箱" spellcheck="false" /></label>
+      <label>显示名<input id="uDisplay" maxlength="40" placeholder="登录后自动从 Dify 账号同步姓名" /></label>
+      <label>角色
+        <select id="uRole" class="ws-select">
+          <option value="user">普通用户</option>
+          <option value="admin">管理员（可管理用户）</option>
+        </select>
+      </label>
+      <label>登录密码<input id="uPass" type="password" placeholder="至少 6 位；编辑时留空则不修改" autocomplete="new-password" /></label>
+      <label class="full">Dify 账号邮箱<input id="uDifyEmail" placeholder="如 wuheze@crdigital.com.cn（留空则用系统默认）" spellcheck="false" /></label>
+      <label>Dify 密码<input id="uDifyPass" type="password" placeholder="编辑时留空则不修改" autocomplete="new-password" /></label>
+      <label>Dify 地址<input id="uDifyBase" placeholder="留空则用系统默认（.env）" spellcheck="false" /></label>
+      <label class="full">飞书 / 润工作机器人 Webhook（可选，留空则用系统默认）<input id="uWebhook" placeholder="https://open.rwork.crc.com.cn/open-apis/bot/v2/hook/…" spellcheck="false" /></label>
+      <label>Webhook 签名 Secret<input id="uWebhookSecret" type="password" placeholder="编辑时留空则不修改" autocomplete="new-password" /></label>
+    </div>
+    <div class="actions">
+      <button id="saveUserBtn" class="btn primary">保存</button>
+      <button id="cancelUserBtn" class="btn">取消</button>
+      <span id="ueMsg" class="msg"></span>
+    </div>
+  </section>
+</div>
+
+<script type="module">
+const $ = (sel) => document.querySelector(sel);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmtTime = (iso) => { if (!iso) return '—'; const d = new Date(iso); const p = (x) => String(x).padStart(2, '0'); return `${d.getMonth() + 1}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+
+async function api(url, opts = {}) {
+  const r = await fetch(url, { headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) }, ...opts });
+  if (r.status === 401) { location.replace('/login.html'); throw new Error('未登录'); }
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || `HTTP ${r.status}`);
+  return j;
+}
+const setMsg = (sel, text, cls = '') => { const n = $(sel); n.textContent = text; n.className = `msg ${cls}`; };
+
+let data = { users: [] };
+let editUserId = null;
+
+async function load() {
+  try {
+    const me = await api('/api/me');
+    if (!me.isAdmin) { location.replace('/'); return; }
+    data = await api('/api/admin/overview');
+    paintUsers();
+  } catch (e) {
+    $('#userMeta').textContent = `加载失败：${e.message}`;
+  }
+}
+
+function paintUsers() {
+  $('#userMeta').textContent = `共 ${data.users.length} 个账号`;
+  const tb = $('#userTable');
+  tb.innerHTML = `<thead><tr><th>用户名</th><th>显示名</th><th>角色</th><th>Dify 账号</th><th>状态</th><th>最近登录</th><th></th></tr></thead><tbody>${data.users.map((u) => `
+    <tr>
+      <td><b class="mono">${esc(u.username)}</b></td>
+      <td>${esc(u.displayName || '—')}</td>
+      <td>${u.role === 'admin' ? '<span class="badge">管理员</span>' : '普通用户'}</td>
+      <td>${u.difyEmail ? `<span class="mono">${esc(u.difyEmail)}</span>${u.hasDifyPassword ? '' : '<span class="muted small">（无密码）</span>'}` : '<span class="muted">系统默认</span>'}</td>
+      <td>${u.enabled ? '<span class="pill ok">启用</span>' : '<span class="pill bad">禁用</span>'}</td>
+      <td class="muted small">${fmtTime(u.lastLoginAt)}</td>
+      <td><div class="row-actions">
+        <button class="btn" data-act="edit" data-id="${esc(u.id)}">编辑</button>
+        <button class="btn" data-act="toggle" data-id="${esc(u.id)}">${u.enabled ? '禁用' : '启用'}</button>
+        <button class="btn danger" data-act="del" data-id="${esc(u.id)}">删除</button>
+      </div></td>
+    </tr>`).join('')}</tbody>`;
+  tb.querySelectorAll('button[data-act]').forEach((b) => {
+    b.onclick = async () => {
+      const u = data.users.find((x) => x.id === b.dataset.id);
+      if (b.dataset.act === 'edit') openUserEditor(u);
+      if (b.dataset.act === 'toggle') {
+        try { await api(`/api/admin/users/${encodeURIComponent(u.id)}`, { method: 'PUT', body: JSON.stringify({ enabled: !u.enabled }) }); await load(); setMsg('#userMsg', u.enabled ? '已禁用' : '已启用', 'ok'); }
+        catch (e) { setMsg('#userMsg', e.message, 'err'); }
+      }
+      if (b.dataset.act === 'del') {
+        if (!confirm(`确定删除用户「${u.username}」？`)) return;
+        try { await api(`/api/admin/users/${encodeURIComponent(u.id)}`, { method: 'DELETE' }); await load(); setMsg('#userMsg', '已删除', 'ok'); }
+        catch (e) { setMsg('#userMsg', e.message, 'err'); }
+      }
+    };
+  });
+}
+
+function openUserEditor(u = null) {
+  editUserId = u?.id || null;
+  $('#ueTitle').textContent = u ? `编辑用户：${u.username}` : '新建用户';
+  $('#uName').value = u?.username || '';
+  $('#uName').disabled = !!u;
+  $('#uDisplay').value = u?.displayName || '';
+  $('#uRole').value = u?.role || 'user';
+  $('#uPass').value = '';
+  $('#uDifyEmail').value = u?.difyEmail || '';
+  $('#uDifyPass').value = '';
+  $('#uDifyBase').value = u?.difyBaseUrl || '';
+  $('#uWebhook').value = u?.alertWebhookUrl || '';
+  $('#uWebhookSecret').value = '';
+  setMsg('#ueMsg', u ? '密码 / Dify 密码 / 飞书 Secret 留空表示不修改' : '');
+  $('#userEditor').classList.remove('hidden');
+  $('#userEditor').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+$('#newUserBtn').onclick = () => openUserEditor(null);
+$('#cancelUserBtn').onclick = () => $('#userEditor').classList.add('hidden');
+$('#saveUserBtn').onclick = async () => {
+  const payload = {
+    username: $('#uName').value.trim(),
+    displayName: $('#uDisplay').value.trim(),
+    role: $('#uRole').value,
+    password: $('#uPass').value,
+    difyEmail: $('#uDifyEmail').value.trim(),
+    difyPassword: $('#uDifyPass').value,
+    difyBaseUrl: $('#uDifyBase').value.trim(),
+    alertWebhookUrl: $('#uWebhook').value.trim(),
+    alertWebhookSecret: $('#uWebhookSecret').value,
+  };
+  if (!editUserId && !payload.username) { setMsg('#ueMsg', '用户名必填', 'err'); return; }
+  if (!editUserId && !payload.password) { setMsg('#ueMsg', '登录密码必填', 'err'); return; }
+  $('#saveUserBtn').disabled = true;
+  try {
+    if (editUserId) await api(`/api/admin/users/${encodeURIComponent(editUserId)}`, { method: 'PUT', body: JSON.stringify(payload) });
+    else await api('/api/admin/users', { method: 'POST', body: JSON.stringify(payload) });
+    $('#userEditor').classList.add('hidden');
+    await load();
+    setMsg('#userMsg', editUserId ? '已保存' : '已创建', 'ok');
+  } catch (e) { setMsg('#ueMsg', e.message, 'err'); }
+  $('#saveUserBtn').disabled = false;
+};
+
+$('#logoutBtn').onclick = async () => {
+  await fetch('/api/logout', { method: 'POST' }).catch(() => {});
+  location.replace('/login.html');
+};
+
+load();
+</script>
+</body>
+</html>

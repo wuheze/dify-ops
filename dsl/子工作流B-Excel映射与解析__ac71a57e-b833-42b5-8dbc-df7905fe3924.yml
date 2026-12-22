@@ -1,0 +1,1294 @@
+app:
+  description: '将传入的文件数组自动识别Excel结构，通过LLM进行列语义映射，并精准提取金额、制度、移送、问责四类指标数据返回。
+
+    '
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 子工作流B-Excel映射与解析
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1780973311675-source-1781160158689-target
+      source: '1780973311675'
+      sourceHandle: source
+      target: '1781160158689'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1781160158689-source-1781488794140-target
+      source: '1781160158689'
+      sourceHandle: source
+      target: '1781488794140'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1781160158689-source-1781145681685-target
+      source: '1781160158689'
+      sourceHandle: source
+      target: '1781145681685'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1781488794140-source-1781490314984-target
+      source: '1781488794140'
+      sourceHandle: source
+      target: '1781490314984'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1781490314984-source-1781490669746-target
+      source: '1781490314984'
+      sourceHandle: source
+      target: '1781490669746'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1781490669746-source-1781490774385-target
+      source: '1781490669746'
+      sourceHandle: source
+      target: '1781490774385'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: code
+      id: 1781490774385-true-1781490848777-target
+      source: '1781490774385'
+      sourceHandle: 'true'
+      target: '1781490848777'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: code
+      id: 1781490774385-4c7a2070-9adb-4257-861b-f5cc7d1f572e-1781490992340-target
+      source: '1781490774385'
+      sourceHandle: 4c7a2070-9adb-4257-861b-f5cc7d1f572e
+      target: '1781490992340'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: code
+      id: 1781490774385-b18ae1e2-aafa-46d7-a1c7-6edb9d06e121-1781491098637-target
+      source: '1781490774385'
+      sourceHandle: b18ae1e2-aafa-46d7-a1c7-6edb9d06e121
+      target: '1781491098637'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1781490848777-source-1781491544783-target
+      source: '1781490848777'
+      sourceHandle: source
+      target: '1781491544783'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1781490992340-source-1781491544783-target
+      source: '1781490992340'
+      sourceHandle: source
+      target: '1781491544783'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1781491098637-source-1781491544783-target
+      source: '1781491098637'
+      sourceHandle: source
+      target: '1781491544783'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: code
+      id: 1781490774385-false-1781492476229-target
+      source: '1781490774385'
+      sourceHandle: 'false'
+      target: '1781492476229'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1781492476229-source-1781491544783-target
+      source: '1781492476229'
+      sourceHandle: source
+      target: '1781491544783'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: end
+      id: 1781491544783-source-1781076791517-target
+      source: '1781491544783'
+      sourceHandle: source
+      target: '1781076791517'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1781145681685-source-1781076791517-target
+      source: '1781145681685'
+      sourceHandle: source
+      target: '1781076791517'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - image
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          default: ''
+          hint: ''
+          label: 证据材料
+          max_length: 10
+          options: []
+          placeholder: ''
+          required: true
+          type: file-list
+          variable: evidence_files
+        - default: '0'
+          hint: ''
+          label: 【金额类】增加收入(万元)
+          options: []
+          placeholder: ''
+          required: false
+          type: number
+          variable: income_increase
+        - default: '0'
+          hint: ''
+          label: 【金额类】节约支出或避免损失(万元)
+          options: []
+          placeholder: ''
+          required: false
+          type: number
+          variable: cost_save
+        - default: '0'
+          hint: ''
+          label: 【金额类】挽回损失(万元)
+          options: []
+          placeholder: ''
+          required: false
+          type: number
+          variable: loss_recovery
+        - default: '0'
+          hint: ''
+          label: 【金额类】收回款项(万元)
+          options: []
+          placeholder: ''
+          required: false
+          type: number
+          variable: money_recovered
+        - default: '0'
+          hint: ''
+          label: 【金额类】退还款项(万元)
+          options: []
+          placeholder: ''
+          required: false
+          type: number
+          variable: refund_amount
+        - default: '0'
+          hint: ''
+          label: 【金额类】调整会计账目(万元)
+          options: []
+          placeholder: ''
+          required: false
+          type: number
+          variable: accounting_adjust
+        - default: '0'
+          hint: ''
+          label: 【金额类】补缴税款(万元)
+          options: []
+          placeholder: ''
+          required: false
+          type: number
+          variable: tax_supplement
+      height: 290
+      id: '1780973311675'
+      position:
+        x: 46.31060851239607
+        y: -252.4615243628822
+      positionAbsolute:
+        x: 46.31060851239607
+        y: -252.4615243628822
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1781491544783'
+          - output
+          value_type: array[string]
+          variable: category_results
+        - value_selector:
+          - '1781145681685'
+          - excel_results
+          value_type: array[string]
+          variable: amount_results
+        selected: true
+        title: 输出
+        type: end
+      height: 114
+      id: '1781076791517'
+      position:
+        x: 2813.3950696937122
+        y: -433.8698333561688
+      positionAbsolute:
+        x: 2813.3950696937122
+        y: -433.8698333561688
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import pandas as pd\nimport json\nimport requests\nimport io\nimport\
+          \ urllib3\nimport re\n\nurllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)\n\
+          \ndef main(excel_files, income_increase, cost_save, loss_recovery,\n   \
+          \      money_recovered, refund_amount, accounting_adjust, tax_supplement):\n\
+          \    \n    # 组装用户填报的金额指标（只保留 >0，单位统一为万元）\n    user_amounts = {}\n    if\
+          \ income_increase > 0:\n        user_amounts[\"增加收入\"] = income_increase\n\
+          \    if cost_save > 0:\n        user_amounts[\"节约支出或避免损失\"] = cost_save\n\
+          \    if loss_recovery > 0:\n        user_amounts[\"挽回损失\"] = loss_recovery\n\
+          \    if money_recovered > 0:\n        user_amounts[\"收回款项\"] = money_recovered\n\
+          \    if refund_amount > 0:\n        user_amounts[\"退还款项\"] = refund_amount\n\
+          \    if accounting_adjust > 0:\n        user_amounts[\"调整会计账目\"] = accounting_adjust\n\
+          \    if tax_supplement > 0:\n        user_amounts[\"补缴税款\"] = tax_supplement\n\
+          \    \n    results = []\n    debug_info = []\n    \n    # 屏蔽明显不是金额的列关键词\n\
+          \    ID_KEYWORDS = [\"代码\", \"号码\", \"编号\", \"ID\", \"id\", \"序号\", \"工单号\"\
+          ]\n    # 透视表计数项关键词\n    COUNT_KEYWORDS = [\"计数项:\", \"计数项：\"]\n    # 汇总/合计\
+          \ Sheet页匹配关键词\n    SUMMARY_SHEET_KEYWORDS = [\"汇总\", \"合计\", \"总计\", \"\
+          总表\", \"总览\", \"综合\"]\n    # 行内总计匹配关键词\n    TOTAL_ROW_KEYWORDS = [\"总计\"\
+          , \"合计\", \"小计\", \"合计:\", \"总计:\", \"all\", \"grand total\"]\n    \n  \
+          \  # ✅ 优化1：提取统一的数据清洗函数，防各种暗坑\n    def clean_dataframe(df):\n        df =\
+          \ df.copy()\n        # 1. 处理多级表头（合并单元格）变成元组的问题\n        df.columns = [str(col).replace(\"\
+          (\", \"\").replace(\")\", \"\").replace(\"'\", \"\").replace(\", \", \"\
+          _\") \n                      for col in df.columns.values]\n        # 2.\
+          \ 清理列名：去空格、处理数字列名(如 0.0 变成空字符串或自定义名称)\n        new_cols = []\n        for\
+          \ c in df.columns:\n            c_str = str(c).strip()\n            if c_str.endswith('.0')\
+          \ and c_str.replace('.0', '').isdigit():\n                c_str = \"\" #\
+          \ 数字列名置空\n            new_cols.append(c_str)\n        df.columns = new_cols\n\
+          \        \n        # 3. 过滤 Unnamed 列和空字符串列（防止 float 类型的列名导致 ~ 报错）\n    \
+          \    unnamed_mask = df.columns.str.contains('^Unnamed|^\\s*$', na=False,\
+          \ regex=True)\n        df = df.loc[:, ~unnamed_mask]\n        \n       \
+          \ # 4. 透视表首列无名问题：如果第一列叫空字符串，强行赋予名称 '__项目类别__'\n        if len(df.columns)\
+          \ > 0 and df.columns[0] == \"\":\n            df.rename(columns={df.columns[0]:\
+          \ '__项目类别__'}, inplace=True)\n        \n        # 5. ✅ 核心修复：废弃 errors='ignore'，改用\
+          \ coerce + try/except + 类型兼容赋值\n        for col in df.columns:\n       \
+          \     try:\n                # 【新增修复1】：直接跳过时间差、日期时间、布尔等特殊类型，防止触发底层类型冲突\n\
+          \                if pd.api.types.is_datetime64_any_dtype(df[col]) or \\\n\
+          \                   pd.api.types.is_timedelta64_dtype(df[col]) or \\\n \
+          \                  pd.api.types.is_bool_dtype(df[col]):\n              \
+          \      continue\n\n                # 先把列里的内容变成字符串，清洗掉千分位逗号\n           \
+          \     cleaned_series = df.loc[:, col].astype(str).str.replace(',', '', regex=False)\n\
+          \                # 尝试转为数字，无法转换的变成 NaN (使用 coerce 替代 ignore)\n          \
+          \      numeric_series = pd.to_numeric(cleaned_series, errors='coerce')\n\
+          \                \n                # 如果这一列全变成了 NaN，说明原本全都是纯文本(如姓名、备注)\n\
+          \                # 此时保留原列数据，不要把整列变成 NaN\n                if not numeric_series.isna().all():\n\
+          \                    # 【新增修复2】：赋值前将 numeric_series 转换为 float64，确保兼容 int64/float64\
+          \ 列\n                    numeric_series = numeric_series.astype(float)\n\
+          \                    # ✅ 使用 .loc 显式赋值，避免 SettingWithCopyWarning\n      \
+          \              df.loc[:, col] = numeric_series\n                else:\n\
+          \                    # 如果只是部分变成 NaN (混合列)，依然用转化后的结果覆盖\n                \
+          \    # 但要检查原列是否本来就有有效数字\n                    if df.loc[:, col].notna().any():\n\
+          \                        # 【新增修复2】：同样将 numeric_series 转换为 float64\n    \
+          \                    numeric_series = numeric_series.astype(float)\n   \
+          \                     # ✅ 使用 .loc 显式赋值，避免 SettingWithCopyWarning\n     \
+          \                   df.loc[:, col] = numeric_series\n            except\
+          \ Exception:\n                # 捕获其他可能异常，按官方要求显式跳过\n                pass\n\
+          \        \n        # 6. 删除全空行\n        df.dropna(how='all', inplace=True)\n\
+          \        return df\n\n    for file_obj in excel_files:\n        file_name\
+          \ = file_obj.get(\"filename\")\n        file_url = file_obj.get(\"url\"\
+          ) or file_obj.get(\"path\")\n        if not file_url:\n            debug_info.append(\"\
+          ❌ {}: 未找到文件URL\".format(file_name))\n            output = {\n          \
+          \      \"fileName\": file_name,\n                \"evidence_amounts\": [],\n\
+          \                \"evidence_systems\": [],\n                \"evidence_transfers\"\
+          : {\"is_transferred\": False, \"unit\": \"\", \"person_names\": []},\n \
+          \               \"evidence_accountabilities\": []\n            }\n     \
+          \       results.append(json.dumps(output, ensure_ascii=False))\n       \
+          \     continue\n        \n        try:\n            debug_info.append(\"\
+          \U0001F4E5 开始下载: {} from {}...\".format(file_name, file_url[:80]))\n   \
+          \         response = requests.get(file_url, verify=False, timeout=60)\n\
+          \            response.raise_for_status()\n            debug_info.append(\"\
+          \  下载成功，大小: {} bytes\".format(len(response.content)))\n            \n  \
+          \          excel_data = io.BytesIO(response.content)\n            xl_file\
+          \ = pd.ExcelFile(excel_data)\n            sheet_names = xl_file.sheet_names\n\
+          \            debug_info.append(\" \U0001F4D1 检测到Sheet页: {}\".format(sheet_names))\n\
+          \            \n            candidate_values = []\n            \n       \
+          \     # --- 策略1：优先在汇总页中寻找\"总计行\" ---\n            summary_sheet_name = None\n\
+          \            for name in sheet_names:\n                if any(kw in name\
+          \ for kw in SUMMARY_SHEET_KEYWORDS):\n                    summary_sheet_name\
+          \ = name\n                    break\n            \n            if summary_sheet_name\
+          \ is not None:\n                debug_info.append(\" ✅ 命中汇总Sheet页: [{}]\"\
+          .format(summary_sheet_name))\n                try:\n                   \
+          \ df_raw = pd.read_excel(xl_file, sheet_name=summary_sheet_name, header=None)\n\
+          \                    \n                    header_idx = 0\n            \
+          \        for idx in range(min(10, len(df_raw))):\n                     \
+          \   row_str = \" \".join(df_raw.iloc[idx].astype(str).tolist())\n      \
+          \                  if any(kw in row_str for kw in [\"求和项\", \"计数项\", \"\
+          金额\", \"名称\", \"标签\"]):\n                            header_idx = idx\n\
+          \                            break\n                    \n             \
+          \       excel_data.seek(0)\n                    df_summary = pd.read_excel(excel_data,\
+          \ sheet_name=summary_sheet_name, header=header_idx)\n                  \
+          \  df_summary = clean_dataframe(df_summary)\n                    \n    \
+          \                debug_info.append(\" \U0001F4CA 汇总表解析成功，共 {} 行，列: {}\"\
+          .format(len(df_summary), list(df_summary.columns)))\n                  \
+          \  \n                    total_row_found = False\n                    first_col\
+          \ = df_summary.columns[0]\n                    \n                    for\
+          \ idx, row in df_summary.iterrows():\n                        val = row[first_col]\n\
+          \                        row_label = str(val).strip() if pd.notna(val) else\
+          \ \"\"\n                        \n                        if any(kw in row_label\
+          \ for kw in TOTAL_ROW_KEYWORDS):\n                            debug_info.append(\"\
+          \ \U0001F3AF 发现总计行: 行标签=[{}]\".format(row_label))\n                    \
+          \        total_row_found = True\n                            for col in\
+          \ df_summary.columns:\n                                if col == first_col:\n\
+          \                                    continue\n                        \
+          \        try:\n                                    cell_val = float(row[col])\
+          \ if pd.notna(row[col]) else 0\n                                except (ValueError,\
+          \ TypeError):\n                                    continue\n          \
+          \                      \n                                if cell_val !=\
+          \ 0:\n                                    col_str = str(col)\n         \
+          \                           if any(kw in col_str for kw in ID_KEYWORDS):\n\
+          \                                        continue\n                    \
+          \                if any(kw in col_str for kw in COUNT_KEYWORDS):\n     \
+          \                                   continue\n                         \
+          \           unit_hint = \"万元\" if (\"万元\" in col_str or \"万\" in col_str)\
+          \ else \"未知\"\n                                    candidate_values.append({\n\
+          \                                        \"col\": col_str,\n           \
+          \                             \"value\": cell_val,\n                   \
+          \                     \"source\": \"汇总页[{}]总计行\".format(summary_sheet_name),\n\
+          \                                        \"unit_hint\": unit_hint\n    \
+          \                                })\n                            break\n\
+          \                    \n                    if not total_row_found:\n   \
+          \                     debug_info.append(\" ⚠️ 汇总页未发现总计行，将所有求和列求和作为候选\")\n\
+          \                        for col in df_summary.columns:\n              \
+          \              try:\n                                mask = df_summary[first_col].astype(str).str.contains('|'.join(TOTAL_ROW_KEYWORDS),\
+          \ na=False)\n                                col_sum_val = pd.to_numeric(df_summary.loc[~mask,\
+          \ col], errors='coerce').sum()\n                                if col_sum_val\
+          \ != 0 and not pd.isna(col_sum_val):\n                                 \
+          \   col_str = str(col)\n                                    if any(kw in\
+          \ col_str for kw in ID_KEYWORDS):\n                                    \
+          \    continue\n                                    if any(kw in col_str\
+          \ for kw in COUNT_KEYWORDS):\n                                        continue\n\
+          \                                    unit_hint = \"万元\" if (\"万元\" in col_str\
+          \ or \"万\" in col_str) else \"未知\"\n                                   \
+          \ candidate_values.append({\n                                        \"\
+          col\": col_str,\n                                        \"value\": float(col_sum_val),\n\
+          \                                        \"source\": \"汇总页[{}]列求和\".format(summary_sheet_name),\n\
+          \                                        \"unit_hint\": unit_hint\n    \
+          \                                })\n                            except\
+          \ Exception as e:\n                                continue\n          \
+          \                      \n                except Exception as e:\n      \
+          \              debug_info.append(\" ❌ 汇总页解析失败: {}\".format(str(e)))\n  \
+          \          \n            # --- 策略2：遍历非汇总的Sheet页，收集明细数据 ---\n           \
+          \ for s_name in sheet_names:\n                if s_name == summary_sheet_name:\n\
+          \                    continue\n                \n                try:\n\
+          \                    df_s_raw = pd.read_excel(xl_file, sheet_name=s_name,\
+          \ header=None)\n                    real_header_idx = 0\n              \
+          \      TARGET_KEYWORDS = [\"金额\", \"发票\", \"退款\", \"收入\", \"支出\", \"损失\"\
+          , \"税款\", \"账目\", \"名称\", \"编号\", \"合计\", \"总计\"]\n                    for\
+          \ idx in range(min(20, len(df_s_raw))):\n                        row_data\
+          \ = df_s_raw.iloc[idx].astype(str).tolist()\n                        if\
+          \ any(any(kw in str(cell) for kw in TARGET_KEYWORDS) for cell in row_data):\n\
+          \                            real_header_idx = idx\n                   \
+          \         break\n                    \n                    excel_data.seek(0)\n\
+          \                    df_s = pd.read_excel(excel_data, sheet_name=s_name,\
+          \ header=real_header_idx)\n                    df_s = clean_dataframe(df_s)\n\
+          \                    \n                    first_col_s = df_s.columns[0]\
+          \ if len(df_s.columns) > 0 else None\n                    total_row_in_sheet\
+          \ = False\n                    \n                    if first_col_s is not\
+          \ None:\n                        for idx, row in df_s.iterrows():\n    \
+          \                        val_s = row[first_col_s]\n                    \
+          \        row_label = str(val_s).strip() if pd.notna(val_s) else \"\"\n \
+          \                           \n                            if any(kw in row_label\
+          \ for kw in TOTAL_ROW_KEYWORDS):\n                                debug_info.append(\"\
+          \ \U0001F3AF Sheet[{}]中发现总计行: [{}]\".format(s_name, row_label))\n      \
+          \                          total_row_in_sheet = True\n                 \
+          \               for col in df_s.columns:\n                             \
+          \       if col == first_col_s:\n                                       \
+          \ continue\n                                    try:\n                 \
+          \                       cell_val = float(row[col]) if pd.notna(row[col])\
+          \ else 0\n                                    except (ValueError, TypeError):\n\
+          \                                        continue\n                    \
+          \                \n                                    if cell_val != 0:\n\
+          \                                        col_str = str(col)\n          \
+          \                              if any(kw in col_str for kw in ID_KEYWORDS):\n\
+          \                                            continue\n                \
+          \                        if any(kw in col_str for kw in COUNT_KEYWORDS):\n\
+          \                                            continue\n                \
+          \                        unit_hint = \"万元\" if (\"万元\" in col_str or \"\
+          万\" in col_str) else \"未知\"\n                                        candidate_values.append({\n\
+          \                                            \"col\": col_str,\n       \
+          \                                     \"value\": cell_val,\n           \
+          \                                 \"source\": \"明细页[{}]总计行\".format(s_name),\n\
+          \                                            \"unit_hint\": unit_hint\n\
+          \                                        })\n                          \
+          \      break\n                        \n                        if not total_row_in_sheet:\n\
+          \                            for col in df_s.columns:\n                \
+          \                if col == first_col_s:\n                              \
+          \      continue\n                                try:\n                \
+          \                    mask_s = df_s[first_col_s].astype(str).str.contains('|'.join(TOTAL_ROW_KEYWORDS),\
+          \ na=False)\n                                    col_sum_val = pd.to_numeric(df_s.loc[~mask_s,\
+          \ col], errors='coerce').sum()\n                                    if col_sum_val\
+          \ != 0 and not pd.isna(col_sum_val):\n                                 \
+          \       col_str = str(col)\n                                        if any(kw\
+          \ in col_str for kw in ID_KEYWORDS):\n                                 \
+          \           continue\n                                        if any(kw\
+          \ in col_str for kw in COUNT_KEYWORDS):\n                              \
+          \              continue\n                                        unit_hint\
+          \ = \"万元\" if (\"万元\" in col_str or \"万\" in col_str) else \"未知\"\n    \
+          \                                    candidate_values.append({\n       \
+          \                                     \"col\": col_str,\n              \
+          \                              \"value\": float(col_sum_val),\n        \
+          \                                    \"source\": \"明细页[{}]列求和\".format(s_name),\n\
+          \                                            \"unit_hint\": unit_hint\n\
+          \                                        })\n                          \
+          \      except Exception:\n                                    continue\n\
+          \                                    \n                except Exception\
+          \ as e:\n                    debug_info.append(\" ⚠️ Sheet[{}]处理失败: {}\"\
+          .format(s_name, str(e)))\n            \n            debug_info.append(\"\
+          \\n\U0001F4CB 候选数值汇总 (共{}个):\".format(len(candidate_values)))\n        \
+          \    for cv in candidate_values:\n                debug_info.append(\" \
+          \ {} | 列[{}]={} (预判: {})\".format(cv['source'], cv['col'], cv['value'],\
+          \ cv['unit_hint']))\n            \n            # =====================================================================\n\
+          \            # 阶段二：智能匹配\n            # =====================================================================\n\
+          \            matched = {}\n            used_candidates = set()\n       \
+          \     \n            for ind_type, ind_value in user_amounts.items():\n \
+          \               debug_info.append(\"\\n\U0001F50D 匹配指标[{}]: 填报值={}万元\".format(ind_type,\
+          \ ind_value))\n                \n                best_match = None\n   \
+          \             best_diff = float('inf')\n                best_match_context\
+          \ = \"\"\n                best_idx = -1\n                \n            \
+          \    for i, cv in enumerate(candidate_values):\n                    if i\
+          \ in used_candidates:\n                        continue\n              \
+          \      \n                    raw_val = cv[\"value\"]\n                 \
+          \   col_name = cv[\"col\"]\n                    source_desc = cv[\"source\"\
+          ]\n                    \n                    if raw_val == 0 or ind_value\
+          \ == 0:\n                        continue\n                    \n      \
+          \              if raw_val / ind_value > 1000000:\n                     \
+          \   continue\n                    \n                    candidates_wan =\
+          \ [\n                        {\"val\": raw_val, \"unit\": \"万元\", \"method\"\
+          : \"直接作为万元\"},\n                        {\"val\": raw_val / 10000, \"unit\"\
+          : \"元->万元\", \"method\": \"元/10000\"},\n                    ]\n        \
+          \            \n                    for cw in candidates_wan:\n         \
+          \               calc_wan = cw[\"val\"]\n                        diff = abs(calc_wan\
+          \ - ind_value)\n                        rel_error = diff / ind_value if\
+          \ ind_value != 0 else 0\n                        \n                    \
+          \    if rel_error <= 0.05:\n                            if diff < best_diff:\n\
+          \                                best_diff = diff\n                    \
+          \            best_match = cv\n                                best_match[\"\
+          final_wan\"] = round(calc_wan, 4)\n                                best_match_context\
+          \ = (\n                                    \"{}, 列[{}]原始值={}, 按{}={}万元,\
+          \ 误差{:.2f}%\".format(\n                                        source_desc,\
+          \ col_name, raw_val, \n                                        cw['method'],\
+          \ round(calc_wan, 4), \n                                        rel_error\
+          \ * 100\n                                    )\n                       \
+          \         )\n                                best_idx = i\n            \
+          \    \n                if best_match:\n                    debug_info.append(\"\
+          \ ✅ 匹配成功: {}\".format(best_match_context))\n                    matched[ind_type]\
+          \ = {\n                        \"value\": best_match[\"final_wan\"],\n \
+          \                       \"context\": best_match_context,\n             \
+          \           \"source_file\": file_name\n                    }\n        \
+          \            used_candidates.add(best_idx)\n                else:\n    \
+          \                debug_info.append(\" ❌ 未匹配到误差<=5%的候选数值\")\n           \
+          \ \n            evidence_amounts = []\n            for ind_type, match_info\
+          \ in matched.items():\n                evidence_amounts.append({\n     \
+          \               \"type\": ind_type,\n                    \"value\": match_info[\"\
+          value\"],\n                    \"context\": match_info[\"context\"],\n \
+          \                   \"source_file\": file_name\n                })\n   \
+          \             \n            output = {\n                \"fileName\": file_name,\n\
+          \                \"evidence_amounts\": evidence_amounts,\n             \
+          \   \"evidence_systems\": [],\n                \"evidence_transfers\": {\"\
+          is_transferred\": False, \"unit\": \"\", \"person_names\": []},\n      \
+          \          \"evidence_accountabilities\": []\n            }\n          \
+          \  results.append(json.dumps(output, ensure_ascii=False))\n            \n\
+          \        except Exception as e:\n            debug_info.append(\"❌ 处理失败:\
+          \ {}\".format(str(e)))\n            output = {\n                \"fileName\"\
+          : file_name,\n                \"evidence_amounts\": [],\n              \
+          \  \"evidence_systems\": [],\n                \"evidence_transfers\": {\"\
+          is_transferred\": False, \"unit\": \"\", \"person_names\": []},\n      \
+          \          \"evidence_accountabilities\": []\n            }\n          \
+          \  results.append(json.dumps(output, ensure_ascii=False))\n            continue\n\
+          \    \n    debug_text = \"\\n\".join(debug_info)\n    return {\"excel_results\"\
+          : results, \"debug_info\": debug_text}"
+        code_language: python3
+        outputs:
+          debug_info:
+            children: null
+            type: string
+          excel_results:
+            children: null
+            type: array[string]
+        selected: false
+        title: Excel 文件精确解析(金额类）
+        type: code
+        variables:
+        - value_selector:
+          - '1781160158689'
+          - excel_files
+          value_type: array[object]
+          variable: excel_files
+        - value_selector:
+          - '1780973311675'
+          - income_increase
+          value_type: number
+          variable: income_increase
+        - value_selector:
+          - '1780973311675'
+          - cost_save
+          value_type: number
+          variable: cost_save
+        - value_selector:
+          - '1780973311675'
+          - loss_recovery
+          value_type: number
+          variable: loss_recovery
+        - value_selector:
+          - '1780973311675'
+          - money_recovered
+          value_type: number
+          variable: money_recovered
+        - value_selector:
+          - '1780973311675'
+          - refund_amount
+          value_type: number
+          variable: refund_amount
+        - value_selector:
+          - '1780973311675'
+          - accounting_adjust
+          value_type: number
+          variable: accounting_adjust
+        - value_selector:
+          - '1780973311675'
+          - tax_supplement
+          value_type: number
+          variable: tax_supplement
+      height: 52
+      id: '1781145681685'
+      position:
+        x: 674.9417485064347
+        y: -450.6749596957618
+      positionAbsolute:
+        x: 674.9417485064347
+        y: -450.6749596957618
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "def main(evidence_files):\n    excel_files = []\n    for f in evidence_files:\n\
+          \        name = f.get(\"filename\", \"\").lower()\n        if name.endswith((\"\
+          .xlsx\", \".xls\", \".csv\")):\n            excel_files.append(f)\n    \n\
+          \    # 保持原始文件对象结构不变，只分类\n    return {\n        \"excel_files\": excel_files,\
+          \   # 类型为 array[file]\n    \n    }"
+        code_language: python3
+        outputs:
+          excel_files:
+            children: null
+            type: array[object]
+        selected: false
+        title: 获取excel
+        type: code
+        variables:
+        - value_selector:
+          - '1780973311675'
+          - evidence_files
+          value_type: array[file]
+          variable: evidence_files
+      height: 52
+      id: '1781160158689'
+      position:
+        x: 401.6425353627186
+        y: -231.4615243628822
+      positionAbsolute:
+        x: 401.6425353627186
+        y: -231.4615243628822
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import pandas as pd\nimport io\nimport requests\nimport json\nimport\
+          \ urllib3\nurllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)\n\
+          \ndef main(excel_files):\n    meta_list = []\n    file_objects = []\n\n\
+          \    for file_obj in excel_files:\n        file_name = file_obj.get(\"filename\"\
+          , \"\")\n        file_url = file_obj.get(\"url\") or file_obj.get(\"path\"\
+          )\n        try:\n            response = requests.get(file_url, verify=False,\
+          \ timeout=30)\n            excel_data = io.BytesIO(response.content)\n \
+          \           xl_file = pd.ExcelFile(excel_data)\n\n            sheets_info\
+          \ = []\n            for sheet_name in xl_file.sheet_names:\n           \
+          \     # 仅读取前5行用于获取表头\n                df_raw = pd.read_excel(xl_file, sheet_name=sheet_name,\
+          \ header=None, nrows=5)\n                # 将前5行转为字符串，以便LLM看到合并单元格或双行表头的情况\n\
+          \                preview_rows = df_raw.astype(str).values.tolist()\n   \
+          \             sheets_info.append({\n                    \"sheet_name\":\
+          \ sheet_name,\n                    \"preview\": preview_rows\n         \
+          \       })\n\n            meta_list.append({\n                \"file_name\"\
+          : file_name,  # 确保文件名传递给LLM\n                \"sheets\": sheets_info\n \
+          \           })\n            file_objects.append(file_obj)\n\n        except\
+          \ Exception as e:\n            continue\n\n    return {\n        \"excel_meta\"\
+          : json.dumps(meta_list, ensure_ascii=False),\n        \"file_objects\":\
+          \ file_objects\n    }"
+        code_language: python3
+        outputs:
+          excel_meta:
+            children: null
+            type: string
+          file_objects:
+            children: null
+            type: array[object]
+        selected: false
+        title: 提取Excel元数据
+        type: code
+        variables:
+        - value_selector:
+          - '1781160158689'
+          - excel_files
+          value_type: array[object]
+          variable: excel_files
+      height: 52
+      id: '1781488794140'
+      position:
+        x: 674.9417485064347
+        y: -50.81539532627171
+      positionAbsolute:
+        x: 674.9417485064347
+        y: -50.81539532627171
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 金额类之外的语义映射
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: DeepSeek-V4-Flash
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 1a5d4ede-8196-486c-8b62-b96c2b30e0f4
+          role: system
+          text: "你是审计表格专家。你的任务是将Excel自定义表头映射到系统标准字段。\n\n## 核心前提（最高优先级）\n金额类数据的提取已由专门的程序完成。你在此任务中，**完全不需要、也绝对禁止映射任何包含金额、数值、数量语义的列**。\n\
+            你必须假设任何交给你处理的文件，都有可能包含【制度】、【移送】或【问责】的信息，哪怕它的文件名叫“发票”或“退款”。\n\n## 规则\n\
+            1. 禁止映射金额/数值列（由专门系统处理）。\n2. 语义近似即可，按业务常识推断，严禁要求列名精准匹配。\n3. 【关键业务逻辑-移送类强依赖】\"\
+            移送类\"专指移送到纪检/司法等机关。**如果未匹配到\"是否移送\"对应的列，则\"接收单位\"和\"涉及人员\"也必须视为无匹配，直接留空。**\
+            \ 绝不允许在缺少\"是否移送\"依据的情况下，强行匹配其他两个字段。\n4. 如果某一大类在当前Sheet中找不到任何语义相近的列，则必须直接省略该类的mapping对象，不要输出包含空字符串的对象。\n\
+            \n## 第一步：排除金额干扰列\n在映射前，先将包含以下语义的列名排除（不要用它们进行映射）：\n- 数值：金额、合计、总计、小计、数量、余额、费用、收入、支出等。\n\
+            - 编号：ID、序号、流水号等（除非编号是纯文本且是制度文号）。\n\n## 第二步：仅针对以下三类进行严格语义映射\n\n### 1. 制度类\n\
+            - **触发条件**：列名中提到规程、指引、文件名、规定、办法、流程等。\n- **映射目标**：\n  - 制度/流程名称：匹配包含制度、规程、文件标题等语义的列。\n\
+            \  - 变更类型：匹配包含状态、类型（新建/修订等）的列。\n  - 发布主体：匹配发文单位、部门的列。\n  - 发布时间：匹配日期的列。\n\
+            \  - 适用范围/主要条款：匹配业务场景、核心内容的列。\n\n### 2. 移送类（强依赖逻辑）\n- **核心规则**：此类专指向纪检、司法等机关的移送。绝不能把普通的“业务审批”当成“移送”！\n\
+            - **硬性拦截词**：如果列名中包含“是否核实”、“审核”、“确认”、“审批”等业务动作词，**绝对禁止**映射为“是否移送”。\n- **依赖逻辑**：\n\
+            \  1. 只有当列名明确包含“移送”、“移交”、“转交纪委/司法”等语义时，才映射“是否移送”。\n  2. 只有在成功匹配到“是否移送”的前提下，才允许映射“接收单位”和“涉及人员”。否则后两者必须留空。\n\
+            \n### 3. 问责类\n- **触发条件**：列名中涉及人员、职务、处理结果、处罚、处分、违规行为等。\n- **映射目标**：\n \
+            \ - 涉及人员姓名：受处分人、负责人姓名等。\n  - 涉及人员职务：岗位、部门等。\n  - 问责时间：处理日期等。\n  - 处分类型/具体处分情形：处罚决定、处理方式等。\n\
+            \n## 输出格式（严格JSON，勿加Markdown标记）\n\n{\n  \"sheets\": [\n    {\n      \"\
+            file_name\": \"对应的文件名\",\n      \"sheet_name\": \"Sheet名称\",\n      \"\
+            header_idx\": 表头所在行索引数字,\n      \"system_mapping\": {\"制度/流程名称\": \"匹配的列名\"\
+            , ...},\n      \"transfer_mapping\": {\"是否移送\": \"匹配的列名\", ...},\n   \
+            \   \"accountability_mapping\": {\"涉及人员姓名\": \"匹配的列名\", ...}\n    }\n\
+            \  ]\n}\n\n## 注意事项\n1. 无匹配的 mapping 对象（如空对象 {} 或全为空字符串）直接省略，不要输出。\n2.\
+            \ 同一个文件的不同 Sheet 需独立输出一条记录。\n3. 严禁自行编造列名，必须从提供的预览数据中提取。"
+        - id: fb6ec186-59a0-4136-ab50-84cc1bbd9e65
+          role: user
+          text: '预览数据：
+
+            {{#1781488794140.excel_meta#}}'
+        selected: false
+        title: LLM语义列映射
+        type: llm
+        vision:
+          enabled: false
+      height: 116
+      id: '1781490314984'
+      position:
+        x: 1046.1612932774724
+        y: -62.63336638474155
+      positionAbsolute:
+        x: 1046.1612932774724
+        y: -62.63336638474155
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import json\n\ndef main(mapping_result):\n    try:\n        data =\
+          \ json.loads(mapping_result)\n        sheets = data.get(\"sheets\", [])\n\
+          \    except:\n        sheets = []\n\n    system_map = {\"has_system\": False,\
+          \ \"mappings\": {}}\n    transfer_map = {\"has_transfer\": False, \"mappings\"\
+          : {}}\n    accountability_map = {\"has_accountability\": False, \"mappings\"\
+          : {}}\n\n    def is_valid_mapping(mapping_dict):\n        if not mapping_dict:\n\
+          \            return False\n        # 只要有任何一个非空字符串的值，就认为是有效映射\n        return\
+          \ any(v.strip() for v in mapping_dict.values() if isinstance(v, str))\n\n\
+          \    def is_valid_transfer_is_col(col_name):\n        \"\"\"二次校验：是否移送的列名是否合法\"\
+          \"\"\n        if not col_name or not isinstance(col_name, str):\n      \
+          \      return False\n        # 强拦截词：如果列名中包含这些词，说明是业务审核，不是纪委移送\n        invalid_keywords\
+          \ = [\"核实\", \"审核\", \"确认\", \"审批\", \"来源\", \"来文\", \"方向\"]\n        if\
+          \ any(kw in col_name for kw in invalid_keywords):\n            return False\n\
+          \        return True\n\n    for sheet in sheets:\n        file_name = sheet.get(\"\
+          file_name\", \"\").strip()\n        if not file_name:\n            continue\n\
+          \        \n        s_map = sheet.get(\"system_mapping\", {})\n        t_map\
+          \ = sheet.get(\"transfer_mapping\", {})\n        acc_map = sheet.get(\"\
+          accountability_mapping\", {})\n\n        # === 移送类双重强校验 ===\n        if\
+          \ t_map:\n            is_transfer_col = t_map.get(\"是否移送\", \"\").strip()\n\
+          \            # 如果没找到“是否移送”列，或者列名不合法，直接清空整个移送类映射\n            if not is_transfer_col\
+          \ or not is_valid_transfer_is_col(is_transfer_col):\n                t_map\
+          \ = {}\n            else:\n                # 只有主条件满足，才保留附属字段\n         \
+          \       t_map[\"接收单位\"] = t_map.get(\"接收单位\", \"\").strip()\n          \
+          \      t_map[\"涉及人员\"] = t_map.get(\"涉及人员\", \"\").strip()\n\n        #\
+          \ 将有效的映射汇总\n        if is_valid_mapping(s_map):\n            system_map[\"\
+          has_system\"] = True\n            system_map[\"mappings\"][file_name] =\
+          \ {\n                \"sheet_name\": sheet.get(\"sheet_name\", 0),\n   \
+          \             \"header_idx\": sheet.get(\"header_idx\", 0),\n          \
+          \      \"mapping\": s_map\n            }\n\n        if is_valid_mapping(t_map):\n\
+          \            transfer_map[\"has_transfer\"] = True\n            transfer_map[\"\
+          mappings\"][file_name] = {\n                \"sheet_name\": sheet.get(\"\
+          sheet_name\", 0),\n                \"header_idx\": sheet.get(\"header_idx\"\
+          , 0),\n                \"mapping\": t_map\n            }\n\n        if is_valid_mapping(acc_map):\n\
+          \            accountability_map[\"has_accountability\"] = True\n       \
+          \     accountability_map[\"mappings\"][file_name] = {\n                \"\
+          sheet_name\": sheet.get(\"sheet_name\", 0),\n                \"header_idx\"\
+          : sheet.get(\"header_idx\", 0),\n                \"mapping\": acc_map\n\
+          \            }\n\n    return {\n        \"system_map_json\": json.dumps(system_map,\
+          \ ensure_ascii=False),\n        \"has_system\": system_map[\"has_system\"\
+          ],\n        \"transfer_map_json\": json.dumps(transfer_map, ensure_ascii=False),\n\
+          \        \"has_transfer\": transfer_map[\"has_transfer\"],\n        \"accountability_map_json\"\
+          : json.dumps(accountability_map, ensure_ascii=False),\n        \"has_accountability\"\
+          : accountability_map[\"has_accountability\"]\n    }\n"
+        code_language: python3
+        outputs:
+          accountability_map_json:
+            children: null
+            type: string
+          has_accountability:
+            children: null
+            type: boolean
+          has_system:
+            children: null
+            type: boolean
+          has_transfer:
+            children: null
+            type: boolean
+          system_map_json:
+            children: null
+            type: string
+          transfer_map_json:
+            children: null
+            type: string
+        selected: false
+        title: 映射拆解与分流
+        type: code
+        variables:
+        - value_selector:
+          - '1781490314984'
+          - text
+          value_type: string
+          variable: mapping_result
+      height: 52
+      id: '1781490669746'
+      position:
+        x: 1354.9144195965982
+        y: -62.63336638474155
+      positionAbsolute:
+        x: 1354.9144195965982
+        y: -62.63336638474155
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: 062c54ff-1c7a-4958-9964-c23789a27f62
+            value: true
+            varType: boolean
+            variable_selector:
+            - '1781490669746'
+            - has_system
+          id: 'true'
+          logical_operator: and
+        - case_id: 4c7a2070-9adb-4257-861b-f5cc7d1f572e
+          conditions:
+          - comparison_operator: is
+            id: 085775a8-31ba-429c-bcde-7c9839298d6b
+            value: true
+            varType: boolean
+            variable_selector:
+            - '1781490669746'
+            - has_transfer
+          id: 4c7a2070-9adb-4257-861b-f5cc7d1f572e
+          logical_operator: and
+        - case_id: b18ae1e2-aafa-46d7-a1c7-6edb9d06e121
+          conditions:
+          - comparison_operator: is
+            id: e4f077a2-cbfe-4b78-b95b-26c7a873ff4c
+            value: true
+            varType: boolean
+            variable_selector:
+            - '1781490669746'
+            - has_accountability
+          id: b18ae1e2-aafa-46d7-a1c7-6edb9d06e121
+          logical_operator: and
+        selected: false
+        title: 判断类型
+        type: if-else
+      height: 292
+      id: '1781490774385'
+      position:
+        x: 1638.3433222190024
+        y: -62.63336638474155
+      positionAbsolute:
+        x: 1638.3433222190024
+        y: -62.63336638474155
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import pandas as pd\nimport io\nimport requests\nimport json\nimport\
+          \ urllib3\nurllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)\n\
+          \ndef main(file_objects, system_map_json):\n    results = []\n    try:\n\
+          \        map_data = json.loads(system_map_json)\n        mappings_dict =\
+          \ map_data.get(\"mappings\", {})\n    except:\n        mappings_dict = {}\n\
+          \n    for file_obj in file_objects:\n        file_name = file_obj.get(\"\
+          filename\", \"\")\n        file_url = file_obj.get(\"url\") or file_obj.get(\"\
+          path\")\n\n        output = {\n            \"fileName\": file_name,\n  \
+          \          \"evidence_amounts\": [],\n            \"evidence_systems\":\
+          \ [],\n            \"evidence_transfers\": {\n                \"is_transferred\"\
+          : False,\n                \"unit\": \"\",\n                \"person_names\"\
+          : []\n            },\n            \"evidence_accountabilities\": []\n  \
+          \      }\n\n        # 修复：通过文件名精准查找映射，不再依赖 idx\n        sheet_info = mappings_dict.get(file_name)\n\
+          \        \n        if sheet_info:\n            sheet_name = sheet_info.get(\"\
+          sheet_name\", 0)\n            header_idx = sheet_info.get(\"header_idx\"\
+          , 0)\n            sys_map = sheet_info.get(\"mapping\", {})\n\n        \
+          \    try:\n                response = requests.get(file_url, verify=False,\
+          \ timeout=30)\n                excel_data = io.BytesIO(response.content)\n\
+          \                df = pd.read_excel(excel_data, sheet_name=sheet_name, header=header_idx)\n\
+          \                df = df.dropna(how='all')\n\n                systems =\
+          \ []\n                name_col = sys_map.get(\"制度/流程名称\")\n\n          \
+          \      if name_col and name_col in df.columns:\n                    for\
+          \ _, row in df.iterrows():\n                        sys_name = str(row.get(name_col,\
+          \ \"\")).strip()\n                        if sys_name and sys_name != 'nan'\
+          \ and sys_name not in [\"合计\", \"总计\", \"小计\"]:\n                      \
+          \      systems.append({\n                                \"name\": sys_name,\n\
+          \                                \"change_type\": str(row.get(sys_map.get(\"\
+          变更类型\", \"\"), \"\")).strip(),\n                                \"publisher\"\
+          : str(row.get(sys_map.get(\"发布主体\", \"\"), \"\")).strip(),\n           \
+          \                     \"publish_time\": str(row.get(sys_map.get(\"发布时间\"\
+          , \"\"), \"\")).strip(),\n                                \"scope\": str(row.get(sys_map.get(\"\
+          适用范围\", \"\"), \"\")).strip(),\n                                \"main_clause\"\
+          : str(row.get(sys_map.get(\"主要条款\", \"\"), \"\")).strip(),\n           \
+          \                     \"source_file\": file_name\n                     \
+          \       })\n\n                unique_sys = {}\n                for sys in\
+          \ systems:\n                    if sys[\"name\"] not in unique_sys:\n  \
+          \                      unique_sys[sys[\"name\"]] = sys\n               \
+          \ output[\"evidence_systems\"] = list(unique_sys.values())\n\n         \
+          \   except Exception as e:\n                pass\n\n        results.append(json.dumps(output,\
+          \ ensure_ascii=False))\n\n    return {\"system_results\": results}\n"
+        code_language: python3
+        outputs:
+          system_results:
+            children: null
+            type: array[string]
+        selected: false
+        title: EXCEL文件精准解析（制度类）
+        type: code
+        variables:
+        - value_selector:
+          - '1781488794140'
+          - file_objects
+          value_type: array[object]
+          variable: file_objects
+        - value_selector:
+          - '1781490669746'
+          - system_map_json
+          value_type: string
+          variable: system_map_json
+      height: 52
+      id: '1781490848777'
+      position:
+        x: 1996.05661435179
+        y: -162.24197959184457
+      positionAbsolute:
+        x: 1996.05661435179
+        y: -162.24197959184457
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import pandas as pd\nimport io\nimport requests\nimport json\nimport\
+          \ urllib3\nurllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)\n\
+          \ndef main(file_objects, transfer_map_json):\n    results = []\n    try:\n\
+          \        map_data = json.loads(transfer_map_json)\n        mappings_dict\
+          \ = map_data.get(\"mappings\", {})\n    except:\n        mappings_dict =\
+          \ {}\n\n    for file_obj in file_objects:\n        file_name = file_obj.get(\"\
+          filename\", \"\")\n        file_url = file_obj.get(\"url\") or file_obj.get(\"\
+          path\")\n        \n        output = {\n            \"fileName\": file_name,\
+          \ \"evidence_amounts\": [], \"evidence_systems\": [], \n            \"evidence_transfers\"\
+          : {\"is_transferred\": False, \"unit\": \"\", \"person_names\": [], \"source_file\"\
+          : file_name}, \n            \"evidence_accountabilities\": []\n        }\n\
+          \        \n        # 修复：通过文件名精准查找映射\n        sheet_info = mappings_dict.get(file_name)\n\
+          \        \n        if sheet_info:\n            sheet_name = sheet_info.get(\"\
+          sheet_name\", 0)\n            header_idx = sheet_info.get(\"header_idx\"\
+          , 0)\n            trans_map = sheet_info.get(\"mapping\", {})\n        \
+          \    \n            try:\n                response = requests.get(file_url,\
+          \ verify=False, timeout=30)\n                excel_data = io.BytesIO(response.content)\n\
+          \                df = pd.read_excel(excel_data, sheet_name=sheet_name, header=header_idx)\n\
+          \                df = df.dropna(how='all')\n                \n         \
+          \       is_transferred = False\n                unit = \"\"\n          \
+          \      person_names = []\n                \n                for _, row in\
+          \ df.iterrows():\n                    is_trans_col = trans_map.get(\"是否移送\"\
+          )\n                    if is_trans_col and is_trans_col in df.columns:\n\
+          \                        is_trans_val = str(row.get(is_trans_col, \"\")).strip()\n\
+          \                        if any(kw in is_trans_val for kw in [\"是\", \"\
+          移交\", \"移送\", \"司法\"]):\n                            is_transferred = True\n\
+          \                    \n                    unit_col = trans_map.get(\"接收单位\"\
+          )\n                    if unit_col and unit_col in df.columns:\n       \
+          \                 unit_val = str(row.get(unit_col, \"\")).strip()\n    \
+          \                    if unit_val and unit_val != 'nan' and unit_val not\
+          \ in unit:\n                            unit = unit_val\n\n            \
+          \        person_col = trans_map.get(\"涉及人员\")\n                    if person_col\
+          \ and person_col in df.columns:\n                        p_name = str(row.get(person_col,\
+          \ \"\")).strip()\n                        if p_name and p_name != 'nan'\
+          \ and p_name not in [\"合计\", \"总计\"]:\n                            person_names.append(p_name)\n\
+          \n                output[\"evidence_transfers\"][\"is_transferred\"] = is_transferred\n\
+          \                output[\"evidence_transfers\"][\"unit\"] = unit\n     \
+          \           output[\"evidence_transfers\"][\"person_names\"] = list(set(person_names))\n\
+          \                \n            except Exception as e:\n                pass\n\
+          \        \n        results.append(json.dumps(output, ensure_ascii=False))\n\
+          \        \n    return {\"transfer_results\": results}\n"
+        code_language: python3
+        outputs:
+          transfer_results:
+            children: null
+            type: array[string]
+        selected: false
+        title: EXCEL文件精准解析（移送类）
+        type: code
+        variables:
+        - value_selector:
+          - '1781488794140'
+          - file_objects
+          value_type: array[object]
+          variable: file_objects
+        - value_selector:
+          - '1781490669746'
+          - transfer_map_json
+          value_type: string
+          variable: transfer_map_json
+      height: 52
+      id: '1781490992340'
+      position:
+        x: 2028.133964367636
+        y: -71.24197959184454
+      positionAbsolute:
+        x: 2028.133964367636
+        y: -71.24197959184454
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import pandas as pd\nimport io\nimport requests\nimport json\nimport\
+          \ urllib3\n\nurllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)\n\
+          \ndef main(file_objects, accountability_map_json):\n    results = []\n \
+          \   try:\n        map_data = json.loads(accountability_map_json)\n     \
+          \   mappings_dict = map_data.get(\"mappings\", {})\n    except:\n      \
+          \  mappings_dict = []\n\n    for file_obj in file_objects:\n        file_name\
+          \ = file_obj.get(\"filename\", \"\")\n        file_url = file_obj.get(\"\
+          url\") or file_obj.get(\"path\")\n\n        output = {\n            \"fileName\"\
+          : file_name,\n            \"evidence_amounts\": [],\n            \"evidence_systems\"\
+          : [],\n            \"evidence_transfers\": {\n                \"is_transferred\"\
+          : False,\n                \"unit\": \"\",\n                \"person_names\"\
+          : [],\n            },\n            \"evidence_accountabilities\": [],\n\
+          \        }\n\n        # 修复：通过文件名精准查找映射\n        sheet_info = mappings_dict.get(file_name)\n\
+          \        \n        if sheet_info:\n            sheet_name = sheet_info.get(\"\
+          sheet_name\", 0)\n            header_idx = sheet_info.get(\"header_idx\"\
+          , 0)\n            acc_map = sheet_info.get(\"mapping\", {})\n\n        \
+          \    try:\n                response = requests.get(file_url, verify=False,\
+          \ timeout=30)\n                excel_data = io.BytesIO(response.content)\n\
+          \                df = pd.read_excel(excel_data, sheet_name=sheet_name, header=header_idx)\n\
+          \                df = df.dropna(how='all')\n\n                persons =\
+          \ []\n                name_col = acc_map.get(\"涉及人员姓名\")\n\n           \
+          \     if name_col and name_col in df.columns:\n                    for _,\
+          \ row in df.iterrows():\n                        p_name = str(row.get(name_col,\
+          \ \"\")).strip()\n                        if p_name and p_name != 'nan'\
+          \ and p_name not in [\"合计\", \"总计\"]:\n                            persons.append(\n\
+          \                                {\n                                   \
+          \ \"name\": p_name,\n                                    \"position\": str(row.get(acc_map.get(\"\
+          涉及人员职务\", \"\"), \"\")).strip(),\n                                    \"\
+          time\": str(row.get(acc_map.get(\"问责时间\", \"\"), \"\")).strip(),\n     \
+          \                               \"punishment\": str(row.get(acc_map.get(\"\
+          具体处分情形\", acc_map.get(\"处分类型\", \"\")), \"\")).strip(),\n              \
+          \                      \"source_file\": file_name,\n                   \
+          \             }\n                            )\n\n                unique_p\
+          \ = {}\n                for p in persons:\n                    if p[\"name\"\
+          ] not in unique_p:\n                        unique_p[p[\"name\"]] = p\n\
+          \                output[\"evidence_accountabilities\"] = list(unique_p.values())\n\
+          \n            except Exception as e:\n                pass\n\n        results.append(json.dumps(output,\
+          \ ensure_ascii=False))\n\n    return {\"accountability_results\": results}\n"
+        code_language: python3
+        outputs:
+          accountability_results:
+            children: null
+            type: array[string]
+        selected: false
+        title: EXCEL文件精准解析（问责类）
+        type: code
+        variables:
+        - value_selector:
+          - '1781488794140'
+          - file_objects
+          value_type: array[object]
+          variable: file_objects
+        - value_selector:
+          - '1781490669746'
+          - accountability_map_json
+          value_type: string
+          variable: accountability_map_json
+      height: 52
+      id: '1781491098637'
+      position:
+        x: 2014.6277117293848
+        y: 13.004894089029847
+      positionAbsolute:
+        x: 2014.6277117293848
+        y: 13.004894089029847
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        output_type: array[string]
+        selected: false
+        title: 聚合三种类型数据
+        type: variable-aggregator
+        variables:
+        - - '1781491098637'
+          - accountability_results
+        - - '1781490848777'
+          - system_results
+        - - '1781490992340'
+          - transfer_results
+        - - '1781492476229'
+          - empty_results
+      height: 186
+      id: '1781491544783'
+      position:
+        x: 2470.5797433663356
+        y: -176.39674132844692
+      positionAbsolute:
+        x: 2470.5797433663356
+        y: -176.39674132844692
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import json\n\ndef main(file_objects):\n    results = []\n\n    # 遍历文件对象，为每个文件生成一个空模板\n\
+          \    for file_obj in file_objects:\n        file_name = file_obj.get(\"\
+          filename\", \"\")\n\n        # 与精准解析节点完全一致的空数据结构\n        output = {\n \
+          \           \"fileName\": file_name,\n            \"evidence_amounts\":\
+          \ [],\n            \"evidence_systems\": [],\n            \"evidence_transfers\"\
+          : {\n                \"is_transferred\": False,\n                \"unit\"\
+          : \"\",\n                \"person_names\": [],\n                \"source_file\"\
+          : file_name\n            },\n            \"evidence_accountabilities\":\
+          \ []\n        }\n\n        results.append(json.dumps(output, ensure_ascii=False))\n\
+          \n    return {\"empty_results\": results}\n"
+        code_language: python3
+        outputs:
+          empty_results:
+            children: null
+            type: array[string]
+        selected: false
+        title: 无EXCEL匹配信息
+        type: code
+        variables:
+        - value_selector:
+          - '1781488794140'
+          - file_objects
+          value_type: array[object]
+          variable: file_objects
+      height: 52
+      id: '1781492476229'
+      position:
+        x: 2019.692556468729
+        y: 119.19942830706253
+      positionAbsolute:
+        x: 2019.692556468729
+        y: 119.19942830706253
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: -787.2702148353815
+      y: 326.82232580391815
+      zoom: 0.39078431186335044
+  rag_pipeline_variables: []

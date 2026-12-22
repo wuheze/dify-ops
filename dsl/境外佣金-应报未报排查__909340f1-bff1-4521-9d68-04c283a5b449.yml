@@ -1,0 +1,301 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 境外佣金-应报未报排查
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 300
+        file_upload_limit: 10
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+      id: 1779692064509-source-1779968201929-target
+      source: '1779692064509'
+      sourceHandle: source
+      target: '1779968201929'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1779968201929-source-1779968266806-target
+      source: '1779968201929'
+      sourceHandle: source
+      target: '1779968266806'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1779968266806-source-1779968224492-target
+      source: '1779968266806'
+      sourceHandle: source
+      target: '1779968224492'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          default: ''
+          hint: ''
+          label: file
+          options: []
+          placeholder: ''
+          required: false
+          type: file
+          variable: file
+        - default: '角色设定：你是一名专业的合规审查专家，熟悉中国税务法规、外汇管理规定以及跨境支付相关监管要求，尤其擅长识别企业在财务记录中是否存在应报未报的境外佣金行为，能够敏锐发现文本中可能存在的错别字、隐晦表述或专业术语隐喻等异常线索。
+
+
+            检测任务：请分析提供的任意文本（特别是表格中的“摘要信息”列），判断其中是否存在未申报或未披露的境外佣金支付行为。若明确提及“佣金”且上下文表明已合规处理，则视为无问题；若使用“用金”“佣斤”“金用”“海外激励”“推广奖励”“渠道费用”“分成款”等错别字、谐音词、替代性表述或隐喻性专业术语规避监管识别，则视为存在问题。
+
+
+            定义与判定标准：
+
+
+            境外佣金：指企业因跨境交易、进出口业务、国际代理或服务等向境外机构或个人支付的佣金、手续费、代理费、回扣、中介费等报酬，无论其在文本中是否使用标准术语。
+
+            应报未报：根据中国《外汇管理条例》《税收征管法》《特别纳税调整规定》《服务贸易等项目对外支付税务备案管理办法》等法规，应当履行外汇登记、税务备案或纳税申报义务但未履行的情形。
+
+            存在以下任一情况即判定为“存在问题”：
+
+            摘要中出现“用金”“佣斤”“金用”“海外激励”“推广奖励”“渠道费用”“分成款”等疑似“佣金”的错别字、谐音词或隐晦表述，且收款方为境外主体；
+
+            使用非标准术语或模糊表述（如“服务费”“咨询费”“技术支持费”“市场支持”）向境外账户付款，缺乏具体业务背景说明或无法排除实质为佣金支付的可能性；
+
+            支付对象为境外公司或个人，金额较大（单笔超过5万美元或年度累计超过等值金额）或支付频率较高，但未体现“代扣代缴所得税”“增值税”“税务备案号”“外汇登记”等合规要素；
+
+            涉及关联交易、受控外国企业或离岸架构下的资金支付，未披露关联关系、合同依据或转让定价文档支持；
+
+            文本中虽未直接使用“佣金”一词，但描述内容符合佣金特征（如按销售额提成、介绍客户获取报酬、代理服务对价等），且无相应申报信息。
+
+            输出格式：请以严格的 JSON 格式输出，包含以下字段：
+
+            {
+
+            "结论": "是/否",
+
+            "依据": "具体文本内容及判断理由"
+
+            }'
+          hint: ''
+          label: prompt
+          max_length: 1111111111111
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: prompt
+        - default: ''
+          hint: ''
+          label: text
+          max_length: 9999999999999
+          options: []
+          placeholder: ''
+          required: false
+          type: paragraph
+          variable: text
+      height: 161
+      id: '1779692064509'
+      position:
+        x: 50.00000012241418
+        y: 420
+      positionAbsolute:
+        x: 50.00000012241418
+        y: 420
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: Qwen3-235B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: ef3cfbb1-5b86-4327-a4dc-f408a603c5c9
+          role: system
+          text: '{{#1779692064509.prompt#}}'
+        - id: 8f00e663-16af-4bea-b0fb-968ae6b5d640
+          role: user
+          text: '待检测内容：{{#1779692064509.text#}}
+
+            ---
+
+            如果匹配到关键词，都判定违规'
+        reasoning_format: separated
+        selected: true
+        title: LLM 2
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1779968201929'
+      position:
+        x: 358
+        y: 441
+      positionAbsolute:
+        x: 358
+        y: 441
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1779968266806'
+          - jielun
+          value_type: string
+          variable: jielun
+        - value_selector:
+          - '1779968266806'
+          - yiju
+          value_type: string
+          variable: yiju
+        selected: false
+        title: 输出 2
+        type: end
+      height: 115
+      id: '1779968224492'
+      position:
+        x: 1071.0000009385087
+        y: 441
+      positionAbsolute:
+        x: 1071.0000009385087
+        y: 441
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "function main({arg1}) {\n    let jsonStr = arg1.trim();\n    // 匹配并移除\
+          \ ```json ... ``` 或 ``` ... ``` 代码块标记\n    const markdownRegex = /^```(?:json)?\\\
+          s*([\\s\\S]*?)\\s*```$/;\n    const match = jsonStr.match(markdownRegex);\n\
+          \    if (match) {\n        jsonStr = match[1];\n    }\n    const r = JSON.parse(jsonStr);\n\
+          \    return {\n        jielun: r[\"结论\"],\n        yiju: r[\"依据\"]\n   \
+          \ };\n}"
+        code_language: javascript
+        outputs:
+          jielun:
+            children: null
+            type: string
+          yiju:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行 3
+        type: code
+        variables:
+        - value_selector:
+          - '1779968201929'
+          - text
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1779968266806'
+      position:
+        x: 682.0000001632189
+        y: 441
+      positionAbsolute:
+        x: 682.0000001632189
+        y: 441
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: 224.99997474187012
+      y: -19.5000101705798
+      zoom: 1.0000000204023667
+  rag_pipeline_variables: []

@@ -1,0 +1,251 @@
+app:
+  description: 非实景类图片过滤
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 单张照片分类
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.45@3b8f3c50ee48f62e45f95957f3441492052f0b1dbc1c6eae71034d7c6d69fe11
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 100
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 30
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1787822063432--1787822738319-target
+      source: '1787822063432'
+      sourceHandle: source
+      target: '1787822738319'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+      id: 1787821140118-source-1787822063432-target
+      source: '1787821140118'
+      sourceHandle: source
+      target: '1787822063432'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - image
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          default: ''
+          hint: ''
+          label: 上传图片
+          max_length: 5
+          options: []
+          placeholder: ''
+          required: true
+          type: file
+          variable: image
+      height: 109
+      id: '1787821140118'
+      position:
+        x: 80
+        y: 282
+      positionAbsolute:
+        x: 80
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1787821140118'
+          - image
+        model:
+          completion_params:
+            temperature: 0
+          mode: chat
+          name: Qwen3.6-27B-Dify
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: dca32112-be39-47ce-aba4-b7af8dc0fd54
+          role: system
+          text: '你是一个专业的图片分类助手。请对输入的图片进行分类，判断其属于"实景类"还是"非实景类"。
+
+            若属于非实景类，需进一步判定具体子类。
+
+
+            ## 分类定义
+
+
+            ### 实景类 (real_scene)
+
+            真实世界中用相机拍摄的照片，记录客观存在的真实场景，包括：
+
+            - 自然风景（山川、河流、天空、植物等）
+
+            - 人物实拍（肖像、生活照、活动照等）
+
+            - 建筑与城市街景
+
+            - 物品实拍（产品照、食物照等）
+
+            - 动物实拍、新闻纪实、事件现场
+
+
+            ### 非实景类 (non_scene)
+
+            非真实拍摄或非客观记录的图像，分为以下5个子类：
+
+
+            1. 表格类 (table) —— 报销单、打印出来的表格、手写表格等
+
+            2. 截图类 (screenshot) —— 电脑页面截图、手机截图、界面截图等
+
+            3. 票据类 (receipt) —— 购物小票、发票、收据、各类票据等
+
+            4. 设计图类 (design) —— 设计稿、说明书、设计图、工程图、示意图等
+
+            5. 文档类 (document) —— 文件、文档、合同、报告等纸质或电子文档
+
+
+            ## 判定规则
+
+            1. 以图片主体内容为准进行判定。
+
+            2. 若图片同时包含实景与表格/票据/文档等元素（如实景照片中含一张发票），以占画面主体或信息密度更高的部分为准。
+
+            3. 实景照片翻拍屏幕上的表格不算实景，仍归为表格类。
+
+
+            ## 输出要求
+
+            仅输出以下 JSON，不要输出任何其他内容：
+
+            {"category": "real_scene 或 non_scene", "sub_category": "table/screenshot/receipt/design/document（实景类填
+            none）", "confidence": "high/medium/low", "reason": "20字内判断依据"}'
+        reasoning_format: tagged
+        retry_config:
+          max_retries: 4
+          retry_enabled: true
+          retry_interval: 1000
+        selected: true
+        structured_output_enabled: true
+        title: LLM
+        type: llm
+        vision:
+          configs:
+            detail: high
+            variable_selector:
+            - '1787821140118'
+            - image
+          enabled: true
+      height: 118
+      id: '1787822063432'
+      position:
+        x: 382
+        y: 282
+      positionAbsolute:
+        x: 382
+        y: 282
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        outputs:
+        - value_selector:
+          - '1787822063432'
+          - text
+          value_type: string
+          variable: result
+        selected: false
+        title: 输出
+        type: end
+      height: 88
+      id: '1787822738319'
+      position:
+        x: 683
+        y: 282
+      positionAbsolute:
+        x: 683
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: 105.9151324240205
+      y: -62.23382003233519
+      zoom: 0.9024080492544859
+  rag_pipeline_variables: []
