@@ -18,7 +18,7 @@ body { font: 13px/1.6 system-ui, "Microsoft YaHei", sans-serif; background: var(
 .main { flex: 1; display: flex; flex-direction: column; overflow-y: auto; padding: 0 20px 20px; }
 .topbar { position: sticky; top: 0; z-index: 10; background: var(--bg); display: flex; justify-content: space-between; align-items: center; padding: 14px 0 10px; border-bottom: 1px solid var(--line); gap: 12px; flex-wrap: wrap; }
 .topbar-left { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.topbar-left h2 { font-size: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar-left h2 { font-size: 18px; word-break: break-all; line-height: 1.3; }
 .topbar-left .meta { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .topbar-right { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .muted { color: var(--muted); }
@@ -43,14 +43,14 @@ body { font: 13px/1.6 system-ui, "Microsoft YaHei", sans-serif; background: var(
 .app-item { display: flex; align-items: center; gap: 6px; background: none; border: none; color: var(--text); border-radius: 7px; padding: 7px 10px; cursor: pointer; text-align: left; font-size: 12.5px; width: 100%; }
 .app-item:hover { background: var(--bg-row-hover); }
 .app-item.on { background: var(--accent-dim); }
-.app-item .n { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app-item .n { flex: 1; min-width: 0; word-break: break-all; line-height: 1.4; }
 .app-item .m { display: flex; gap: 4px; align-items: center; color: var(--muted); font-size: 10px; flex-shrink: 0; }
 .app-item .ck input { accent-color: var(--accent); }
 .rail-empty { padding: 20px; text-align: center; color: var(--muted); font-size: 11px; }
 .rail-foot { border-top: 1px solid var(--line); padding: 10px 16px; color: var(--muted); font-size: 11px; display: flex; flex-direction: column; gap: 4px; }
 .account-box { display: flex; flex-direction: column; gap: 6px; padding-bottom: 6px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
 .account-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.account-user { color: var(--text); font-size: 12px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-user { color: var(--text); font-size: 12px; font-weight: 600; word-break: break-all; }
 .account-tenant { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .tenant-switch { flex: 1; min-width: 0; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; font-size: 11px; }
 
