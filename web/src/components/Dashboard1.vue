@@ -109,22 +109,23 @@ onMounted(() => {
   renderChart();
   const ro = new ResizeObserver(() => echartsInstance?.resize());
   ro.observe(chartDiv.value);
-  // 页面加载/刷新时也触发回填（loadAppData 不经过 loadRuns）
-  if (state.runs.some((r) => r.inputs == null && r.outputs == null)) {
-    backfillIo();
-  }
 });
 onUnmounted(() => {
   echartsInstance?.dispose();
   echartsInstance = null;
 });
 
-// 切换应用/天数后 App.vue 的 loadAppData 会更新 state.runs，这里监听并回填
-watch(() => [state.appId, state.days], () => {
-  if (state.runs.some((r) => r.inputs == null && r.outputs == null) && !enriching.value) {
+// 监听 state.runs 变化（App.vue 的 loadAppData / Dashboard1 的 loadRuns 都会更新），有缺失 IO 就回填
+// 不监听 appId（appId 变化时 runs 还没加载完，触发太早）
+const enrichAttempted = new Set();
+watch(() => state.runs, () => {
+  if (enriching.value) return;
+  const missing = state.runs.filter((r) => r.inputs == null && r.outputs == null && !enrichAttempted.has(r.id));
+  if (missing.length > 0) {
+    missing.forEach((r) => enrichAttempted.add(r.id));
     backfillIo();
   }
-});
+}, { immediate: true });
 
 // ---- 运行表格 ----
 let searchTimer = null;
