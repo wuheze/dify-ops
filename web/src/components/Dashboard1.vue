@@ -12,7 +12,7 @@ const kpi = computed(() => {
     { label: '运行次数', value: fmt(k.runs), sub: `成功 ${fmt(k.ok)} · 失败 ${fmt(k.failed)}`, cls: k.failed ? 'warn' : '' },
     { label: 'Token 消耗', value: fmtTokens(k.tokens), sub: `约 ${fmtPrice(k.price)}` },
     { label: '平均耗时', value: fmtMs(k.avg_ms), sub: `P95 ${fmtMs(state.summary?.p95)}` },
-    { label: '成功率', value: total ? `${((k.ok / total) * 100).toFixed(1)}%` : '—', sub: `${fmt(k.failed)} 次失败`, cls: k.failed ? 'bad' : 'ok' },
+    { label: '成功率', value: total ? `${((k.ok / total) * 100).toFixed(1)}%` : '—', sub: `${fmt(k.failed)} 次失败`, cls: !total ? '' : (k.ok / total) >= 0.9 ? 'ok' : (k.ok / total) >= 0.8 ? 'warn' : 'bad' },
   ];
 });
 
