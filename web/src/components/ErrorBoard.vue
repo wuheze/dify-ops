@@ -1,5 +1,6 @@
 <script setup>
 // 错误看板：失败趋势图 + 按应用统计 + 错误分组 + 同步记录
+// 应用/状态筛选在客户端做（无感过滤，不调接口不刷新），仅天数/日期变化才重新拉数据
 import { ref, computed, onMounted, watch } from 'vue';
 import { state } from '../state.js';
 import { api } from '../api.js';
@@ -9,25 +10,48 @@ import EChart from './EChart.vue';
 const data = ref(null);
 const loading = ref(false);
 
+// 只拉一次全量数据（status=all 不筛选，应用/状态过滤在客户端做）
 async function load() {
   loading.value = true;
   try {
-    data.value = await api.errors(state.days, { status: state.errStatus, app: state.errApp, date: state.errDate });
+    data.value = await api.errors(state.days, { status: 'all', date: state.errDate });
   } catch {
-    // 筛选/刷新失败时保留旧数据
+    // 失败时保留旧数据
   }
   loading.value = false;
 }
 
-watch(() => [state.days, state.errStatus, state.errApp, state.errDate], load);
+// 仅天数或日期变化才重新拉（这两个是服务端过滤）
+watch(() => [state.days, state.errDate], load);
 onMounted(() => { load(); });
+
+// 客户端过滤：按应用 + 按处理状态，纯计算属性切换，零延迟无感
+const displayedGroups = computed(() => {
+  let groups = data.value?.groups || [];
+  if (state.errApp) {
+    groups = groups.filter((g) => g.appId === state.errApp);
+  }
+  if (state.errStatus === 'open') {
+    groups = groups.filter((g) => g.status !== 'resolved');
+  } else if (state.errStatus === 'resolved') {
+    groups = groups.filter((g) => g.status === 'resolved');
+  }
+  return groups;
+});
+
+const groupCounts = computed(() => {
+  const groups = displayedGroups.value;
+  const open = groups.filter((g) => g.status !== 'resolved').length;
+  return { all: groups.length, open, resolved: groups.length - open };
+});
 
 const kpi = computed(() => {
   const k = data.value?.kpi || {};
+  const gc = groupCounts.value;
   return [
     { label: '总运行', value: fmt(k.runs), sub: `失败 ${fmt(k.failed)}` },
     { label: '失败率', value: k.failRate != null ? `${(k.failRate * 100).toFixed(1)}%` : '—', sub: `涉及 ${fmt(k.apps)} 个应用`, cls: k.failed ? 'bad' : 'ok' },
-    { label: '错误分组', value: fmt(k.groups), sub: `未处理 ${fmt(k.open)}` },
+    { label: '错误分组', value: fmt(gc.all), sub: `未处理 ${fmt(gc.open)}` },
     { label: '近 24h', value: fmt(k.recent24h), sub: '新增失败' },
   ];
 });
@@ -111,8 +135,7 @@ const filterAppName = computed(() => {
 
 <template>
   <div>
-    <div v-if="!data && loading" class="muted" style="padding:40px;text-align:center">加载中…</div>
-    <div v-else-if="!data" class="muted" style="padding:40px;text-align:center">暂无数据</div>
+    <div v-if="!data" class="muted" style="padding:40px;text-align:center">{{ loading ? '加载中…' : '暂无数据' }}</div>
     <div v-else class="err-content">
       <!-- 刷新中提示（不隐藏内容，保持图表/表格可见） -->
       <div v-if="loading" class="refreshing-tag">
@@ -183,7 +206,7 @@ const filterAppName = computed(() => {
           <div class="runs-head-left">
             <h3>错误分组</h3>
             <span class="muted small">
-              {{ fmt((data?.groups || []).length) }} 组
+              {{ fmt(groupCounts.all) }} 组
               <template v-if="state.errApp">· 按「{{ filterAppName }}」筛选</template>
               <template v-if="state.errDate">· 按 {{ state.errDate }} 筛选</template>
             </span>
@@ -203,10 +226,10 @@ const filterAppName = computed(() => {
           <table class="err-table">
             <thead><tr><th>工作流</th><th>节点</th><th>错误</th><th>次数</th><th>最近</th><th>状态</th><th></th></tr></thead>
             <tbody>
-              <tr v-if="!(data?.groups || []).length">
+              <tr v-if="!displayedGroups.length">
                 <td colspan="7" class="muted" style="text-align:center;padding:24px">当前没有{{ state.errStatus === 'open' ? '未处理' : '' }}错误</td>
               </tr>
-              <template v-for="(g, i) in (data?.groups || []).slice(0, 100)" :key="i">
+              <template v-for="(g, i) in displayedGroups.slice(0, 100)" :key="i">
                 <tr class="err-row" :class="{ on: state.errOpen === i }" @click="state.errOpen = state.errOpen === i ? null : i">
                   <td><b>{{ g.appName }}</b></td>
                   <td>
