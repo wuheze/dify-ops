@@ -42,6 +42,19 @@ const io = computed(() => {
 });
 
 function close() { state.runModal = null; }
+
+/** 格式化节点输入/输出：完整 JSON，美观缩进 */
+function fmtNodeIo(v) {
+  if (v == null) return '—';
+  let parsed = v;
+  if (typeof v === 'string') {
+    try { parsed = JSON.parse(v); } catch { parsed = v; }
+  }
+  if (typeof parsed === 'object') {
+    try { return JSON.stringify(parsed, null, 2); } catch { return String(parsed); }
+  }
+  return String(parsed);
+}
 </script>
 
 <template>
@@ -83,11 +96,17 @@ function close() { state.runModal = null; }
                 <span class="muted small">{{ fmtMs(n.elapsed_time) }} · {{ fmtTokens(n.tokens) }}</span>
               </div>
               <div v-if="n.error" class="node-error bad-ink mono small">{{ n.error.slice(0, 300) }}</div>
-              <details v-if="n.inputs || n.outputs" class="node-io">
-                <summary class="muted small">输入 / 输出</summary>
-                <div v-if="n.inputs" class="io-row"><span class="io-label">输入</span><pre class="io-val mono">{{ shortJson(parseJson(n.inputs), 500) }}</pre></div>
-                <div v-if="n.outputs" class="io-row"><span class="io-label">输出</span><pre class="io-val mono">{{ shortJson(parseJson(n.outputs), 500) }}</pre></div>
-              </details>
+              <!-- 节点输入输出（默认展开） -->
+              <div v-if="n.inputs != null || n.outputs != null" class="node-io">
+                <div v-if="n.inputs != null" class="io-row">
+                  <span class="io-label">输入</span>
+                  <pre class="io-val mono">{{ fmtNodeIo(n.inputs) }}</pre>
+                </div>
+                <div v-if="n.outputs != null" class="io-row">
+                  <span class="io-label">输出</span>
+                  <pre class="io-val mono">{{ fmtNodeIo(n.outputs) }}</pre>
+                </div>
+              </div>
             </div>
             <template v-if="isChat && messages.length">
               <div class="chat-trace">

@@ -138,6 +138,24 @@ async function loadRuns(page = 1) {
     outputs: typeof row.outputs === 'string' ? JSON.parse(row.outputs) : row.outputs,
   }));
   state.total = r.total;
+  // 回填缺失的输入输出（app-logs 不带 IO，需调 enrich 拉节点数据）
+  backfillIo();
+}
+
+/** 找到当前页没有输入输出的运行，批量调 enrich 补全 */
+async function backfillIo() {
+  const missing = state.runs.filter((r) => r.inputs == null && r.outputs == null).map((r) => r.id);
+  if (!missing.length) return;
+  try {
+    const { ok, data: b } = await api.enrichRuns(state.appId, missing.slice(0, 50));
+    if (!ok || !b?.results) return;
+    const ioMap = new Map(b.results.map((x) => [x.id, x]));
+    state.runs = state.runs.map((r) => {
+      const e = ioMap.get(r.id);
+      if (!e || !e.ok) return r;
+      return { ...r, inputs: e.inputs, outputs: e.outputs };
+    });
+  } catch { /* 网络失败不阻塞展示 */ }
 }
 
 watch(() => state.runFilter, () => loadRuns(1));
