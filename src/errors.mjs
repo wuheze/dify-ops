@@ -76,7 +76,7 @@ export function buildErrorGroups(rows, states) {
     if (Date.parse(r.created_at) >= day) g.last24h++;
     if (r.created_at < g.firstSeen) g.firstSeen = r.created_at;
     if (r.created_at > g.lastSeen) { g.lastSeen = r.created_at; g.message = message || g.message; }
-    if (g.samples.length < 8) g.samples.push({ id: r.id, created_at: r.created_at, status: 'failed', total_tokens: r.total_tokens, elapsed_time: r.elapsed_time, error: message });
+    if (g.samples.length < 50) g.samples.push({ id: r.id, appId: r.app_id, appName: r.app_name, created_at: r.created_at, status: 'failed', total_tokens: r.total_tokens, elapsed_time: r.elapsed_time, error: message });
   }
   return [...groups.values()].map((g) => {
     const category = classifyError(g.message);

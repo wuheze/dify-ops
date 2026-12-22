@@ -3,7 +3,7 @@
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue';
 import { state } from '../state.js';
 import { api } from '../api.js';
-import { fmt, fmtTime, fmtDate } from '../utils.js';
+import { fmt, fmtTime, fmtDate, fmtMs, fmtTokens } from '../utils.js';
 import * as echarts from 'echarts';
 
 const data = ref(null);
@@ -88,6 +88,26 @@ function setStatus(s) { state.errStatus = s; }
 async function resolveGroup(g) {
   await api.setErrorState(g.appId, g.sig, 'resolved');
   load();
+}
+
+/** 打开单条失败运行的详情弹窗（含节点轨迹） */
+function openRunDetail(g, s) {
+  state.runModal = {
+    appId: g.appId,
+    runId: s.id,
+    run: {
+      id: s.id,
+      created_at: s.created_at,
+      status: 'failed',
+      total_tokens: s.total_tokens,
+      elapsed_time: s.elapsed_time,
+      error: s.error,
+      conversation_id: null,
+      triggered_from: null,
+    },
+    nodes: [],
+    chatTrace: null,
+  };
 }
 
 // ---- 筛选 ----
@@ -272,6 +292,20 @@ function renderTrend() {
                       <div v-if="g.advice" class="detail-row"><span class="muted small">建议：</span><span class="small">{{ g.advice }}</span></div>
                       <div class="detail-row"><span class="muted small">首次出现：</span><span class="small">{{ fmtTime(g.firstSeen) }}</span> <span class="muted small">· 近 24h {{ fmt(g.last24h) }} 次</span></div>
                     </div>
+                    <!-- 失败日志列表（可下钻查看节点） -->
+                    <div class="samples-list">
+                      <div class="samples-head muted small">失败日志（{{ g.count }} 条，展示前 {{ (g.samples || []).length }} 条，点击查看节点详情）</div>
+                      <div v-for="(s, si) in (g.samples || [])" :key="si" class="sample-row" @click="openRunDetail(g, s)">
+                        <span class="muted small" style="flex-shrink:0">{{ fmtTime(s.created_at) }}</span>
+                        <span class="mono small bad-ink" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ (s.error || '').slice(0, 80) }}{{ (s.error || '').length > 80 ? '…' : '' }}</span>
+                        <span class="muted small" style="flex-shrink:0">{{ fmtTokens(s.total_tokens) }}</span>
+                        <span class="muted small" style="flex-shrink:0">{{ fmtMs(s.elapsed_time) }}</span>
+                        <button class="ghost mini" style="flex-shrink:0" @click.stop="openRunDetail(g, s)">详情</button>
+                      </div>
+                      <div v-if="g.count > (g.samples || []).length" class="muted small" style="padding:6px 0;text-align:center">
+                        还有 {{ fmt(g.count - (g.samples || []).length) }} 条未展示
+                      </div>
+                    </div>
                   </td>
                 </tr>
               </template>
@@ -326,4 +360,12 @@ function renderTrend() {
 .app-filter-row { cursor: pointer; }
 .app-filter-row:hover { background: var(--bg-row-hover); }
 .app-filter-row.active { background: var(--accent-dim); }
+.samples-list { margin-top: 8px; border-top: 1px dashed var(--line); padding-top: 6px; }
+.samples-head { margin-bottom: 6px; }
+.sample-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 4px 8px; margin: 2px 0; border-radius: 6px;
+  cursor: pointer; font-size: 11.5px;
+}
+.sample-row:hover { background: var(--bg-row-hover); }
 </style>
