@@ -34,7 +34,6 @@ const viewTitle = computed(() => {
 function setView(v) { state.view = v; }
 
 async function selectApp(id) {
-  if (state.view > 1) state.view = 1;
   state.appId = id;
   syncUrl();
   await loadAppData();

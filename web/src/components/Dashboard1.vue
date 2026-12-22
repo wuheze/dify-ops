@@ -100,6 +100,8 @@ function renderChart() {
       },
     ],
   }, { notMerge: true });
+  // 确保画布渲染（ECharts 有时需要 resize 触发重绘）
+  echartsInstance.resize();
 }
 
 watch(daily, () => requestAnimationFrame(renderChart));

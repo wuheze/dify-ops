@@ -140,6 +140,7 @@ function renderTrend() {
       },
     ],
   }, { notMerge: true });
+  trendChart.resize();
 
   trendChart.off('click');
   trendChart.on('click', (params) => {
