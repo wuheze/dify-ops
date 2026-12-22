@@ -3,7 +3,7 @@
 import { ref, computed, onMounted, watch } from 'vue';
 import { state } from '../state.js';
 import { api } from '../api.js';
-import { fmt, fmtMs, fmtTokens, esc, shortJson, RANGE_LABEL, MODE_LABEL, fmtTime, fmtFull, parseJson } from '../utils.js';
+import { fmt, fmtMs, fmtTokens, esc, RANGE_LABEL, MODE_LABEL, fmtTime, fmtFull, parseJson } from '../utils.js';
 
 const data = ref(null);
 const tab = ref('trace'); // trace | io | raw
@@ -36,8 +36,8 @@ const io = computed(() => {
   const start = nodes.value.find((n) => n.node_type === 'start');
   const end = nodes.value.find((n) => n.node_type === 'end' && n.status === 'succeeded') || [...nodes.value].reverse().find((n) => n.status === 'succeeded');
   return [
-    { label: '输入', value: start ? shortJson(parseJson(start.inputs), 200) : '—' },
-    { label: '输出', value: end ? shortJson(parseJson(end.outputs), 200) : run.value?.error ? String(run.value.error).slice(0, 200) : '—' },
+    { label: '输入', value: start ? fmtNodeIo(start.inputs) : '—' },
+    { label: '输出', value: end ? fmtNodeIo(end.outputs) : run.value?.error ? fmtNodeIo(run.value.error) : '—' },
   ];
 });
 
@@ -95,7 +95,7 @@ function fmtNodeIo(v) {
                 <span :class="['pill', n.status === 'succeeded' ? 'ok' : 'failed' ? 'bad' : '']">{{ n.status }}</span>
                 <span class="muted small">{{ fmtMs(n.elapsed_time) }} · {{ fmtTokens(n.tokens) }}</span>
               </div>
-              <div v-if="n.error" class="node-error bad-ink mono small">{{ n.error.slice(0, 300) }}</div>
+              <div v-if="n.error" class="node-error bad-ink mono small" style="white-space:pre-wrap">{{ n.error }}</div>
               <!-- 节点输入输出（默认展开） -->
               <div v-if="n.inputs != null || n.outputs != null" class="node-io">
                 <div v-if="n.inputs != null" class="io-row">
