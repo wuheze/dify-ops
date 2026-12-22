@@ -163,56 +163,56 @@ function renderTrend() {
         </div>
       </section>
 
-      <!-- 每日趋势 -->
-      <section class="card">
-        <div class="card-head">
-          <h3>运行与失败趋势</h3>
-          <div class="legend">
-            <span v-if="state.errDate" class="filter-tag">
-              日期：{{ state.errDate }} <button class="ghost mini" @click="state.errDate = ''">✕</button>
-            </span>
-            <span><i class="dot bar" />总运行</span>
-            <span><i class="dot line-red" />失败</span>
+      <!-- 趋势图 + 按应用统计（同一行，都可点击筛选错误） -->
+      <div class="two-col">
+        <section class="card">
+          <div class="card-head">
+            <h3>运行与失败趋势</h3>
+            <div class="legend">
+              <span v-if="state.errDate" class="filter-tag">
+                {{ state.errDate }} <button class="ghost mini" @click="state.errDate = ''">✕</button>
+              </span>
+              <span><i class="dot bar" />总</span>
+              <span><i class="dot line-red" />失败</span>
+            </div>
           </div>
-        </div>
-        <div ref="trendRef" style="height:200px;width:100%" />
-      </section>
+          <div ref="trendRef" style="height:220px;width:100%" />
+          <div class="muted small" style="text-align:center;margin-top:2px">点击柱子按日期筛选</div>
+        </section>
 
-      <!-- 按应用统计（可点击筛选错误） -->
-      <section v-if="topApps.length" class="card">
-        <div class="card-head">
-          <div class="runs-head-left">
+        <section v-if="topApps.length" class="card">
+          <div class="card-head">
             <h3>按应用统计</h3>
-            <span class="muted small">点击应用名筛选下方错误分组</span>
+            <span v-if="state.errApp" class="filter-tag">
+              {{ filterAppName }} <button class="ghost mini" @click="state.errApp = ''">✕</button>
+            </span>
           </div>
-          <span v-if="state.errApp" class="filter-tag">
-            筛选：{{ filterAppName }} <button class="ghost mini" @click="state.errApp = ''">清除</button>
-          </span>
-        </div>
-        <div class="table-wrap">
-          <table class="err-table">
-            <thead><tr><th>应用</th><th>总运行</th><th>失败</th><th>失败率</th><th></th></tr></thead>
-            <tbody>
-              <tr
-                v-for="a in topApps"
-                :key="a.app_id"
-                :class="['app-filter-row', { active: state.errApp === a.app_id }]"
-                @click="filterByApp(a)"
-              >
-                <td><b>{{ a.app_name }}</b><span v-if="a.mode" class="muted small"> ({{ a.mode }})</span></td>
-                <td>{{ fmt(a.total) }}</td>
-                <td class="bad-ink"><b>{{ fmt(a.failed) }}</b></td>
-                <td>{{ (a.rate * 100).toFixed(1) }}%</td>
-                <td>
-                  <div class="rate-bar">
-                    <div :class="['rate-fill', a.rate > 0.3 ? 'high' : a.rate > 0.1 ? 'mid' : '']" :style="{ width: `${Math.min(a.rate * 100, 100)}%` }" />
-                  </div>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
+          <div class="table-wrap" style="max-height:242px;overflow-y:auto">
+            <table class="err-table">
+              <thead><tr><th>应用</th><th>总</th><th>失败</th><th>率</th><th></th></tr></thead>
+              <tbody>
+                <tr
+                  v-for="a in topApps"
+                  :key="a.app_id"
+                  :class="['app-filter-row', { active: state.errApp === a.app_id }]"
+                  @click="filterByApp(a)"
+                >
+                  <td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><b>{{ a.app_name }}</b></td>
+                  <td>{{ fmt(a.total) }}</td>
+                  <td class="bad-ink"><b>{{ fmt(a.failed) }}</b></td>
+                  <td>{{ (a.rate * 100).toFixed(1) }}%</td>
+                  <td>
+                    <div class="rate-bar">
+                      <div :class="['rate-fill', a.rate > 0.3 ? 'high' : a.rate > 0.1 ? 'mid' : '']" :style="{ width: `${Math.min(a.rate * 100, 100)}%` }" />
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="muted small" style="text-align:center;margin-top:2px">点击行按应用筛选</div>
+        </section>
+      </div>
 
       <!-- 错误分组 -->
       <section class="card">
@@ -308,7 +308,9 @@ function renderTrend() {
 </template>
 
 <style scoped>
-.rate-bar { width: 80px; height: 5px; background: var(--panel-2); border-radius: 3px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 6px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+@media (max-width: 1000px) { .two-col { grid-template-columns: 1fr; } }
+.rate-bar { width: 60px; height: 5px; background: var(--panel-2); border-radius: 3px; overflow: hidden; display: inline-block; vertical-align: middle; }
 .rate-fill { height: 100%; background: var(--ok); border-radius: 3px; }
 .rate-fill.mid { background: var(--warn); }
 .rate-fill.high { background: var(--bad); }
@@ -316,9 +318,9 @@ function renderTrend() {
 .detail-row { margin: 4px 0; }
 .dot.line-red { background: #f85149; border-radius: 50%; }
 .filter-tag {
-  display: inline-flex; align-items: center; gap: 6px;
+  display: inline-flex; align-items: center; gap: 4px;
   background: var(--accent-dim); border: 1px solid var(--accent-dim); color: var(--accent);
-  padding: 2px 10px; border-radius: 999px; font-size: 11px;
+  padding: 1px 8px; border-radius: 999px; font-size: 10px;
 }
 .app-filter-row { cursor: pointer; }
 .app-filter-row:hover { background: var(--bg-row-hover); }
