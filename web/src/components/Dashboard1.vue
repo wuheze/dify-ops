@@ -116,12 +116,11 @@ onUnmounted(() => {
 });
 
 // ---- 运行表格 ----
-const runSearchInput = ref(state.runQuery);
 let searchTimer = null;
 function onRunSearch(e) {
   state.runQuery = e.target.value;
   clearTimeout(searchTimer);
-  searchTimer = setTimeout(() => loadRuns(1), 350);
+  searchTimer = setTimeout(() => loadRuns(1), 600);
 }
 
 async function loadRuns(page = 1) {
@@ -142,20 +141,24 @@ async function loadRuns(page = 1) {
   backfillIo();
 }
 
-/** 找到当前页没有输入输出的运行，批量调 enrich 补全 */
+/** 找到当前页没有输入输出的运行，批量调 enrich 补全（逐条更新） */
+const enriching = ref(false);
 async function backfillIo() {
   const missing = state.runs.filter((r) => r.inputs == null && r.outputs == null).map((r) => r.id);
   if (!missing.length) return;
+  enriching.value = true;
   try {
     const { ok, data: b } = await api.enrichRuns(state.appId, missing.slice(0, 50));
-    if (!ok || !b?.results) return;
-    const ioMap = new Map(b.results.map((x) => [x.id, x]));
-    state.runs = state.runs.map((r) => {
-      const e = ioMap.get(r.id);
-      if (!e || !e.ok) return r;
-      return { ...r, inputs: e.inputs, outputs: e.outputs };
-    });
+    if (ok && b?.results) {
+      const ioMap = new Map(b.results.map((x) => [x.id, x]));
+      state.runs = state.runs.map((r) => {
+        const e = ioMap.get(r.id);
+        if (!e || !e.ok) return r;
+        return { ...r, inputs: e.inputs, outputs: e.outputs };
+      });
+    }
   } catch { /* 网络失败不阻塞展示 */ }
+  enriching.value = false;
 }
 
 watch(() => state.runFilter, () => loadRuns(1));
@@ -200,7 +203,7 @@ function openRun(run) {
           <span class="muted small">近 {{ state.days }} 天 · {{ fmt(state.total) }} 条</span>
         </div>
         <div class="runs-head-right">
-          <input class="runs-search" type="search" placeholder="搜索输入 / 输出 / 节点内容…" :value="runSearchInput" @input="onRunSearch" />
+          <input :value="state.runQuery" class="runs-search" type="search" placeholder="搜索输入 / 输出 / 节点内容…" @input="onRunSearch" />
           <div class="seg small">
             <button v-for="f in ['all', 'succeeded', 'failed']" :key="f" :class="{ on: state.runFilter === f }" @click="setRunFilter(f)">
               {{ f === 'all' ? '全部' : f === 'succeeded' ? '成功' : '失败' }}
