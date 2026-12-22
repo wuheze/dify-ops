@@ -96,6 +96,7 @@ function onHideZero(e) { emit('hide-zero', e.target.checked); }
         v-for="a in listViewed"
         :key="a.id"
         :class="['app-item', { manage: managing, on: a.id === appId }]"
+        :title="a.name"
         @click="managing ? emit('toggle-watch', a.id) : emit('select', a.id)"
       >
         <template v-if="managing">
