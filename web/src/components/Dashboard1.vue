@@ -45,7 +45,7 @@ function renderChart() {
           `<span style="color:#6ea8fe">●</span> Token <b>${fmtTokens(d.tokens)}</b>`;
       },
     },
-    grid: { left: 60, right: 70, top: 40, bottom: 35 },
+    grid: { left: 70, right: 80, top: 50, bottom: 40, containLabel: true },
     xAxis: {
       type: 'category',
       data: data.map((d) => d.date.slice(5)),
@@ -170,7 +170,7 @@ function openRun(run) {
           <span><i class="dot line" />Token</span>
         </div>
       </div>
-      <div class="chart" ref="chartDiv" style="height:280px" />
+      <div class="chart" ref="chartDiv" style="height:340px;width:100%" />
     </section>
 
     <section class="card runs-card">
