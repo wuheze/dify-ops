@@ -96,8 +96,9 @@ function fmtNodeIo(v) {
                 <span class="muted small">{{ fmtMs(n.elapsed_time) }} · {{ fmtTokens(n.tokens) }}</span>
               </div>
               <div v-if="n.error" class="node-error bad-ink mono small" style="white-space:pre-wrap">{{ n.error }}</div>
-              <!-- 节点输入输出（默认展开） -->
-              <div v-if="n.inputs != null || n.outputs != null" class="node-io">
+              <!-- 节点输入输出（可折叠，默认展开） -->
+              <details v-if="n.inputs != null || n.outputs != null" open class="node-io">
+                <summary class="muted small" style="cursor:pointer;user-select:none">输入 / 输出</summary>
                 <div v-if="n.inputs != null" class="io-row">
                   <span class="io-label">输入</span>
                   <pre class="io-val mono">{{ fmtNodeIo(n.inputs) }}</pre>
@@ -106,7 +107,7 @@ function fmtNodeIo(v) {
                   <span class="io-label">输出</span>
                   <pre class="io-val mono">{{ fmtNodeIo(n.outputs) }}</pre>
                 </div>
-              </div>
+              </details>
             </div>
             <template v-if="isChat && messages.length">
               <div class="chat-trace">
