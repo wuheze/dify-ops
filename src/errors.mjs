@@ -84,5 +84,5 @@ export function buildErrorGroups(rows, states) {
     let status = 'open';
     if (st?.status === 'resolved') status = g.lastSeen > st.updated_at ? 'reopened' : 'resolved';
     return { ...g, category, advice: ERROR_ADVICE[category], status, note: st?.note || '', updatedAt: st?.updated_at || null };
-  }).sort((a, b) => (b.last24h - a.last24h) || (b.count - a.count));
+  }).sort((a, b) => new Date(b.lastSeen) - new Date(a.lastSeen));
 }

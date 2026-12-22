@@ -36,7 +36,8 @@ const displayedGroups = computed(() => {
   } else if (state.errStatus === 'resolved') {
     groups = groups.filter((g) => g.status === 'resolved');
   }
-  return groups;
+  // 按最近发生时间降序排列（最新发生的排前面）
+  return [...groups].sort((a, b) => new Date(b.lastSeen) - new Date(a.lastSeen));
 });
 
 const groupCounts = computed(() => {
