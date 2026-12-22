@@ -140,7 +140,7 @@ const hydrateNode = (n) => ({ ...n, inputs: parseJson(n.inputs), outputs: parseJ
  */
 async function enrichRuns(rt, appId, ids) {
   const { store, source } = rt;
-  const concurrency = 10;
+  const concurrency = 25;
   let next = 0;
   const results = [];
   const worker = async () => {
@@ -736,6 +736,11 @@ async function api(req, res, url) {
         lastError: body.cardColumns.lastError !== false,
       };
     }
+    if (Array.isArray(body.customColumns)) {
+      patch.customColumns = body.customColumns.filter((c) => c && c.field && c.name).map((c) => ({
+        field: String(c.field), name: String(c.name).slice(0, 30), width: String(c.width || 'auto'),
+      }));
+    }
     const saved = alerts.saveAlertSettings(patch);
     if (patch.checkIntervalMin !== undefined) startRiskMonitor(rt);
     return json(res, 200, { ok: true, settings: saved, config: alerts.alertConfig() });
@@ -783,8 +788,22 @@ async function api(req, res, url) {
           },
         }];
       }
-      const card = alerts.buildAlertCard(events, {});
-      return json(res, 200, { card, sample, settings: st });
+      // 返回原始事件数据（前端自行组装卡片，支持自定义列）
+      const fields = events.map((e) => ({
+        app: e.appName || e.appId || '-',
+        total: String(e.metric?.todayTotal ?? e.metric?.today ?? 0),
+        failed: String(e.metric?.todayFailed ?? e.metric?.today ?? 0),
+        last: e.metric?.runAt ? new Date(e.metric.runAt).toLocaleTimeString('sv-SE', { hour12: false, hour: '2-digit', minute: '2-digit' }) : '—',
+        lastId: e.metric?.runId || '-',
+        lastErrorType: e.metric?.category || 'other',
+        lastError: String(e.metric?.sample || '').slice(0, 200) || '-',
+        level: e.level || 'mid',
+        kind: e.kindLabel || e.kind || '',
+        nodeTitle: e.metric?.nodeTitle || '-',
+        recent: String(e.metric?.recent ?? 0),
+        baseline: String(e.metric?.baseline ?? 0),
+      }));
+      return json(res, 200, { events: fields, sample, settings: st, title: st.cardTitle || 'Dify 失败预警', pageSize: st.cardPageSize || 20 });
     } catch (e) {
       return json(res, 500, { error: e.message });
     }

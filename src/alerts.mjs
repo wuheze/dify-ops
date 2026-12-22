@@ -139,6 +139,11 @@ export function makeAlerts({ store, webhookUrl = '', webhookType = '', webhookSe
         lastError: cols.lastError !== false,
       },
       cardPageSize: clampNum(saved.cardPageSize, 1, 100, ENV_DEFAULTS.cardPageSize),
+      customColumns: Array.isArray(saved.customColumns) && saved.customColumns.length
+        ? saved.customColumns.filter((c) => c && c.field && c.name).map((c) => ({
+          field: String(c.field), name: String(c.name).slice(0, 30), width: String(c.width || 'auto'),
+        }))
+        : null,
     };
   }
 
@@ -149,6 +154,9 @@ export function makeAlerts({ store, webhookUrl = '', webhookType = '', webhookSe
       ...patch,
       cardColumns: { ...cur.cardColumns, ...(patch.cardColumns || {}) },
     };
+    if (patch.customColumns) {
+      next.customColumns = Array.isArray(patch.customColumns) ? patch.customColumns.filter((c) => c.field && c.name) : null;
+    }
     store.setMeta(SETTINGS_KEY, JSON.stringify(next));
     return getAlertSettings();
   }
