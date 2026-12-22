@@ -109,10 +109,21 @@ onMounted(() => {
   renderChart();
   const ro = new ResizeObserver(() => echartsInstance?.resize());
   ro.observe(chartDiv.value);
+  // 页面加载/刷新时也触发回填（loadAppData 不经过 loadRuns）
+  if (state.runs.some((r) => r.inputs == null && r.outputs == null)) {
+    backfillIo();
+  }
 });
 onUnmounted(() => {
   echartsInstance?.dispose();
   echartsInstance = null;
+});
+
+// 切换应用/天数后 App.vue 的 loadAppData 会更新 state.runs，这里监听并回填
+watch(() => [state.appId, state.days], () => {
+  if (state.runs.some((r) => r.inputs == null && r.outputs == null) && !enriching.value) {
+    backfillIo();
+  }
 });
 
 // ---- 运行表格 ----
