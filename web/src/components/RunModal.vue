@@ -55,6 +55,16 @@ function fmtNodeIo(v) {
   }
   return String(parsed);
 }
+
+/** 摘要行的输入输出预览（截取前 30 字符） */
+function ioPreview(n) {
+  const inp = n.inputs != null ? String(typeof n.inputs === 'object' ? JSON.stringify(n.inputs) : n.inputs) : '';
+  const outp = n.outputs != null ? String(typeof n.outputs === 'object' ? JSON.stringify(n.outputs) : n.outputs) : '';
+  const parts = [];
+  if (inp) parts.push(`输入: ${inp.slice(0, 30)}${inp.length > 30 ? '…' : ''}`);
+  if (outp) parts.push(`输出: ${outp.slice(0, 30)}${outp.length > 30 ? '…' : ''}`);
+  return parts.join(' · ') || '';
+}
 </script>
 
 <template>
@@ -96,9 +106,12 @@ function fmtNodeIo(v) {
                 <span class="muted small">{{ fmtMs(n.elapsed_time) }} · {{ fmtTokens(n.tokens) }}</span>
               </div>
               <div v-if="n.error" class="node-error bad-ink mono small" style="white-space:pre-wrap">{{ n.error }}</div>
-              <!-- 节点输入输出（可折叠，默认展开） -->
-              <details v-if="n.inputs != null || n.outputs != null" open class="node-io">
-                <summary class="muted small" style="cursor:pointer;user-select:none">输入 / 输出</summary>
+              <!-- 节点输入输出（默认收起，点击展开） -->
+              <details v-if="n.inputs != null || n.outputs != null" class="node-io">
+                <summary class="muted small" style="cursor:pointer;user-select:none">
+                  输入 / 输出
+                  <span class="mono" style="margin-left:6px;opacity:.6">{{ ioPreview(n) }}</span>
+                </summary>
                 <div v-if="n.inputs != null" class="io-row">
                   <span class="io-label">输入</span>
                   <pre class="io-val mono">{{ fmtNodeIo(n.inputs) }}</pre>
