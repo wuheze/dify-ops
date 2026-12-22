@@ -16,238 +16,101 @@ const kpi = computed(() => {
   ];
 });
 
-// ---- 图表（带悬浮交互） ----
-const chartRef = ref(null);
+// ---- 图表（ECharts） ----
+import * as echarts from 'echarts';
+const chartDiv = ref(null);
+let echartsInstance = null;
 const daily = computed(() => state.summary?.daily || []);
-const hoverIdx = ref(-1);
-const tooltip = ref(null); // { x, y, date, runs, tokens, failed }
-let chartMetrics = null; // 缓存布局参数供 hover 计算
 
-function drawChart() {
-  const cv = chartRef.value;
-  if (!cv || !daily.value.length) return;
-  const dpr = window.devicePixelRatio || 1;
-  const W = cv.parentElement.clientWidth;
-  const H = 240;
-  cv.width = W * dpr; cv.height = H * dpr;
-  cv.style.width = `${W}px`; cv.style.height = `${H}px`;
-  const ctx = cv.getContext('2d');
-  ctx.scale(dpr, dpr);
-  ctx.clearRect(0, 0, W, H);
-
-  const days = daily.value.map((d) => d.date.slice(5));
-  const runs = daily.value.map((d) => d.runs);
-  const tokens = daily.value.map((d) => d.tokens);
-  const failed = daily.value.map((d) => d.failed || 0);
-  const maxR = Math.max(...runs, 1);
-  const maxT = Math.max(...tokens, 1);
-  const pad = { l: 50, r: 56, t: 24, b: 30 };
-  const cw = W - pad.l - pad.r;
-  const ch = H - pad.t - pad.b;
-  const n = days.length;
-  const x = (i) => pad.l + (i / Math.max(n - 1, 1)) * cw;
-  const bw = Math.min(cw / n * 0.6, 32);
-
-  chartMetrics = { pad, cw, ch, n, x, bw, W, H };
-
-  // 网格（更细腻）
-  ctx.strokeStyle = 'rgba(139,152,168,.06)';
-  ctx.lineWidth = 1;
-  for (let i = 0; i <= 5; i++) {
-    const y = pad.t + (i / 5) * ch;
-    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
+function renderChart() {
+  if (!chartDiv.value || !daily.value.length) return;
+  if (!echartsInstance) {
+    echartsInstance = echarts.init(chartDiv.value, 'dark');
   }
-
-  // 悬浮高亮背景
-  if (hoverIdx.value >= 0 && hoverIdx.value < n) {
-    const hx = x(hoverIdx.value);
-    ctx.fillStyle = 'rgba(55,214,192,.06)';
-    ctx.fillRect(hx - bw / 2 - 4, pad.t, bw + 8, ch);
-    // 十字线
-    ctx.strokeStyle = 'rgba(55,214,192,.3)';
-    ctx.setLineDash([3, 3]);
-    ctx.beginPath(); ctx.moveTo(hx, pad.t); ctx.lineTo(hx, pad.t + ch); ctx.stroke();
-    ctx.setLineDash([]);
-  }
-
-  // 柱状图（圆角 + 渐变 + 悬浮高亮）
-  for (let i = 0; i < n; i++) {
-    const h = (runs[i] / maxR) * ch;
-    if (h < 1) continue;
-    const bx = x(i) - bw / 2;
-    const by = pad.t + ch - h;
-    const isHover = i === hoverIdx.value;
-
-    // 渐变
-    const grad = ctx.createLinearGradient(0, by, 0, pad.t + ch);
-    if (isHover) {
-      grad.addColorStop(0, 'rgba(55,214,192,.85)');
-      grad.addColorStop(1, 'rgba(55,214,192,.15)');
-    } else {
-      grad.addColorStop(0, 'rgba(55,214,192,.5)');
-      grad.addColorStop(1, 'rgba(55,214,192,.05)');
-    }
-    ctx.fillStyle = grad;
-
-    // 圆角柱（顶部圆角，底部直角）
-    const r = Math.min(4, bw / 2, h);
-    ctx.beginPath();
-    ctx.moveTo(bx, pad.t + ch);
-    ctx.lineTo(bx, by + r);
-    ctx.quadraticCurveTo(bx, by, bx + r, by);
-    ctx.lineTo(bx + bw - r, by);
-    ctx.quadraticCurveTo(bx + bw, by, bx + bw, by + r);
-    ctx.lineTo(bx + bw, pad.t + ch);
-    ctx.closePath();
-    ctx.fill();
-
-    // 悬浮时顶部发光
-    if (isHover) {
-      ctx.fillStyle = 'rgba(55,214,192,.9)';
-      ctx.fillRect(bx, by, bw, 2);
-    }
-  }
-
-  // 失败次数标记（红色小方块在柱顶）
-  for (let i = 0; i < n; i++) {
-    if (!failed[i]) continue;
-    const h = (runs[i] / maxR) * ch;
-    if (h < 4) continue;
-    ctx.fillStyle = 'rgba(248,81,73,.6)';
-    ctx.fillRect(x(i) - bw / 2 + bw * 0.3, pad.t + ch - h - 3, bw * 0.4, 3);
-  }
-
-  // 折线（Token）+ 数据点
-  ctx.strokeStyle = '#6ea8fe';
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  const linePts = [];
-  for (let i = 0; i < n; i++) {
-    const y = pad.t + ch - (tokens[i] / maxT) * ch * 0.9;
-    linePts.push({ x: x(i), y });
-    i === 0 ? ctx.moveTo(x(i), y) : ctx.lineTo(x(i), y);
-  }
-  ctx.stroke();
-
-  // 折线数据点（悬浮时放大）
-  for (let i = 0; i < n; i++) {
-    const p = linePts[i];
-    const isHover = i === hoverIdx.value;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, isHover ? 4 : 2, 0, Math.PI * 2);
-    ctx.fillStyle = isHover ? '#6ea8fe' : 'rgba(110,168,254,.5)';
-    ctx.fill();
-    if (isHover) {
-      ctx.strokeStyle = 'rgba(110,168,254,.3)';
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, 6, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-
-  // Y 轴标签
-  ctx.fillStyle = 'rgba(139,152,168,.8)';
-  ctx.font = '10px system-ui';
-  ctx.textAlign = 'right';
-  ctx.fillText(fmtTokens(maxR), pad.l - 8, pad.t + 8);
-  ctx.fillText('0', pad.l - 8, pad.t + ch + 4);
-  // Y 轴右（Token）
-  ctx.textAlign = 'left';
-  ctx.fillStyle = 'rgba(110,168,254,.7)';
-  ctx.fillText(fmtTokens(maxT), W - pad.r + 6, pad.t + 8);
-  ctx.fillStyle = 'rgba(110,168,254,.4)';
-  ctx.fillText('Token', W - pad.r + 6, pad.t + 22);
-
-  // X 轴标签
-  ctx.fillStyle = 'rgba(139,152,168,.8)';
-  ctx.textAlign = 'center';
-  const step = Math.ceil(n / 12);
-  for (let i = 0; i < n; i += step) {
-    const isHover = i === hoverIdx.value;
-    if (isHover) { ctx.fillStyle = 'rgba(55,214,192,.9)'; ctx.font = 'bold 10px system-ui'; }
-    ctx.fillText(days[i], x(i), H - 10);
-    if (isHover) { ctx.fillStyle = 'rgba(139,152,168,.8)'; ctx.font = '10px system-ui'; }
-  }
-
-  // 悬浮提示
-  if (hoverIdx.value >= 0 && hoverIdx.value < n && tooltip.value) {
-    const d = daily.value[hoverIdx.value];
-    const lines = [
-      `${d.date}`,
-      `运行 ${fmt(d.runs)} 次${d.failed ? ` · 失败 ${fmt(d.failed)}` : ''}`,
-      `Token ${fmtTokens(d.tokens)}`,
-    ];
-    ctx.font = '11px system-ui';
-    const tw = Math.max(...lines.map((l) => ctx.measureText(l).width)) + 16;
-    const th = lines.length * 16 + 10;
-    let tx = x(hoverIdx.value) - tw / 2;
-    tx = Math.max(pad.l, Math.min(W - pad.r - tw, tx));
-    const ty = pad.t + 4;
-
-    // 背景
-    ctx.fillStyle = 'rgba(13,17,23,.95)';
-    ctx.strokeStyle = 'rgba(55,214,192,.3)';
-    roundRect(ctx, tx, ty, tw, th, 6);
-    ctx.fill();
-    ctx.stroke();
-
-    // 文字
-    ctx.textAlign = 'left';
-    lines.forEach((l, i) => {
-      ctx.fillStyle = i === 0 ? '#e6edf3' : i === 1 && d.failed ? '#f85149' : '#8b98a8';
-      ctx.fillText(l, tx + 8, ty + 18 + i * 16);
-    });
-  }
+  const data = daily.value;
+  echartsInstance.setOption({
+    backgroundColor: 'transparent',
+    tooltip: {
+      trigger: 'axis',
+      axisPointer: { type: 'cross', crossStyle: { color: '#555' } },
+      backgroundColor: 'rgba(13,17,23,.95)',
+      borderColor: 'rgba(55,214,192,.3)',
+      textStyle: { color: '#e6edf3', fontSize: 12 },
+      formatter: (params) => {
+        const d = data[params[0]?.dataIndex];
+        if (!d) return '';
+        return `<b>${d.date}</b><br/>` +
+          `<span style="color:#37d6c0">●</span> 运行 <b>${fmt(d.runs)}</b> 次` +
+          (d.failed ? ` <span style="color:#f85149">（失败 ${fmt(d.failed)}）</span>` : '') + `<br/>` +
+          `<span style="color:#6ea8fe">●</span> Token <b>${fmtTokens(d.tokens)}</b>`;
+      },
+    },
+    grid: { left: 60, right: 70, top: 40, bottom: 35 },
+    xAxis: {
+      type: 'category',
+      data: data.map((d) => d.date.slice(5)),
+      axisLine: { lineStyle: { color: 'rgba(139,152,168,.3)' } },
+      axisLabel: { color: '#8b98a8', fontSize: 11 },
+      axisTick: { show: false },
+    },
+    yAxis: [
+      {
+        type: 'value',
+        name: '运行次数',
+        nameTextStyle: { color: '#37d6c0', fontSize: 11 },
+        axisLabel: { color: '#8b98a8', fontSize: 10, formatter: (v) => v >= 1000 ? `${(v / 1000).toFixed(0)}K` : v },
+        splitLine: { lineStyle: { color: 'rgba(139,152,168,.08)' } },
+      },
+      {
+        type: 'value',
+        name: 'Token',
+        nameTextStyle: { color: '#6ea8fe', fontSize: 11 },
+        axisLabel: { color: '#8b98a8', fontSize: 10, formatter: (v) => v >= 1e6 ? `${(v / 1e6).toFixed(1)}M` : v >= 1e3 ? `${(v / 1e3).toFixed(0)}K` : v },
+        splitLine: { show: false },
+      },
+    ],
+    series: [
+      {
+        name: '运行次数',
+        type: 'bar',
+        barMaxWidth: 28,
+        itemStyle: {
+          borderRadius: [4, 4, 0, 0],
+          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+            { offset: 0, color: 'rgba(55,214,192,.7)' },
+            { offset: 1, color: 'rgba(55,214,192,.1)' },
+          ]),
+        },
+        emphasis: {
+          itemStyle: { color: 'rgba(55,214,192,.9)' },
+        },
+        data: data.map((d) => d.runs),
+      },
+      {
+        name: 'Token',
+        type: 'line',
+        yAxisIndex: 1,
+        smooth: true,
+        symbol: 'circle',
+        symbolSize: 5,
+        lineStyle: { color: '#6ea8fe', width: 2 },
+        itemStyle: { color: '#6ea8fe', borderColor: 'rgba(110,168,254,.3)', borderWidth: 3 },
+        emphasis: { itemStyle: { color: '#6ea8fe', borderColor: 'rgba(110,168,254,.6)', borderWidth: 5 } },
+        data: data.map((d) => d.tokens),
+      },
+    ],
+  }, { notMerge: true });
 }
 
-function roundRect(ctx, x, y, w, h, r) {
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.lineTo(x + w - r, y);
-  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-  ctx.lineTo(x + w, y + h - r);
-  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-  ctx.lineTo(x + r, y + h);
-  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-  ctx.lineTo(x, y + r);
-  ctx.quadraticCurveTo(x, y, x + r, y);
-  ctx.closePath();
-}
-
-function onChartMove(e) {
-  if (!chartMetrics || !daily.value.length) return;
-  const cv = chartRef.value;
-  const rect = cv.getBoundingClientRect();
-  const mx = e.clientX - rect.left;
-  const { pad, cw, n } = chartMetrics;
-  if (mx < pad.l - 10 || mx > pad.l + cw + 10) {
-    if (hoverIdx.value !== -1) { hoverIdx.value = -1; drawChart(); }
-    return;
-  }
-  const idx = Math.round(((mx - pad.l) / cw) * (n - 1));
-  const clamped = Math.max(0, Math.min(n - 1, idx));
-  if (clamped !== hoverIdx.value) {
-    hoverIdx.value = clamped;
-    drawChart();
-  }
-}
-
-function onChartLeave() {
-  if (hoverIdx.value !== -1) {
-    hoverIdx.value = -1;
-    drawChart();
-  }
-}
-
-watch(daily, () => requestAnimationFrame(() => { hoverIdx.value = -1; drawChart(); }));
-watch(() => state.appId, () => { hoverIdx.value = -1; });
+watch(daily, () => requestAnimationFrame(renderChart));
 onMounted(() => {
-  drawChart();
-  window.addEventListener('resize', drawChart);
+  renderChart();
+  const ro = new ResizeObserver(() => echartsInstance?.resize());
+  ro.observe(chartDiv.value);
 });
 onUnmounted(() => {
-  window.removeEventListener('resize', drawChart);
+  echartsInstance?.dispose();
+  echartsInstance = null;
 });
 
 // ---- 运行表格 ----
@@ -307,7 +170,7 @@ function openRun(run) {
           <span><i class="dot line" />Token</span>
         </div>
       </div>
-      <div class="chart"><canvas ref="chartRef" @mousemove="onChartMove" @mouseleave="onChartLeave" /></div>
+      <div class="chart" ref="chartDiv" style="height:280px" />
     </section>
 
     <section class="card runs-card">
