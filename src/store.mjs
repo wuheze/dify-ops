@@ -151,6 +151,17 @@ export function openStore(DB_PATH) {
     upsertAppStmt.run(a.id, a.name, a.mode ?? null, a.description ?? null, a.graph ? JSON.stringify(a.graph) : null, tags, new Date().toISOString());
   }
 
+  /** 删除不属于当前工作空间的应用及其数据 */
+  function pruneApp(appId) {
+    db.exec('BEGIN');
+    try {
+      db.prepare('DELETE FROM node_execs WHERE app_id = ?').run(appId);
+      db.prepare('DELETE FROM runs WHERE app_id = ?').run(appId);
+      db.prepare('DELETE FROM apps WHERE id = ?').run(appId);
+      db.exec('COMMIT');
+    } catch (e) { db.exec('ROLLBACK'); throw e; }
+  }
+
   function saveRuns(appId, runs) {
     db.exec('BEGIN');
     try {
@@ -499,7 +510,7 @@ export function openStore(DB_PATH) {
 
   return {
     db,
-    saveApp, saveRuns, saveRunIo, saveNodeExecs,
+    saveApp, pruneApp, saveRuns, saveRunIo, saveNodeExecs,
     listApps, appGraph, summary, insightRuns, insightNodes,
     runMeta, setNodeFetch, listRuns, runWithNodes, hasNodeExecs,
     setMeta, getMeta, counts,

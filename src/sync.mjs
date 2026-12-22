@@ -44,6 +44,19 @@ export async function syncAll({ source, store, days = 30, maxPagesPerApp = 40, l
   }
 
   const took = Date.now() - started;
+  // 清理不属于当前工作空间的应用（之前切过工作空间留下的旧数据）
+  if (!appIds?.length) {
+    const currentIds = new Set(all.map((a) => a.id));
+    const dbApps = store.listApps();
+    let pruned = 0;
+    for (const a of dbApps) {
+      if (!currentIds.has(a.id)) {
+        store.pruneApp(a.id);
+        pruned++;
+      }
+    }
+    if (pruned) log(`pruned ${pruned} stale apps (not in current workspace)`);
+  }
   // 高频检测不写 last_sync，避免每 10 分钟把前端列表刷新回第一页；预警页用 last_risk_check 感知更新
   if (touchMeta) {
     store.setMeta('last_sync', new Date().toISOString());
