@@ -161,19 +161,30 @@ async function resolveGroup(g) {
               <template v-for="(g, i) in (data?.groups || []).slice(0, 100)" :key="i">
                 <tr class="err-row" :class="{ on: state.errOpen === i }" @click="state.errOpen = state.errOpen === i ? null : i">
                   <td><b>{{ g.appName }}</b></td>
-                  <td><span class="cat-pill">{{ g.nodeType || '—' }}</span> {{ g.nodeTitle || '—' }}</td>
-                  <td><div class="err-msg"><b>{{ g.errorType }}</b><div class="muted small">{{ g.errorSample?.slice(0, 100) }}</div></div></td>
+                  <td>
+                    <template v-if="g.nodeTitle || g.nodeType">
+                      <span class="cat-pill">{{ g.nodeType || '—' }}</span>
+                      <span class="small">{{ g.nodeTitle || '—' }}</span>
+                    </template>
+                    <span v-else class="muted small">运行级</span>
+                  </td>
+                  <td>
+                    <div class="err-msg">
+                      <span class="cat-pill">{{ g.category || 'other' }}</span>
+                      <div class="muted small" style="margin-top:2px">{{ (g.message || '').slice(0, 80) }}{{ (g.message || '').length > 80 ? '…' : '' }}</div>
+                    </div>
+                  </td>
                   <td>{{ fmt(g.count) }}</td>
                   <td class="muted small">{{ fmtTime(g.lastSeen) }}</td>
-                  <td><span :class="['pill', g.status === 'resolved' ? 'ok' : 'bad']">{{ g.status === 'resolved' ? '已处理' : '未处理' }}</span></td>
+                  <td><span :class="['pill', g.status === 'resolved' ? 'ok' : g.status === 'reopened' ? 'warn' : 'bad']">{{ g.status === 'resolved' ? '已处理' : g.status === 'reopened' ? '复发' : '未处理' }}</span></td>
                   <td><button v-if="g.status !== 'resolved'" class="ghost mini" @click.stop="resolveGroup(g)">已处理</button></td>
                 </tr>
                 <tr v-if="state.errOpen === i" class="err-detail">
                   <td colspan="7">
                     <div class="detail-box">
-                      <div class="detail-row"><span class="muted small">错误原文：</span><pre class="mono small" style="white-space:pre-wrap;margin:4px 0">{{ g.errorSample }}</pre></div>
-                      <div class="detail-row"><span class="muted small">建议：</span><span class="small">{{ g.advice || '检查节点配置与上游输入' }}</span></div>
-                      <div class="detail-row"><span class="muted small">首次出现：</span><span class="small">{{ fmtTime(g.firstSeen) }}</span></div>
+                      <div class="detail-row"><span class="muted small">错误原文：</span><pre class="mono small" style="white-space:pre-wrap;margin:4px 0">{{ g.message }}</pre></div>
+                      <div v-if="g.advice" class="detail-row"><span class="muted small">建议：</span><span class="small">{{ g.advice }}</span></div>
+                      <div class="detail-row"><span class="muted small">首次出现：</span><span class="small">{{ fmtTime(g.firstSeen) }}</span> <span class="muted small">· 近 24h {{ fmt(g.last24h) }} 次</span></div>
                     </div>
                   </td>
                 </tr>
