@@ -1,12 +1,15 @@
 <script setup>
-// 错误看板：失败运行按节点与错误归类、处理状态、同步记录
-import { ref, computed, onMounted, watch } from 'vue';
+// 错误看板：失败趋势图 + 按应用统计 + 错误分组 + 同步记录
+import { ref, computed, onMounted, onUnmounted, watch } from 'vue';
 import { state } from '../state.js';
 import { api } from '../api.js';
-import { fmt, fmtMs, esc, fmtTime, fmtDate } from '../utils.js';
+import { fmt, fmtTime, fmtDate } from '../utils.js';
+import * as echarts from 'echarts';
 
 const data = ref(null);
 const loading = ref(false);
+const trendRef = ref(null);
+let trendChart = null;
 
 async function load() {
   loading.value = true;
@@ -14,10 +17,57 @@ async function load() {
     data.value = await api.errors(state.days, { status: state.errStatus, app: state.errApp, date: state.errDate });
   } catch { data.value = null; }
   loading.value = false;
+  requestAnimationFrame(renderTrend);
+}
+
+function renderTrend() {
+  if (!trendRef.value || !data.value?.daily?.length) return;
+  if (!trendChart) trendChart = echarts.init(trendRef.value, 'dark');
+  const daily = data.value.daily;
+  trendChart.setOption({
+    backgroundColor: 'transparent',
+    tooltip: { trigger: 'axis' },
+    grid: { left: 50, right: 30, top: 20, bottom: 30, containLabel: true },
+    xAxis: {
+      type: 'category',
+      data: daily.map((d) => d.date.slice(5)),
+      axisLabel: { color: '#8b98a8', fontSize: 11 },
+      axisTick: { show: false },
+    },
+    yAxis: {
+      type: 'value',
+      axisLabel: { color: '#8b98a8', fontSize: 10 },
+      splitLine: { lineStyle: { color: 'rgba(139,152,168,.08)' } },
+    },
+    series: [
+      {
+        name: '总运行',
+        type: 'bar',
+        barMaxWidth: 20,
+        itemStyle: { borderRadius: [3, 3, 0, 0], color: 'rgba(55,214,192,.4)' },
+        data: daily.map((d) => d.total),
+      },
+      {
+        name: '失败',
+        type: 'line',
+        smooth: true,
+        symbol: 'circle',
+        symbolSize: 5,
+        lineStyle: { color: '#f85149', width: 2 },
+        itemStyle: { color: '#f85149' },
+        data: daily.map((d) => d.failed),
+      },
+    ],
+  }, { notMerge: true });
 }
 
 watch(() => [state.days, state.errStatus, state.errApp, state.errDate], load);
-onMounted(load);
+onMounted(() => {
+  load();
+  const ro = new ResizeObserver(() => trendChart?.resize());
+  if (trendRef.value) ro.observe(trendRef.value);
+});
+onUnmounted(() => { trendChart?.dispose(); trendChart = null; });
 
 const kpi = computed(() => {
   const k = data.value?.kpi || {};
@@ -27,6 +77,11 @@ const kpi = computed(() => {
     { label: '错误分组', value: fmt(k.groups), sub: `未处理 ${fmt(k.open)}` },
     { label: '近 24h', value: fmt(k.recent24h), sub: '新增失败' },
   ];
+});
+
+const topApps = computed(() => {
+  const apps = (data.value?.byApp || []).filter((a) => a.failed > 0).slice(0, 15);
+  return apps;
 });
 
 function setStatus(s) { state.errStatus = s; }
@@ -39,7 +94,7 @@ async function resolveGroup(g) {
 <template>
   <div>
     <div v-if="loading" class="muted" style="padding:40px;text-align:center">加载中…</div>
-    <template v-else>
+    <template v-else-if="data">
       <section class="kpis">
         <div v-for="k in kpi" :key="k.label" class="kpi">
           <div class="label">{{ k.label }}</div>
@@ -48,23 +103,62 @@ async function resolveGroup(g) {
         </div>
       </section>
 
+      <!-- 每日趋势 -->
       <section class="card">
         <div class="card-head">
-          <div class="runs-head-left"><h3>错误分组</h3></div>
+          <h3>运行与失败趋势</h3>
+          <div class="legend">
+            <span><i class="dot bar" />总运行</span>
+            <span><i class="dot line-red" />失败</span>
+          </div>
+        </div>
+        <div ref="trendRef" style="height:200px;width:100%" />
+      </section>
+
+      <!-- 按应用统计 -->
+      <section v-if="topApps.length" class="card">
+        <div class="card-head"><h3>按应用统计（失败数 TOP 15）</h3></div>
+        <div class="table-wrap">
+          <table class="err-table">
+            <thead><tr><th>应用</th><th>总运行</th><th>失败</th><th>失败率</th><th>失败率条</th></tr></thead>
+            <tbody>
+              <tr v-for="a in topApps" :key="a.app_id" style="cursor:default">
+                <td><b>{{ a.app_name }}</b><span v-if="a.mode" class="muted small"> ({{ a.mode }})</span></td>
+                <td>{{ fmt(a.total) }}</td>
+                <td class="bad-ink"><b>{{ fmt(a.failed) }}</b></td>
+                <td>{{ (a.rate * 100).toFixed(1) }}%</td>
+                <td>
+                  <div class="rate-bar">
+                    <div :class="['rate-fill', a.rate > 0.3 ? 'high' : a.rate > 0.1 ? 'mid' : '']" :style="{ width: `${Math.min(a.rate * 100, 100)}%` }" />
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 错误分组 -->
+      <section class="card">
+        <div class="card-head">
+          <div class="runs-head-left">
+            <h3>错误分组</h3>
+            <span class="muted small">{{ fmt((data?.groups || []).length) }} 组</span>
+          </div>
           <div class="seg small">
             <button v-for="s in ['open', 'resolved', 'all']" :key="s" :class="{ on: state.errStatus === s }" @click="setStatus(s)">
               {{ s === 'open' ? '未处理' : s === 'resolved' ? '已处理' : '全部' }}
             </button>
           </div>
         </div>
-        <div class="table-wrap">
+        <div class="table-wrap" style="max-height:480px;overflow-y:auto">
           <table class="err-table">
             <thead><tr><th>工作流</th><th>节点</th><th>错误</th><th>次数</th><th>最近</th><th>状态</th><th></th></tr></thead>
             <tbody>
               <tr v-if="!(data?.groups || []).length">
                 <td colspan="7" class="muted" style="text-align:center;padding:24px">当前没有{{ state.errStatus === 'open' ? '未处理' : '' }}错误</td>
               </tr>
-              <template v-for="(g, i) in (data?.groups || [])" :key="i">
+              <template v-for="(g, i) in (data?.groups || []).slice(0, 100)" :key="i">
                 <tr class="err-row" :class="{ on: state.errOpen === i }" @click="state.errOpen = state.errOpen === i ? null : i">
                   <td><b>{{ g.appName }}</b></td>
                   <td><span class="cat-pill">{{ g.nodeType || '—' }}</span> {{ g.nodeTitle || '—' }}</td>
@@ -72,13 +166,57 @@ async function resolveGroup(g) {
                   <td>{{ fmt(g.count) }}</td>
                   <td class="muted small">{{ fmtTime(g.lastSeen) }}</td>
                   <td><span :class="['pill', g.status === 'resolved' ? 'ok' : 'bad']">{{ g.status === 'resolved' ? '已处理' : '未处理' }}</span></td>
-                  <td><button v-if="g.status !== 'resolved'" class="ghost mini" @click.stop="resolveGroup(g)">标记已处理</button></td>
+                  <td><button v-if="g.status !== 'resolved'" class="ghost mini" @click.stop="resolveGroup(g)">已处理</button></td>
+                </tr>
+                <tr v-if="state.errOpen === i" class="err-detail">
+                  <td colspan="7">
+                    <div class="detail-box">
+                      <div class="detail-row"><span class="muted small">错误原文：</span><pre class="mono small" style="white-space:pre-wrap;margin:4px 0">{{ g.errorSample }}</pre></div>
+                      <div class="detail-row"><span class="muted small">建议：</span><span class="small">{{ g.advice || '检查节点配置与上游输入' }}</span></div>
+                      <div class="detail-row"><span class="muted small">首次出现：</span><span class="small">{{ fmtTime(g.firstSeen) }}</span></div>
+                    </div>
+                  </td>
                 </tr>
               </template>
             </tbody>
           </table>
         </div>
       </section>
+
+      <!-- 同步记录 -->
+      <section class="card">
+        <div class="card-head">
+          <h3>同步记录</h3>
+          <span class="muted small">最近 {{ (data?.syncLogs || []).length }} 次</span>
+        </div>
+        <div class="table-wrap">
+          <table class="err-table">
+            <thead><tr><th>时间</th><th>触发</th><th>状态</th><th>应用</th><th>运行</th><th>新增失败</th><th>错误</th></tr></thead>
+            <tbody>
+              <tr v-for="log in (data?.syncLogs || [])" :key="log.id" style="cursor:default">
+                <td class="muted small">{{ fmtTime(log.started_at) }}</td>
+                <td><span class="cat-pill">{{ log.trigger }}</span></td>
+                <td><span :class="['pill', log.status === 'ok' ? 'ok' : log.status === 'running' ? 'warn' : 'bad']">{{ log.status }}</span></td>
+                <td>{{ fmt(log.apps) }}</td>
+                <td>{{ fmt(log.runs) }}</td>
+                <td>{{ fmt(log.new_failed) }}</td>
+                <td class="muted small">{{ log.error || '—' }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
     </template>
+    <div v-else class="muted" style="padding:40px;text-align:center">加载失败，请稍后重试</div>
   </div>
 </template>
+
+<style scoped>
+.rate-bar { width: 120px; height: 6px; background: var(--panel-2); border-radius: 3px; overflow: hidden; }
+.rate-fill { height: 100%; background: var(--ok); border-radius: 3px; transition: width .3s; }
+.rate-fill.mid { background: var(--warn); }
+.rate-fill.high { background: var(--bad); }
+.detail-box { padding: 8px 12px; background: var(--panel-2); border-radius: 8px; margin: 4px 0; }
+.detail-row { margin: 4px 0; }
+.dot.line-red { background: #f85149; border-radius: 50%; }
+</style>
