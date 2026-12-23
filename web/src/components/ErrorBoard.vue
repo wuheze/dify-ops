@@ -213,9 +213,7 @@ const filterAppName = computed(() => {
             </span>
           </div>
           <div class="runs-head-right">
-            <span v-if="state.errApp || state.errDate" class="filter-tag">
-              <button class="ghost mini" @click="state.errApp = ''; state.errDate = ''">清除筛选</button>
-            </span>
+            <button v-if="state.errApp || state.errDate" class="ghost mini" @click="state.errApp = ''; state.errDate = ''">清除筛选</button>
             <div class="seg small">
               <button v-for="s in ['open', 'resolved', 'all']" :key="s" :class="{ on: state.errStatus === s }" @click="setStatus(s)">
                 {{ s === 'open' ? '未处理' : s === 'resolved' ? '已处理' : '全部' }}
@@ -319,7 +317,7 @@ const filterAppName = computed(() => {
 .dot.line-red { background: #f85149; border-radius: 50%; }
 .filter-tag {
   display: inline-flex; align-items: center; gap: 4px;
-  background: var(--accent-dim); border: 1px solid var(--accent-dim); color: var(--accent);
+  background: var(--panel-2); border: 1px solid var(--line); color: var(--muted);
   padding: 1px 8px; border-radius: 999px; font-size: 10px;
 }
 .app-filter-row { cursor: pointer; }
