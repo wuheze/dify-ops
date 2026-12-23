@@ -169,7 +169,7 @@ const filterAppName = computed(() => {
 
         <section v-if="topApps.length" class="card">
           <div class="card-head">
-            <h3>按应用统计</h3>
+            <h3>按应用统计<span v-if="state.errDate" class="muted small" style="font-weight:400;margin-left:6px">（{{ state.errDate }} 当天）</span></h3>
             <span v-if="state.errApp" class="filter-tag">
               {{ filterAppName }} <button class="ghost mini" @click="state.errApp = ''">✕</button>
             </span>

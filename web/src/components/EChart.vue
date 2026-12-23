@@ -7,6 +7,14 @@ const el = ref(null);
 let chart = null;
 let ro = null;
 
+const emit = defineEmits(['chart-click']);
+
+function bindClick(c) {
+  if (!c) return;
+  c.off('click');
+  c.on('click', (params) => emit('chart-click', params));
+}
+
 function ensure() {
   if (!el.value) return null;
   if (chart && !el.value.querySelector('canvas')) {
@@ -15,19 +23,16 @@ function ensure() {
   }
   if (!chart) {
     chart = echarts.init(el.value, 'dark');
+    bindClick(chart);
   }
   return chart;
 }
-
-const emit = defineEmits(['chart-click']);
 
 onMounted(() => {
   ensure();
   if (props.option) chart?.setOption(props.option, { notMerge: true });
   ro = new ResizeObserver(() => chart?.resize());
   ro.observe(el.value);
-  // 转发图表点击事件
-  chart?.on('click', (params) => emit('chart-click', params));
 });
 
 onUnmounted(() => {
