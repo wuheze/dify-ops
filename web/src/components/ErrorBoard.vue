@@ -138,9 +138,9 @@ const filterAppName = computed(() => {
   <div>
     <div v-if="!data" class="muted" style="padding:40px;text-align:center">{{ loading ? '加载中…' : '暂无数据' }}</div>
     <div v-else class="err-content">
-      <!-- 刷新中提示（不隐藏内容，保持图表/表格可见） -->
-      <div v-if="loading" class="refreshing-tag">
-        <span class="muted small">刷新中…</span>
+      <!-- 日期/天数切换时服务端重新聚合，显示轻量刷新提示（不隐藏内容） -->
+      <div v-if="loading" class="refreshing-bar">
+        <span class="spin-dot"></span> 正在按{{ state.errDate ? ` ${state.errDate} ` : '' }}重新统计…
       </div>
       <section class="kpis">
         <div v-for="k in kpi" :key="k.label" class="kpi">
@@ -323,11 +323,16 @@ const filterAppName = computed(() => {
 .app-filter-row { cursor: pointer; }
 .app-filter-row:hover { background: var(--bg-row-hover); }
 .app-filter-row.active { background: var(--accent-dim); }
-.refreshing-tag {
-  position: fixed; top: 60px; right: 24px; z-index: 50;
-  background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
-  padding: 4px 12px; box-shadow: 0 2px 8px rgba(0,0,0,.3);
+.refreshing-bar {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--accent-dim); border: 1px solid var(--accent-dim); color: var(--accent);
+  padding: 6px 14px; border-radius: 8px; font-size: 12px; margin-bottom: 12px;
 }
+.spin-dot {
+  width: 12px; height: 12px; border: 2px solid var(--accent); border-top-color: transparent;
+  border-radius: 50%; animation: spin .7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
 .samples-list { margin-top: 8px; border-top: 1px dashed var(--line); padding-top: 6px; }
 .samples-head { margin-bottom: 6px; }
 .sample-row {
