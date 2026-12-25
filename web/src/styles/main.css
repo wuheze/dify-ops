@@ -9,6 +9,18 @@
   --bg-row-hover: rgba(55,214,192,.04);
   color-scheme: dark;
 }
+
+/* 浅色（亮）主题：通过 <html data-theme="light"> 覆盖 */
+html[data-theme="light"] {
+  --bg: #f4f6f9; --panel: #ffffff; --panel-2: #eef1f5;
+  --text: #1f2329; --muted: #5b6572; --line: #d9dee6;
+  --accent: #0d9488; --accent-dim: rgba(13,148,136,.14);
+  --ok: #1a7f37; --warn: #9a6700; --bad: #cf222e;
+  --tint-ok: rgba(26,127,55,.12); --tint-warn: rgba(154,103,0,.12); --tint-bad: rgba(207,34,46,.12);
+  --tint-bad-line: rgba(207,34,46,.3);
+  --bg-row-hover: rgba(13,148,136,.06);
+  color-scheme: light;
+}
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font: 13px/1.6 system-ui, "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); }
 

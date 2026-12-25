@@ -14,10 +14,16 @@
     h1 { font-size: 16px; font-weight: 600; }
     .sub { color: #8b98a8; font-size: 12px; margin-top: 2px; }
     label { display: block; font-size: 12px; color: #8b98a8; margin: 14px 0 6px; }
-    input { width: 100%; background: #0d1117; border: 1px solid #263140; color: #e6edf3; border-radius: 8px; padding: 10px 12px; font-size: 13px; outline: none; }
-    input:focus { border-color: #1f6f66; }
+    input, select { width: 100%; background: #0d1117; border: 1px solid #263140; color: #e6edf3; border-radius: 8px; padding: 10px 12px; font-size: 13px; outline: none; }
+    input:focus, select:focus { border-color: #1f6f66; }
+    select { appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, #8b98a8 50%), linear-gradient(135deg, #8b98a8 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-right: 34px; }
+    select option { background: #151b23; color: #e6edf3; }
+    .pw-wrap { position: relative; }
+    .pw-wrap input { padding-right: 58px; }
     button { width: 100%; margin-top: 20px; background: #1f6f66; border: 1px solid #2b8f9e; color: #e6edf3; border-radius: 8px; padding: 10px 14px; font-size: 13px; cursor: pointer; font-weight: 600; }
     button:disabled { opacity: .55; cursor: not-allowed; }
+    .pw-toggle { position: absolute; top: 50%; right: 8px; transform: translateY(-50%); width: auto; margin: 0; padding: 3px 6px; background: none; border: none; color: #8b98a8; font-size: 12px; font-weight: 400; cursor: pointer; }
+    .pw-toggle:hover { color: #e6edf3; }
     .err { margin-top: 12px; color: #f85149; font-size: 12px; min-height: 18px; }
   </style>
 </head>
@@ -31,30 +37,62 @@
       </div>
     </div>
     <form id="form" autocomplete="on">
+      <label for="difyBaseUrl">Dify 地址</label>
+      <select id="difyBaseUrl" name="difyBaseUrl"></select>
       <label for="username">用户名 / Dify 邮箱</label>
       <input id="username" name="username" autocomplete="username" spellcheck="false" required />
       <label for="password">密码</label>
-      <input id="password" name="password" type="password" autocomplete="current-password" required />
+      <div class="pw-wrap">
+        <input id="password" name="password" type="password" autocomplete="current-password" required />
+        <button id="togglePw" type="button" class="pw-toggle">显示</button>
+      </div>
       <button id="btn" type="submit">登录</button>
       <div id="err" class="err"></div>
     </form>
   </div>
   <script>
     const $ = (id) => document.getElementById(id);
+    const ADDR_KEY = 'dify-ops:difyBaseUrl';
+    // 预置可选 Dify 环境
+    const ADDRS = [
+      { url: 'https://dify.crc.com.cn', label: '集团 Dify' },
+      { url: 'https://gj-test.test.crdigital.com.cn', label: '楚江测试环境 Dify' },
+    ];
+    // 预填 Dify 地址下拉：优先上次使用，其次服务端默认地址
+    (async () => {
+      let def = '';
+      try { const r = await fetch('/api/login-config'); if (r.ok) def = (await r.json()).difyBaseUrl || ''; } catch {}
+      const list = ADDRS.slice();
+      if (def && !list.some((a) => a.url === def)) list.unshift({ url: def, label: '默认 Dify' });
+      const sel = $('difyBaseUrl');
+      sel.innerHTML = list.map((a) => `<option value="${a.url}">${a.label}（${a.url}）</option>`).join('');
+      const saved = localStorage.getItem(ADDR_KEY) || '';
+      const choose = [saved, def].find((u) => u && list.some((a) => a.url === u)) || list[0].url;
+      sel.value = choose;
+    })();
+    // 显示 / 隐藏密码
+    $('togglePw').addEventListener('click', () => {
+      const p = $('password');
+      const show = p.type === 'password';
+      p.type = show ? 'text' : 'password';
+      $('togglePw').textContent = show ? '隐藏' : '显示';
+    });
     // 已登录则直接进入
     fetch('/api/me').then((r) => { if (r.ok) location.replace('/'); }).catch(() => {});
     $('form').addEventListener('submit', async (e) => {
       e.preventDefault();
       $('btn').disabled = true;
       $('err').textContent = '';
+      const difyBaseUrl = $('difyBaseUrl').value.trim();
       try {
         const r = await fetch('/api/login', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ username: $('username').value.trim(), password: $('password').value }),
+          body: JSON.stringify({ username: $('username').value.trim(), password: $('password').value, difyBaseUrl }),
         });
         const j = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error(j.error || `登录失败 HTTP ${r.status}`);
+        if (difyBaseUrl) { try { localStorage.setItem(ADDR_KEY, difyBaseUrl); } catch {} }
         location.replace('/');
       } catch (ex) {
         $('err').textContent = ex.message;

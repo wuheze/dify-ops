@@ -26,6 +26,7 @@ const ENV_DEFAULTS = {
   checkIntervalMin: /^(off|none|0|false)$/i.test(String(process.env.RISK_CHECK_MIN ?? '10'))
     ? 0 : num(process.env.RISK_CHECK_MIN || 10, 10),
   cardTitle: 'Dify 失败预警',
+  cardLayout: 'table', // table | list（列表：每个工作流一段，非表格）
   cardColumns: { total: true, failed: true, last: true, lastId: true, lastErrorType: true, lastError: true },
   cardPageSize: 20,
 };
@@ -112,6 +113,74 @@ const plain = (s) => s
   .replace(/^>\s?/gm, '');
 const safeMd = (s) => String(s || '').replace(/</g, '＜').replace(/>/g, '＞').trim();
 
+// 卡片可选字段（自定义列与默认列共用）
+const FIELD_COLUMNS = {
+  app: { name: 'app', display_name: '工作流', width: 'auto' },
+  total: { name: 'total', display_name: '当日总次数', width: '90px' },
+  failed: { name: 'failed', display_name: '失败次数', width: '80px' },
+  last: { name: 'last', display_name: '最近一次', width: '110px' },
+  lastId: { name: 'lastId', display_name: 'ID', width: 'auto' },
+  lastErrorType: { name: 'lastErrorType', display_name: '错误类型', width: '120px' },
+  lastError: { name: 'lastError', display_name: '报错信息', width: 'auto' },
+  level: { name: 'level', display_name: '级别', width: '70px' },
+  kind: { name: 'kind', display_name: '风险类型', width: '110px' },
+  nodeTitle: { name: 'nodeTitle', display_name: '节点', width: 'auto' },
+  recent: { name: 'recent', display_name: '近期次数', width: '90px' },
+  baseline: { name: 'baseline', display_name: '基线次数', width: '90px' },
+};
+
+/** 按工作流聚合出卡片行数据（表格与列表布局共用） */
+function cardRows(events) {
+  const rows = groupByApp(events).map((g) => {
+    const lastEvt = [...g.events]
+      .sort((a, b) => String(b.metric?.runAt || b.lastSeen || '').localeCompare(String(a.metric?.runAt || a.lastSeen || '')))[0] || {};
+    const lastAt = lastEvt.metric?.runAt || lastEvt.lastSeen || null;
+    const lastSample = lastEvt.metric?.sample || '';
+    const todayFailed = g.events.reduce((n, e) => Math.max(n, e.metric?.todayFailed ?? 0), 0) || g.today;
+    const todayTotal = g.events.reduce((n, e) => Math.max(n, e.metric?.todayTotal ?? 0), 0);
+    return {
+      app: safeMd(g.appName),
+      total: String(todayTotal),
+      failed: String(todayFailed),
+      last: timeCST(lastAt),
+      lastId: lastEvt.metric?.runId || '-',
+      lastErrorType: classifyErrorType(lastSample).label,
+      lastError: fullError(lastSample) || '-',
+      level: lastEvt.level || '',
+      kind: lastEvt.kindLabel || KIND_LABEL[lastEvt.kind] || lastEvt.kind || '',
+      nodeTitle: lastEvt.metric?.nodeTitle || g.events[0]?.metric?.nodeTitle || '-',
+      recent: String(lastEvt.metric?.recent ?? g.events.length),
+      baseline: String(lastEvt.metric?.baseline ?? 0),
+      _lastAt: lastAt || '',
+    };
+  }).sort((a, b) => String(b._lastAt).localeCompare(String(a._lastAt)));
+  for (const r of rows) delete r._lastAt;
+  return rows;
+}
+
+/** 解析卡片列：优先用户自定义列，否则用默认开关 */
+function cardColumns(st) {
+  const custom = st.customColumns;
+  if (Array.isArray(custom) && custom.length) {
+    const cols = custom.map((c) => {
+      const meta = FIELD_COLUMNS[c.field];
+      if (!meta) return null;
+      return { name: meta.name, display_name: String(c.name || meta.display_name).slice(0, 30), data_type: 'text', width: c.width || meta.width };
+    }).filter(Boolean);
+    if (cols.length) return cols;
+  }
+  const cols = [FIELD_COLUMNS.app];
+  const f = st.cardColumns;
+  if (f.total) cols.push(FIELD_COLUMNS.total);
+  if (f.failed) cols.push(FIELD_COLUMNS.failed);
+  if (f.last) cols.push(FIELD_COLUMNS.last);
+  if (f.lastId) cols.push(FIELD_COLUMNS.lastId);
+  if (f.lastErrorType) cols.push(FIELD_COLUMNS.lastErrorType);
+  if (f.lastError) cols.push(FIELD_COLUMNS.lastError);
+  return cols;
+}
+
+
 /** 某个产品线的预警实例；webhook 配置来自该产品线（或回落到环境变量） */
 export function makeAlerts({ store, webhookUrl = '', webhookType = '', webhookSecret = '' }) {
   const WEBHOOK_URL = String(webhookUrl || '').trim();
@@ -130,6 +199,7 @@ export function makeAlerts({ store, webhookUrl = '', webhookType = '', webhookSe
       minLevel: ['high', 'mid', 'low'].includes(saved.minLevel) ? saved.minLevel : ENV_DEFAULTS.minLevel,
       checkIntervalMin: clampNum(saved.checkIntervalMin, 0, 1440, ENV_DEFAULTS.checkIntervalMin),
       cardTitle: typeof saved.cardTitle === 'string' && saved.cardTitle.trim() ? saved.cardTitle.trim().slice(0, 60) : ENV_DEFAULTS.cardTitle,
+      cardLayout: ['table', 'list'].includes(saved.cardLayout) ? saved.cardLayout : ENV_DEFAULTS.cardLayout,
       cardColumns: {
         total: cols.total !== false,
         failed: cols.failed !== false,
@@ -182,6 +252,8 @@ export function makeAlerts({ store, webhookUrl = '', webhookType = '', webhookSe
     const st = getAlertSettings();
     const windowHours = opts.windowHours ?? st.windowHours;
     const baselineDays = opts.baselineDays ?? st.baselineDays;
+    // 只检测勾选的应用（null 表示全部；空数组表示不检测任何应用）
+    const only = Array.isArray(opts.appIds) ? new Set(opts.appIds) : null;
     const now = Date.now();
     const recentFrom = new Date(now - windowHours * 3600_000).toISOString();
     const baseFrom = new Date(now - (windowHours + baselineDays * 24) * 3600_000).toISOString();
@@ -260,6 +332,7 @@ export function makeAlerts({ store, webhookUrl = '', webhookType = '', webhookSe
     const out = [];
     for (const g of groups.values()) {
       if (!g.recent) continue;
+      if (only && !only.has(g.appId)) continue;
       const recentRate = g.recent / windowHours;
       const baseRate = g.base / baselineHours;
       let kind = null;
@@ -305,6 +378,7 @@ export function makeAlerts({ store, webhookUrl = '', webhookType = '', webhookSe
     const baseStats = new Map(store.riskRunStats(baseFrom, recentFrom).map((s) => [s.app_id, s]));
     for (const s of store.riskRunStats(recentFrom, nowIso)) {
       if (s.total < 10) continue;
+      if (only && !only.has(s.app_id)) continue;
       const b = baseStats.get(s.app_id) || { total: 0, failed: 0 };
       const recentRate = s.failed / s.total;
       const baseRate = b.total ? b.failed / b.total : 0;
@@ -380,63 +454,46 @@ export function makeAlerts({ store, webhookUrl = '', webhookType = '', webhookSe
     return lines.join('\n');
   }
 
-  /** 飞书 / 润工作交互卡片（卡片 JSON 2.0 原生表格）：工作流 / 当日总次数 / 失败次数 / 最近一次 / ID / 错误类型 / 报错信息 */
+  /** 飞书 / 润工作交互卡片：表格或列表两种样式 */
   function buildAlertCard(events, opts = {}) {
     const st = getAlertSettings();
     const title = opts.title || st.cardTitle;
-    const cols = st.cardColumns;
-    const groups = groupByApp(events);
-    const rows = groups.map((g) => {
-      const lastEvt = [...g.events]
-        .sort((a, b) => String(b.metric?.runAt || b.lastSeen || '').localeCompare(String(a.metric?.runAt || a.lastSeen || '')))[0] || {};
-      const lastAt = lastEvt.metric?.runAt || lastEvt.lastSeen || null;
-      const lastId = lastEvt.metric?.runId || '';
-      const lastSample = lastEvt.metric?.sample || '';
-      const lastErrorType = classifyErrorType(lastSample).label;
-      const lastError = fullError(lastSample);
-      const todayFailed = g.events.reduce((n, e) => Math.max(n, e.metric?.todayFailed ?? 0), 0) || g.today;
-      const todayTotal = g.events.reduce((n, e) => Math.max(n, e.metric?.todayTotal ?? 0), 0);
-      return {
-        app: safeMd(g.appName),
-        total: String(todayTotal),
-        failed: String(todayFailed),
-        last: timeCST(lastAt),
-        lastId: lastId || '-',
-        lastErrorType,
-        lastError: lastError || '-',
-        _lastAt: lastAt || '',
-      };
-    }).sort((a, b) => String(b._lastAt).localeCompare(String(a._lastAt)));
-    for (const r of rows) delete r._lastAt;
-
-    const columns = [{ name: 'app', display_name: '工作流', data_type: 'text', width: 'auto' }];
-    if (cols.total) columns.push({ name: 'total', display_name: '当日总次数', data_type: 'text', width: '90px' });
-    if (cols.failed) columns.push({ name: 'failed', display_name: '失败次数', data_type: 'text', width: '80px' });
-    if (cols.last) columns.push({ name: 'last', display_name: '最近一次', data_type: 'text', width: '110px' });
-    if (cols.lastId) columns.push({ name: 'lastId', display_name: 'ID', data_type: 'text', width: 'auto' });
-    if (cols.lastErrorType) columns.push({ name: 'lastErrorType', display_name: '错误类型', data_type: 'text', width: '120px' });
-    if (cols.lastError) columns.push({ name: 'lastError', display_name: '报错信息', data_type: 'text', width: 'auto' });
-
-    return {
+    const rows = cardRows(events);
+    const columns = cardColumns(st);
+    const card = {
       schema: '2.0',
       config: { wide_screen_mode: true },
-      header: {
-        template: 'red',
-        title: { tag: 'plain_text', content: title },
-      },
-      body: {
-        elements: [
-          {
-            tag: 'table',
-            page_size: st.cardPageSize,
-            row_height: 'low',
-            header_style: { text_align: 'left', bold: true, background_style: 'grey' },
-            columns,
-            rows,
-          },
-        ],
-      },
+      header: { template: 'red', title: { tag: 'plain_text', content: title } },
     };
+
+    // 列表布局：每个工作流一段 markdown，不使用表格
+    if (st.cardLayout === 'list') {
+      const elements = [];
+      rows.forEach((row, i) => {
+        const lines = columns
+          .filter((c) => c.name !== 'app')
+          .map((c) => `**${c.display_name}**：${safeMd(row[c.name] ?? '-')}`)
+          .join('\n');
+        elements.push({ tag: 'markdown', content: `**${row.app || '未命名工作流'}**\n${lines || ' '}` });
+        if (i < rows.length - 1) elements.push({ tag: 'hr' });
+      });
+      card.body = { elements: elements.length ? elements : [{ tag: 'markdown', content: '暂无预警' }] };
+      return card;
+    }
+
+    // 表格布局：只保留列定义中出现的字段，避免多余键
+    const tableRows = rows.map((r) => Object.fromEntries(columns.map((c) => [c.name, r[c.name] ?? '-'])));
+    card.body = {
+      elements: [{
+        tag: 'table',
+        page_size: st.cardPageSize,
+        row_height: 'low',
+        header_style: { text_align: 'left', bold: true, background_style: 'grey' },
+        columns,
+        rows: tableRows,
+      }],
+    };
+    return card;
   }
 
   function makePayload(text, title, events = null) {

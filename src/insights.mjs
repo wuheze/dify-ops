@@ -6,8 +6,8 @@
  *   节点：抽样运行的节点轨迹 → 每个 DSL 节点的执行率、失败率、耗时 / Token 占比、分支命中率
  *   建议：基于以上指标的规则集
  */
-export const SAMPLE_TARGET = 600;
-export const SAMPLE_BATCH = 200;
+export const SAMPLE_TARGET = 300;
+export const SAMPLE_BATCH = 80;
 
 const FALLBACK_RE = /兜底|fallback|默认回复|转人工|无法回答/i;
 const UNRESOLVED_RE = /抱歉|无法回答|无法找到|没有找到|未找到|暂未|不清楚|不知道|无相关|没有相关|请联系(管理员|客服|人工)|sorry|i don't know|cannot find/i;
@@ -409,7 +409,16 @@ export function buildInsights({ rows, nodeRows, graph, days, mode }) {
   topicDefs.forEach((t, i) => t.terms.forEach((w) => termTopic.set(w, i)));
   const terms = ranked.slice(0, 70).map(([w, c]) => {
     const ds = docs.filter((d) => d.terms.has(w));
-    return { term: show(w), df: c, share: round(pct(c, N)), topic: termTopic.has(w) ? termTopic.get(w) : null, trend: trendOf(ds), samples: [...new Set(ds.map((d) => d.text))].slice(0, 5) };
+    // 每条的原始提问带上 run id / 状态 / 时间，供前端下钻
+    const seen = new Set();
+    const samples = [];
+    for (const d of ds.sort((a, b) => b.run.t - a.run.t)) {
+      if (seen.has(d.text)) continue;
+      seen.add(d.text);
+      samples.push({ id: d.run.id, text: d.text, status: d.run.status, created_at: d.run.created_at });
+      if (samples.length >= 8) break;
+    }
+    return { term: show(w), df: c, share: round(pct(c, N)), topic: termTopic.has(w) ? termTopic.get(w) : null, trend: trendOf(ds), samples };
   });
   const termGraph = {
     nodes: graphTerms.map((w) => ({ term: show(w), df: df.get(w), topic: termTopic.has(w) ? termTopic.get(w) : null })),

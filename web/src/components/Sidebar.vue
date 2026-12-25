@@ -101,18 +101,17 @@ function onHideZero(e) { emit('hide-zero', e.target.checked); }
       >
         <template v-if="managing">
           <span class="ck"><input type="checkbox" :checked="watched.includes(a.id)" @click.stop @change="emit('toggle-watch', a.id)" /></span>
-        </template>
-        <span v-if="!managing" class="n">{{ a.name }}</span>
-        <span v-if="!managing" class="m">
-          <span>{{ a.mode || '' }}</span>
-          <span>·</span>
-          <span>{{ fmt(a.run_count) }} runs</span>
-          <span v-for="t in (a.tags || []).slice(0, 3)" :key="t.id" class="app-tag">{{ t.name }}</span>
-        </span>
-        <template v-if="managing">
-          <span class="ck"><input type="checkbox" :checked="watched.includes(a.id)" @click.stop @change="emit('toggle-watch', a.id)" /></span>
           <span class="n">{{ a.name }}</span>
           <span class="m"><span>{{ fmt(a.run_count) }} runs</span></span>
+        </template>
+        <template v-else>
+          <span class="n">{{ a.name }}</span>
+          <span class="m">
+            <span>{{ a.mode || '' }}</span>
+            <span>·</span>
+            <span>{{ fmt(a.run_count) }} runs</span>
+            <span v-for="t in (a.tags || []).slice(0, 3)" :key="t.id" class="app-tag">{{ t.name }}</span>
+          </span>
         </template>
       </button>
     </nav>

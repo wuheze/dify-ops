@@ -3,16 +3,27 @@
  * Node-level traces are NOT synced here — they are fetched lazily per run.
  * source / store 由调用方按产品线传入，互不共享。
  */
-export async function syncAll({ source, store, days = 30, maxPagesPerApp = 40, log = () => {}, appIds = null, skipGraph = false, touchMeta = true } = {}) {
+export async function syncAll({ source, store, days = 30, maxPagesPerApp = 40, log = () => {}, appIds = null, skipGraph = false, touchMeta = true, onProgress = () => {} } = {}) {
   const started = Date.now();
   const cutoff = new Date(Date.now() - days * 86400000).toISOString();
   const all = await source.apps();
-  // 只同步选中的应用：勾选后调接口更快
-  const apps = appIds?.length ? all.filter((a) => appIds.includes(a.id)) : all;
-  log(`apps: ${apps.length}${appIds?.length ? `（选择了 ${appIds.length} 个中的 ${apps.length} 个）` : ''}`);
+  // appIds 为数组时表示明确的勾选范围（可为空=一个都不同步）；为 null 表示全部
+  const filtered = Array.isArray(appIds);
+  const apps = filtered ? all.filter((a) => appIds.includes(a.id)) : all;
+  log(`apps: ${apps.length}${filtered ? `（勾选 ${appIds.length} 个）` : ''}`);
+  onProgress({ phase: 'list', index: 0, total: apps.length, appName: '', runs: 0 });
+
+  // 只同步选中的应用时，仍然把其余应用的元数据存入，保证侧边栏能列出全部应用供勾选
+  if (filtered) {
+    const selectedIds = new Set(apps.map((a) => a.id));
+    for (const a of all) if (!selectedIds.has(a.id)) store.saveApp({ ...a, graph: null });
+  }
 
   let runs = 0;
-  for (const app of apps) {
+  for (let i = 0; i < apps.length; i++) {
+    const app = apps[i];
+    // 进度：正在同步第几个工作流（应用）
+    onProgress({ phase: 'app', index: i + 1, total: apps.length, appName: app.name, runs });
     let graph = null;
     // 高频增量检测只需要运行日志，跳过 DSL 拉取（saveApp 的 COALESCE 会保留已有 graph）
     if (!skipGraph) {
@@ -41,11 +52,13 @@ export async function syncAll({ source, store, days = 30, maxPagesPerApp = 40, l
     }
     runs += appRuns;
     log(`${app.name}: ${appRuns} runs`);
+    onProgress({ phase: 'app', index: i + 1, total: apps.length, appName: app.name, runs, appRuns, finished: true });
   }
+  onProgress({ phase: 'done', index: apps.length, total: apps.length, appName: '', runs });
 
   const took = Date.now() - started;
-  // 清理不属于当前工作空间的应用（之前切过工作空间留下的旧数据）
-  if (!appIds?.length) {
+  // 清理不属于当前工作空间的应用（全量同步时才清理；按勾选同步时保留全部应用元数据）
+  if (!Array.isArray(appIds)) {
     const currentIds = new Set(all.map((a) => a.id));
     const dbApps = store.listApps();
     let pruned = 0;

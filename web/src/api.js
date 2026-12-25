@@ -25,7 +25,8 @@ export const api = {
 
   // ---- 数据 ----
   async bootstrap() { return get('/api/bootstrap'); },
-  async sync(days) { return post(`/api/sync?days=${days}`, {}); },
+  async sync(days, appIds) { return post(`/api/sync?days=${days}`, appIds ? { appIds } : {}); },
+  async saveSelection(appIds) { return post('/api/apps/selection', { appIds }); },
   async summary(appId, days) { return get(`/api/apps/${appId}/summary?days=${days}`); },
   async runs(appId, { page = 1, limit = 50, days = 7, status = null, q = '' } = {}) {
     const params = new URLSearchParams({ page: String(page), limit: String(limit), days: String(days) });
@@ -64,6 +65,8 @@ export const api = {
     return get(`/api/datasets/${datasetId}/documents?${params}`);
   },
 
-  // ---- 看板2 ----
+  // ---- 运营总览 ----
+  async overview(days) { return get(`/api/overview?days=${days}`); },
+  async tokens(days) { return get(`/api/tokens?days=${days}`); },
   async insights(appId, days) { return get(`/api/apps/${appId}/insights?days=${days}`); },
 };

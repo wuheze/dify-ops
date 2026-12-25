@@ -36,6 +36,7 @@ export function openStore(DB_PATH) {
     );
     CREATE INDEX IF NOT EXISTS idx_runs_app_created ON runs(app_id, created_at DESC);
     CREATE INDEX IF NOT EXISTS idx_runs_keyset ON runs(app_id, created_at DESC, id DESC);
+    CREATE INDEX IF NOT EXISTS idx_runs_created ON runs(created_at DESC);
     CREATE TABLE IF NOT EXISTS node_execs (
       run_id TEXT NOT NULL,
       app_id TEXT NOT NULL,
@@ -508,6 +509,107 @@ export function openStore(DB_PATH) {
     `).all(fromIso, toIso);
   }
 
+  /* ---------- 运营总览聚合 ---------- */
+  function overviewByApp(days) {
+    const since = new Date(Date.now() - days * 86400000).toISOString();
+    return db.prepare(`
+      SELECT r.app_id AS appId, COALESCE(a.name, r.app_id) AS appName, a.mode AS mode,
+             COUNT(*) AS runs,
+             SUM(CASE WHEN r.status = 'succeeded' THEN 0 ELSE 1 END) AS failed,
+             MAX(r.created_at) AS lastSeen
+      FROM runs r LEFT JOIN apps a ON a.id = r.app_id
+      WHERE r.created_at >= ?
+      GROUP BY r.app_id
+    `).all(since);
+  }
+
+  function overviewHourly(days) {
+    const since = new Date(Date.now() - days * 86400000).toISOString();
+    return db.prepare(`
+      SELECT CAST(strftime('%H', r.created_at, '+8 hours') AS INTEGER) AS hour,
+             COUNT(*) AS runs,
+             SUM(CASE WHEN r.status = 'succeeded' THEN 0 ELSE 1 END) AS failed
+      FROM runs r WHERE r.created_at >= ?
+      GROUP BY hour
+    `).all(since);
+  }
+
+  function nodeFailStats(days, limit = 20) {
+    const since = new Date(Date.now() - days * 86400000).toISOString();
+    return db.prepare(`
+      SELECT n.node_type AS type, COALESCE(n.title, '') AS title,
+             COUNT(*) AS exec,
+             SUM(CASE WHEN n.status IN ('failed','exception') THEN 1 ELSE 0 END) AS failed,
+             AVG(n.elapsed_time) AS avgMs
+      FROM node_execs n JOIN runs r ON r.id = n.run_id
+      WHERE r.created_at >= ?
+      GROUP BY n.node_type, n.title
+      HAVING failed > 0
+      ORDER BY failed DESC
+      LIMIT ?
+    `).all(since, limit);
+  }
+
+  function appsActivity(days) {
+    const since = new Date(Date.now() - days * 86400000).toISOString();
+    return db.prepare(`
+      SELECT a.id AS appId, a.name AS appName, a.mode AS mode,
+             (SELECT COUNT(*) FROM runs r WHERE r.app_id = a.id AND r.created_at >= ?) AS runs,
+             (SELECT MAX(created_at) FROM runs r WHERE r.app_id = a.id) AS lastSeen
+      FROM apps a
+    `).all(since);
+  }
+
+  function failedRunErrors(days, limit = 5000) {
+    const since = new Date(Date.now() - days * 86400000).toISOString();
+    return db.prepare(`
+      SELECT r.app_id AS appId, COALESCE(a.name, r.app_id) AS appName, r.error AS error
+      FROM runs r LEFT JOIN apps a ON a.id = r.app_id
+      WHERE r.created_at >= ? AND r.status != 'succeeded' AND r.error IS NOT NULL AND r.error <> ''
+      ORDER BY r.created_at DESC LIMIT ?
+    `).all(since, limit);
+  }
+
+  /* ---------- Token / 模型用量 ---------- */
+  function tokenByApp(days) {
+    const since = new Date(Date.now() - days * 86400000).toISOString();
+    return db.prepare(`
+      SELECT r.app_id AS appId, COALESCE(a.name, r.app_id) AS appName, a.mode AS mode,
+             COUNT(*) AS runs,
+             SUM(COALESCE(r.total_tokens, 0)) AS tokens,
+             SUM(COALESCE(r.total_price, 0)) AS price,
+             MAX(r.created_at) AS lastSeen
+      FROM runs r LEFT JOIN apps a ON a.id = r.app_id
+      WHERE r.created_at >= ?
+      GROUP BY r.app_id
+      ORDER BY tokens DESC
+    `).all(since);
+  }
+
+  function tokenDaily(days) {
+    const since = new Date(Date.now() - days * 86400000).toISOString();
+    return db.prepare(`
+      SELECT substr(r.created_at, 1, 10) AS date,
+             SUM(COALESCE(r.total_tokens, 0)) AS tokens,
+             COUNT(*) AS runs
+      FROM runs r WHERE r.created_at >= ?
+      GROUP BY date ORDER BY date
+    `).all(since);
+  }
+
+  function nodeTokensByNode(days, limit = 5000) {
+    const since = new Date(Date.now() - days * 86400000).toISOString();
+    return db.prepare(`
+      SELECT r.app_id AS appId, n.node_id AS nodeId,
+             SUM(COALESCE(n.tokens, 0)) AS tokens, COUNT(*) AS exec
+      FROM node_execs n JOIN runs r ON r.id = n.run_id
+      WHERE r.created_at >= ? AND n.tokens > 0
+      GROUP BY r.app_id, n.node_id
+      ORDER BY tokens DESC
+      LIMIT ?
+    `).all(since, limit);
+  }
+
   return {
     db,
     saveApp, pruneApp, saveRuns, saveRunIo, saveNodeExecs,
@@ -518,6 +620,8 @@ export function openStore(DB_PATH) {
     failedRunCount, failedRunsWithoutNodes, errorRuns, errorDaily, errorByApp, errorStates, setErrorState,
     upsertRiskEvent, markRiskAlerted, setRiskState, listRiskEvents, riskKpi,
     riskFailures, riskRunStats,
+    overviewByApp, overviewHourly, nodeFailStats, appsActivity, failedRunErrors,
+    tokenByApp, tokenDaily, nodeTokensByNode,
     close: () => { try { db.close(); } catch { /* ignore */ } },
   };
 }

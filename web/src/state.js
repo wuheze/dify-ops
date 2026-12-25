@@ -1,6 +1,19 @@
 /** 全局 reactive 状态（替代原 app.js 里的 state 对象） */
 import { reactive } from 'vue';
 
+const THEME_KEY = 'dify-ops:theme';
+function readTheme() {
+  try { return localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark'; } catch { return 'dark'; }
+}
+
+/** 应用主题到 <html data-theme>，并持久化 */
+export function applyTheme(t) {
+  const theme = t === 'light' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = theme;
+  try { localStorage.setItem(THEME_KEY, theme); } catch { /* ignore */ }
+  return theme;
+}
+
 export const state = reactive({
   // 登录 / 用户
   user: null,
@@ -8,6 +21,7 @@ export const state = reactive({
   workspaces: [],
   activeWorkspaceId: '',
   wsLoading: false,
+  switching: false,
 
   // 应用
   apps: [],
@@ -19,8 +33,9 @@ export const state = reactive({
   watched: [],
 
   // 全局
-  view: 1,
+  view: 0,
   days: 7,
+  theme: readTheme(),
 
   // 看板1
   summary: null,
@@ -32,6 +47,7 @@ export const state = reactive({
   pageSize: 50,
   lastSync: null,
   syncing: false,
+  syncProgress: null,
 
   // 弹窗
   runModal: null,   // { appId, runId, run, nodes, chatTrace, runs }

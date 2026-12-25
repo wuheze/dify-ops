@@ -20,8 +20,8 @@ import { makeSource, verifyDifyLogin } from './source.mjs';
 import { syncAll } from './sync.mjs';
 import { openStore } from './store.mjs';
 import { createPlatform, verifyPassword, publicUser, publicTenant } from './platform.mjs';
-import { buildInsights, sampleMissing, SAMPLE_BATCH } from './insights.mjs';
-import { buildErrorGroups } from './errors.mjs';
+import { buildInsights, sampleMissing, SAMPLE_BATCH, parseDsl } from './insights.mjs';
+import { buildErrorGroups, classifyErrorDetail } from './errors.mjs';
 import { startScheduler, scheduleInfo, prevFire } from './scheduler.mjs';
 import { makeAlerts } from './alerts.mjs';
 
@@ -47,6 +47,25 @@ const platform = createPlatform(PLATFORM_DB);
 
 /* ---------- 用户 + 工作空间运行时（按需打开，账号变更时重建） ---------- */
 const runtimes = new Map();
+// 看板2 结果缓存（key 含 last_sync，数据变化后自动失效）
+const insightsCache = new Map();
+// 正在后台补样本的 key，避免重复并发拉取
+const insightsEnriching = new Set();
+// 运营总览缓存
+const overviewCache = new Map();
+// Token/模型用量缓存
+const tokenCache = new Map();
+// 同一数据库的预警检测/发送串行化，避免并发重复推送
+const alertChains = new Map();
+function withAlertLock(rt, fn) {
+  const key = rt.dbPath || rt.wsId || 'default';
+  const prev = alertChains.get(key) || Promise.resolve();
+  const run = prev.then(fn, fn);
+  const tail = run.catch(() => {});
+  alertChains.set(key, tail);
+  tail.finally(() => { if (alertChains.get(key) === tail) alertChains.delete(key); });
+  return run;
+}
 /** 历史单机数据所属工作空间（沿用旧库 data/dify-ops.db，避免百万级历史数据迁移） */
 const LEGACY_WORKSPACE_ID = process.env.DIFY_WORKSPACE_ID || '3c4aba69-6c25-447d-b72d-4a9a5b2d26ac';
 const runtimeKey = (userId, wsId) => `${userId}::${wsId || ''}`;
@@ -81,13 +100,14 @@ function makeRuntime(user, wsId = '') {
   });
   const alerts = makeAlerts({
     store,
-    webhookUrl: user?.alertWebhookUrl || process.env.ALERT_WEBHOOK_URL || '',
-    webhookType: user?.alertWebhookType || process.env.ALERT_WEBHOOK_TYPE || '',
-    webhookSecret: user?.alertWebhookSecret || process.env.ALERT_WEBHOOK_SECRET || '',
+    // 每个账号只用自己的告警通道，绝不回落到全局默认（否则会串到别人的 webhook）
+    webhookUrl: user?.alertWebhookUrl || '',
+    webhookType: user?.alertWebhookType || '',
+    webhookSecret: user?.alertWebhookSecret || '',
   });
   return {
     user, wsId, dbPath, store, source, alerts,
-    syncing: false, alerting: false, riskTimer: null, riskRunning: false,
+    syncing: false, alerting: false, riskTimer: null, riskRunning: false, riskGen: 0, progress: null,
   };
 }
 
@@ -100,6 +120,17 @@ function getRuntime(userOrId, wsId = '') {
   const rt = makeRuntime(user, wsId);
   runtimes.set(key, rt);
   return rt;
+}
+
+/** 某账号在某工作空间勾选的应用（按账号存于工作空间库 meta）；
+ *  返回 null 表示没有保存过（=全部），返回数组（可为空）表示明确的勾选范围 */
+function watchedAppsOf(rt) {
+  try {
+    const raw = rt.store.getMeta(`watched_apps:${rt.user?.id || ''}`);
+    if (raw == null || raw === '') return null;
+    const arr = JSON.parse(raw);
+    return Array.isArray(arr) ? arr : null;
+  } catch { return null; }
 }
 
 /** 释放某用户的全部运行时（含所有工作空间） */
@@ -120,9 +151,10 @@ function refreshUserRuntimes(user) {
     rt.user = user;
     rt.alerts = makeAlerts({
       store: rt.store,
-      webhookUrl: user?.alertWebhookUrl || process.env.ALERT_WEBHOOK_URL || '',
-      webhookType: user?.alertWebhookType || process.env.ALERT_WEBHOOK_TYPE || '',
-      webhookSecret: user?.alertWebhookSecret || process.env.ALERT_WEBHOOK_SECRET || '',
+      // 只跟随该账号自己的配置，不回落到全局默认
+      webhookUrl: user?.alertWebhookUrl || '',
+      webhookType: user?.alertWebhookType || '',
+      webhookSecret: user?.alertWebhookSecret || '',
     });
   }
 }
@@ -138,13 +170,15 @@ const hydrateNode = (n) => ({ ...n, inputs: parseJson(n.inputs), outputs: parseJ
 /**
  * 批量补充一批运行的输入/输出：逐条拉远端 node-executions 的 start/end 节点，写回 runs 表。
  */
-async function enrichRuns(rt, appId, ids) {
+async function enrichRuns(rt, appId, ids, { deadline = 0, timeout = 10_000, attempts = 2 } = {}) {
   const { store, source } = rt;
   const concurrency = 25;
   let next = 0;
   const results = [];
   const worker = async () => {
     while (next < ids.length) {
+      // 超过时间预算就不再发起新的远端请求，避免看板长时间卡住
+      if (deadline && Date.now() > deadline) return;
       const id = ids[next++];
       try {
         const meta = store.runMeta(id);
@@ -155,7 +189,7 @@ async function enrichRuns(rt, appId, ids) {
         } else {
           const remoteId = isChat ? meta?.workflow_run_id : id;
           try {
-            nodes = remoteId ? await source.nodeExecutions(appId, remoteId, { timeout: 10_000, attempts: 2 }) : [];
+            nodes = remoteId ? await source.nodeExecutions(appId, remoteId, { timeout, attempts }) : [];
           } catch (e) {
             if (/-> 404/.test(e.message)) nodes = []; else throw e;
           }
@@ -183,22 +217,30 @@ async function enrichRuns(rt, appId, ids) {
 async function runSync(rt, { trigger, days, appIds = null, maxPagesPerApp = 40 }) {
   if (rt.syncing) return { skipped: true };
   rt.syncing = true;
+  rt.progress = { phase: 'list', index: 0, total: 0, appName: '拉取应用列表…', runs: 0, startedAt: Date.now() };
   const { store, source, alerts, user } = rt;
   const logId = store.syncLogStart(trigger);
   const before = store.failedRunCount();
   const who = user?.displayName || user?.username || 'user';
   const log = (m) => console.log(`[sync:${trigger}][${who}]`, m);
+  const onProgress = (p) => { rt.progress = { ...p, startedAt: rt.progress?.startedAt || Date.now() }; };
   try {
     const work = (async () => {
-      const r = await syncAll({ source, store, days, appIds, maxPagesPerApp, log });
+      const r = await syncAll({ source, store, days, appIds, maxPagesPerApp, log, onProgress });
       const pending = store.failedRunsWithoutNodes(days).filter((x) => !appIds || appIds.includes(x.app_id)).slice(0, ENRICH_MAX);
       const byApp = new Map();
       for (const x of pending) byApp.set(x.app_id, [...(byApp.get(x.app_id) || []), x.id]);
-      for (const [appId, ids] of byApp) await enrichRuns(rt, appId, ids);
+      let ei = 0;
+      const eArr = [...byApp];
+      for (const [appId, ids] of eArr) {
+        ei++;
+        rt.progress = { phase: 'enrich', index: ei, total: eArr.length, appName: `补充失败节点输入输出`, runs: r.runs, startedAt: rt.progress?.startedAt || Date.now() };
+        await enrichRuns(rt, appId, ids);
+      }
       const newFailed = Math.max(0, store.failedRunCount() - before);
       store.syncLogEnd(logId, { status: 'ok', apps: r.apps, runs: r.runs, newFailed });
       log(`done: ${r.runs} runs, 新增失败 ${newFailed}，定位失败节点 ${pending.length} 条`);
-      await alertFromStore(rt).catch((e) => console.error('[risk] after sync failed:', e.message));
+      await alertFromStore(rt, appIds).catch((e) => console.error('[risk] after sync failed:', e.message));
       rearmRiskMonitor(rt);
       return { ...r, newFailed };
     })();
@@ -210,43 +252,48 @@ async function runSync(rt, { trigger, days, appIds = null, maxPagesPerApp = 40 }
     throw e;
   } finally {
     rt.syncing = false;
+    rt.progress = null;
   }
 }
 
-async function alertFromStore(rt) {
-  if (rt.alerting) return { skipped: true };
-  rt.alerting = true;
-  try {
-    const { alerts, store } = rt;
-    const r = alerts.detectAndStoreRisks();
-    const sent = r.alerting.length ? await alerts.sendRiskAlerts(r.alerting) : { ok: true, skipped: true };
-    if (sent.ok) for (const e of r.alerting) store.markRiskAlerted(e.id);
-    store.setMeta('last_risk_check', new Date().toISOString());
-    if (r.candidates.length || (!sent.ok && !sent.skipped)) {
-      console.log(`[risk][${rt.user?.displayName || rt.user?.username || 'user'}] 候选 ${r.candidates.length}，告警 ${r.alerting.length}${sent.error ? `，发送失败：${sent.error}` : ''}`);
+async function alertFromStore(rt, appIds = null) {
+  // 同一 workspace 数据库串行执行，防止多个运行时/定时任务并发重复推送
+  return withAlertLock(rt, async () => {
+    if (rt.alerting) return { skipped: true };
+    rt.alerting = true;
+    try {
+      const { alerts, store } = rt;
+      const r = alerts.detectAndStoreRisks({ appIds });
+      const sent = r.alerting.length ? await alerts.sendRiskAlerts(r.alerting) : { ok: true, skipped: true };
+      if (sent.ok) for (const e of r.alerting) store.markRiskAlerted(e.id);
+      store.setMeta('last_risk_check', new Date().toISOString());
+      if (r.candidates.length || (!sent.ok && !sent.skipped)) {
+        console.log(`[risk][${rt.user?.displayName || rt.user?.username || 'user'}] 候选 ${r.candidates.length}，告警 ${r.alerting.length}${sent.error ? `，发送失败：${sent.error}` : ''}`);
+      }
+      return { ...r, alert: sent };
+    } finally {
+      rt.alerting = false;
     }
-    return { ...r, alert: sent };
-  } finally {
-    rt.alerting = false;
-  }
+  });
 }
 
 async function runRiskCheck(rt) {
   if (rt.syncing || rt.riskRunning) return { skipped: true };
   rt.riskRunning = true;
   const log = (m) => console.log(`[risk-sync][${rt.user?.displayName || rt.user?.username || 'user'}]`, m);
+  const appIds = watchedAppsOf(rt);
   try {
     try {
-      const r = await syncAll({ source: rt.source, store: rt.store, days: RISK_SYNC_DAYS, maxPagesPerApp: RISK_MAX_PAGES, skipGraph: true, touchMeta: false, log });
+      const r = await syncAll({ source: rt.source, store: rt.store, days: RISK_SYNC_DAYS, maxPagesPerApp: RISK_MAX_PAGES, skipGraph: true, touchMeta: false, log, appIds });
       log(`${r.runs} runs`);
     } catch (e) {
       log(`同步失败，仅用本地数据检测：${e.message}`);
     }
-    const pending = rt.store.failedRunsWithoutNodes(RISK_SYNC_DAYS).slice(0, RISK_ENRICH_MAX);
+    const pending = rt.store.failedRunsWithoutNodes(RISK_SYNC_DAYS).filter((x) => !appIds || appIds.includes(x.app_id)).slice(0, RISK_ENRICH_MAX);
     const byApp = new Map();
     for (const x of pending) byApp.set(x.app_id, [...(byApp.get(x.app_id) || []), x.id]);
     for (const [appId, ids] of byApp) await enrichRuns(rt, appId, ids);
-    return await alertFromStore(rt);
+    return await alertFromStore(rt, appIds);
   } finally {
     rt.riskRunning = false;
   }
@@ -261,7 +308,9 @@ function rearmRiskMonitor(rt) {
   if (rt.riskTimer) { clearTimeout(rt.riskTimer); rt.riskTimer = null; }
   const min = riskIntervalOf(rt);
   if (!min) return;
+  const gen = (rt.riskGen = (rt.riskGen || 0) + 1);
   const arm = () => {
+    if (rt.riskGen !== gen) return; // 已被重新排期，停止旧定时链，避免多个链并存导致重复检测
     rt.riskTimer = setTimeout(async () => {
       try { await runRiskCheck(rt); } catch (e) { console.error(`[risk][${rt.user?.displayName || rt.user?.username || 'user'}] check failed:`, e.message); }
       arm();
@@ -403,6 +452,11 @@ async function api(req, res, url) {
   const p = url.pathname;
 
   /* ---- 公开：登录 ---- */
+  // 登录页预填的默认 Dify 地址
+  if (p === '/api/login-config' && req.method === 'GET') {
+    return json(res, 200, { difyBaseUrl: process.env.DIFY_BASE_URL || 'http://127.0.0.1:4191' });
+  }
+
   if (p === '/api/login' && req.method === 'POST') {
     const ip = clientIp(req);
     if (loginBlocked(ip)) return json(res, 429, { error: '登录失败次数过多，请 5 分钟后再试' });
@@ -410,27 +464,35 @@ async function api(req, res, url) {
     if (!body) return json(res, 400, { error: 'bad json' });
     const username = String(body.username || '').trim().toLowerCase();
     const password = String(body.password || '');
+    const providedBase = String(body.difyBaseUrl || '').trim().replace(/\/+$/, '');
+    if (providedBase && !/^https?:\/\//i.test(providedBase)) {
+      return json(res, 400, { error: 'Dify 地址需以 http:// 或 https:// 开头' });
+    }
     let user = platform.getUserByUsername(username);
     let authed = Boolean(user && verifyPassword(password, user.passwordHash));
     const envBase = process.env.DIFY_BASE_URL || 'http://127.0.0.1:4191';
 
     // 也支持直接用 Dify 账号（邮箱 + 密码）登录：向 Dify 登录接口校验
     if (!authed && username.includes('@')) {
-      const ok = await verifyDifyLogin({ baseUrl: (user && user.difyBaseUrl) || envBase, email: username, password });
+      const loginBase = providedBase || (user && user.difyBaseUrl) || envBase;
+      const ok = await verifyDifyLogin({ baseUrl: loginBase, email: username, password });
       if (ok) {
         if (!user) {
           try {
             user = platform.createUser({
               username, password: randomBytes(18).toString('hex'), displayName: username.split('@')[0],
-              role: 'user', difyBaseUrl: envBase, difyEmail: username, difyPassword: password,
+              role: 'user', difyBaseUrl: loginBase, difyEmail: username, difyPassword: password,
             });
           } catch { user = platform.getUserByUsername(username); }
         }
         if (user && !user.enabled) return json(res, 403, { error: '账号已被禁用，请联系管理员' });
-        if (user && (!user.difyEmail || !user.difyPassword)) {
-          user = platform.updateUser(user.id, {
-            difyBaseUrl: user.difyBaseUrl || envBase, difyEmail: username, difyPassword: password,
-          });
+        if (user) {
+          const patch = {};
+          if (providedBase && user.difyBaseUrl !== loginBase) patch.difyBaseUrl = loginBase;
+          if (!user.difyEmail || !user.difyPassword || (providedBase && user.difyBaseUrl !== loginBase)) {
+            patch.difyEmail = username; patch.difyPassword = password;
+          }
+          if (Object.keys(patch).length) user = platform.updateUser(user.id, patch);
         }
         authed = Boolean(user);
       }
@@ -560,11 +622,21 @@ async function api(req, res, url) {
       lastSyncRuns: Number(store.getMeta('last_sync_runs') || 0),
       riskCheck: store.getMeta('last_risk_check'),
       syncing: rt.syncing === true,
+      syncProgress: rt.progress || null,
       schedule: scheduleInfo(),
       user: publicUser(user),
       workspaceId: rt.wsId || '',
+      watched: watchedAppsOf(rt),
       isAdmin,
     });
+  }
+
+  // 当前账号在本工作空间勾选的应用（用于同步/预警范围）
+  if (p === '/api/apps/selection' && req.method === 'POST') {
+    const body = await readJson(req);
+    const ids = Array.isArray(body?.appIds) ? [...new Set(body.appIds.map(String))].slice(0, 2000) : [];
+    store.setMeta(`watched_apps:${user.id}`, JSON.stringify(ids));
+    return json(res, 200, { ok: true, appIds: ids });
   }
 
   // 当前登录用户的 Dify 账号可见的工作空间列表（实时调用 Dify 接口）
@@ -646,13 +718,172 @@ async function api(req, res, url) {
   if (p === '/api/sync' && req.method === 'POST') {
     const days = Number(url.searchParams.get('days') || 30);
     let appIds = null;
+    let provided = false;
     try {
       const body = JSON.parse(await readBody(req));
-      if (Array.isArray(body?.appIds) && body.appIds.length) appIds = body.appIds.slice(0, 200);
-    } catch { /* 无 body → 全量同步 */ }
+      if (Array.isArray(body?.appIds)) { appIds = body.appIds.slice(0, 2000); provided = true; }
+    } catch { /* 无 body → 按服务端保存的勾选 */ }
+    // 未显式传 appIds 时，按该账号在本工作空间勾选的应用同步（空数组=不同步任何应用）
+    if (!provided) appIds = watchedAppsOf(rt);
     if (rt.syncing) return json(res, 409, { error: '同步已在运行中' });
     runSync(rt, { trigger: 'manual', days, appIds }).catch((e) => console.error('[sync] failed:', e));
     return json(res, 200, { started: true, days, appIds });
+  }
+
+  // 运营总览：影响面 Top / 峰值时段 / 组件不稳定 / 不活跃应用 / 异常类型
+  if (p === '/api/overview') {
+    const days = Math.min(Math.max(Number(url.searchParams.get('days') || 7), 1), 90);
+    const key = `ov|${rt.wsId}|${days}|${store.getMeta('last_sync') || ''}`;
+    const cached = overviewCache.get(key);
+    if (cached && Date.now() - cached.at < 120_000) return json(res, 200, cached.payload);
+    try {
+      const byApp = store.overviewByApp(days);
+      const appsAct = store.appsActivity(days);
+      const hourlyRaw = store.overviewHourly(days);
+      const nodes = store.nodeFailStats(days, 12);
+      const errs = store.failedRunErrors(days, 5000);
+
+      const r0 = (x) => Math.round(x * 1000) / 1000;
+      let totalRuns = 0; let totalFailed = 0;
+      const topImpact = byApp.map((a) => {
+        const runs = a.runs; const failed = a.failed || 0;
+        const failRate = runs ? failed / runs : 0;
+        totalRuns += runs; totalFailed += failed;
+        return { appId: a.appId, appName: a.appName, mode: a.mode, runs, failed, failRate: r0(failRate), lastSeen: a.lastSeen };
+      }).map((a) => ({ ...a, impact: Math.round(a.failed * (0.5 + a.failRate)) }))
+        .sort((x, y) => y.impact - x.impact)
+        .slice(0, 10)
+        .map((a) => ({ ...a, advice: a.failRate >= 0.3 ? '失败率偏高，优先排查' : a.failed >= 100 ? '失败量较大，安排治理' : '持续观察' }));
+
+      // 峰值时段（补齐 0-23）
+      const byHour = Array.from({ length: 24 }, (_, h) => ({ hour: h, runs: 0, failed: 0 }));
+      for (const r of hourlyRaw) {
+        if (r.hour == null) continue;
+        byHour[r.hour] = { hour: r.hour, runs: r.runs, failed: r.failed || 0 };
+      }
+      const hourly = byHour.map((h) => ({ ...h, failRate: h.runs ? r0(h.failed / h.runs) : 0 }));
+
+      // 组件不稳定排行 + 建议
+      const typeAdvice = (t) => {
+        if (/code/.test(t)) return '代码节点异常：检查入参/空值处理';
+        if (/document-extractor|tool|extractor/.test(t)) return '抽取/工具节点不稳：检查依赖与超时、加重试';
+        if (/llm/.test(t)) return '模型节点：降并发 / 换模型 / 加超时';
+        if (/knowledge-retrieval/.test(t)) return '检索节点：优化知识库与召回';
+        if (/http-request|http/.test(t)) return '外部接口：检查对方可用性与超时';
+        return '定位该节点失败原因';
+      };
+      const unstable = nodes.map((n) => {
+        const exec = n.exec; const failed = n.failed || 0;
+        return { type: n.type, title: n.title || n.type, exec, failed, failRate: r0(exec ? failed / exec : 0), avgMs: Math.round(n.avgMs || 0), advice: typeAdvice(n.type) };
+      });
+
+      // 不活跃应用（近 N 天调用为 0，按最后活跃时间倒序展示最近活跃的）
+      const inactive = appsAct.filter((a) => !a.runs).map((a) => ({ appId: a.appId, appName: a.appName, mode: a.mode, lastSeen: a.lastSeen }))
+        .sort((x, y) => String(y.lastSeen || '').localeCompare(String(x.lastSeen || '')))
+        .slice(0, 30);
+
+      // 异常类型分布（细分） + 每类高发应用
+      const catCount = new Map();
+      for (const e of errs) {
+        const c = classifyErrorDetail(e.error || '');
+        let x = catCount.get(c.key);
+        if (!x) { x = { key: c.key, label: c.label, advice: c.advice, count: 0, apps: new Map() }; catCount.set(c.key, x); }
+        x.count++;
+        x.apps.set(e.appName, (x.apps.get(e.appName) || 0) + 1);
+      }
+      const errTotal = [...catCount.values()].reduce((a, b) => a + b.count, 0);
+      const errorTypes = [...catCount.values()].sort((a, b) => b.count - a.count).map((x) => ({
+        category: x.key, label: x.label, count: x.count, share: r0(errTotal ? x.count / errTotal : 0), advice: x.advice,
+        topApps: [...x.apps.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([appName, count]) => ({ appName, count })),
+      }));
+
+      const payload = {
+        days,
+        kpi: {
+          runs: totalRuns, failed: totalFailed, failRate: r0(totalRuns ? totalFailed / totalRuns : 0),
+          apps: appsAct.length, activeApps: byApp.length, inactiveApps: appsAct.filter((a) => !a.runs).length,
+        },
+        topImpact, hourly, unstable, inactive, errorTypes,
+      };
+      if (overviewCache.size > 40) overviewCache.clear();
+      overviewCache.set(key, { at: Date.now(), payload });
+      return json(res, 200, payload);
+    } catch (e) {
+      return json(res, 500, { error: e.message });
+    }
+  }
+
+  // Token / 模型用量：按工作流 / 按模型统计
+  if (p === '/api/tokens') {
+    const days = Math.min(Math.max(Number(url.searchParams.get('days') || 7), 1), 90);
+    const key = `tk|${rt.wsId}|${days}|${store.getMeta('last_sync') || ''}`;
+    const cached = tokenCache.get(key);
+    if (cached && Date.now() - cached.at < 120_000) return json(res, 200, cached.payload);
+    try {
+      const byApp = store.tokenByApp(days);
+      const daily = store.tokenDaily(days);
+      const nodeTokens = store.nodeTokensByNode(days);
+
+      // appId -> { nodeId -> tokens }
+      const byAppNodes = new Map();
+      for (const n of nodeTokens) {
+        if (!byAppNodes.has(n.appId)) byAppNodes.set(n.appId, new Map());
+        byAppNodes.get(n.appId).set(n.nodeId, (byAppNodes.get(n.appId).get(n.nodeId) || 0) + n.tokens);
+      }
+
+      // 每个应用：解析 DSL，把节点 token 归到模型
+      const modelTotals = new Map(); // model -> { tokens, apps:Set }
+      const appModel = new Map();    // appId -> [{model, tokens}]
+      for (const [appId, nodeMap] of byAppNodes) {
+        let dsl = null;
+        try { dsl = parseDsl(store.appGraph(appId)); } catch { dsl = null; }
+        const nodeModel = new Map();
+        for (const nd of dsl?.nodes || []) nodeModel.set(nd.id, nd.cfg?.model || null);
+        const perModel = new Map();
+        for (const [nodeId, tk] of nodeMap) {
+          const model = nodeModel.get(nodeId) || '未知模型';
+          perModel.set(model, (perModel.get(model) || 0) + tk);
+        }
+        const list = [...perModel.entries()].map(([model, tokens]) => ({ model, tokens })).sort((a, b) => b.tokens - a.tokens);
+        appModel.set(appId, list);
+        for (const { model, tokens } of list) {
+          if (!modelTotals.has(model)) modelTotals.set(model, { tokens: 0, apps: new Set() });
+          const m = modelTotals.get(model);
+          m.tokens += tokens; m.apps.add(appId);
+        }
+      }
+
+      let totalTokens = 0; let totalRuns = 0; let totalPrice = 0;
+      const apps = byApp.map((a) => {
+        const tokens = a.tokens || 0; const runs = a.runs || 0; const price = a.price || 0;
+        totalTokens += tokens; totalRuns += runs; totalPrice += price;
+        const models = appModel.get(a.appId) || [];
+        return {
+          appId: a.appId, appName: a.appName, mode: a.mode,
+          runs, tokens, avgTokens: runs ? Math.round(tokens / runs) : 0, price: Math.round(price * 10000) / 10000,
+          topModel: models[0]?.model || '', models,
+        };
+      });
+
+      const modelSum = [...modelTotals.values()].reduce((s, m) => s + m.tokens, 0);
+      const byModel = [...modelTotals.entries()].map(([model, v]) => ({
+        model, tokens: v.tokens, share: modelSum ? v.tokens / modelSum : 0, apps: v.apps.size,
+      })).sort((a, b) => b.tokens - a.tokens);
+
+      const payload = {
+        days,
+        kpi: { tokens: totalTokens, runs: totalRuns, price: Math.round(totalPrice * 10000) / 10000, apps: apps.length, models: modelTotals.size },
+        byApp: apps,
+        byModel,
+        daily,
+        modelSampleBased: true,
+      };
+      if (tokenCache.size > 40) tokenCache.clear();
+      tokenCache.set(key, { at: Date.now(), payload });
+      return json(res, 200, payload);
+    } catch (e) {
+      return json(res, 500, { error: e.message });
+    }
   }
 
   if (p === '/api/errors') {
@@ -726,6 +957,7 @@ async function api(req, res, url) {
     }
     if (body.minLevel !== undefined) patch.minLevel = String(body.minLevel);
     if (body.cardTitle !== undefined) patch.cardTitle = String(body.cardTitle);
+    if (body.cardLayout !== undefined) patch.cardLayout = String(body.cardLayout);
     if (body.cardColumns && typeof body.cardColumns === 'object') {
       patch.cardColumns = {
         total: body.cardColumns.total !== false,
@@ -924,14 +1156,42 @@ async function api(req, res, url) {
     const appId = m[1];
     const app = store.listApps().find((a) => a.id === appId);
     if (!app) return json(res, 404, { error: 'app not found' });
-    const { missing } = sampleMissing(store.insightRuns(appId, days));
-    const batch = missing.slice(0, SAMPLE_BATCH);
-    const results = batch.length ? await enrichRuns(rt, appId, batch) : [];
-    const rows = store.insightRuns(appId, days);
+
+    // 结果缓存：同一工作空间/应用/天数且数据未同步变化时直接返回，避免重复聚类与拉取
+    const cacheKey = `${rt.wsId}|${appId}|${days}|${store.getMeta('last_sync') || ''}`;
+    const cached = insightsCache.get(cacheKey);
+    if (cached && Date.now() - cached.at < 120_000) return json(res, 200, cached.payload);
+
+    const beforeRows = store.insightRuns(appId, days);
+    const { missing } = sampleMissing(beforeRows);
+    // 如果已有可用的输入/节点数据，就先返回（不阻塞），样本在后台逐步补
+    const hasData = beforeRows.some((r) => r.inputs != null || r.has_nodes);
+    let rows = beforeRows;
+    if (missing.length) {
+      const batch = missing.slice(0, SAMPLE_BATCH);
+      if (hasData) {
+        if (!insightsEnriching.has(cacheKey)) {
+          insightsEnriching.add(cacheKey);
+          enrichRuns(rt, appId, batch, { deadline: Date.now() + 8000, timeout: 6000, attempts: 1 })
+            .catch(() => {})
+            .finally(() => insightsEnriching.delete(cacheKey));
+        }
+      } else {
+        // 冷数据（还没任何样本）：限时补一小批，保证词云有内容
+        await enrichRuns(rt, appId, batch, { deadline: Date.now() + 4000, timeout: 5000, attempts: 1 });
+        rows = store.insightRuns(appId, days);
+      }
+    }
     const after = sampleMissing(rows);
-    const failed = results.filter((r) => !r.ok).length;
+    const failed = 0;
     const data = buildInsights({ rows, nodeRows: store.insightNodes(appId, days), graph: store.appGraph(appId), days, mode: app.mode });
-    return json(res, 200, { appId, ...data, sample: { want: after.want, pending: failed ? 0 : after.missing.length, fetched: results.length - failed, failed } });
+    const payload = { appId, ...data, sample: { want: after.want, pending: after.missing.length, fetched: 0, failed } };
+    // 有数据就缓存（含部分样本），后续 2 分钟内直接命中；后台补样本会在下次重算时体现
+    if (rows.some((r) => r.inputs != null || r.has_nodes)) {
+      if (insightsCache.size > 60) insightsCache.clear();
+      insightsCache.set(cacheKey, { at: Date.now(), payload });
+    }
+    return json(res, 200, payload);
   }
 
   m = p.match(/^\/api\/runs\/([^/]+)\/nodes$/);
@@ -1067,7 +1327,7 @@ async function boot() {
         const rt = getRuntime(u, wsId);
         console.log(`[workspace] ${u.displayName || u.username} -> ws=${wsId} db=${rt.dbPath}`);
         if (rt.store.counts().apps === 0 && !rt.syncing) {
-          runSync(rt, { trigger: 'boot', days: 30 }).catch((e) => console.error(`[sync][${u.username}] boot sync failed:`, e.message));
+          runSync(rt, { trigger: 'boot', days: 30, appIds: watchedAppsOf(rt) }).catch((e) => console.error(`[sync][${u.username}] boot sync failed:`, e.message));
         }
         startRiskMonitor(rt);
       } catch (e) {
@@ -1091,7 +1351,7 @@ async function boot() {
       for (const wsId of wsIds) {
         const rt = getRuntime(u, wsId);
         if (riskIntervalOf(rt) > 0 && !rt.riskTimer) rearmRiskMonitor(rt);
-        try { await runSync(rt, { trigger: 'schedule', days: SYNC_DAYS, maxPagesPerApp: 200 }); }
+        try { await runSync(rt, { trigger: 'schedule', days: SYNC_DAYS, maxPagesPerApp: 200, appIds: watchedAppsOf(rt) }); }
         catch (e) { console.error(`[schedule][${u.username}/${wsId}] 同步失败:`, e.message); }
       }
     }

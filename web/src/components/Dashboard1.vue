@@ -25,7 +25,7 @@ const daily = computed(() => state.summary?.daily || []);
 function renderChart() {
   if (!chartDiv.value || !daily.value.length) return;
   if (!echartsInstance) {
-    echartsInstance = echarts.init(chartDiv.value, 'dark');
+    echartsInstance = echarts.init(chartDiv.value, state.theme === 'light' ? undefined : 'dark');
   }
   const data = daily.value;
   echartsInstance.setOption({
@@ -105,6 +105,11 @@ function renderChart() {
 }
 
 watch(daily, () => requestAnimationFrame(renderChart));
+watch(() => state.theme, () => {
+  echartsInstance?.dispose();
+  echartsInstance = null;
+  renderChart();
+});
 onMounted(() => {
   renderChart();
   const ro = new ResizeObserver(() => echartsInstance?.resize());

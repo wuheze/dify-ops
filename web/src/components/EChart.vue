@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted, watch } from 'vue';
 import * as echarts from 'echarts';
+import { state } from '../state.js';
 
 const props = defineProps({ option: Object, height: { type: String, default: '220px' } });
 const el = ref(null);
@@ -8,6 +9,8 @@ let chart = null;
 let ro = null;
 
 const emit = defineEmits(['chart-click']);
+
+const chartTheme = () => (state.theme === 'light' ? undefined : 'dark');
 
 function bindClick(c) {
   if (!c) return;
@@ -22,10 +25,16 @@ function ensure() {
     chart = null;
   }
   if (!chart) {
-    chart = echarts.init(el.value, 'dark');
+    chart = echarts.init(el.value, chartTheme());
     bindClick(chart);
   }
   return chart;
+}
+
+function reinit() {
+  if (chart) { chart.dispose(); chart = null; }
+  ensure();
+  if (props.option && chart) chart.setOption(props.option, { notMerge: true });
 }
 
 onMounted(() => {
@@ -49,6 +58,8 @@ watch(() => props.option, (v) => {
     c.resize();
   }
 }, { deep: true });
+
+watch(() => state.theme, () => reinit());
 
 defineExpose({ resize: () => chart?.resize() });
 </script>

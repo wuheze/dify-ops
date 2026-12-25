@@ -108,6 +108,34 @@ export function makeSource(overrides = {}) {
   const lockKey = `${BASE}|${EMAIL}|${STATIC_TOKEN}`;
   let token = STATIC_TOKEN || null;
   let tokenExpiry = 0;
+  // 部分 Dify 部署用 access_token 会话 Cookie + CSRF 校验（而非纯 Bearer）
+  let cookieName = '';
+  let csrfToken = '';
+
+  /** 统一鉴权头：有 CSRF Cookie 的部署需要带 Cookie + X-CSRF-Token；否则走 Bearer */
+  function authHeaders(t, extra = {}) {
+    const h = { Authorization: `Bearer ${t}`, Accept: 'application/json', ...extra };
+    if (csrfToken && cookieName && t) {
+      h.Cookie = `${cookieName}=${t}; csrf_token=${csrfToken}`;
+      h['X-CSRF-Token'] = csrfToken;
+    }
+    return h;
+  }
+
+  function parseCookies(res) {
+    const list = typeof res.headers.getSetCookie === 'function'
+      ? res.headers.getSetCookie()
+      : (res.headers.get('set-cookie') ? [res.headers.get('set-cookie')] : []);
+    const jar = {};
+    for (const c of list) {
+      const first = String(c).split(';')[0];
+      const i = first.indexOf('=');
+      if (i > 0) jar[first.slice(0, i).trim()] = first.slice(i + 1).trim();
+    }
+    if (jar['__Host-access_token']) { token = jar['__Host-access_token']; cookieName = '__Host-access_token'; }
+    else if (jar.access_token) { token = jar.access_token; cookieName = 'access_token'; }
+    csrfToken = jar.csrf_token || '';
+  }
 
   async function login() {
     if (token && Date.now() < tokenExpiry) return token;
@@ -126,9 +154,7 @@ export function makeSource(overrides = {}) {
     });
     if (!res.ok) throw new Error(`login failed: HTTP ${res.status}`);
     // Newer Dify returns the token in a Set-Cookie header, older/mock in JSON body.
-    const cookie = res.headers.get('set-cookie') || '';
-    const m = cookie.match(/__Host-access_token=([^;]+)/);
-    if (m) token = m[1];
+    parseCookies(res);
     if (!token) {
       const json = await res.json();
       const data = json.data || json;
@@ -145,7 +171,7 @@ export function makeSource(overrides = {}) {
     if (st && st.token === t && st.workspace === workspaceId) return null;
     const res = await fetchRetry(`${BASE}/console/api/workspaces/switch`, {
       method: 'POST',
-      headers: { Authorization: `Bearer ${t}`, Accept: 'application/json', 'Content-Type': 'application/json' },
+      headers: authHeaders(t, { 'Content-Type': 'application/json' }),
       body: JSON.stringify({ tenant_id: workspaceId }),
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
@@ -159,13 +185,13 @@ export function makeSource(overrides = {}) {
     const doGet = async () => {
       const t = await login();
       if (!skipSwitch) await switchTo(t, desiredWorkspace);
-      const res = await fetchRetry(`${BASE}${path}`, { headers: { Authorization: `Bearer ${t}`, Accept: 'application/json' }, signal: AbortSignal.timeout(timeout) }, attempts);
+      const res = await fetchRetry(`${BASE}${path}`, { headers: authHeaders(t), signal: AbortSignal.timeout(timeout) }, attempts);
       if (res.status === 401) {
         token = null; tokenExpiry = 0;
         accountWorkspaceState.delete(lockKey);
         const t2 = await login();
         if (!skipSwitch) await switchTo(t2, desiredWorkspace);
-        const retry = await fetchRetry(`${BASE}${path}`, { headers: { Authorization: `Bearer ${t2}`, Accept: 'application/json' }, signal: AbortSignal.timeout(timeout) }, attempts);
+        const retry = await fetchRetry(`${BASE}${path}`, { headers: authHeaders(t2), signal: AbortSignal.timeout(timeout) }, attempts);
         if (!retry.ok) throw new Error(`GET ${path} -> ${retry.status}`);
         return retry.json();
       }
@@ -386,13 +412,20 @@ export const source = makeSource();
 export async function verifyDifyLogin({ baseUrl, email, password, timeout = 10_000 }) {
   const base = String(baseUrl || 'http://127.0.0.1:4191').replace(/\/+$/, '');
   if (!email || !password) return false;
-  try {
-    const res = await fetch(`${base}/console/api/login`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password: Buffer.from(String(password), 'utf8').toString('base64'), language: 'zh-Hans', remember_me: true }),
-      signal: AbortSignal.timeout(timeout),
-    });
-    return res.ok;
-  } catch { return false; }
+  const attempt = async (pw) => {
+    try {
+      const res = await fetch(`${base}/console/api/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password: pw, language: 'zh-Hans', remember_me: true }),
+        signal: AbortSignal.timeout(timeout),
+      });
+      return res.ok;
+    } catch { return false; }
+  };
+  // 标准 Dify 需要 base64 密码（FieldEncryption）；少数部署接受明文，做兜底
+  const b64 = Buffer.from(String(password), 'utf8').toString('base64');
+  if (await attempt(b64)) return true;
+  if (b64 !== String(password)) return attempt(String(password));
+  return false;
 }
